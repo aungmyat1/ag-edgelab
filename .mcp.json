@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "metatrader5": {
+      "type": "http",
+      "url": "http://127.0.0.1:22346/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MT5_MCP_API_KEY}"
+      }
+    },
+    "metaeditor5": {
+      "type": "http",
+      "url": "http://127.0.0.1:22345/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MT5_MCP_API_KEY}"
+      }
+    }
+  }
+}
