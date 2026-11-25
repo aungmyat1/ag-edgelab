@@ -1,0 +1,2 @@
+# Install in the package environment: python -m pip install -r requirements-bybit.txt
+pybit>=5.10,<6
