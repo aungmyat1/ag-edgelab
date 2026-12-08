@@ -42,6 +42,9 @@ PRICE_DECIMALS: dict[str, int] = {
     "GBPUSD": 5,
     "USDJPY": 3,
     "XAUUSD": 3,
+    # Storage precision only: not a historical quoting/tick-size assertion.
+    # Bybit trade and mark prices share this loss-checked representation.
+    "BTCUSDT": 8,
 }
 
 #: Spread is a derived statistic (mean over the bucket), not a quotable
@@ -68,6 +71,8 @@ def price_decimals(symbol: str) -> int:
 
 
 def tick_size(symbol: str) -> float:
+    if symbol == "BTCUSDT":
+        raise SchemaViolation("BTCUSDT storage precision does not prove historical tick size")
     return 10.0 ** (-price_decimals(symbol))
 
 

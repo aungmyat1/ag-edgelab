@@ -1,0 +1,20 @@
+{
+  "schema_id": "MT5_FUNNEL_EXPORT_V1_DRAFT",
+  "status": "DRAFT_NOT_AUTHORITY",
+  "manifest_required": ["run_id", "strategy_id", "source_sha256", "compiled_ea_sha256", "settings_sha256", "history_sha256", "symbol_spec_sha256", "tester_build", "tester_mode", "time_conversion_policy_id", "dataset_role", "partition_reference"],
+  "candidate_required": ["run_id", "candidate_id", "symbol", "decision_time_utc", "terminal_status", "terminal_reason"],
+  "event_required": ["run_id", "candidate_id", "event_id", "sequence_no", "observed_at_utc", "branch_id", "rule_id", "rule_version", "rule_sha256", "semantic_phase", "state", "reason_code", "features"],
+  "event_states": ["PASS", "FAIL", "NOT_EVALUABLE", "DISABLED", "SUPPRESSED", "UNREACHED"],
+  "terminal_statuses": ["REJECTED", "SUPPRESSED", "NO_FILL", "OPEN_AT_END", "CLOSED"],
+  "fill_required": ["run_id", "candidate_id", "trade_id", "order_id", "deal_id", "timestamp_utc", "side", "quantity", "price", "commission", "financing", "currency", "initial_cash_risk"],
+  "rules": [
+    "Terminal statuses and states are transport proposals; explicit mapping to existing contracts is required",
+    "UNREACHED records are optional explicit audit observations and never stage input/failure counts",
+    "A failed branch is not necessarily a rejected candidate",
+    "Management events preserve original event order and reference actual fills",
+    "Missing costs are null with reason, never zero by default",
+    "No-fill and open trades never become fabricated closed-trade outcomes",
+    "UTC conversion and historical data identity must be evidenced before admission",
+    "Only predeclared DEVELOPMENT evidence may be used for strategy improvement"
+  ]
+}

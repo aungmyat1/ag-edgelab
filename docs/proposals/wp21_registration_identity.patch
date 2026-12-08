@@ -1,0 +1,615 @@
+diff --git a/src/ag_edgelab/data/authority/sources/bybit_acquisition.py b/src/ag_edgelab/data/authority/sources/bybit_acquisition.py
+--- a/src/ag_edgelab/data/authority/sources/bybit_acquisition.py
++++ b/src/ag_edgelab/data/authority/sources/bybit_acquisition.py
+@@ -1,8 +1,10 @@
+-"""Bounded DEVELOPMENT acquisition into existing EdgeLab data contracts.
++"""Bounded acquisition into existing EdgeLab data contracts.
+ 
+ This adapter does not register/admit evidence or authorize a research run.
+ Inputs include an explicit partition registry; the CLI in this checkpoint is
+-planning-only. Every funding event is observed, never synthesized.
++planning-only. Every funding event is observed, never synthesized. The default
++research path remains DEVELOPMENT-only; proposed pipeline capture assigns no
++dataset role and requires its own exact scope and implementation review.
+ """
+ from __future__ import annotations
+ 
+@@ -75,12 +77,21 @@
+     end: datetime                   # half-open
+     asof: datetime                  # closure cutoff, not retrieval metadata
+     timeframe: str = "M1"
+-    role: DatasetRole = DatasetRole.DEVELOPMENT
++    role: DatasetRole | None = DatasetRole.DEVELOPMENT
+     exposure: str = "DEVELOPMENT"
+     session_id: str = CRYPTO_24_7_UTC.contract_id
++    purpose: str = "RESEARCH_DEVELOPMENT"
++    acquisition_contract_sha256: str | None = None
+ 
+     def __post_init__(self):
+-        if self.role != DatasetRole.DEVELOPMENT or self.exposure != "DEVELOPMENT":
++        if self.purpose == "PIPELINE_VALIDATION":
++            if (self.role is not None or self.exposure != "PIPELINE_VALIDATION_EXPOSED_NOT_UNSEEN" or
++                    not isinstance(self.acquisition_contract_sha256, str) or
++                    len(self.acquisition_contract_sha256) != 64 or
++                    any(c not in "0123456789abcdef" for c in self.acquisition_contract_sha256)):
++                raise PermissionError("pipeline retrieval requires a scope identity and no dataset role")
++        elif (self.purpose != "RESEARCH_DEVELOPMENT" or self.role != DatasetRole.DEVELOPMENT or
++              self.exposure != "DEVELOPMENT" or self.acquisition_contract_sha256 is not None):
+             raise PermissionError("WP2 acquisition is DEVELOPMENT-only; validation/OOS/holdout denied")
+         for ts in (self.start, self.evaluation_start, self.end, self.asof):
+             require_utc(ts)
+@@ -96,15 +107,21 @@
+                     raise PublicDataError("candle interval boundaries must align with the UTC grid")
+ 
+     def identity_contract(self) -> dict:
+-        return {"provider": "BYBIT_PUBLIC_V5", "symbol": "BTCUSDT", "category": "linear",
++        contract = {"provider": "BYBIT_PUBLIC_V5", "symbol": "BTCUSDT", "category": "linear",
+                 "kind": self.kind, "timeframe": None if self.kind == "funding" else self.timeframe,
+                 "start": self.start, "evaluation_start": self.evaluation_start, "end": self.end,
+                 "role": self.role, "session_id": self.session_id,
+                 "representation": ("FUNDING_DECIMAL_18DP_V1" if self.kind == "funding" else
+                                    "CANONICAL_BAR_V1_BTC_STORAGE_8DP_NOT_TICK_SPEC"),
+                 "timestamp_unit": "milliseconds", "interval_semantics": "UTC_OPEN_HALF_OPEN"}
++        if self.purpose == "PIPELINE_VALIDATION":
++            contract.update(purpose=self.purpose, exposure=self.exposure,
++                            acquisition_contract_sha256=self.acquisition_contract_sha256)
++        return contract
+ 
+     def assert_readable(self, registry: DatasetPartitionRegistry) -> None:
++        if self.purpose != "RESEARCH_DEVELOPMENT":
++            raise PermissionError("pipeline capture has no admitted partition; use reviewed scope authorization")
+         partition = registry.assert_readable(dataset_id=self.dataset_id,
+                     candidate_family=self.candidate_family, role=PartitionRole.DEVELOPMENT,
+                     requester="BYBIT_PUBLIC_DATA_ADAPTER")
+@@ -133,6 +150,8 @@
+     @property
+     def manifest(self) -> DatasetManifest:
+         """Existing interchange manifest, explicitly NOT a registry admission."""
++        if self.request.purpose == "PIPELINE_VALIDATION":
++            raise PermissionError("pipeline capture cannot manufacture a DEVELOPMENT dataset manifest")
+         tf = "FUNDING_EVENTS" if self.request.kind == "funding" else self.request.timeframe
+         content = self.dataset_sha256 if self.request.kind == "funding" else canonical_dataset_hash(self.bars)
+         return DatasetManifest(dataset_id=self.request.dataset_id, instrument="BTCUSDT",
+@@ -261,6 +280,30 @@
+             funding_schedule: tuple[datetime, ...] | None = None,
+             funding_schedule_authority: str | None = None) -> AcquisitionResult:
+     request.assert_readable(registry)  # before cache read or HTTP
++    return _acquire_authorized(client, request, page_limit=page_limit, max_pages=max_pages,
++                              funding_schedule=funding_schedule, funding_schedule_authority=funding_schedule_authority)
++
++
++def acquire_pipeline(client: PublicClient, request: AcquisitionRequest, contract, catalog: dict,
++                     protected_registry: DatasetPartitionRegistry):
++    """Proposed separate raw-capture entry point; never dataset-read admission.
++
++    Both grants must be present. Operational CLIs remain on their existing,
++    blocked path pending review; this seam is exercised with mocks only.
++    """
++    from ag_edgelab.data.authority.acquisition_registration import authorize_capture, bind_capture
++    authorize_capture(contract, catalog, request, client, protected_registry)
++    scope = contract.document["fixture"]
++    result = _acquire_authorized(client, request, page_limit=scope["page_limit"],
++                                 max_pages=scope["max_pages_per_stream"])
++    return result, bind_capture(contract, result, client.cache.cas)
++
++
++def _acquire_authorized(client: PublicClient, request: AcquisitionRequest, *,
++                        page_limit: int | None = None, max_pages: int = 10000,
++                        funding_schedule: tuple[datetime, ...] | None = None,
++                        funding_schedule_authority: str | None = None) -> AcquisitionResult:
++    """Shared producer kernel. Public entry points must authorize before calling."""
+     now = client.clock()
+     require_utc(now.replace(microsecond=0))
+     if request.asof > now:
+@@ -330,6 +373,9 @@
+                   "raw_tree_sha256": raw_tree, "receipts": receipts, "coverage": report,
+                   "asof": request.asof, "duplicate_rows": duplicates,
+                   "unclosed_timestamps": tuple(sorted(unclosed)), "research_admitted": False}
++    if request.purpose == "PIPELINE_VALIDATION":
++        provenance.update(acquisition_contract_sha256=request.acquisition_contract_sha256,
++                          exposure=request.exposure, purpose=request.purpose)
+     provenance_sha = client.cache.cas.put_text(canonical_json(provenance))
+     result = AcquisitionResult(request, records, bars, report, tuple(receipts), duplicates,
+                                tuple(sorted(unclosed)), dataset_sha, raw_tree, provenance_sha)
+diff --git a/src/ag_edgelab/data/authority/acquisition_registration.py b/src/ag_edgelab/data/authority/acquisition_registration.py
+new file mode 100644
+--- /dev/null
++++ b/src/ag_edgelab/data/authority/acquisition_registration.py
+@@ -0,0 +1,200 @@
++"""PROPOSED scope registration and post-capture binding. Not an authority grant.
++
++Pre-retrieval contract hashes describe permission, not data. Content identities
++are emitted only after existing CAS objects and their provenance are verified.
++Existing partition models/enums and exposure transition rules are unchanged.
++"""
++from __future__ import annotations
++
++from dataclasses import dataclass, replace
++from datetime import datetime, timezone
++import json
++from pathlib import Path
++from typing import Literal
++from urllib.parse import urlencode
++
++from pydantic import BaseModel, ConfigDict, Field
++
++from ag_edgelab.data.authority.cas import CasStore
++from ag_edgelab.data.authority.partition import AccessStatus, DatasetPartitionRegistry, PartitionRole
++from ag_edgelab.data.authority.rawobj import RawMember, merkle_root
++from ag_edgelab.data.fingerprint import canonical_json, sha256_file, sha256_json
++from ag_edgelab.optimization.contracts import DatasetExposure
++from ag_edgelab.verification.provenance import ExposureEvent, ExposureLedger
++
++EXPOSURE = "PIPELINE_VALIDATION_EXPOSED_NOT_UNSEEN"
++PATH_ID = "BYBIT_PIPELINE_CAPTURE_IDENTITY_V1"
++ROOT = Path(__file__).resolve().parents[4]
++PATH_FILES = ("src/ag_edgelab/data/authority/acquisition_registration.py",
++              "src/ag_edgelab/data/authority/sources/bybit_acquisition.py",
++              "src/ag_edgelab/data/authority/sources/bybit_public.py",
++              "src/ag_edgelab/data/authority/sources/bybit_validation.py",
++              "src/ag_edgelab/data/authority/cas.py", "src/ag_edgelab/data/authority/schema.py",
++              "src/ag_edgelab/data/authority/rawobj.py", "src/ag_edgelab/verification/provenance.py",
++              "src/ag_edgelab/data/fingerprint.py", "src/ag_edgelab/data/authority/partition.py",
++              "src/ag_edgelab/data/authority/resample.py", "src/ag_edgelab/data/authority/session.py",
++              "src/ag_edgelab/data/authority/quality.py", "src/ag_edgelab/contracts/dataset.py",
++              "src/ag_edgelab/verification/time.py")
++
++
++class AcquisitionRegistration(BaseModel):
++    """Permission identity only. Dataset/raw/normalized hashes are forbidden."""
++    model_config = ConfigDict(frozen=True, extra="forbid")
++    acquisition_contract_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
++    identity_path_id: Literal["BYBIT_PIPELINE_CAPTURE_IDENTITY_V1"] = PATH_ID
++    status: Literal["PROPOSED", "OWNER_APPROVED"] = "PROPOSED"
++    owner_ruling_ref: str | None = None
++    exposure_classification: Literal["PIPELINE_VALIDATION_EXPOSED_NOT_UNSEEN"] = EXPOSURE
++
++
++@dataclass(frozen=True)
++class AcquisitionContract:
++    canonical_document: str
++
++    def __post_init__(self):
++        if canonical_json(json.loads(self.canonical_document)) != self.canonical_document:
++            raise ValueError("acquisition contract must be canonical JSON")
++
++    @property
++    def document(self) -> dict:
++        return json.loads(self.canonical_document)  # fresh copy; immutable stored identity
++
++    @property
++    def sha256(self) -> str:
++        return sha256_json(self.document)
++
++    @classmethod
++    def from_fixture(cls, fixture: dict):
++        from .sources.bybit_validation import fixture_requests
++        from .sources.bybit_public import BASE_URL, ENDPOINTS
++        fixture_requests(fixture)  # reuse existing exact bounded-scope validation
++        return cls(canonical_json({"schema": "ACQUISITION_CONTRACT_V1", "fixture": fixture,
++                 "public_base_url": BASE_URL, "endpoints": ENDPOINTS, "method": "GET",
++                 "pacing_seconds": 0.25, "timestamp_unit": "milliseconds",
++                 "normalization": "EXISTING_CANONICAL_BAR_V1_BTC8_AND_FUNDING18",
++                 "purpose": "PIPELINE_VALIDATION", "dataset_role": None,
++                 "exposure_classification": EXPOSURE}))
++
++    def requests(self):
++        from .sources.bybit_validation import fixture_requests
++        return tuple(replace(r, role=None, exposure=EXPOSURE, purpose="PIPELINE_VALIDATION",
++                             acquisition_contract_sha256=self.sha256)
++                     for r in fixture_requests(self.document["fixture"]))
++
++
++def identity_path_sha256() -> str:
++    """Review identity of actual implementation bytes, never a dataset hash."""
++    return sha256_json({p: sha256_file(ROOT / p) for p in PATH_FILES})
++
++
++def registration_readiness(contract: AcquisitionContract, catalog: dict) -> dict:
++    grant = catalog.get("acquisitions", {}).get(contract.sha256)
++    implementation = identity_path_sha256()
++    review = catalog.get("identity_paths", {}).get(implementation, {})
++    scope_ready = False
++    try:
++        parsed = AcquisitionRegistration.model_validate(grant)
++        scope_ready = (parsed.acquisition_contract_sha256 == contract.sha256 and
++                       parsed.status == "OWNER_APPROVED" and bool(parsed.owner_ruling_ref))
++    except ValueError:
++        pass
++    revoked = catalog.get("revocations", {})
++    scope_ready = scope_ready and contract.sha256 not in revoked.get("acquisitions", [])
++    path_ready = (review.get("identity_path_id") == PATH_ID and
++                  review.get("status") == "REVIEWED_APPROVED" and bool(review.get("review_ref")) and
++                  review.get("implementation_sha256") == implementation and
++                  implementation not in revoked.get("identity_paths", []))
++    return {"scope_authorization": "AUTHORIZED" if scope_ready else "NOT_AUTHORIZED",
++            "identity_path_review": "REVIEWED" if path_ready else "PENDING_OR_STALE_REVIEW",
++            "technical_readiness": "CONTRACT_IMPLEMENTED_CONNECTIVITY_NOT_VALIDATED",
++            "retrieval_enabled": scope_ready and path_ready,
++            "raw_tree_sha256": None, "normalized_dataset_sha256": None,
++            "research_evidence_admitted": False}
++
++
++def authorize_capture(contract: AcquisitionContract, catalog: dict, request, client,
++                      protected_registry: DatasetPartitionRegistry) -> None:
++    if not registration_readiness(contract, catalog)["retrieval_enabled"]:
++        raise PermissionError("both exact owner scope authorization and reviewed identity path are required")
++    # Regenerate the approved complete contract: changing any protocol detail is
++    # not allowed merely because a caller rehashes its own object.
++    expected = AcquisitionContract.from_fixture(contract.document["fixture"])
++    if expected != contract or request not in contract.requests():
++        raise PermissionError("request differs from authorized acquisition contract")
++    f = contract.document["fixture"]
++    if (client.timeout != f["socket_timeout_seconds"] or client.attempts != f["attempts_per_page"] or
++            client.max_delay != f["max_retry_delay_seconds"] or client.pacing != 0.25):
++        raise PermissionError("HTTP policy differs from authorized acquisition scope")
++    # This path creates new, unadmitted raw captures; it never reads a partition.
++    # Conservatively reject overlap with any supplied protected/non-readable
++    # partition, including a differently named dataset/family.
++    for p in protected_registry.records:
++        if (p.start < request.end and request.start < p.end and
++                (p.role != PartitionRole.DEVELOPMENT or p.sealed or p.access_status != AccessStatus.AVAILABLE)):
++            raise PermissionError("acquisition scope overlaps a protected partition")
++
++
++def bind_capture(contract: AcquisitionContract, result, cas: CasStore) -> dict:
++    """Verify post-retrieval identities against stored producer bytes."""
++    if result.request not in contract.requests():
++        raise ValueError("retrieved request differs from acquisition contract")
++    payload = json.loads(cas.get_text(result.dataset_sha256))
++    provenance = json.loads(cas.get_text(result.provenance_sha256))
++    identity = result.request.identity_contract()
++    if payload != json.loads(canonical_json({**identity, "records": result.records})):
++        raise ValueError("normalized content not bound to authorized request/records")
++    if (payload.get("acquisition_contract_sha256") != contract.sha256 or
++            provenance.get("acquisition_contract_sha256") != contract.sha256 or
++            provenance.get("dataset_sha256") != result.dataset_sha256 or
++            provenance.get("exposure") != EXPOSURE or provenance.get("research_admitted") is not False or
++            provenance.get("receipts") != list(result.receipts)):
++        raise ValueError("capture provenance/contract binding mismatch")
++    members = []
++    from .sources.bybit_acquisition import INTERVALS, milliseconds
++    for receipt in result.receipts:
++        request = receipt["request"]
++        params = request["parameters"]
++        lower, upper = request["start_ms"], request["end_ms"]
++        expected_params = {"symbol": "BTCUSDT", "category": "linear", "limit": contract.document["fixture"]["page_limit"]}
++        if result.request.kind == "funding":
++            expected_params.update(startTime=lower, endTime=upper)
++        else:
++            expected_params.update(start=lower, end=upper, interval=INTERVALS[result.request.timeframe])
++        expected_url = (contract.document["public_base_url"] + contract.document["endpoints"][result.request.kind]
++                        + "?" + urlencode(sorted(expected_params.items())))
++        if (lower != milliseconds(result.request.start) or not lower <= upper < milliseconds(result.request.end) or
++                params != expected_params or request["url"] != expected_url or receipt["http_status"] != 200):
++            raise ValueError("raw request differs from authorized acquisition scope")
++        raw = cas.get_bytes(receipt["body_sha256"])
++        members.append(RawMember(sha256_json(request) + ".json", receipt["body_sha256"], len(raw)))
++    if not members or merkle_root(tuple(members)) != result.raw_tree_sha256 or provenance.get("raw_tree_sha256") != result.raw_tree_sha256:
++        raise ValueError("raw identities absent or inconsistent")
++    # Born exposed: no initial UNSEEN state or authority to open OOS is asserted.
++    observed = datetime.fromisoformat(result.receipts[0]["retrieved_at"]).astimezone(timezone.utc)
++    event = ExposureEvent(dataset_sha256=result.dataset_sha256,
++                          previous=DatasetExposure.OBSERVED_VALIDATION,
++                          current=DatasetExposure.OBSERVED_VALIDATION, observed_at=observed)
++    cas.put_text(canonical_json(event.model_dump(mode="python")))
++    return {"schema": "PIPELINE_CAPTURE_BINDING_V1", "acquisition_contract_sha256": contract.sha256,
++            "stream": result.request.kind, "raw_tree_sha256": result.raw_tree_sha256,
++            "normalized_dataset_sha256": result.dataset_sha256, "provenance_sha256": result.provenance_sha256,
++            "exposure_classification": EXPOSURE, "exposure_event": event.model_dump(mode="json"),
++            "exposure_event_sha256": event.sha256, "dataset_role": None,
++            "research_evidence_admitted": False, "unseen_strategy_evidence": False}
++
++
++def capture_exposure_ledger(binding: dict, contract: AcquisitionContract, cas: CasStore) -> ExposureLedger:
++    """Revalidate stored lineage; caller cannot relabel a capture as unseen."""
++    payload = json.loads(cas.get_text(binding["normalized_dataset_sha256"]))
++    event = ExposureEvent.model_validate(binding["exposure_event"])
++    stored_event = json.loads(cas.get_text(binding["exposure_event_sha256"]))
++    if (binding.get("acquisition_contract_sha256") != contract.sha256 or
++            payload.get("acquisition_contract_sha256") != contract.sha256 or
++            payload.get("exposure") != EXPOSURE or binding.get("exposure_classification") != EXPOSURE or
++            binding.get("unseen_strategy_evidence") is not False or
++            binding.get("research_evidence_admitted") is not False or binding.get("dataset_role") is not None or
++            event.dataset_sha256 != binding["normalized_dataset_sha256"] or
++            event.current != DatasetExposure.OBSERVED_VALIDATION or event.sha256 != binding["exposure_event_sha256"] or
++            ExposureEvent.model_validate(stored_event) != event):
++        raise ValueError("pipeline exposure/lineage cannot be relabelled or detached")
++    return ExposureLedger((event,))
+diff --git a/tests/test_acquisition_registration.py b/tests/test_acquisition_registration.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_acquisition_registration.py
+@@ -0,0 +1,214 @@
++"""Proposed identity path: synthetic grants, synthetic transport, no real HTTP."""
++from copy import deepcopy
++from dataclasses import replace
++import json
++from pathlib import Path
++
++import pytest
++from pydantic import ValidationError
++
++from ag_edgelab.data.authority.acquisition_registration import (
++    AcquisitionContract, AcquisitionRegistration, PATH_ID, EXPOSURE,
++    bind_capture, capture_exposure_ledger, identity_path_sha256, registration_readiness)
++from ag_edgelab.data.authority.cas import CasError, CasStore
++from ag_edgelab.data.authority.partition import DatasetPartitionRegistry, PartitionRecord
++from ag_edgelab.data.authority.sources.bybit_acquisition import acquire, acquire_pipeline
++from ag_edgelab.data.authority.sources.bybit_public import PageCache, PublicClient
++from ag_edgelab.optimization.contracts import DatasetExposure
++from ag_edgelab.verification.provenance import ExposureEvent
++from test_bybit_validation import FIXTURE, NOW, SyntheticTransport
++
++
++def scope():
++    return AcquisitionContract.from_fixture(FIXTURE)
++
++
++def approved(c):
++    # Test-only approvals. Never persisted to either actual governance registry.
++    return {"acquisitions": {c.sha256: {
++        "acquisition_contract_sha256": c.sha256, "identity_path_id": PATH_ID,
++        "status": "OWNER_APPROVED", "owner_ruling_ref": "SYNTHETIC_TEST_ONLY",
++        "exposure_classification": EXPOSURE}},
++        "identity_paths": {identity_path_sha256(): {"identity_path_id": PATH_ID, "status": "REVIEWED_APPROVED",
++            "review_ref": "SYNTHETIC_PM_REVIEW_ONLY", "implementation_sha256": identity_path_sha256()}}}
++
++
++def client(tmp_path):
++    transport = SyntheticTransport()
++    c = PublicClient(PageCache(tmp_path / "cache"), transport=transport,
++                     clock=lambda: NOW, sleep=lambda _: None, timeout=5, attempts=2, max_delay=5)
++    return c, transport
++
++
++def capture(tmp_path):
++    contract = scope()
++    c, transport = client(tmp_path)
++    result, binding = acquire_pipeline(c, contract.requests()[0], contract, approved(contract), DatasetPartitionRegistry())
++    return contract, c, result, binding, transport
++
++
++@pytest.mark.parametrize("field", ["dataset_hash", "raw_tree_sha256", "normalized_dataset_sha256", "provenance_sha256"])
++def test_pre_registration_forbids_claiming_data_identity(field):
++    with pytest.raises(ValidationError, match="Extra inputs"):
++        AcquisitionRegistration(acquisition_contract_sha256=scope().sha256, **{field: scope().sha256})
++
++
++@pytest.mark.parametrize("missing", ["scope", "owner_ref", "review", "review_pin", "review_ref"])
++def test_both_exact_authorities_are_required_before_cache_or_http(tmp_path, missing, monkeypatch):
++    contract = scope()
++    catalog = approved(contract)
++    grant = catalog["acquisitions"][contract.sha256]
++    review = catalog["identity_paths"][identity_path_sha256()]
++    if missing == "scope": grant["status"] = "PROPOSED"
++    if missing == "owner_ref": grant["owner_ruling_ref"] = None
++    if missing == "review": review["status"] = "PROPOSED"
++    if missing == "review_pin": review["implementation_sha256"] = "0" * 64
++    if missing == "review_ref": review["review_ref"] = None
++    c, transport = client(tmp_path)
++    monkeypatch.setattr(c.cache, "load", lambda *a: pytest.fail("cache accessed before permission"))
++    with pytest.raises(PermissionError, match="both exact"):
++        acquire_pipeline(c, contract.requests()[0], contract, catalog, DatasetPartitionRegistry())
++    assert not transport.calls and not c.cache.root.exists()
++
++
++@pytest.mark.parametrize("change", ["window", "asof", "purpose_text", "timeout", "page_size", "endpoint"])
++def test_scope_mutation_invalidates_existing_authorization(tmp_path, change):
++    contract = scope()
++    doc = contract.document
++    if change == "window":
++        for key in ("start", "evaluation_start", "end"):
++            doc["fixture"][key] = doc["fixture"][key].replace("12-01", "11-30")
++    elif change == "asof": doc["fixture"]["asof"] = "2026-12-03T00:00:00+00:00"
++    elif change == "purpose_text": doc["fixture"]["purpose"] += " altered"
++    elif change == "timeout": doc["fixture"]["socket_timeout_seconds"] = 6
++    elif change == "page_size": doc["fixture"]["page_limit"] = 41
++    else: doc["public_base_url"] = "https://other.invalid"
++    from ag_edgelab.data.fingerprint import canonical_json
++    changed = AcquisitionContract(canonical_json(doc))
++    c, transport = client(tmp_path)
++    with pytest.raises(PermissionError):
++        acquire_pipeline(c, contract.requests()[0], changed, approved(contract), DatasetPartitionRegistry())
++    assert not transport.calls and not c.cache.root.exists()
++
++
++def test_request_or_client_policy_cannot_escape_the_authorized_contract(tmp_path):
++    contract = scope()
++    c, transport = client(tmp_path)
++    req = replace(contract.requests()[0], asof=NOW)
++    with pytest.raises(PermissionError, match="request differs"):
++        acquire_pipeline(c, req, contract, approved(contract), DatasetPartitionRegistry())
++    c.timeout = 10
++    with pytest.raises(PermissionError, match="HTTP policy"):
++        acquire_pipeline(c, contract.requests()[0], contract, approved(contract), DatasetPartitionRegistry())
++    assert not transport.calls
++
++
++def test_scope_permission_and_identity_readiness_are_reported_separately():
++    c = scope()
++    catalog = approved(c)
++    catalog["identity_paths"][identity_path_sha256()]["status"] = "PROPOSED"
++    r = registration_readiness(c, catalog)
++    assert r["scope_authorization"] == "AUTHORIZED"
++    assert r["identity_path_review"] == "PENDING_OR_STALE_REVIEW"
++    assert r["retrieval_enabled"] is False
++    assert r["raw_tree_sha256"] is r["normalized_dataset_sha256"] is None
++
++
++def test_post_capture_uses_actual_cas_identities_and_exact_contract(tmp_path):
++    contract, c, result, binding, transport = capture(tmp_path)
++    assert len(transport.calls) == 3
++    assert result.request.role is None
++    assert binding["acquisition_contract_sha256"] == contract.sha256
++    assert binding["normalized_dataset_sha256"] == result.dataset_sha256 != contract.sha256
++    assert binding["raw_tree_sha256"] == result.raw_tree_sha256
++    payload = json.loads(c.cache.cas.get_text(result.dataset_sha256))
++    assert len(payload["records"]) == 120 and payload["acquisition_contract_sha256"] == contract.sha256
++    assert binding["dataset_role"] is None and binding["research_evidence_admitted"] is False
++    with pytest.raises(PermissionError, match="manufacture"):
++        _ = result.manifest
++
++
++def test_no_content_claim_when_referenced_data_has_not_been_retrieved(tmp_path):
++    contract, _, result, _, _ = capture(tmp_path / "producer")
++    with pytest.raises(CasError):
++        bind_capture(contract, result, CasStore(tmp_path / "empty-store"))
++    with pytest.raises(CasError):
++        bind_capture(contract, replace(result, dataset_sha256=contract.sha256), CasStore(tmp_path / "empty-store"))
++
++
++def test_captured_artifact_cannot_be_attached_to_different_authorized_scope(tmp_path):
++    contract, c, result, binding, _ = capture(tmp_path)
++    altered = deepcopy(FIXTURE)
++    altered["asof"] = "2026-12-03T00:00:00+00:00"
++    other = AcquisitionContract.from_fixture(altered)
++    with pytest.raises(ValueError, match="request differs"):
++        bind_capture(other, result, c.cache.cas)
++    with pytest.raises(ValueError):
++        capture_exposure_ledger(binding, other, c.cache.cas)
++
++
++@pytest.mark.parametrize("tamper", ["unseen", "exposure", "role", "admission"])
++def test_pipeline_capture_cannot_be_relabelled_unseen(tmp_path, tamper):
++    contract, c, result, binding, _ = capture(tmp_path)
++    ledger = capture_exposure_ledger(binding, contract, c.cache.cas)
++    assert ledger.state(result.dataset_sha256) == DatasetExposure.OBSERVED_VALIDATION
++    assert not ledger.was_unseen_when_opened(result.dataset_sha256)
++    with pytest.raises(ValueError, match="invalid exposure"):
++        ExposureEvent(dataset_sha256=result.dataset_sha256, previous=DatasetExposure.OBSERVED_VALIDATION,
++                      current=DatasetExposure.UNSEEN, observed_at=NOW)
++    if tamper == "unseen": binding["unseen_strategy_evidence"] = True
++    if tamper == "exposure": binding["exposure_classification"] = "UNSEEN"
++    if tamper == "role": binding["dataset_role"] = "OOS"
++    if tamper == "admission": binding["research_evidence_admitted"] = True
++    with pytest.raises(ValueError, match="cannot be relabelled"):
++        capture_exposure_ledger(binding, contract, c.cache.cas)
++
++
++@pytest.mark.parametrize("role", ["SEALED_HOLDOUT", "OOS", "WALK_FORWARD"])
++def test_pipeline_scope_does_not_override_protected_partitions(tmp_path, role):
++    contract = scope()
++    f = FIXTURE
++    record = PartitionRecord(dataset_id="OTHER_PROTECTED", dataset_hash="a" * 64,
++        candidate_family="OTHER", role=role, start=f["start"], end=f["end"],
++        access_status="SEALED" if role == "SEALED_HOLDOUT" else "AVAILABLE", sealed=role == "SEALED_HOLDOUT")
++    c, transport = client(tmp_path)
++    with pytest.raises(PermissionError, match="protected partition"):
++        acquire_pipeline(c, contract.requests()[0], contract, approved(contract), DatasetPartitionRegistry([record]))
++    assert not transport.calls and not c.cache.root.exists()
++
++
++def test_pipeline_request_cannot_use_the_existing_dataset_read_entry_point(tmp_path):
++    contract = scope()
++    c, transport = client(tmp_path)
++    with pytest.raises(PermissionError, match="no admitted partition"):
++        acquire(c, contract.requests()[0], DatasetPartitionRegistry())
++    assert not transport.calls
++
++
++@pytest.mark.parametrize("kind", ["acquisitions", "identity_paths"])
++def test_append_only_revocation_does_not_require_rewriting_a_grant(tmp_path, kind):
++    contract = scope()
++    catalog = approved(contract)
++    original = deepcopy(catalog)
++    catalog["revocations"] = {kind: [contract.sha256 if kind == "acquisitions" else identity_path_sha256()]}
++    assert catalog["acquisitions"] == original["acquisitions"]
++    assert catalog["identity_paths"] == original["identity_paths"]
++    c, transport = client(tmp_path)
++    with pytest.raises(PermissionError):
++        acquire_pipeline(c, contract.requests()[0], contract, catalog, DatasetPartitionRegistry())
++    assert not transport.calls
++
++
++@pytest.mark.parametrize("tamper", ["url", "limit"])
++def test_raw_request_binding_cannot_be_forged_by_rehashing_provenance(tmp_path, tamper):
++    contract, c, result, _, _ = capture(tmp_path)
++    receipts = deepcopy(result.receipts)
++    if tamper == "url": receipts[0]["request"]["url"] = "https://other.invalid/"
++    else: receipts[0]["request"]["parameters"]["limit"] = 1000
++    provenance = json.loads(c.cache.cas.get_text(result.provenance_sha256))
++    provenance["receipts"] = receipts
++    from ag_edgelab.data.fingerprint import canonical_json
++    digest = c.cache.cas.put_text(canonical_json(provenance))
++    forged = replace(result, receipts=receipts, provenance_sha256=digest)
++    with pytest.raises(ValueError, match="raw request differs"):
++        bind_capture(contract, forged, c.cache.cas)
+diff --git a/config/governance/acquisition_registry.proposed.json b/config/governance/acquisition_registry.proposed.json
+new file mode 100644
+--- /dev/null
++++ b/config/governance/acquisition_registry.proposed.json
+@@ -0,0 +1,73 @@
++{
++  "schema": "PROPOSED_ACQUISITION_REGISTRY_V1",
++  "authority_status": "PROPOSED_NOT_ACTIVE",
++  "identity_paths": {
++    "2dd326678e7577e402a4a20287ecf3aa504dc11e1159d8c000cbdae714b44473": {
++      "identity_path_id": "BYBIT_PIPELINE_CAPTURE_IDENTITY_V1",
++      "status": "PROPOSED",
++      "review_ref": null,
++      "implementation_sha256": "2dd326678e7577e402a4a20287ecf3aa504dc11e1159d8c000cbdae714b44473"
++    }
++  },
++  "acquisitions": {
++    "922929702a1f8ec1ee2cd1add894955192489868c2b33ef027becd1f77ca4d80": {
++      "acquisition_contract_sha256": "922929702a1f8ec1ee2cd1add894955192489868c2b33ef027becd1f77ca4d80",
++      "identity_path_id": "BYBIT_PIPELINE_CAPTURE_IDENTITY_V1",
++      "status": "PROPOSED",
++      "owner_ruling_ref": null,
++      "exposure_classification": "PIPELINE_VALIDATION_EXPOSED_NOT_UNSEEN"
++    }
++  },
++  "acquisition_contracts": {
++    "922929702a1f8ec1ee2cd1add894955192489868c2b33ef027becd1f77ca4d80": {
++      "dataset_role": null,
++      "endpoints": {
++        "candles": "/v5/market/kline",
++        "funding": "/v5/market/funding/history",
++        "mark": "/v5/market/mark-price-kline"
++      },
++      "exposure_classification": "PIPELINE_VALIDATION_EXPOSED_NOT_UNSEEN",
++      "fixture": {
++        "asof": "2026-12-02T00:00:00+00:00",
++        "attempts_per_page": 2,
++        "authorization_status": "PLANNED_NOT_AUTHORIZATION",
++        "category": "linear",
++        "crypto_authority_promotion_authorized": false,
++        "end": "2026-12-01T02:00:00+00:00",
++        "evaluation_start": "2026-12-01T01:00:00+00:00",
++        "exposure_classification": "PIPELINE_VALIDATION_EXPOSED_NOT_UNSEEN",
++        "fixture_id": "BYBIT_PUBLIC_PIPELINE_WP21_20261201_2H",
++        "funding_schedule": null,
++        "funding_schedule_authority": null,
++        "instrument": "BTCUSDT",
++        "max_pages_per_stream": 5,
++        "max_retry_delay_seconds": 5,
++        "page_limit": 40,
++        "purpose": "Public response schema, provenance, cache replay and resampling validation only",
++        "research_evidence_admitted": false,
++        "socket_timeout_seconds": 5,
++        "start": "2026-12-01T00:00:00+00:00",
++        "strategy_evaluation_authorized": false,
++        "streams": [
++          "candles",
++          "mark",
++          "funding"
++        ],
++        "timeframe": "M1",
++        "unseen_strategy_evidence": false
++      },
++      "method": "GET",
++      "normalization": "EXISTING_CANONICAL_BAR_V1_BTC8_AND_FUNDING18",
++      "pacing_seconds": 0.25,
++      "public_base_url": "https://api.bybit.com",
++      "purpose": "PIPELINE_VALIDATION",
++      "schema": "ACQUISITION_CONTRACT_V1",
++      "timestamp_unit": "milliseconds"
++    }
++  },
++  "captured_artifacts": [],
++  "revocations": {
++    "acquisitions": [],
++    "identity_paths": []
++  }
++}

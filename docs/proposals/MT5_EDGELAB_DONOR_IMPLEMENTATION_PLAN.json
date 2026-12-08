@@ -1,0 +1,69 @@
+{
+  "plan_id": "MT5_EDGELAB_DONOR_REUSE_V1",
+  "status": "IMPLEMENTATION_PLAN_NOT_REPLAY_AUTHORITY",
+  "objective": "Shorten time to trustworthy rule-level diagnostics by instrumenting the existing EA and importing evidence into existing EdgeLab analytics",
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "ADAPTER_CONTRACT_PREPARATION",
+  "donors": [
+    {
+      "repository": "aungmyat1/AG-profit-trading-assit",
+      "inspected_tree_sha": "d7a5d5ef552240c839eae6f66086740d1e1e9796",
+      "path": "research/edge_discovery/RESEARCH_WINDOW_ELIGIBILITY_CONTRACT.md",
+      "verified_blob_sha": "0a93c93b714835c2b20412b7fe6e8123e9e847a7",
+      "reuse": "Complete reference-day and observation-window eligibility patterns",
+      "restriction": "No automatic source qualification, donor authorization or CFD-to-perpetual equivalence"
+    },
+    {
+      "repository": "aungmyat1/session-smc-trading-bot",
+      "inspected_tree_sha": "6955d27c5e679d680a27c344069a38694bc41f5d",
+      "path": "historical_replay/replay_engine.py",
+      "verified_blob_sha": "f4c537c202efe12a01c770a423451207563e12cc",
+      "reuse": "Event provenance and chronological callback test patterns only",
+      "restriction": "Do not copy minute-specific gap counts or replace EdgeLab runner"
+    },
+    {
+      "repository": "aungmyat1/am1-auto-trade-system",
+      "inspected_tree_sha": "ff2d9f749a95d27ee7a2a0fb0cb8405a3dd6eeb0",
+      "path": "app/backtesting/engine.py",
+      "verified_blob_sha": "f16ab80a8e2e2e5c2c0be3be8c59094854b11903",
+      "reuse": "Reference comparison of trade export fields only",
+      "restriction": "Fixed fees/slippage and omitted funding are not EdgeLab authority; execution integration deferred"
+    }
+  ],
+  "packages": [
+    {
+      "id": "M0",
+      "deliverable": "Finalize MT5 export schema against EA source and canonical EdgeLab contracts",
+      "acceptance": ["Separate display phases from branch event sequence", "Identify source, compiled EA, settings, history, symbol specs and tester build", "Document broker-time-to-UTC proof and exact tester data mode", "Observe only, no rule changes"]
+    },
+    {
+      "id": "M1",
+      "deliverable": "Tester-only MQL5 observation writer in an isolated instrumented copy",
+      "acceptance": ["Export every opportunity and reached rule with rejection and suppression reasons", "Capture order/deal and partial-management transitions", "Preserve source branch order and short-circuiting", "Compare original and instrumented trades on identical authorized fixtures", "No live attachment, terminal account changes or order enablement"]
+    },
+    {
+      "id": "M2",
+      "deliverable": "Thin import adapter using CandidateRecord, rule results and separate outcome records where semantically valid",
+      "acceptance": ["Reject inconsistent identities, duplicate sequences, orphan trades and ambiguous timezones", "Preserve alternative branches without flattening rejected branches into a failed opportunity", "Reconcile registered opportunities to explicit terminal dispositions", "Return unavailable rather than fabricate rejected-candidate returns", "Do not map all semantic RISK checks to GEOMETRY"]
+    },
+    {
+      "id": "M3",
+      "deliverable": "Canonical phase/rule reports from imported evidence",
+      "acceptance": ["Reuse existing analytics with explicit adapter field mapping", "Flow, downstream sample, WR, expectancy and available cost metrics trace to records", "Separate no-fill, open-at-end and closed trades", "Label MT5 results as broker-specific and not verified Bybit performance"]
+    },
+    {
+      "id": "M4",
+      "deliverable": "Versioned DEVELOPMENT experiment comparison and freeze preparation",
+      "acceptance": ["Preregister search budget and experiment changes", "Same admitted population and complete failed-child ledger", "No historical replay before identity and partition requirements are met", "Only existing verification authority may issue EDGE_VERIFIED"]
+    },
+    {
+      "id": "M5",
+      "deliverable": "Bybit venue qualification and independent-engine comparison",
+      "acceptance": ["Retain WP2/WP2.1 adapter and acquisition-governance work", "Resolve historical point specification and pivot adaptation", "Qualify fees, spread, funding, fills and liquidation limits", "Frozen survivor only for authorized unseen checks"]
+    }
+  ],
+  "first_functional_milestone": "A synthetic export imports into EdgeLab and produces reconciled funnel diagnostics; then an authorized MT5 development replay produces the same format",
+  "not_implemented_by_this_plan": ["MQL5 writer", "import adapter", "historical run", "strategy edge verification", "broker execution"],
+  "preserve_existing_changes": true,
+  "raw_evidence_in_git": false
+}
