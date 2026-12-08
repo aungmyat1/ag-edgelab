@@ -1,0 +1,94 @@
+{
+  "synthetic_serialization_roundtrip": true,
+  "blocker_reproductions": [
+    {
+      "case": "missing_clock_proof",
+      "rejected": true,
+      "errors": [
+        {
+          "location": [
+            "manifest",
+            "clock"
+          ],
+          "type": "model_type"
+        }
+      ]
+    },
+    {
+      "case": "missing_history_identity",
+      "rejected": true,
+      "errors": [
+        {
+          "location": [
+            "manifest",
+            "history_sha256"
+          ],
+          "type": "string_type"
+        }
+      ]
+    },
+    {
+      "case": "missing_historical_spec_identity",
+      "rejected": true,
+      "errors": [
+        {
+          "location": [
+            "manifest",
+            "symbol_spec_sha256"
+          ],
+          "type": "string_type"
+        }
+      ]
+    },
+    {
+      "case": "broker_time_without_proven_utc",
+      "rejected": true,
+      "errors": [
+        {
+          "location": [
+            "events",
+            0,
+            "time",
+            "utc"
+          ],
+          "type": "datetime_type"
+        }
+      ]
+    }
+  ],
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "MT5_OBSERVATION_WRITER_PREPARATION",
+  "m1_status": "BLOCKED_TRANSPORT_PROVENANCE_REPRESENTATION",
+  "writer_implemented": false,
+  "parity_measured": false,
+  "historical_tests_launched": false,
+  "regression": {
+    "passed": 119,
+    "failed": 0,
+    "elapsed_seconds": 17.66,
+    "exit_code": 0
+  },
+  "preservation": {
+    "baseline_files_checked": 38,
+    "changed_baseline_files": [],
+    "staged_entries_unchanged": true
+  },
+  "compilation": {
+    "status": "UNVERIFIED",
+    "compiler_invoked": false,
+    "build": null,
+    "errors": null,
+    "warnings": null,
+    "available_executables": [
+      {
+        "path": "C:/Program Files/VT Markets (Pty) MT5 Terminal/MetaEditor64.exe",
+        "file_product_version": "5.0.0.6380"
+      },
+      {
+        "path": "C:/Program Files/VT Markets MT5 Live/MetaEditor64.exe",
+        "file_product_version": "5.0.0.6316"
+      }
+    ],
+    "blocker": "Implementation stopped at material transport conflict; no M1 source to compile."
+  }
+}
