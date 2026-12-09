@@ -77,3 +77,21 @@ service. Hosting a negative strategy on another engine does not establish edge.
 
 The provider documentation is descriptive; queried presets are assumptions until
 their applicability/provenance is validated under EdgeLab policy.
+
+## Read-only REST bridge follow-up — 2026-12-10
+
+Implemented [the LSR research bridge](LSR_EXTERNAL_RESEARCH_BRIDGE.md) with the
+documented public REST API, because native BacktestLoop tools are not exposed
+in the inspected session. This does not modify the personal MCP connection.
+
+- `scripts/backtestloop_bridge.py`: local candidate preflight, public health,
+  authenticated reference reads, selected existing result export and offline
+  observation inspection. No create/run/upload/delete capability.
+- Existing EdgeLab fingerprint helpers are reused. Pagination and job/result
+  identities are checked; vendor P/L/cost ambiguity does not become net PF/R.
+- Public `/dev/health` GET succeeded with status ok / API version 1.0.0;
+  authenticated REST access is not validated by that request.
+- Scoped bridge/accounting/isolation/governance checks: 80 passed.
+- The current LSR candidate is still PIN_BLOCKED, UNVERIFIED. No MT5 flags,
+  strategy rules, data admission, costs or production authority were changed.
+- No remote job, upload, broker read/mutation or market-history retrieval occurred.

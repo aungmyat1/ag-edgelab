@@ -1,0 +1,9 @@
+{
+  "status": "HEALTH_GET_SUCCEEDED",
+  "response": {
+    "status": "ok",
+    "api_version": "1.0.0"
+  },
+  "authenticated_access_verified": false,
+  "strategy_runs": 0
+}
