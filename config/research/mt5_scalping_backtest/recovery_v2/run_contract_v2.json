@@ -88,7 +88,7 @@
   },
   "clean_runtime_candidate": {
     "repair_root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z",
-    "manifest_sha256": "3e6c20b7cf42206fdd41c060fbaf5de099f7974a1c9fe0ac442841b2f85e9aaa"
+    "manifest_sha256": "02b73b8efb9d93a960673c61a4a275cfea9bd3c7effe6d81b1a39f5d7002cbe5"
   },
   "phase_gates": {
     "file_preparation": {
@@ -165,6 +165,12 @@
     "compiler_launches": 0,
     "tester_jobs": 0,
     "history_imports": 0,
-    "market_evaluations": 0
+    "market_evaluations": 0,
+    "isolated_config_files_generated": 1
+  },
+  "isolation_configuration_addendum": {
+    "path": "config/research/mt5_scalping_backtest/recovery_v2/mcp_collision_preparation_fix.json",
+    "sha256": "a9c0e7c3c18221c6dceb087bb695b7ea137e800defb0d108f73793a012bf10c7",
+    "status": "ISOLATED_MCP_LISTENERS_DISABLED_NOT_RUNTIME_VERIFIED"
   }
 }

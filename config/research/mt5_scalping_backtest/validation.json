@@ -1,8 +1,8 @@
 {
   "schema": "MT5_PREPARATION_RECOVERY_VALIDATION_V2",
   "status": "PASS_ARTIFACT_REPAIR_ONLY",
-  "package_manifest_sha256": "d128dfeeb217e729b354aede2d170ec05d8c6c6a383fbf2a09abe35503e89078",
-  "checks_passed": 32,
+  "package_manifest_sha256": "773011c1c4fa63fba0c6810cc90fd3b86e0834e993035f445957296f5505a93b",
+  "checks_passed": 33,
   "checks": [
     "package:config/research/mt5_scalping_backtest/common_handoff_location.json",
     "package:config/research/mt5_scalping_backtest/evidence_manifest.template.yaml",
@@ -35,11 +35,12 @@
     "Exactly four original arms and unchanged preset hashes",
     "No circular post-run prerequisites or false readiness",
     "11 bounded cache candidates: hash and size valid; not admitted",
-    "22-file clean restage unchanged, no runtime-created state"
+    "22-file clean restage unchanged, no runtime-created state",
+    "23-file restage includes minimal isolated MCP-disabled config; no credentials or source edits"
   ],
   "historical_initial_validation_checks": 135,
   "raw_cache_files_verified": 11,
-  "restage_files_verified": 22,
+  "restage_files_verified": 23,
   "runtime_launches_this_fix": 0,
   "tester_jobs_this_fix": 0,
   "data_admission_granted": false,

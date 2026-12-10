@@ -21,6 +21,11 @@ edge_status=UNVERIFIED; verification_stage=TESTER_REQUIREMENTS_PREPARATION.
   not requirements for the first smoke launch. Historical evidence requirements
   still gate real-market evaluation. This repairs sequencing without granting
   missing evidence or execution authority.
+- Located the MCP port-collision cause in the old isolated probe's own
+  `config/assistant.ini`: MCP.MetaTrader and MCP.MetaEditor were enabled. The
+  fresh runtime now has a minimal independent assistant.ini with both Enable=0.
+  No endpoints, API keys or live terminal settings were copied or changed. The
+  restage manifest records this additional config; no launch success is claimed.
 
 ## Corrections to the blocked report
 
@@ -65,3 +70,4 @@ Do not infer tick contents or clock admission from the TKC filenames.
 - [MT5 execution modes](https://www.metatrader5.com/en/terminal/help/start_advanced/start): ExecutionMode 0 normal, -1 random delay, positive values fixed delay in milliseconds.
 - [Tester delay assumptions](https://www.metatrader5.com/en/terminal/help/algotrading/testing): No Delay is an ideal-condition test; placement/modification delay is distinct from pending-order execution.
 - [Symbol properties](https://www.mql5.com/en/docs/constants/environment_state/marketinfoconstants): swap rollover property uses ENUM_DAY_OF_WEEK.
+- [MT5 MCP configuration](https://www.metatrader5.com/en/terminal/help/mcp_and_ai/configuration): the internal server can be disabled and listeners must have unique addresses. The config section/key names were observed in the prior isolated probe's own generated file.

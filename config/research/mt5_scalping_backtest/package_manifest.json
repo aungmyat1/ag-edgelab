@@ -491,9 +491,14 @@
       "bytes": 6488
     },
     {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/mcp_collision_preparation_fix.json",
+      "sha256": "a9c0e7c3c18221c6dceb087bb695b7ea137e800defb0d108f73793a012bf10c7",
+      "bytes": 784
+    },
+    {
       "path": "config/research/mt5_scalping_backtest/recovery_v2/README.md",
-      "sha256": "c9d604526a093c032b52fff394c87d340835d6edcb88888980a827014f13161b",
-      "bytes": 4521
+      "sha256": "5128e71afda47c9880754a900d703fd451905757ed37ca6d427a0e4c42b08500",
+      "bytes": 5179
     },
     {
       "path": "config/research/mt5_scalping_backtest/recovery_v2/RIG2_20261210T1430Z_contract_addendum.md",
@@ -512,8 +517,8 @@
     },
     {
       "path": "config/research/mt5_scalping_backtest/recovery_v2/run_contract_v2.json",
-      "sha256": "454ae6cb6c9c5efd7d5dc1f7da81b6e8d793e6342f94d48315e65a954d38b15c",
-      "bytes": 7534
+      "sha256": "471802b6663e970d36938d369cfaa5e1b709d732b579c7f352f4feb615c29045",
+      "bytes": 7878
     },
     {
       "path": "config/research/mt5_scalping_backtest/recovery_v2/source_evidence_manifest.json",
@@ -528,5 +533,5 @@
   ],
   "revision": 2,
   "recovery_contract_path": "config/research/mt5_scalping_backtest/recovery_v2/run_contract_v2.json",
-  "recovery_contract_sha256": "454ae6cb6c9c5efd7d5dc1f7da81b6e8d793e6342f94d48315e65a954d38b15c"
+  "recovery_contract_sha256": "471802b6663e970d36938d369cfaa5e1b709d732b579c7f352f4feb615c29045"
 }

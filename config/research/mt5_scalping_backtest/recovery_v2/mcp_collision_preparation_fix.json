@@ -1,0 +1,13 @@
+{
+  "schema": "MT5_ISOLATED_MCP_COLLISION_PREPARATION_FIX_V1",
+  "config_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\config\\assistant.ini",
+  "config_sha256": "f09f3948dc4d7fa6f03de173290d81274a1f68b643cdef69669e6f88bfaa52cd",
+  "observed_config_key_source": "Prior isolated probe config/assistant.ini section/key names only",
+  "meta_trader_enable": false,
+  "meta_editor_enable": false,
+  "api_key_or_endpoint_copied": false,
+  "live_terminal_config_changed": false,
+  "runtime_launched": false,
+  "official_ui_reference": "https://www.metatrader5.com/en/terminal/help/mcp_and_ai/configuration",
+  "runtime_success": "UNVERIFIED"
+}
