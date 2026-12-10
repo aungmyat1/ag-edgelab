@@ -1,0 +1,8 @@
+{
+  "status": "PASS_EXACT_NORMALIZED_PARENT_RECOVERY",
+  "parent_raw_sha256": "1a19b5e6913fb778411697e11132b80757383ddf1fb6b76a554134f97fb664a4",
+  "normalized_parent_sha256": "06f37526ea69dd8ebe91321a56293339912c9cff0d433102a42f8855fc13cf6f",
+  "recovered_sha256": "06f37526ea69dd8ebe91321a56293339912c9cff0d433102a42f8855fc13cf6f",
+  "patches": 6,
+  "runtime_parity_proven": false
+}

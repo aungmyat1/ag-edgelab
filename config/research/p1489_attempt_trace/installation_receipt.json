@@ -1,0 +1,53 @@
+{
+  "preparation_id": "P1489_PARITY_20261210T201338Z",
+  "files": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_489\\PivotEmaRsiScalper_v1489_AttemptTraceResearch.mq5",
+      "sha256": "c31a4907a4fa91d72ca6e46abe9afcca5a791f81f0a8a141602bc41d78e5b22d",
+      "bytes": 81570,
+      "action": "CREATED"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_489\\P1489_AttemptTrace.mqh",
+      "sha256": "55d495963f36fed51d76d9961fefcf6703bd871a1f57470ce5d8dfbb44480d8d",
+      "bytes": 7618,
+      "action": "CREATED"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_489\\PivotEmaRsiScalper_v1489_AttemptTraceResearch.ex5",
+      "sha256": "3e7544cf624a1a60b360191505fe511500707a19766849e724c3a8d10f719a14",
+      "bytes": 91882,
+      "action": "CREATED"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\p1489_TRACE_M5_ALL_HOURS.set",
+      "sha256": "3ba18020f762540cb2e5cc35f039a4d3aa2a05cf4f81fe84d57f761f262a5ea7",
+      "bytes": 3028,
+      "action": "CREATED"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\p1489_PARENT_REFERENCE.set",
+      "sha256": "3ba18020f762540cb2e5cc35f039a4d3aa2a05cf4f81fe84d57f761f262a5ea7",
+      "bytes": 3028,
+      "action": "CREATED"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P1489_PARITY_20261210T201338Z\\PARENT_REFERENCE.ini",
+      "sha256": "64c59247cf59cc8b838e97755a3c4594472a731b79b26a80baa44318c32ded95",
+      "bytes": 798,
+      "action": "CREATED"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P1489_PARITY_20261210T201338Z\\CHILD_TRACE.ini",
+      "sha256": "bf1359a964e772b65db52e3279a15329c96fe9f57d7e4d64f0a191417af00cc7",
+      "bytes": 808,
+      "action": "CREATED"
+    }
+  ],
+  "status": "FILES_STAGED_NATIVE_CHECK_PENDING",
+  "protected_after": "ALL_MATCH",
+  "parent_recompiled_or_overwritten": false,
+  "terminal_restarted": false,
+  "live_charts_orders_positions_settings_changed": false,
+  "tester_started": false
+}
