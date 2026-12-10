@@ -1,0 +1,21 @@
+{
+  "status": "PASS_IMPLEMENTATION_EXECUTION_BLOCKED",
+  "full_suite": {
+    "passed": 1974,
+    "skipped": 23,
+    "seconds": 171.86
+  },
+  "targeted_tests_passed": 6,
+  "compile_errors": 0,
+  "compile_warnings": 0,
+  "native_selftests_executed": false,
+  "native_loadability_verified": false,
+  "market_backtests_launched": 0,
+  "protected_parents_unchanged": true,
+  "live_terminal_changes": false,
+  "edge_status": "UNVERIFIED",
+  "execution_capability": "TESTER_ONLY_CHILD; NO LIVE EXECUTION",
+  "sealed_holdout_accessed": false,
+  "oos_accessed": false,
+  "blocker": "Both Windows UI control routes: failed to launch codex app-server, path not found, os error 3; no MT5 tester API exposed"
+}

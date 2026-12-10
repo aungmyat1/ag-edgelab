@@ -1,0 +1,70 @@
+{
+  "schema": "P1488_PIVOT_ONLY_FIRST_RUN_V1",
+  "strategy_id": "P1488_M5_PIVOT_EMA_RSI_DIV_50_ATR_V1",
+  "status": "PREPARED_NOT_LAUNCHED",
+  "edge_status": "UNVERIFIED",
+  "parent_source_sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a",
+  "data_role": "PREVIOUSLY_INSPECTED_DEVELOPMENT",
+  "window": {
+    "from_broker_date": "2026.08.01",
+    "to_broker_date_exclusive": "2026.10.01"
+  },
+  "tester": {
+    "symbol": "BTCUSD",
+    "timeframe": "M5",
+    "model": 4,
+    "deposit_usd": 10000,
+    "leverage": "1:500",
+    "risk_target_pct": 0.5,
+    "magic": 20261266,
+    "delay_ms_assumption": 0,
+    "optimization": false,
+    "forward": false,
+    "remote_agents": false,
+    "cloud_agents": false,
+    "shutdown_terminal": false,
+    "hedging_required": true
+  },
+  "schedule": "ALL_DAYS_ALL_BROKER_SERVER_HOURS_SUBJECT_TO_NATIVE_SESSIONS",
+  "entry_rule": "Daily pivot + EMA alignment + mandatory closed-bar RSI divergence, strict pivot limit; no sweep or non-pivot fallback",
+  "initial_stop": "Signal divergence extreme plus 30 point buffer; ATR floor disabled",
+  "management": {
+    "partial_pct": 50,
+    "partial_trigger_r": 1,
+    "breakeven_trigger_r": 1,
+    "trigger_cost_offset": false,
+    "breakeven_price_buffer": "Inherited entry spread plus 10 points, not a verified commission model",
+    "trail_period": 14,
+    "trail_atr_multiplier": 2,
+    "trail_after_confirmed_half_and_be": true,
+    "volume_policy": "Floor initial lots to even broker steps; skip unsplittable positions; risk may be below target"
+  },
+  "extra_gates_disabled": [
+    "EXP5",
+    "H1 three-EMA confirmation",
+    "prior-day quiet-market gate",
+    "VolSpread research module",
+    "weekday exclusion",
+    "discretionary entry session"
+  ],
+  "prelaunch": [
+    "Verify hashes and loadability",
+    "Commit exact artifacts/preregistration and pin run receipt",
+    "Record owner current-terminal tester authorization",
+    "Tester idle; preserve settings",
+    "Bind BTCUSD session evidence to native symbol/server"
+  ],
+  "postrun": [
+    "Completed Model=4 run and actual inputs/date audit",
+    "Native selftest 5 cases",
+    "No tick fallback for pure-tick acceptance",
+    "Immediate native report/orders/deals export",
+    "Audit exact half close, BE and ATR runner execution",
+    "Reconcile native cash/risk/costs",
+    "Protected-file after verification"
+  ],
+  "new_market_runs": 0,
+  "sealed_holdout_accessed": false,
+  "oos_accessed": false,
+  "launch_blocker": "Desktop-control host failed: codex app-server path not found (os error 3); no MT5 tester connector exposed"
+}
