@@ -1,0 +1,32 @@
+{
+  "schema": "P1488_FIRST_RUN_PREPARATION_RECEIPT_V1",
+  "preparation_id": "P1488_PREP_20261210T190401Z",
+  "root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1488_PivotOnly_20261211\\preparations\\P1488_PREP_20261210T190401Z",
+  "files": [
+    {
+      "path": "idempotency_check.json",
+      "sha256": "0a4759b0c9b07fb6ddbbeb4ea6972b608635d7aebe246ce702dd9cf8ec33aa33",
+      "bytes": 2611
+    },
+    {
+      "path": "preparation_receipt.json",
+      "sha256": "eee3b54141580c3f257e34bcb2d0288e6f5f95699025fea5803ffc83d5d57802",
+      "bytes": 2595
+    },
+    {
+      "path": "prepare_current_terminal.py",
+      "sha256": "7616f93379edc49a74600c59d834f44d6791e8c3feaa31c8734f98ed1ce1d450",
+      "bytes": 6146
+    },
+    {
+      "path": "README.md",
+      "sha256": "e7a44d5401e62726e531709ab598b36302e754994184002c37ff27ef39b80459",
+      "bytes": 5279
+    },
+    {
+      "path": "validation.json",
+      "sha256": "8d3f297654fe996939063d1dae6ec373b7c4d8d956b7cecdbed4368e733198d6",
+      "bytes": 553
+    }
+  ]
+}
