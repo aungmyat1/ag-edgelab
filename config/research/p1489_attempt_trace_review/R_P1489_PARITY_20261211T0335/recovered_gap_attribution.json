@@ -1,0 +1,349 @@
+{
+  "attempt_reasons": {
+    "SPREAD_TO_STOP": 58,
+    "RETURN_TRUE": 5,
+    "PIVOT_WRONG_SIDE_OF_MARKET": 29,
+    "SELL_STOP_NOT_ABOVE_ENTRY": 3,
+    "BUY_STOP_NOT_BELOW_ENTRY": 6
+  },
+  "previously_silent_signals": [
+    {
+      "signal": 4,
+      "bar_server": "2026.08.07 16:40:00",
+      "first_failures": {
+        "PIVOT_WRONG_SIDE_OF_MARKET": 3
+      },
+      "attempts": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "signal": 15,
+      "bar_server": "2026.09.01 20:40:00",
+      "first_failures": {
+        "PIVOT_WRONG_SIDE_OF_MARKET": 3
+      },
+      "attempts": [
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "signal": 16,
+      "bar_server": "2026.09.03 11:25:00",
+      "first_failures": {
+        "PIVOT_WRONG_SIDE_OF_MARKET": 3
+      },
+      "attempts": [
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "signal": 18,
+      "bar_server": "2026.09.08 10:40:00",
+      "first_failures": {
+        "PIVOT_WRONG_SIDE_OF_MARKET": 3
+      },
+      "attempts": [
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "signal": 20,
+      "bar_server": "2026.09.08 14:35:00",
+      "first_failures": {
+        "PIVOT_WRONG_SIDE_OF_MARKET": 3
+      },
+      "attempts": [
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "signal": 22,
+      "bar_server": "2026.09.08 17:35:00",
+      "first_failures": {
+        "SELL_STOP_NOT_ABOVE_ENTRY": 3
+      },
+      "attempts": [
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "signal": 28,
+      "bar_server": "2026.09.14 13:40:00",
+      "first_failures": {
+        "PIVOT_WRONG_SIDE_OF_MARKET": 3
+      },
+      "attempts": [
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "signal": 29,
+      "bar_server": "2026.09.18 15:25:00",
+      "first_failures": {
+        "BUY_STOP_NOT_BELOW_ENTRY": 3
+      },
+      "attempts": [
+        77,
+        78,
+        79
+      ]
+    },
+    {
+      "signal": 30,
+      "bar_server": "2026.09.20 20:20:00",
+      "first_failures": {
+        "PIVOT_WRONG_SIDE_OF_MARKET": 3
+      },
+      "attempts": [
+        80,
+        81,
+        82
+      ]
+    },
+    {
+      "signal": 32,
+      "bar_server": "2026.09.25 09:05:00",
+      "first_failures": {
+        "PIVOT_WRONG_SIDE_OF_MARKET": 3
+      },
+      "attempts": [
+        84,
+        85,
+        86
+      ]
+    },
+    {
+      "signal": 33,
+      "bar_server": "2026.09.25 09:25:00",
+      "first_failures": {
+        "PIVOT_WRONG_SIDE_OF_MARKET": 3
+      },
+      "attempts": [
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "signal": 36,
+      "bar_server": "2026.09.27 08:05:00",
+      "first_failures": {
+        "BUY_STOP_NOT_BELOW_ENTRY": 3
+      },
+      "attempts": [
+        96,
+        97,
+        98
+      ]
+    }
+  ],
+  "unlogged_attempts": 38,
+  "from_twelve_silent_signals": 36,
+  "other_unlogged_attempts": [
+    {
+      "type": "attempt",
+      "attempt": 91,
+      "signal": 34,
+      "retry": 2,
+      "server": "2026.09.27 03:35:04",
+      "side": "BUY",
+      "symbol": "BTCUSD",
+      "entry": "84363.2100000000064029",
+      "stop": "84253.2899999999935972",
+      "tp": "84701.8000000000029104",
+      "quote_read": true,
+      "quote_time": 1790480104,
+      "ask": "84360.0500000000029104",
+      "bid": "84342.9600000000064028",
+      "risk_entered": false,
+      "risk_quote_read": false,
+      "risk_ask": "0.0000000000000000",
+      "risk_bid": "0.0000000000000000",
+      "spread_to_stop_pct": "0.0000000000000000",
+      "broker_min_read": false,
+      "broker_min_stop": "0.0000000000000000",
+      "raw_lots": "0.0000000000000000",
+      "lots": "0.0000000000000000",
+      "risk_passed": false,
+      "margin_called": false,
+      "margin_ok": false,
+      "margin_required": "0.0000000000000000",
+      "margin_free": "0.0000000000000000",
+      "request_called": false,
+      "request_bool": false,
+      "retcode": 0,
+      "order": 0,
+      "deal": 0,
+      "returned": false,
+      "reason": "PIVOT_WRONG_SIDE_OF_MARKET"
+    },
+    {
+      "type": "attempt",
+      "attempt": 92,
+      "signal": 34,
+      "retry": 3,
+      "server": "2026.09.27 03:35:11",
+      "side": "BUY",
+      "symbol": "BTCUSD",
+      "entry": "84363.2100000000064029",
+      "stop": "84253.2899999999935972",
+      "tp": "84701.8000000000029104",
+      "quote_read": true,
+      "quote_time": 1790480111,
+      "ask": "84362.9900000000052388",
+      "bid": "84345.9199999999982538",
+      "risk_entered": false,
+      "risk_quote_read": false,
+      "risk_ask": "0.0000000000000000",
+      "risk_bid": "0.0000000000000000",
+      "spread_to_stop_pct": "0.0000000000000000",
+      "broker_min_read": false,
+      "broker_min_stop": "0.0000000000000000",
+      "raw_lots": "0.0000000000000000",
+      "lots": "0.0000000000000000",
+      "risk_passed": false,
+      "margin_called": false,
+      "margin_ok": false,
+      "margin_required": "0.0000000000000000",
+      "margin_free": "0.0000000000000000",
+      "request_called": false,
+      "request_bool": false,
+      "retcode": 0,
+      "order": 0,
+      "deal": 0,
+      "returned": false,
+      "reason": "PIVOT_WRONG_SIDE_OF_MARKET"
+    }
+  ],
+  "signal_34_all_attempts": [
+    {
+      "type": "attempt",
+      "attempt": 90,
+      "signal": 34,
+      "retry": 1,
+      "server": "2026.09.27 03:35:01",
+      "side": "BUY",
+      "symbol": "BTCUSD",
+      "entry": "84363.2100000000064029",
+      "stop": "84253.2899999999935972",
+      "tp": "84701.8000000000029104",
+      "quote_read": true,
+      "quote_time": 1790480101,
+      "ask": "84368.5800000000017463",
+      "bid": "84351.4700000000011642",
+      "risk_entered": true,
+      "risk_quote_read": true,
+      "risk_ask": "84368.5800000000017463",
+      "risk_bid": "84351.4700000000011642",
+      "spread_to_stop_pct": "15.5658660844237514",
+      "broker_min_read": true,
+      "broker_min_stop": "0.0100000000000000",
+      "raw_lots": "0.0000000000000000",
+      "lots": "0.0000000000000000",
+      "risk_passed": false,
+      "margin_called": false,
+      "margin_ok": false,
+      "margin_required": "0.0000000000000000",
+      "margin_free": "0.0000000000000000",
+      "request_called": false,
+      "request_bool": false,
+      "retcode": 0,
+      "order": 0,
+      "deal": 0,
+      "returned": false,
+      "reason": "SPREAD_TO_STOP"
+    },
+    {
+      "type": "attempt",
+      "attempt": 91,
+      "signal": 34,
+      "retry": 2,
+      "server": "2026.09.27 03:35:04",
+      "side": "BUY",
+      "symbol": "BTCUSD",
+      "entry": "84363.2100000000064029",
+      "stop": "84253.2899999999935972",
+      "tp": "84701.8000000000029104",
+      "quote_read": true,
+      "quote_time": 1790480104,
+      "ask": "84360.0500000000029104",
+      "bid": "84342.9600000000064028",
+      "risk_entered": false,
+      "risk_quote_read": false,
+      "risk_ask": "0.0000000000000000",
+      "risk_bid": "0.0000000000000000",
+      "spread_to_stop_pct": "0.0000000000000000",
+      "broker_min_read": false,
+      "broker_min_stop": "0.0000000000000000",
+      "raw_lots": "0.0000000000000000",
+      "lots": "0.0000000000000000",
+      "risk_passed": false,
+      "margin_called": false,
+      "margin_ok": false,
+      "margin_required": "0.0000000000000000",
+      "margin_free": "0.0000000000000000",
+      "request_called": false,
+      "request_bool": false,
+      "retcode": 0,
+      "order": 0,
+      "deal": 0,
+      "returned": false,
+      "reason": "PIVOT_WRONG_SIDE_OF_MARKET"
+    },
+    {
+      "type": "attempt",
+      "attempt": 92,
+      "signal": 34,
+      "retry": 3,
+      "server": "2026.09.27 03:35:11",
+      "side": "BUY",
+      "symbol": "BTCUSD",
+      "entry": "84363.2100000000064029",
+      "stop": "84253.2899999999935972",
+      "tp": "84701.8000000000029104",
+      "quote_read": true,
+      "quote_time": 1790480111,
+      "ask": "84362.9900000000052388",
+      "bid": "84345.9199999999982538",
+      "risk_entered": false,
+      "risk_quote_read": false,
+      "risk_ask": "0.0000000000000000",
+      "risk_bid": "0.0000000000000000",
+      "spread_to_stop_pct": "0.0000000000000000",
+      "broker_min_read": false,
+      "broker_min_stop": "0.0000000000000000",
+      "raw_lots": "0.0000000000000000",
+      "lots": "0.0000000000000000",
+      "risk_passed": false,
+      "margin_called": false,
+      "margin_ok": false,
+      "margin_required": "0.0000000000000000",
+      "margin_free": "0.0000000000000000",
+      "request_called": false,
+      "request_bool": false,
+      "retcode": 0,
+      "order": 0,
+      "deal": 0,
+      "returned": false,
+      "reason": "PIVOT_WRONG_SIDE_OF_MARKET"
+    }
+  ],
+  "risk_quote_measured_attempts": 63,
+  "early_rejections_never_reached_spread_gate": 38,
+  "zero_placeholder_is_not_a_measured_spread_ratio": true
+}
