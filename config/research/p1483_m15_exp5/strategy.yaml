@@ -1,0 +1,637 @@
+schema: MT5_DESCRIPTIVE_STRATEGY_SPEC_V1
+specification:
+  id: P1483_M15_EXP5_SOURCE_SPEC_V1
+  version: 1.0.0
+  created_date_local: '2026-12-10'
+  timezone: Asia/Rangoon
+  status: SOURCE_AND_PRESET_CHECKED_NOT_RUNTIME_VERIFIED
+  executable_schema: false
+  purpose: Corrected descriptive specification of existing v1.483 M15 source and saved EXP5 preset; no
+    behavior change
+strategy:
+  expert_name: PivotEmaRsiScalper_v148_Exp5H1SlopeRsi
+  mql_version: '1.483'
+  instrument: BTCUSD
+  venue: VT Markets MT5 broker-specific CFD
+  signal_timeframe: M15
+  trend_timeframe: H1
+  pivot_timeframe: D1
+  effective_timeframe_origin: InpTimeframe=PERIOD_CURRENT resolved by pinned M15 tester INI
+  edge_status: UNVERIFIED
+  verification_stage: SOURCE_SPECIFICATION_ONLY
+  parent_retirement_unchanged: true
+identity:
+  source:
+    path: C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Experts\Research_Releases\P148_SpecA\v1_483\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.mq5
+    sha256: 750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a
+    bytes: 81648
+  binary:
+    path: C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Experts\Research_Releases\P148_SpecA\v1_483\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.ex5
+    sha256: 91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be
+    bytes: 84440
+  development_preset:
+    path: C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Profiles\Tester\SpecB_M15_DEV_EXP5_H1SLOPE_RSI.set
+    sha256: c338f0828bb139188caf8da528c6508b6e14449bc1fed360af7935733be147ef
+    bytes: 5480
+  later_window_preset:
+    path: C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Profiles\Tester\SpecC_M15_OOS_EXP5.set
+    sha256: c338f0828bb139188caf8da528c6508b6e14449bc1fed360af7935733be147ef
+    bytes: 5480
+  development_tester_ini:
+    path: C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Profiles\Tester\SpecB_M15_DEV_EXP5_H1SLOPE_RSI.ini
+    sha256: cb00e1102b04d311b673cd51cd5e043c90fdc9ed8ac1c953f10a117d05a5aefe
+    bytes: 373
+  later_window_tester_ini:
+    path: C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Profiles\Tester\SpecC_M15_OOS_EXP5.ini
+    sha256: 1b9f0f3fcff34f2d265f6094dc3944455e230a958310a5a82179d5d40789591a
+    bytes: 361
+  source_to_binary_build_parity: NOT_INDEPENDENTLY_REBUILT; hashes identify current files only
+runtime_order:
+  on_tick:
+  - ManagePendingLimits
+  - ManageOpenPositions
+  - ProcessAutoEntry
+  new_signal_evaluation: Once per new signal-timeframe bar, using previous completed signal bar; management
+    remains tick-driven
+  routing:
+  - priority: 1
+    function: CheckSweepConfirmationSignal
+    tag: AUTO_SWEEP_REJECT
+    exp5_applies: false
+  - priority: 2
+    condition: sweep returned no signal
+    function: CheckConfluenceSignal
+    tag: AUTO_PIVOT_EMA_RSI
+    exp5_applies: true
+  direction_priority: long before short within each branch
+  concurrency: HasOpenPositionOrOrder(InpMagicAuto) suppresses new automatic signals; symbol/magic scope
+rules:
+  daily_gate:
+    rule: previous completed broker D1 high-low >= 0.6 * D1 ATR14
+    blocks: fresh detection only; existing position/pending management continues
+    cache: per D1 bar
+    missing_history_or_atr: Inherited fail-open paths; not changed by this specification
+    source_function: UpdateDailyGate
+  h1_trend:
+    source_function: Passes1HTrend
+    active_mode: three EMA stack, replacing close-vs-EMA50 check
+    shift: 1
+    long: EMA21 > EMA55 > EMA100
+    short: EMA21 < EMA55 < EMA100
+    unavailable_buffers: FAIL
+  signal_filters:
+    ema_stack: M15 EMA21 > EMA55 > EMA100 long; mirror short
+    rsi: M15 RSI14 inclusive [35,65] for both directions
+    rsi_divergence_required: false
+  sweep:
+    source_function: CheckSweepConfirmationSignal
+    pivot_scan_order:
+    - S2
+    - S1
+    - PP
+    - R1
+    - R2
+    exp5_bypass: true
+    separate_confluence_close_proximity_gate: false
+    geometry_authority: IsSweepRejectionCandle in pinned source; retain exact body floor and close/wick
+      conditions
+    stop: signal-bar extreme +/- 30 * broker_Point
+  confluence:
+    source_function: CheckConfluenceSignal
+    checklist_order:
+    - direction permission
+    - Passes1HTrend
+    - PassesH1SlopeRsi
+    - PassesPivotGate on signal close
+    - GetInteractedPivot
+    - M15 EMA alignment
+    - M15 RSI range
+    pivot_close_gate: abs(signal close - positive pivot) <= tolerance; must pass before interaction selection
+    interaction: first S2,S1,PP,R1,R2 within tolerance of low/high/close or straddled by bar; fallback
+      to close if no interacted level
+    tolerance: 0.5 * signal ATR when positive, otherwise 150 * broker_Point
+    additional_confirmation: Source-defined candle/body/wick/breakout and optional divergence logic in
+      CheckConfluenceSignal; not replaced by this checklist
+  exp5:
+    source_function: PassesH1SlopeRsi
+    applies_only_to: confluence fallback checklist
+    timeframe: InpTrendTf=H1
+    ema_period: 50
+    rsi_period: 14
+    ema_now_shift: 1
+    ema_previous_shift: 2
+    reject_if: abs(H1_RSI_shift1 - 50) < 5
+    rsi_directional_requirement: false
+    rsi_boundary: 45 and 55 pass the dead-zone test; either outer side is allowed for either trade direction
+    long_slope: EMA50_shift1 > EMA50_shift2
+    short_slope: EMA50_shift1 < EMA50_shift2
+    equal_slope: FAIL
+    missing_handles_or_buffers: FAIL
+    full_lookahead_audit: NOT_PERFORMED
+  execution:
+    mode: LIMIT
+    entry_reference_function: ResolveEntryReference
+    buy: valid positive key pivot below ask preferred; otherwise ask - 0.5 * abs(ask-SL)
+    sell: valid positive key pivot above bid preferred; otherwise bid + 0.5 * abs(SL-bid)
+    wrong_quote_side_adjustment: 20 * broker_Point, applied only when candidate limit is on wrong side
+    price_normalization: Original NormalizeDouble to broker Digits; not an exchange tick-grid guarantee
+    order_time: GTC
+    timed_order_expiry: null
+    cancel_buy: ask >= entry + 1.5 * abs(entry-order_SL)
+    cancel_sell: bid <= entry - 1.5 * abs(entry-order_SL)
+    spread_rejection: 100 * spread / initial_stop_distance > 15 rejects execution
+    risk_pct_equity: 0.25
+    margin_check: true
+    retry_max_attempts: 3
+    retry_delay_ms: 2000
+    retry_clock: Tester TimeCurrent()*1000; wall-clock GetTickCount outside tester
+    signal_consumption: Success/existing auto exposure consumes signal; exhausted/disabled retries consume
+      it; pending signal expires at forming-bar transition, separately from GTC order lifetime
+  target:
+    source_function: ComputeTakeProfit
+    minimum_rr: 1.5
+    pivot_selection: nearest eligible directional pivot satisfying minimum RR
+    fallback_rr: 3.0
+    hard_rr_cap: false
+  management:
+    mode: MGMT_ADVANCED
+    price_basis: bid for long management, ask for short
+    initial_risk_reference: registered initial stop distance where metadata available; inherited fallback
+      uses abs(entry-currentSL)
+    spread_reference: positive registration-time spread; otherwise current spread; no configured spread-cost
+      cap
+    buffer_price: registration_spread_price + 10 * broker_Point
+    activation_price_distance: 1.0 * initial_risk_price + buffer_price for partial, BE and trailing in
+      this preset
+    partial:
+      enabled: true
+      percent: 50.0
+      quantity_policy: NormalizeVolume; minimum-volume split floor when feasible; skip/mark done if close
+        or residual is below minimum
+    breakeven:
+      enabled: true
+      long_stop: entry + buffer_price
+      short_stop: entry - buffer_price
+      constraints: source price normalization, improvement and broker minimum-distance checks
+    trailing:
+      enabled: true
+      atr_period: 14
+      atr_multiple: 2.0
+      minimum_improvement_points: 30.0
+      constraints: source minimum broker/cost-safe distance; retain exact update order
+    cost_buffer_is_verified_fee_model: false
+effective_inputs:
+  InpTimeframe:
+    value: 0
+    mql_type: ENUM_TIMEFRAMES
+    value_origin: SAVED_PRESET
+    source_line: 82
+    compiled_default: 0
+  InpAutoEntry:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 83
+    compiled_default: true
+  InpTrendTf:
+    value: 16385
+    mql_type: ENUM_TIMEFRAMES
+    value_origin: SAVED_PRESET
+    source_line: 84
+    compiled_default: 16385
+  InpTrendEmaLen:
+    value: 50
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 85
+    compiled_default: 50
+  InpTrendUse3Ema:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 90
+    compiled_default: false
+  InpRequire1HTrend:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 91
+    compiled_default: true
+  InpRequirePivot:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 92
+    compiled_default: true
+  InpRequireEmaAlign:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 93
+    compiled_default: true
+  InpRequireRsiRange:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 94
+    compiled_default: true
+  InpRsiMinLong:
+    value: 35.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 95
+    compiled_default: 30.0
+  InpRsiMaxLong:
+    value: 65.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 96
+    compiled_default: 70.0
+  InpRsiMinShort:
+    value: 35.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 97
+    compiled_default: 30.0
+  InpRsiMaxShort:
+    value: 65.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 98
+    compiled_default: 70.0
+  InpRequireRsiDiv:
+    value: false
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 99
+    compiled_default: false
+  InpEmaFast:
+    value: 21
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 100
+    compiled_default: 21
+  InpEmaMid:
+    value: 55
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 101
+    compiled_default: 55
+  InpEmaSlow:
+    value: 100
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 102
+    compiled_default: 100
+  InpRsiPeriod:
+    value: 14
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 103
+    compiled_default: 14
+  InpSwingLookback:
+    value: 14
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 104
+    compiled_default: 14
+  InpMinSwingBars:
+    value: 3
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 105
+    compiled_default: 3
+  InpMinSwingAtrMult:
+    value: 0.5
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 106
+    compiled_default: 0.5
+  InpPivotTolPoints:
+    value: 150.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 107
+    compiled_default: 150.0
+  InpPivotTolAtrMult:
+    value: 0.5
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 108
+    compiled_default: 0.5
+  InpSlBufferPoints:
+    value: 30.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 109
+    compiled_default: 30.0
+  InpMinRR:
+    value: 1.5
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 110
+    compiled_default: 1.5
+  InpMinWickToBodyRatio:
+    value: 2.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 111
+    compiled_default: 2.0
+  InpExecutionMode:
+    value: 1
+    mql_type: ENUM_EXECUTION_MODE
+    value_origin: SAVED_PRESET
+    source_line: 115
+    compiled_default: 1
+  InpCancelLimitAtRR:
+    value: 1.5
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 116
+    compiled_default: 1.0
+  InpLimitRetracePct:
+    value: 0.5
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 117
+    compiled_default: 0.5
+  InpRiskPct:
+    value: 0.25
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 121
+    compiled_default: 0.5
+  InpMaxSpreadToSL:
+    value: 15.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 122
+    compiled_default: 15.0
+  InpCheckMargin:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 123
+    compiled_default: true
+  InpMagicAuto:
+    value: 20261206
+    mql_type: ulong
+    value_origin: SAVED_PRESET
+    source_line: 124
+    compiled_default: 20261206
+  InpMagicManual:
+    value: 20261207
+    mql_type: ulong
+    value_origin: SAVED_PRESET
+    source_line: 125
+    compiled_default: 20261207
+  InpManageManualTrades:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 126
+    compiled_default: true
+  InpSlippagePoints:
+    value: 10
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 127
+    compiled_default: 10
+  InpPartialTriggerRR:
+    value: 1.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 131
+    compiled_default: 1.0
+  InpPartialClosePct:
+    value: 50.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 132
+    compiled_default: 50.0
+  InpEnsureNetProfit:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 133
+    compiled_default: true
+  InpBeBufferPoints:
+    value: 10.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 134
+    compiled_default: 500.0
+  InpAtrPeriod:
+    value: 14
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 135
+    compiled_default: 14
+  InpTrailAtrMult:
+    value: 2.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 136
+    compiled_default: 2.0
+  InpTrailStepPoints:
+    value: 30.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 137
+    compiled_default: 30.0
+  InpMaxTpRR:
+    value: 3.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 138
+    compiled_default: 3.5
+  InpUsePartial:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 139
+    compiled_default: true
+  InpUseBreakeven:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 140
+    compiled_default: true
+  InpUseTrail:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 141
+    compiled_default: true
+  InpBeTriggerRR:
+    value: 1.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 142
+    compiled_default: 1.0
+  InpBeBufferAtrMult:
+    value: 0.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 143
+    compiled_default: 0.0
+  InpMinSlAtrMult:
+    value: 0.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 144
+    compiled_default: 0.0
+  InpManageMode:
+    value: 0
+    mql_type: ENUM_MGMT_MODE
+    value_origin: SAVED_PRESET
+    source_line: 145
+    compiled_default: 0
+  InpTradeLongs:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 148
+    compiled_default: true
+  InpTradeShorts:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 149
+    compiled_default: true
+  InpExp5Enable:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 152
+    compiled_default: false
+  InpExp5EmaLen:
+    value: 50
+    mql_type: int
+    value_origin: PINNED_SOURCE_DEFAULT
+    source_line: 153
+    compiled_default: 50
+  InpExp5SlopeBars:
+    value: 1
+    mql_type: int
+    value_origin: PINNED_SOURCE_DEFAULT
+    source_line: 154
+    compiled_default: 1
+  InpExp5RsiPeriod:
+    value: 14
+    mql_type: int
+    value_origin: PINNED_SOURCE_DEFAULT
+    source_line: 155
+    compiled_default: 14
+  InpExp5RsiDeadZone:
+    value: 5.0
+    mql_type: double
+    value_origin: PINNED_SOURCE_DEFAULT
+    source_line: 156
+    compiled_default: 5.0
+  InpRetryFailedSignals:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 170
+    compiled_default: false
+  InpMaxSignalTries:
+    value: 3
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 171
+    compiled_default: 3
+  InpSignalRetryDelayMs:
+    value: 2000
+    mql_type: int
+    value_origin: SAVED_PRESET
+    source_line: 172
+    compiled_default: 2000
+  InpTrailStartRR:
+    value: 1.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 173
+    compiled_default: 1.0
+  InpMaxSpreadPointsCost:
+    value: 0.0
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 174
+    compiled_default: 0.0
+  InpGateManualTrades:
+    value: false
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 175
+    compiled_default: false
+  InpMinDailyRangeAtrMult:
+    value: 0.6
+    mql_type: double
+    value_origin: SAVED_PRESET
+    source_line: 176
+    compiled_default: 0.6
+  InpLogDailyGate:
+    value: true
+    mql_type: bool
+    value_origin: SAVED_PRESET
+    source_line: 177
+    compiled_default: false
+saved_results:
+  evidence_role: ALREADY_INSPECTED_HISTORICAL_SUMMARIES_NOT_FRESH_OOS
+  tester_model:
+    id: 1
+    name: M1_OHLC
+  deposit_usd: 10000
+  leverage: 1:500
+  development:
+    from: 2026.01.01
+    to: 2026.09.30
+    net_usd: 165.84
+    profit_factor: 1.2041
+    tester_reported_trade_count: 88
+    equity_drawdown_pct: 2.1
+    summary_file:
+      path: C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Files\Temp\SpecB_results.csv
+      sha256: 9dc897539ebbcb48d05d6ae7b3414d37eeb6a24f17be662906f73edc62e547db
+      bytes: 1227
+  later_window:
+    from: 2026.10.01
+    to: 2026.12.01
+    original_label: OOS
+    fresh_oos_authority: false
+    net_usd: 14.31
+    profit_factor: 1.0532
+    tester_reported_trade_count: 29
+    equity_drawdown_pct: 1.23
+    summary_file:
+      path: C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\MQL5\Files\Temp\SpecC_results.csv
+      sha256: 96834683bf42c42c3d407e9d1067181aecc48b711138906c5f573a4ae568b157
+      bytes: 1076
+  authoritative_position_r_metrics: null
+  model4_result_bound_to_this_spec: false
+  new_replay_run: false
+unresolved:
+  broker_Point: null
+  broker_Digits: null
+  broker_day_utc_mapping: null
+  historical_contract_and_cost_authority: NOT_BOUND
+  full_position_and_partial_fill_reconciliation: NOT_PERFORMED_BY_THIS_SPEC
+  current_attached_chart_identity: NOT_CHECKED
+  bybit_mapping: NOT_IMPLEMENTED; separate venue adaptation and strategy identity required
+  funnel_runner_adapter: NOT_IMPLEMENTED
+safety:
+  research_only: true
+  ready_for_execution: false
+  live_or_demo_authorized: false
+  promotion_allowed: false
+  oos_or_holdout_open_allowed: false
+  parameter_search_performed: false
+corrections_to_prior_description:
+- EXP5 does not filter sweep branch
+- H1 RSI dead-zone is nondirectional
+- Confluence requires close-proximity before pivot interaction selection
+- Entry prefers pivot before retracement fallback
+- Fallback 3R is not hard target cap
+- Spread-to-stop ratio is a rejection gate
+- Quoted per-trade R is not admitted position-risk accounting

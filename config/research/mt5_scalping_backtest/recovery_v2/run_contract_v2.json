@@ -1,0 +1,170 @@
+{
+  "schema": "MT5_SCALPING_PHASED_PREPARATION_CONTRACT_V2",
+  "id": "MT5_M5_1432_M15_1483_FOUR_ARM_PREPARATION_V2",
+  "created_at_utc": "2026-12-10T14:38:35.753636+00:00",
+  "status": "NOT_READY_FOR_REAL_DATA_EVALUATION",
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "TESTER_REQUIREMENTS_PREPARATION",
+  "purpose": "Correct blocking preparation and gate ordering; does not invent data/cost authority or authorize live execution",
+  "supersedes_gate_order_only": "RIG_PREP_20261210T2047Z_proposed_run_contract.json checks_required_true_before_launch; archived verbatim, not adopted as runnable contract",
+  "arms": [
+    {
+      "id": "M5_V1432_CONTROL_RT_DRAFT_V1",
+      "timeframe": "M5",
+      "source_sha256": "3f932b23328ca2546c90b1fedfad01143274ef78fdb8e3d84ba20ff57d25d4ef",
+      "existing_binary_sha256": "71a6762391a849d3f65fa32dfd9f507642a104068a699a36175e1fcbd5e35bbc",
+      "preset_path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_control.set",
+      "preset_sha256": "8c859ab32cefaa399f535ba88fa5c0a7f258318122bd22a5940b04c583fe1031",
+      "feature": {
+        "InpUtcGateEnable": false
+      },
+      "risk_pct": 0.5
+    },
+    {
+      "id": "M5_V1432_CANDIDATE_RT_DRAFT_V1",
+      "timeframe": "M5",
+      "source_sha256": "3f932b23328ca2546c90b1fedfad01143274ef78fdb8e3d84ba20ff57d25d4ef",
+      "existing_binary_sha256": "71a6762391a849d3f65fa32dfd9f507642a104068a699a36175e1fcbd5e35bbc",
+      "preset_path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_candidate.set",
+      "preset_sha256": "2d01a721b7bc4c23639e3afe9dd17a595aba64ec2ae3a9f5fd239533194ea4d4",
+      "feature": {
+        "InpUtcGateEnable": true
+      },
+      "risk_pct": 0.5
+    },
+    {
+      "id": "M15_V1483_CONTROL_RT_DRAFT_V1",
+      "timeframe": "M15",
+      "source_sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a",
+      "existing_binary_sha256": "91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be",
+      "preset_path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_control.set",
+      "preset_sha256": "c25158020deff3b27ae7fff4e7a7f7edfca8badc1507d49c8894c40c0e0e9a41",
+      "feature": {
+        "InpExp5Enable": false
+      },
+      "risk_pct": 0.25
+    },
+    {
+      "id": "M15_V1483_CANDIDATE_RT_DRAFT_V1",
+      "timeframe": "M15",
+      "source_sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a",
+      "existing_binary_sha256": "91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be",
+      "preset_path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_candidate.set",
+      "preset_sha256": "b9d6e52c18d1081a5914ee30541b187f68b62f7157f2923e330ca148617d893d",
+      "feature": {
+        "InpExp5Enable": true
+      },
+      "risk_pct": 0.25
+    }
+  ],
+  "windows": {
+    "smoke": {
+      "from_broker_date": "2026.01.05",
+      "to_broker_date": "2026.01.07"
+    },
+    "development": {
+      "from_broker_date": "2026.01.01",
+      "to_broker_date": "2026.09.30"
+    },
+    "date_semantics": "NATIVE_MT5_BOUNDARIES_PENDING_CLOCK_REVIEW",
+    "data_role": "PREVIOUSLY_INSPECTED_DEVELOPMENT_NOT_FRESH_OOS"
+  },
+  "tester": {
+    "model": 4,
+    "deposit_usd": 10000,
+    "leverage": "1:500",
+    "optimization": false,
+    "forward": false,
+    "remote_agents": false,
+    "cloud_agents": false,
+    "resolved_market_execution_delay": null
+  },
+  "raw_cache_candidate": {
+    "root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\evidence\\raw_cache_candidates\\BTCUSD_20261210T143607Z",
+    "manifest_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\evidence\\raw_cache_candidates\\BTCUSD_20261210T143607Z\\raw_cache_manifest.json",
+    "sha256": "2faca54cf1fca881fd9eefe1b2a23a93dc71a266537294e0cfb2d2d12e4b7035",
+    "files": 11,
+    "bytes": 422216361
+  },
+  "clean_runtime_candidate": {
+    "repair_root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z",
+    "manifest_sha256": "3e6c20b7cf42206fdd41c060fbaf5de099f7974a1c9fe0ac442841b2f85e9aaa"
+  },
+  "phase_gates": {
+    "file_preparation": {
+      "status": "PASS_COPY_INTEGRITY_ONLY",
+      "requirements": [
+        "Pinned accessible sources/builds/presets and authority snapshots",
+        "Bounded raw-cache snapshot available without credentials",
+        "Fresh engine layout staged; old evidence preserved"
+      ]
+    },
+    "synthetic_engineering_fixture_launch": {
+      "status": "BLOCKED_RUNTIME_AND_FIXTURE_NOT_VERIFIED",
+      "requirements": [
+        "Explicit synthetic fixture identity with no economic claim",
+        "Demonstrated offline portable-terminal and local-agent isolation",
+        "No broker mutation or credentials; explicit symbol grid and calculation rules",
+        "Bound executed binary and engine identities; do not assert absent byte parity",
+        "Declared mechanical settings; zero delay only if explicitly modeled as ideal fixture"
+      ]
+    },
+    "real_history_smoke_launch": {
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "requirements": [
+        "Completed contract committed in original repository",
+        "Declared binary/source provenance policy without false parity",
+        "Demonstrated local tester-agent and terminal isolation",
+        "Native decode and exact record-time bounds of the candidate cache",
+        "Admitted bid/ask population, justified warmup, broker clock and gaps/fallback checks",
+        "Bound dated symbol/session/margin and cost/delay policy"
+      ]
+    },
+    "development_launch": {
+      "status": "BLOCKED",
+      "requirements": [
+        "Real-history smoke launch gates passed",
+        "Smoke report and required behavior fixtures reconciled",
+        "Same build, data, costs and settings within each pair; only declared feature toggle differs"
+      ]
+    },
+    "post_run_acceptance": {
+      "status": "NOT_RUN",
+      "requirements": [
+        "Complete order/deal/position and partial-volume reconciliation",
+        "Recorded initial-risk denominators and all charges",
+        "Open-at-end exposure and failures retained",
+        "Actual tick/fallback quality checked",
+        "Repeatability and branch coverage demonstrated before accepting results"
+      ]
+    }
+  },
+  "unresolved": {
+    "broker_clock_dst_historical": null,
+    "dated_symbol_margin_sessions": null,
+    "historical_fee_swap_schedule": null,
+    "raw_tkc_decode_import_route": null,
+    "admitted_history_manifest": null,
+    "working_tester_agent_and_network_isolation": null,
+    "selected_executed_binary_provenance": null,
+    "completed_real_data_contract_commit": null
+  },
+  "prohibitions": {
+    "live_demo_orders": true,
+    "using_active_terminal_tester": true,
+    "credential_copying": true,
+    "unseen_or_sealed_holdout": true,
+    "optimization": true,
+    "pretending_proposal_commit_is_run_admission": true
+  },
+  "actual_actions_this_fix": {
+    "raw_cache_files_copied": 11,
+    "raw_cache_bytes": 422216361,
+    "fresh_runtime_files_copied": 22,
+    "runtime_launches": 0,
+    "compiler_launches": 0,
+    "tester_jobs": 0,
+    "history_imports": 0,
+    "market_evaluations": 0
+  }
+}

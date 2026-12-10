@@ -1,0 +1,21 @@
+{
+  "records": [
+    {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/RIG_PREP_20261210T2047Z_proposed_run_contract.json",
+      "sha256": "d57c8ef3b7df4372eaf5ab0cc1878ac316123cbf66b0fb63c8cda1f5493a95d9",
+      "role": "ARCHIVED_AGENT_PROPOSAL_OR_CURRENT_OBSERVATION_NOT_EXECUTABLE_AUTHORITY"
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/RIG2_20261210T1430Z_contract_addendum.md",
+      "sha256": "85aca9a9f361c9026843d5e0b1bd3e1bf6b2281e6fd71050d924c1644203dd51",
+      "role": "ARCHIVED_AGENT_PROPOSAL_OR_CURRENT_OBSERVATION_NOT_EXECUTABLE_AUTHORITY"
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/RIG2_20261210T1430Z_symbol_clock_evidence.txt",
+      "sha256": "0cd7d7d066e6fc16181234345b7efd01b5a29165fe174104fd95ee5078010258",
+      "role": "ARCHIVED_AGENT_PROPOSAL_OR_CURRENT_OBSERVATION_NOT_EXECUTABLE_AUTHORITY"
+    }
+  ],
+  "source_handoff": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z",
+  "captured_existing_reports_only": true
+}

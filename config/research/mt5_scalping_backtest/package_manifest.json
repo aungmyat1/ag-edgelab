@@ -1,0 +1,532 @@
+{
+  "schema": "MT5_SCALPING_REQUIREMENT_PACKAGE_V1",
+  "status": "PREPARED_REQUIREMENTS_ONLY_NOT_RUN",
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "TESTER_REQUIREMENTS_PREPARATION",
+  "candidate_registration": "DRAFT_NOT_COMMITTED_NO_LEDGER_ADMISSION",
+  "scope_assumption": "Primary existing M5 v1.432 and M15 v1.483; optional same-v1.483 M5 separately identified",
+  "common_requirements": "config/research/mt5_scalping_backtest/requirements.yaml",
+  "m15_descriptive_spec": {
+    "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\p1483_m15_exp5\\strategy.yaml",
+    "sha256": "54237d245b4365f0037e5d500c393333c46e8daadd4f3164ae6f78025fe79418",
+    "bytes": 19671
+  },
+  "lanes": [
+    {
+      "lane": "m5_v1432",
+      "role": "EXISTING_M5_LINE_REPRODUCTION",
+      "source": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_432\\PivotEmaRsiScalper_v1432_UtcGateResearch.mq5",
+        "sha256": "3f932b23328ca2546c90b1fedfad01143274ef78fdb8e3d84ba20ff57d25d4ef",
+        "bytes": 66371
+      },
+      "binary": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_432\\PivotEmaRsiScalper_v1432_UtcGateResearch.ex5",
+        "sha256": "71a6762391a849d3f65fa32dfd9f507642a104068a699a36175e1fcbd5e35bbc",
+        "bytes": 76594
+      },
+      "reference_preset": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\SpecE_M5_2Y_RT_CAND.set",
+        "sha256": "344ca1138de10752a5ddaae98959576b745df3b655fb114774efde75e0d88279",
+        "bytes": 6276
+      },
+      "signal_timeframe": "M5",
+      "explicit_timeframe_value": 5,
+      "reference_defaulted_input_names": [],
+      "source_include_dependencies": [
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\Trade.mqh",
+          "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed",
+          "bytes": 69541
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Object.mqh",
+          "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35",
+          "bytes": 2036
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\StdLibErr.mqh",
+          "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b",
+          "bytes": 683
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+          "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999",
+          "bytes": 22087
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+          "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8",
+          "bytes": 20018
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+          "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897",
+          "bytes": 15820
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\DealInfo.mqh",
+          "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880",
+          "bytes": 16313
+        }
+      ],
+      "source_to_binary_build_parity": "UNVERIFIED_CURRENT_FILE_IDENTITIES_ONLY",
+      "parameter_changes_vs_reference": [
+        "Resolve PERIOD_CURRENT explicitly to M5",
+        "Control disables InpUtcGateEnable"
+      ],
+      "risk_pct": 0.5,
+      "feature_toggle": "InpUtcGateEnable",
+      "readiness": "BLOCKED_UNTIL_COMMON_REQUIREMENTS_BOUND",
+      "arms": [
+        {
+          "arm": "control",
+          "id": "M5_V1432_CONTROL_RT_DRAFT_V1",
+          "preset_path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_control.set",
+          "preset_sha256": "8c859ab32cefaa399f535ba88fa5c0a7f258318122bd22a5940b04c583fe1031",
+          "explicit_input_count": 60,
+          "feature": {
+            "InpUtcGateEnable": false
+          },
+          "templates": [
+            {
+              "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_control_smoke.ini.template",
+              "sha256": "9f0f2f324743c0062acb393de3d12349190a536adf48bb6fc2f08052c0288460",
+              "window": "smoke"
+            },
+            {
+              "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_control_development.ini.template",
+              "sha256": "cb2d1aa6f9b384956cae31c926138842c0c40e117ca34918f76f441b66b0a5f6",
+              "window": "development"
+            }
+          ]
+        },
+        {
+          "arm": "candidate",
+          "id": "M5_V1432_CANDIDATE_RT_DRAFT_V1",
+          "preset_path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_candidate.set",
+          "preset_sha256": "2d01a721b7bc4c23639e3afe9dd17a595aba64ec2ae3a9f5fd239533194ea4d4",
+          "explicit_input_count": 60,
+          "feature": {
+            "InpUtcGateEnable": true
+          },
+          "templates": [
+            {
+              "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_candidate_smoke.ini.template",
+              "sha256": "246b38bff7d0e529a625718227ef93722b63d4fddbf7a1a423a52b86cce9ebfe",
+              "window": "smoke"
+            },
+            {
+              "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_candidate_development.ini.template",
+              "sha256": "0b6e012573aa391b3c6c96daa9733cf04e0c13e3f865db4e030e0ebeaf2a4745",
+              "window": "development"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lane": "m15_v1483",
+      "role": "EXISTING_M15_LINE_REPRODUCTION",
+      "source": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.mq5",
+        "sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a",
+        "bytes": 81648
+      },
+      "binary": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.ex5",
+        "sha256": "91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be",
+        "bytes": 84440
+      },
+      "reference_preset": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\SpecB_M15_DEV_EXP5_H1SLOPE_RSI.set",
+        "sha256": "c338f0828bb139188caf8da528c6508b6e14449bc1fed360af7935733be147ef",
+        "bytes": 5480
+      },
+      "signal_timeframe": "M15",
+      "explicit_timeframe_value": 15,
+      "reference_defaulted_input_names": [
+        "InpExp5EmaLen",
+        "InpExp5SlopeBars",
+        "InpExp5RsiPeriod",
+        "InpExp5RsiDeadZone"
+      ],
+      "source_include_dependencies": [
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\Trade.mqh",
+          "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed",
+          "bytes": 69541
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Object.mqh",
+          "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35",
+          "bytes": 2036
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\StdLibErr.mqh",
+          "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b",
+          "bytes": 683
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+          "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999",
+          "bytes": 22087
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+          "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8",
+          "bytes": 20018
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+          "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897",
+          "bytes": 15820
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\DealInfo.mqh",
+          "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880",
+          "bytes": 16313
+        }
+      ],
+      "source_to_binary_build_parity": "UNVERIFIED_CURRENT_FILE_IDENTITIES_ONLY",
+      "parameter_changes_vs_reference": [
+        "Resolve PERIOD_CURRENT explicitly to M15",
+        "Control disables InpExp5Enable"
+      ],
+      "risk_pct": 0.25,
+      "feature_toggle": "InpExp5Enable",
+      "readiness": "BLOCKED_UNTIL_COMMON_REQUIREMENTS_BOUND",
+      "arms": [
+        {
+          "arm": "control",
+          "id": "M15_V1483_CONTROL_RT_DRAFT_V1",
+          "preset_path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_control.set",
+          "preset_sha256": "c25158020deff3b27ae7fff4e7a7f7edfca8badc1507d49c8894c40c0e0e9a41",
+          "explicit_input_count": 66,
+          "feature": {
+            "InpExp5Enable": false
+          },
+          "templates": [
+            {
+              "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_control_smoke.ini.template",
+              "sha256": "86c15bf3c06bb7536708ad32bf2396114e5ef05bd704f34c6a7e8d82e79ea4d8",
+              "window": "smoke"
+            },
+            {
+              "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_control_development.ini.template",
+              "sha256": "07735fed609a8690a01efb919b8862349cc3842d4bc5296239def903c4658337",
+              "window": "development"
+            }
+          ]
+        },
+        {
+          "arm": "candidate",
+          "id": "M15_V1483_CANDIDATE_RT_DRAFT_V1",
+          "preset_path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_candidate.set",
+          "preset_sha256": "b9d6e52c18d1081a5914ee30541b187f68b62f7157f2923e330ca148617d893d",
+          "explicit_input_count": 66,
+          "feature": {
+            "InpExp5Enable": true
+          },
+          "templates": [
+            {
+              "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_candidate_smoke.ini.template",
+              "sha256": "a61b7fa46ec578942e1aaaeb49e1685a5886da266d25a87ba0ad9f75300eddfc",
+              "window": "smoke"
+            },
+            {
+              "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_candidate_development.ini.template",
+              "sha256": "c68e4196ec8293afb6d45dfac963a5e2d5f673a82d774f7d2c509fa9e3df4b1e",
+              "window": "development"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lane": "optional_m5_v1483",
+      "role": "NEW_TIMEFRAME_EXPERIMENT_NOT_HISTORICAL_M5_RESULTS",
+      "source": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.mq5",
+        "sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a",
+        "bytes": 81648
+      },
+      "binary": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.ex5",
+        "sha256": "91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be",
+        "bytes": 84440
+      },
+      "reference_preset": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\SpecB_M15_DEV_EXP5_H1SLOPE_RSI.set",
+        "sha256": "c338f0828bb139188caf8da528c6508b6e14449bc1fed360af7935733be147ef",
+        "bytes": 5480
+      },
+      "signal_timeframe": "M5",
+      "explicit_timeframe_value": 5,
+      "reference_defaulted_input_names": [
+        "InpExp5EmaLen",
+        "InpExp5SlopeBars",
+        "InpExp5RsiPeriod",
+        "InpExp5RsiDeadZone"
+      ],
+      "source_include_dependencies": [
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\Trade.mqh",
+          "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed",
+          "bytes": 69541
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Object.mqh",
+          "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35",
+          "bytes": 2036
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\StdLibErr.mqh",
+          "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b",
+          "bytes": 683
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+          "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999",
+          "bytes": 22087
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+          "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8",
+          "bytes": 20018
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+          "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897",
+          "bytes": 15820
+        },
+        {
+          "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\DealInfo.mqh",
+          "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880",
+          "bytes": 16313
+        }
+      ],
+      "source_to_binary_build_parity": "UNVERIFIED_CURRENT_FILE_IDENTITIES_ONLY",
+      "parameter_changes_vs_reference": [
+        "Resolve PERIOD_CURRENT explicitly to M5",
+        "Control disables InpExp5Enable",
+        "M15 to M5: new behavior identity; no inherited result"
+      ],
+      "risk_pct": 0.25,
+      "feature_toggle": "InpExp5Enable",
+      "readiness": "BLOCKED_UNTIL_COMMON_REQUIREMENTS_BOUND",
+      "arms": [
+        {
+          "arm": "control",
+          "id": "OPTIONAL_M5_V1483_CONTROL_RT_DRAFT_V1",
+          "preset_path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_control.set",
+          "preset_sha256": "0d06c53704073af1cf20fe018800d980ba126c6f22813200b391ba25015f5294",
+          "explicit_input_count": 66,
+          "feature": {
+            "InpExp5Enable": false
+          },
+          "templates": [
+            {
+              "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_control_smoke.ini.template",
+              "sha256": "fd3785dab20c8f9a667ff973842c0bc49e69cdbb864e170ad89ca5cd0028c7e8",
+              "window": "smoke"
+            },
+            {
+              "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_control_development.ini.template",
+              "sha256": "cc561ed837fcadb248c9fb60725414641d1d85d607ea5f384c4ec0876aec543b",
+              "window": "development"
+            }
+          ]
+        },
+        {
+          "arm": "candidate",
+          "id": "OPTIONAL_M5_V1483_CANDIDATE_RT_DRAFT_V1",
+          "preset_path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_candidate.set",
+          "preset_sha256": "9a9ed89ee1c08d19df8891ef1a9c73ed16365c1f5515ca83f3bbb581695eac21",
+          "explicit_input_count": 66,
+          "feature": {
+            "InpExp5Enable": true
+          },
+          "templates": [
+            {
+              "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_candidate_smoke.ini.template",
+              "sha256": "7f78f31ac870f5b2bc3ab21dfc3aa72a739c66749f8fca55b515ae156e34c4a7",
+              "window": "smoke"
+            },
+            {
+              "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_candidate_development.ini.template",
+              "sha256": "54d07adb3729886d68360fe6e17f996fa73701280ffd8cf37a558249e93deba2",
+              "window": "development"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "new_backtests_executed": 0,
+  "mt5_terminal_modified": false,
+  "ea_source_modified": false,
+  "holdout_accessed": false,
+  "observed_engine_files_not_staged_or_build_provenance": [
+    {
+      "path": "C:\\Program Files\\VT Markets (Pty) MT5 Terminal\\terminal64.exe",
+      "sha256": "b647454e42cdb56fb750738f2f1497577e71cf9dd9593ac37f500048b688e67f",
+      "bytes": 125286088
+    },
+    {
+      "path": "C:\\Program Files\\VT Markets (Pty) MT5 Terminal\\MetaEditor64.exe",
+      "sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af",
+      "bytes": 71163312
+    },
+    {
+      "path": "C:\\Program Files\\VT Markets (Pty) MT5 Terminal\\metatester64.exe",
+      "sha256": "f9f2273e44b15eb2cbefb390f81a905c0d0ca9d20101cd7c8e9096d092625230",
+      "bytes": 24575416
+    }
+  ],
+  "package_files": [
+    {
+      "path": "config/research/mt5_scalping_backtest/common_handoff_location.json",
+      "sha256": "6e38ba7d030c4fdb3619b9a6c7aa7ee95107211af7089bccfe234ed0e40852d8",
+      "bytes": 503
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/evidence_manifest.template.yaml",
+      "sha256": "34aeeb2a77a3ff56798d34f82d286842a9fb71ad5023782ba288ac8eb875c3bf",
+      "bytes": 1746
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_candidate.set",
+      "sha256": "b9d6e52c18d1081a5914ee30541b187f68b62f7157f2923e330ca148617d893d",
+      "bytes": 2972
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_candidate_development.ini.template",
+      "sha256": "c68e4196ec8293afb6d45dfac963a5e2d5f673a82d774f7d2c509fa9e3df4b1e",
+      "bytes": 914
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_candidate_smoke.ini.template",
+      "sha256": "a61b7fa46ec578942e1aaaeb49e1685a5886da266d25a87ba0ad9f75300eddfc",
+      "bytes": 908
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_control.set",
+      "sha256": "c25158020deff3b27ae7fff4e7a7f7edfca8badc1507d49c8894c40c0e0e9a41",
+      "bytes": 2974
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_control_development.ini.template",
+      "sha256": "07735fed609a8690a01efb919b8862349cc3842d4bc5296239def903c4658337",
+      "bytes": 910
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m15_v1483/m15_v1483_control_smoke.ini.template",
+      "sha256": "86c15bf3c06bb7536708ad32bf2396114e5ef05bd704f34c6a7e8d82e79ea4d8",
+      "bytes": 904
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_candidate.set",
+      "sha256": "2d01a721b7bc4c23639e3afe9dd17a595aba64ec2ae3a9f5fd239533194ea4d4",
+      "bytes": 2746
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_candidate_development.ini.template",
+      "sha256": "0b6e012573aa391b3c6c96daa9733cf04e0c13e3f865db4e030e0ebeaf2a4745",
+      "bytes": 913
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_candidate_smoke.ini.template",
+      "sha256": "246b38bff7d0e529a625718227ef93722b63d4fddbf7a1a423a52b86cce9ebfe",
+      "bytes": 907
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_control.set",
+      "sha256": "8c859ab32cefaa399f535ba88fa5c0a7f258318122bd22a5940b04c583fe1031",
+      "bytes": 2748
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_control_development.ini.template",
+      "sha256": "cb2d1aa6f9b384956cae31c926138842c0c40e117ca34918f76f441b66b0a5f6",
+      "bytes": 909
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/m5_v1432/m5_v1432_control_smoke.ini.template",
+      "sha256": "9f0f2f324743c0062acb393de3d12349190a536adf48bb6fc2f08052c0288460",
+      "bytes": 903
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_candidate.set",
+      "sha256": "9a9ed89ee1c08d19df8891ef1a9c73ed16365c1f5515ca83f3bbb581695eac21",
+      "bytes": 2970
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_candidate_development.ini.template",
+      "sha256": "54d07adb3729886d68360fe6e17f996fa73701280ffd8cf37a558249e93deba2",
+      "bytes": 929
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_candidate_smoke.ini.template",
+      "sha256": "7f78f31ac870f5b2bc3ab21dfc3aa72a739c66749f8fca55b515ae156e34c4a7",
+      "bytes": 923
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_control.set",
+      "sha256": "0d06c53704073af1cf20fe018800d980ba126c6f22813200b391ba25015f5294",
+      "bytes": 2972
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_control_development.ini.template",
+      "sha256": "cc561ed837fcadb248c9fb60725414641d1d85d607ea5f384c4ec0876aec543b",
+      "bytes": 925
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/optional_m5_v1483/optional_m5_v1483_control_smoke.ini.template",
+      "sha256": "fd3785dab20c8f9a667ff973842c0bc49e69cdbb864e170ad89ca5cd0028c7e8",
+      "bytes": 919
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/README.md",
+      "sha256": "415eccc265aecc86ebe5810446933d71bc36973ae802a997a44701a1d8090a0c",
+      "bytes": 6488
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/README.md",
+      "sha256": "c9d604526a093c032b52fff394c87d340835d6edcb88888980a827014f13161b",
+      "bytes": 4521
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/RIG2_20261210T1430Z_contract_addendum.md",
+      "sha256": "85aca9a9f361c9026843d5e0b1bd3e1bf6b2281e6fd71050d924c1644203dd51",
+      "bytes": 5985
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/RIG2_20261210T1430Z_symbol_clock_evidence.txt",
+      "sha256": "0cd7d7d066e6fc16181234345b7efd01b5a29165fe174104fd95ee5078010258",
+      "bytes": 3667
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/RIG_PREP_20261210T2047Z_proposed_run_contract.json",
+      "sha256": "d57c8ef3b7df4372eaf5ab0cc1878ac316123cbf66b0fb63c8cda1f5493a95d9",
+      "bytes": 5914
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/run_contract_v2.json",
+      "sha256": "454ae6cb6c9c5efd7d5dc1f7da81b6e8d793e6342f94d48315e65a954d38b15c",
+      "bytes": 7534
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/recovery_v2/source_evidence_manifest.json",
+      "sha256": "4e9e79222ad323bbcb65a8c679298c472154bfae7d244123fe07d7c83f159ce5",
+      "bytes": 1126
+    },
+    {
+      "path": "config/research/mt5_scalping_backtest/requirements.yaml",
+      "sha256": "2efc0e7cebecb7f02c901d9eed30225e3c541619066f63b7c4b15b9a8fec55c2",
+      "bytes": 4103
+    }
+  ],
+  "revision": 2,
+  "recovery_contract_path": "config/research/mt5_scalping_backtest/recovery_v2/run_contract_v2.json",
+  "recovery_contract_sha256": "454ae6cb6c9c5efd7d5dc1f7da81b6e8d793e6342f94d48315e65a954d38b15c"
+}

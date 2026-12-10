@@ -1,0 +1,105 @@
+symbol_clock_evidence
+schema: MT5_SCALPING_SYMBOL_CLOCK_EVIDENCE_V1
+run_id: RIG2_20261210T1430Z
+status: BOUND_AT_OBSERVATION_TIME_NOT_HISTORICAL
+
+source_of_record:
+  tool: metatrader5.get_time_information / metatrader5.get_marketwatch_symbols (read-only)
+  read_only: true
+  mutation: none
+  note: read from the connected broker terminal's own symbol dictionary; no chart,
+        position, order, account setting or tester state was touched.
+
+clock:
+  observed_utc_time: '2026-12-10T14:23:51Z'
+  observed_local_time: '2026-12-10T20:53:51'
+  local_utc_offset_minutes: 0
+  local_daylight_saving_time: false
+  trade_server_last_known_time: '2026-12-10T16:23:50'
+  derived_broker_minus_utc_hours: 2
+  derived_rule: server_last_known_time 16:23:50 vs utc 14:23:51 => +2h
+  scope_of_validity: OBSERVATION_INSTANT_ONLY_2026_12_10
+  extrapolation_to_run_window: FORBIDDEN
+  why: the declared DEVELOPMENT window 2026.01.01-2026.09.30 spans both winter and
+       summer time regimes; a +2h reading taken in December cannot establish the
+       offset that applied in, for example, July, nor which DST switch rule the
+       broker used historically. The preset values InpBrokerUtcOffsetHours=2 and
+       InpBrokerDstAuto=true are PRESET VALUES, NOT EVIDENCE.
+
+symbol:
+  name: BTCUSD
+  symbol_id: 1708
+  selected_in_market_watch: true
+  description: Bitcoin
+  exchange: XCCC
+  sector: Crypto Currency
+  path: not_returned_by_tool
+  digits: 2
+  point: 0.01
+  contract_size: 1.0
+  calculation_mode: forex without leverage
+  trade_calculation_mode: forex without leverage
+  currency_base: BTC
+  currency_profit: USD
+  currency_margin: BTC
+  tick_size: 0.0
+  tick_value: 0.0
+  tick_size_value_state: NOT_DEFINED_AT_SYMBOL_LEVEL
+  volume_min: 0.01
+  volume_max: 100
+  volume_step: 0.01
+  trade_stops_level: 0
+  trade_freeze_level: 0
+  trade_mode: 4
+  trade_mode_name: full
+  trade_execution_mode: market
+  trade_exemode: 2
+  trade_filling_mode: 2
+  trade_order_mode: 127
+  expiration_mode: 15
+  margin_initial: 0.0
+  margin_maintenance: 0.0
+  swap_mode: 5
+  swap_long: -20.0
+  swap_short: 0.0
+  swap_rollover3day: 5.0
+  spread_float: true
+  level2_prices_enabled: true
+  level2_prices_depth: 1
+  bookdepth: 1
+  quote_snapshot:
+    bid: 48413.95
+    ask: 48431.00
+    bid_high: 50632.60
+    bid_low: 47499.15
+    ask_high: 50649.61
+    ask_low: 47516.23
+    price_open: 50005.12
+    price_close: 50005.13
+    update_time: '2026-12-10T16:23:50'
+  observed_spread_price_units: 17.05
+  observed_spread_points: 1705
+  observed_spread_state: FLOAT_SPREAD_INSTANT_NOT_A_DATED_COST_MODEL
+
+session_hours:
+  state: MISSING
+  reason: the read-only symbol query does not expose quote/trading session tables.
+
+dst_policy:
+  state: MISSING
+  reason: no historical DST rule table is exposed; only one instant was observed.
+
+interpretation_flags:
+  - field 'tick_size'/'tick_value' return 0.0 for this broker CFD. The requirement
+    asks for concrete tick size/value. For this symbol MT5 derives the price grid
+    from Point=0.01 and resolves profit through the calculation mode, so the
+    required concrete tick values are NOT BOUND.
+  - 'forex without leverage' + currency_margin=BTC means the margin formula for
+    this symbol is not the plain FX notional/leverage form. The tester leverage of
+    1:500 is a tester setting, not a symbol contract term, so margin rules are only
+    partially bound.
+  - trade_stops_level=0 and trade_freeze_level=0 are 'no static minimum' values;
+    they do not prove the broker applies no dynamic distance requirement at
+    execution time.
+  - swap values are the CURRENT symbol table, not a dated historical swap schedule
+    for 2026.01.01-2026.09.30.

@@ -1,0 +1,43 @@
+schema: MT5_SCALPING_RUN_EVIDENCE_TEMPLATE_V1
+status: UNRESOLVED_TEMPLATE_NOT_RUN_AUTHORIZATION
+run_id: null
+selected_lane_and_arm: null
+contract_commit_sha: null
+resolved_ini_path_and_sha256: null
+effective_set_path_and_sha256: null
+source_binary_and_include_manifest_sha256: null
+compiler_build_log_path_and_sha256: null
+terminal_and_tester_build_manifest_sha256: null
+portable_terminal_and_agent_roots: null
+isolated_symbol_name: null
+dated_symbol_contract_path_and_sha256: null
+source_clock_dst_and_session_contract_sha256: null
+dated_cost_and_delay_policy_sha256: null
+dataset_admission_and_exposure_record: null
+warmup_and_evaluation_intervals_utc: null
+raw_ticks_and_derived_history_manifest_sha256: null
+history_import_and_no_fallback_report_sha256: null
+engineering_smoke_report_path_and_sha256: null
+native_report_path_and_sha256: null
+terminal_and_tester_logs_manifest_sha256: null
+canonical_orders_deals_positions_and_costs_sha256: null
+position_volume_and_charge_reconciliation_report_sha256: null
+end_of_data_exposure_report_sha256: null
+observed_errors_rejections_missing_data_and_failed_runs: null
+checks:
+  source_build_parity: false
+  terminal_agent_and_chart_isolation: false
+  no_broker_mutations: false
+  model4_real_tick_coverage_without_fallback: false
+  all_required_management_branches_exercised: false
+  closed_position_and_partial_volume_reconciliation: false
+  fees_swap_spread_and_initial_risk_reconciled: false
+  control_candidate_common_population_and_warmup: false
+  results_reproducible: false
+outcome:
+  new_backtest_completed: false
+  edge_status: UNVERIFIED
+  verification_stage: TESTER_REQUIREMENTS_PREPARATION
+  net_economics: NOT_ESTIMABLE_UNTIL_EVIDENCE_BOUND
+  fresh_oos: false
+  promotion_allowed: false
