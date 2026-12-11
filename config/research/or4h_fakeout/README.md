@@ -13,6 +13,8 @@ The [offline cost checker](COST_CHECKER.md) implements explicit spread/rollover 
 
 Latest live-account evidence: [Live 5 cost findings](LIVE5_COST_FINDINGS.md) confirms the native real connection, contract and zero commission/fee on captured BTCUSD histories; representative spread and execution-cost authority remain incomplete. Original demo-only and screenshot records remain historical.
 
+[Optional telemetry and Live 5 adapter](telemetry/README.md): observation-only indicator compiled cleanly but not installed/attached; partial observed binding and explicit-input cost stress prepared. Missing embedded costs/slippage remain NOT_ESTIMABLE; Sprint 2/OOS remain paused.
+
 ## Exact rules
 
 - A session starts at **07:00 fixed broker-server time**, ends at next day's07:00. All seven broker days where the symbol trades. No UTC, local-computer or New York conversion, no DST adjustment. The supplier's assertion that7 always corresponds to New York midnight is not accepted as verified. This tests the supplied fixed-clock hypothesis only.

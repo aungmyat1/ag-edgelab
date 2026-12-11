@@ -37,3 +37,7 @@ Added [offline cost checker](COST_CHECKER.md), correcting 360-day interest basis
 ## Appended event OR4H-011 — 2026-12-11
 
 Owner opened Live 5; native read-only capture confirmed real server/account mode and BTCUSD contract. Captured 8,900 quotes in one 30-minute window; median spread 17.03 price units. All 1,546 BTCUSD cost-history deals have zero commission/fee; 773 position volumes close. Swap also zero on those records, with no financing waiver inferred. Cost-only observations, no strategy performance replay. Live chart manager and permissions untouched; no account switch or broker order. [Live findings](LIVE5_COST_FINDINGS.md). HOLD pending broader spread/execution/data qualification; UNVERIFIED.
+
+## Appended event OR4H-012 — 2026-12-11
+
+Integrated hash-verified Live 5 evidence into a partial strategy-local binding and prepared an explicit-input fixed-fill stress adapter. Optional v1.10 quote-sampling indicator compiled 0 errors/0 warnings; not installed, attached or runtime-validated. Corrected previous-session ownership before 07:00, file rotation, value fallbacks and complete-tick claims. No actual full-friction pass inferred from missing embedded spread/slippage. 76 targeted checks pass; all 3 EA artifact pins unchanged. [Telemetry/adapter details](telemetry/README.md). HOLD Sprint 2/3; UNVERIFIED.
