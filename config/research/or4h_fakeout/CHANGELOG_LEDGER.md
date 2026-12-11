@@ -29,3 +29,7 @@ Owner supplied intended server as `VT market - Live 5`; likely MT5 label `VTMark
 ## Appended event OR4H-009 — 2026-12-11
 
 Owner supplied specification screenshot. Recorded 1 BTC contract, legal lot bounds, floating spread, current-price percentage swap long -20/short 0, Friday multiplier 3 and scheduled seven-day 24-hour quote/trade sessions. Symbol/server/tier/date are not visible; account association is owner context only. Commission and measured execution/spread costs remain unknown. [Specification review](OWNER_SPECIFICATION_REVIEW.md). No replay or OOS open; UNVERIFIED.
+
+## Appended event OR4H-010 — 2026-12-11
+
+Added [offline cost checker](COST_CHECKER.md), correcting 360-day interest basis, point-to-USD sizing, legitimate zero swap and non-double-counted incremental costs. Explicit example only; no measured live-cost values inferred. EA source/binary/preset unchanged; no new strategy gate, native run or OOS open. Existing hold and UNVERIFIED status retained.

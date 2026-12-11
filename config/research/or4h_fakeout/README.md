@@ -9,6 +9,8 @@ Latest: [read-only blocker diagnostics](BLOCKER_DIAGNOSTICS.md) recovered bounde
 
 Subsequent [gap-closure progress](GAP_CLOSURE_PROGRESS.md) confirms research algorithmic trading off, external Python trading blocked and DLL imports off after an owner-authorized research-only settings correction. Cost binding and data qualification remain incomplete. [Live-cost evidence checklist](STANDARD_STP_EVIDENCE_CHECKLIST.md).
 
+The [offline cost checker](COST_CHECKER.md) implements explicit spread/rollover arithmetic and incremental cash sensitivity. Its example is hypothetical and does not fill missing live-cost authority or alter EA rules.
+
 ## Exact rules
 
 - A session starts at **07:00 fixed broker-server time**, ends at next day's07:00. All seven broker days where the symbol trades. No UTC, local-computer or New York conversion, no DST adjustment. The supplier's assertion that7 always corresponds to New York midnight is not accepted as verified. This tests the supplied fixed-clock hypothesis only.
