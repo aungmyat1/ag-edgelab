@@ -21,3 +21,7 @@ R1 unchanged; read-only blocker diagnostics, not another backtest. Bounded tick 
 ## Appended event OR4H-007 — 2026-12-11
 
 R1 source/binary/preset unchanged. Owner-authorized research-only Options correction applied and independently verified: trade_allowed=false, tradeapi_disabled=true, dlls_allowed=false. Main trading terminal untouched. Public cost guides captured; exact live cost/account binding remains missing. Owner requested `.env` metadata inspection; file path unresolved after scoped searches, credentials never printed. No new replay, variant, OOS or broker order. HOLD Sprint 2/3; readiness INSUFFICIENT_EVIDENCE, edge_status UNVERIFIED. [Gap-closure progress](GAP_CLOSURE_PROGRESS.md).
+
+## Appended event OR4H-008 — 2026-12-11
+
+Owner supplied intended server as `VT market - Live 5`; likely MT5 label `VTMarkets-Live 5` remains unverified by native connection. [Owner declaration](owner_server_declaration.json) records this separately from the currently observed demo account. Server naming does not establish Standard STP tier, entity or BTCUSD costs. No account switch, credential access, backtest or OOS open. Cost qualification remains incomplete.

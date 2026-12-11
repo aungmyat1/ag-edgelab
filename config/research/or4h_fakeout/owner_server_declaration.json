@@ -1,0 +1,21 @@
+{
+  "recorded_date_local": "2026-12-11",
+  "source": "Owner chat declaration",
+  "owner_supplied_server_text": "VT market - Live 5",
+  "mt5_server_name_candidate": "VTMarkets-Live 5",
+  "server_name_native_verified": false,
+  "intended_account_type_owner_selected": "Standard STP live",
+  "account_tier_proven_by_server_name": false,
+  "legal_entity": null,
+  "currency": null,
+  "BTCUSD_live_cost_authority": "MISSING",
+  "currently_observed_research_server": "VTMarkets-Demo",
+  "account_switched": false,
+  "authentication_attempted": false,
+  "broker_order_calls": 0,
+  "new_backtests": 0,
+  "oos_opened": false,
+  "readiness": "INSUFFICIENT_EVIDENCE",
+  "edge_status": "UNVERIFIED",
+  "notes": "Owner declaration identifies intended server. Candidate exact spelling is corroborated by secondary public server listings, not a native connection. Server name alone proves neither account tier, legal entity nor BTCUSD fees. No .env contents or credentials were required for this declaration."
+}
