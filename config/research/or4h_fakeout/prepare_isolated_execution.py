@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent
 HOME=Path.home()
 COMMON=HOME/'AppData/Roaming/MetaQuotes/Terminal/Common/Files'
 DEMO=HOME/'AppData/Roaming/MetaQuotes/Terminal/9BB124B7D418C7FB69DF2865535BA9BF'
-PORTABLE=COMMON/'EdgeLab_MT5_Scalping_Requirements_20261210T135954Z/repair_v2_20261210T143716Z/portable-terminal'
+PORTABLE=HOME/'AppData/Local/EdgeLab/MT5Research'
 PREVIOUS=COMMON/'EdgeLab_P1490_P1491_IndicatorMarket_20261211T035717Z/evidence/R_P1490_COMPARE_20261211T1036Z'
 
 
