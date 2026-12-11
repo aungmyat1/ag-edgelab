@@ -1,0 +1,13 @@
+{
+  "compiler_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MetaEditor64.exe",
+  "compiler_sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af",
+  "target": "AVX2 + FMA3",
+  "source_sha256": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+  "binary_sha256": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
+  "binary_bytes": 37906,
+  "log_sha256": "e083d0f63b5a34e41f0b9e73c61000609a2178ab96a13cdde01ed2cd9c15fc04",
+  "errors": 0,
+  "warnings": 0,
+  "native_loadability_verified": false,
+  "native_selftests_executed": false
+}
