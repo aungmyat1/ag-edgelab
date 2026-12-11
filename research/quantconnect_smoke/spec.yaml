@@ -1,0 +1,511 @@
+{
+  "schema": "BYBIT_H1OFF_QC_BOOTSTRAP_V1",
+  "strategy_id": "BYBIT_BTCUSDT_P148_H1OFF_QC_V0_1",
+  "status": "DRAFT_NOT_EVALUATION_READY",
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "SPECIFICATION_AND_CLOUD_CAPABILITY_PROBE_PENDING",
+  "parent_status": "RETIRED_NOT_PROMOTED",
+  "pins": {
+    "source": {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\H1_RegimeGate\\PivotEmaRsiScalper_v148_H1.mq5",
+      "sha256": "d82aeec23c78e3c7b1bf04ccf20305e05785bba802d3b04eda0d38aa5595d668"
+    },
+    "binary": {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\H1_RegimeGate\\PivotEmaRsiScalper_v148_H1.ex5",
+      "sha256": "63043b0adf8a70bbb028c75b86c6e140caea4d138d2eb09dc86586929a177abb"
+    },
+    "settings": {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P148v3_H1off_P0U.set",
+      "sha256": "48b1f01ed6a772e72b5e36bbeddfcecf6fd64c0ada4f5b5beb50bf9a75f79381"
+    }
+  },
+  "scope": {
+    "execution_timeframe": "M5",
+    "trend_timeframe": "H1",
+    "routing": "sweep_first_confluence_fallback",
+    "additional_regime_gate": false,
+    "partials": false,
+    "breakeven": true,
+    "atr_trailing": true,
+    "active_chart_parity": "NOT_CHECKED"
+  },
+  "venue_mapping": {
+    "symbol": "BTCUSDT",
+    "market": "Bybit",
+    "security_type": "CryptoFuture",
+    "broker_point": null,
+    "broker_digits": null,
+    "lot_conversion": "UNRESOLVED",
+    "daily_boundary": "00:00 UTC; declared adaptation",
+    "order_time": "GTC",
+    "timed_expiry": null,
+    "cancel_limit_at_rr": 1.0,
+    "event_order": [
+      "pending",
+      "manage",
+      "entry"
+    ]
+  },
+  "engineering_assumptions": {
+    "authoritative_cost_evidence": false,
+    "maker_fee_rate": 0.0002,
+    "taker_fee_rate": 0.00055,
+    "adverse_slippage_ticks": 1,
+    "funding": "UNMODELED",
+    "net_economics": "NOT_ESTIMABLE"
+  },
+  "cloud_probe": {
+    "status": "BLOCKED_CLOUD_CODE_ENVIRONMENT",
+    "project_id": 40763549,
+    "project_url": "https://www.quantconnect.com/project/40763549/workspace",
+    "project_name_actual": "Pensive Tan Manatee",
+    "project_name_requested": "EdgeLab_Bybit_Engineering_Smoke_V1",
+    "project_language": "PYTHON",
+    "code_upload_status": "UI upload reported success; harness symbols visible after target-session restart; saved bytes/hash not independently verified; compile did not launch",
+    "uploaded_code_sha256": null,
+    "start_utc": null,
+    "end_utc": null,
+    "data_entitlement": "UNVERIFIED",
+    "export_roundtrip": "UNVERIFIED; no cloud backtest output or downloaded artifact",
+    "raw_market_data_export": false,
+    "local_harness": {
+      "path": "research/quantconnect_smoke/main.py",
+      "sha256": "7674dcf60d7e9b6305ad874fcfbdced4e14bbcafd01a67bb94a7a6442eb7cb76",
+      "probe_id": "QC_BYBIT_STUB_V1",
+      "default_declared_interval_utc": [
+        "2024-06-03T00:00:00Z",
+        "2024-06-10T00:00:00Z"
+      ],
+      "status": "VISIBLE_IN_EDITOR_UNVERIFIED_CLOUD_SAVE",
+      "offline_boundary_tests": "6 passed; fake QC objects and synthetic downloaded-log payload, not LEAN runtime validation",
+      "cost_model": "QC defaults; proposed engineering fees/slippage not implemented in stub"
+    },
+    "access_blockers": [
+      "Project 40761976 was stopped through the visible Stop Environment control; both stop calls returned HTTP 200 success:true, and fresh code/list at 2026-12-10 10:53:51 UTC returned sessions: []. Project and verified backup were preserved.",
+      "Project 40763549 has active code session 70e103bf49bb61bcd786dbddd3d462bb after the one authorized restart. The editor still reports a WebSocket handshake 502 and ENOSPC errors creating VS Code/QuantConnect directories; no further restart or reload was attempted.",
+      "The Cloud Build click produced no build request/result in observed XHR/fetch traffic; no harness compile or backtest IDs were issued.",
+      "Project remains named Pensive Tan Manatee; the requested rename was not completed."
+    ],
+    "local_validation": {
+      "focused_passed": 6,
+      "full_suite_passed": 1929,
+      "full_suite_skipped": 23,
+      "full_suite_seconds": 316.27,
+      "cloud_compiled": false,
+      "market_data_accessed": false,
+      "sealed_holdout_accessed": false
+    }
+  },
+  "fixture": {
+    "status": "NOT_ACQUIRED",
+    "timed_expiry_required": false,
+    "runaway_limit_cancel_required": true,
+    "tick_events_and_h1_d1_prehistory_required": true
+  },
+  "input_capture": {
+    "total": 65,
+    "saved_set_matches_manifest": true,
+    "all_source_declarations_found": true,
+    "port_semantics_review": "PENDING"
+  },
+  "inputs": {
+    "InpTimeframe": {
+      "value": 0,
+      "source_line": 82,
+      "source_declaration": "input ENUM_TIMEFRAMES InpTimeframe             = PERIOD_CURRENT; // Execution timeframe",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpAutoEntry": {
+      "value": true,
+      "source_line": 83,
+      "source_declaration": "input bool            InpAutoEntry             = true;           // Enable automated signal entries",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpTrendTf": {
+      "value": 16385,
+      "source_line": 84,
+      "source_declaration": "input ENUM_TIMEFRAMES InpTrendTf               = PERIOD_H1;      // Rule 1: 1HR Trend Timeframe",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpTrendEmaLen": {
+      "value": 50,
+      "source_line": 85,
+      "source_declaration": "input int             InpTrendEmaLen           = 50;             // Rule 1: 1HR Trend EMA period",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpTrendUse3Ema": {
+      "value": false,
+      "source_line": 90,
+      "source_declaration": "input bool            InpTrendUse3Ema          = false;          // Rule 1: confirm H1 trend with 3-EMA stack (21/55/100 on InpTrendTf)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRequire1HTrend": {
+      "value": true,
+      "source_line": 91,
+      "source_declaration": "input bool            InpRequire1HTrend        = true;           // Rule 1: Always go with 1HR trend",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRequirePivot": {
+      "value": true,
+      "source_line": 92,
+      "source_declaration": "input bool            InpRequirePivot          = true;           // Rule 2: Wait for Pivot level interaction",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRequireEmaAlign": {
+      "value": true,
+      "source_line": 93,
+      "source_declaration": "input bool            InpRequireEmaAlign       = true;           // Rule 3: 21/55/100 EMAs must be aligned in trade direction",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRequireRsiRange": {
+      "value": true,
+      "source_line": 94,
+      "source_declaration": "input bool            InpRequireRsiRange       = true;           // Rule 3: RSI must agree in valid range",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRsiMinLong": {
+      "value": 30.0,
+      "source_line": 95,
+      "source_declaration": "input double          InpRsiMinLong            = 30.0;           // Rule 3: RSI lower bound for longs (rule band floor)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRsiMaxLong": {
+      "value": 70.0,
+      "source_line": 96,
+      "source_declaration": "input double          InpRsiMaxLong            = 70.0;           // Rule 3: RSI upper bound for longs (not over 70)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRsiMinShort": {
+      "value": 30.0,
+      "source_line": 97,
+      "source_declaration": "input double          InpRsiMinShort           = 30.0;           // Rule 3: RSI lower bound for shorts (not under 30)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRsiMaxShort": {
+      "value": 70.0,
+      "source_line": 98,
+      "source_declaration": "input double          InpRsiMaxShort           = 70.0;           // Rule 3: RSI upper bound for shorts (rule band ceiling)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRequireRsiDiv": {
+      "value": false,
+      "source_line": 99,
+      "source_declaration": "input bool            InpRequireRsiDiv         = false;          // Optional: Require RSI swing divergence",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpEmaFast": {
+      "value": 21,
+      "source_line": 100,
+      "source_declaration": "input int             InpEmaFast               = 21;             // Fast EMA period",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpEmaMid": {
+      "value": 55,
+      "source_line": 101,
+      "source_declaration": "input int             InpEmaMid                = 55;             // Medium EMA period",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpEmaSlow": {
+      "value": 100,
+      "source_line": 102,
+      "source_declaration": "input int             InpEmaSlow               = 100;            // Slow EMA period",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRsiPeriod": {
+      "value": 14,
+      "source_line": 103,
+      "source_declaration": "input int             InpRsiPeriod             = 14;             // RSI period",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpSwingLookback": {
+      "value": 14,
+      "source_line": 104,
+      "source_declaration": "input int             InpSwingLookback         = 14;             // Bars back to search for swing pivot",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMinSwingBars": {
+      "value": 3,
+      "source_line": 105,
+      "source_declaration": "input int             InpMinSwingBars          = 3;              // Minimum bar separation between swing point and signal bar",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMinSwingAtrMult": {
+      "value": 0.5,
+      "source_line": 106,
+      "source_declaration": "input double          InpMinSwingAtrMult       = 0.5;            // Min swing prominence in ATR (Filters micro-noise)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpPivotTolPoints": {
+      "value": 150.0,
+      "source_line": 107,
+      "source_declaration": "input double          InpPivotTolPoints        = 150.0;          // Fallback static pivot tolerance in points",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpPivotTolAtrMult": {
+      "value": 0.5,
+      "source_line": 108,
+      "source_declaration": "input double          InpPivotTolAtrMult       = 0.5;            // Max distance to pivot zone in ATR multiples",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpSlBufferPoints": {
+      "value": 30.0,
+      "source_line": 109,
+      "source_declaration": "input double          InpSlBufferPoints        = 30.0;           // Extra buffer (points) beyond swing wick",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMinRR": {
+      "value": 1.5,
+      "source_line": 110,
+      "source_declaration": "input double          InpMinRR                 = 1.5;            // Minimum initial R:R to next pivot/target",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMinWickToBodyRatio": {
+      "value": 2.0,
+      "source_line": 111,
+      "source_declaration": "input double          InpMinWickToBodyRatio    = 2.0;            // Min rejection wick-to-body ratio for Pin/Tailed bar",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpExecutionMode": {
+      "value": 1,
+      "source_line": 115,
+      "source_declaration": "input ENUM_EXECUTION_MODE InpExecutionMode     = EXEC_LIMIT_ORDERS; // Order Execution Mode (Market vs Limit)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpCancelLimitAtRR": {
+      "value": 1.0,
+      "source_line": 116,
+      "source_declaration": "input double          InpCancelLimitAtRR       = 1.0;              // Auto-cancel unfilled limit if price moves X R away",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpLimitRetracePct": {
+      "value": 0.5,
+      "source_line": 117,
+      "source_declaration": "input double          InpLimitRetracePct       = 0.50;             // Limit placement retrace into signal bar/level (0.50 = 50% retrace)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRiskPct": {
+      "value": 0.5,
+      "source_line": 121,
+      "source_declaration": "input double          InpRiskPct               = 0.50;           // Fractional equity risk per trade (%) [0.5% default]",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMaxSpreadToSL": {
+      "value": 15.0,
+      "source_line": 122,
+      "source_declaration": "input double          InpMaxSpreadToSL         = 15.0;           // Max spread as % of initial SL distance",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpCheckMargin": {
+      "value": true,
+      "source_line": 123,
+      "source_declaration": "input bool            InpCheckMargin           = true;           // Pre-trade margin requirement check",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMagicAuto": {
+      "value": 20261206,
+      "source_line": 124,
+      "source_declaration": "input ulong           InpMagicAuto             = 20261206;       // Magic number for automated trades",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMagicManual": {
+      "value": 20261207,
+      "source_line": 125,
+      "source_declaration": "input ulong           InpMagicManual           = 20261207;       // Magic number for chart button manual trades",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpManageManualTrades": {
+      "value": true,
+      "source_line": 126,
+      "source_declaration": "input bool            InpManageManualTrades    = true;           // Manage manual button trades with partial/BE/Trail",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpSlippagePoints": {
+      "value": 10,
+      "source_line": 127,
+      "source_declaration": "input int             InpSlippagePoints        = 10;             // Max slippage in points",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpPartialTriggerRR": {
+      "value": 1.0,
+      "source_line": 131,
+      "source_declaration": "input double          InpPartialTriggerRR      = 1.0;            // Rule 4: R:R milestone to trigger partial close (1.0 = 1R)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpPartialClosePct": {
+      "value": 0.0,
+      "source_line": 132,
+      "source_declaration": "input double          InpPartialClosePct       = 50.0;           // Rule 4: % of volume closed at partial milestone (50% close)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpEnsureNetProfit": {
+      "value": true,
+      "source_line": 133,
+      "source_declaration": "input bool            InpEnsureNetProfit       = true;           // Add spread & costs to milestone for 0.5R NET profit",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpBeBufferPoints": {
+      "value": 500.0,
+      "source_line": 134,
+      "source_declaration": "input double          InpBeBufferPoints        = 500.0;          // Breakeven buffer (points) beyond spread (500 pts = $5.00 on BTCUSD)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpAtrPeriod": {
+      "value": 14,
+      "source_line": 135,
+      "source_declaration": "input int             InpAtrPeriod             = 14;             // ATR period for trailing stop",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpTrailAtrMult": {
+      "value": 2.0,
+      "source_line": 136,
+      "source_declaration": "input double          InpTrailAtrMult          = 2.0;            // ATR multiplier for trailing remaining runner",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpTrailStepPoints": {
+      "value": 30.0,
+      "source_line": 137,
+      "source_declaration": "input double          InpTrailStepPoints       = 30.0;           // Min SL improvement (points) to update trailing stop",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMaxTpRR": {
+      "value": 3.5,
+      "source_line": 138,
+      "source_declaration": "input double          InpMaxTpRR               = 3.5;            // Fallback TP multiple if no pivot target fits",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpUsePartial": {
+      "value": false,
+      "source_line": 139,
+      "source_declaration": "input bool            InpUsePartial            = true;           // Rule 4: Enable partial (half) close milestone",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpUseBreakeven": {
+      "value": true,
+      "source_line": 140,
+      "source_declaration": "input bool            InpUseBreakeven          = true;           // Rule 4: Enable breakeven SL move",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpUseTrail": {
+      "value": true,
+      "source_line": 141,
+      "source_declaration": "input bool            InpUseTrail              = true;           // Rule 4: Enable ATR trailing stop on runner",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpBeTriggerRR": {
+      "value": 1.0,
+      "source_line": 142,
+      "source_declaration": "input double          InpBeTriggerRR           = 1.0;            // R:R milestone to trigger breakeven (independent of partial)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpBeBufferAtrMult": {
+      "value": 0.0,
+      "source_line": 143,
+      "source_declaration": "input double          InpBeBufferAtrMult       = 0.0;            // Breakeven buffer in ATR multiples (0 = use point buffer)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMinSlAtrMult": {
+      "value": 0.0,
+      "source_line": 144,
+      "source_declaration": "input double          InpMinSlAtrMult          = 0.0;            // Min initial SL distance in ATR multiples (0 = no floor)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpManageMode": {
+      "value": 0,
+      "source_line": 145,
+      "source_declaration": "input ENUM_MGMT_MODE  InpManageMode            = MGMT_ADVANCED;  // Trade-management engine (Advanced vs Simple 1R)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpTradeLongs": {
+      "value": true,
+      "source_line": 148,
+      "source_declaration": "input bool            InpTradeLongs            = true;           // Allow long (buy) entries",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpTradeShorts": {
+      "value": true,
+      "source_line": 149,
+      "source_declaration": "input bool            InpTradeShorts           = true;           // Allow short (sell) entries",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRetryFailedSignals": {
+      "value": false,
+      "source_line": 158,
+      "source_declaration": "input bool            InpRetryFailedSignals    = false;          // Retry a failed auto-entry within the same signal bar",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMaxSignalTries": {
+      "value": 3,
+      "source_line": 159,
+      "source_declaration": "input int             InpMaxSignalTries        = 3;              // Max entry attempts per signal bar (1 = no retry)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpSignalRetryDelayMs": {
+      "value": 2000,
+      "source_line": 160,
+      "source_declaration": "input int             InpSignalRetryDelayMs    = 2000;           // Min delay (ms) between intra-bar retry attempts",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpTrailStartRR": {
+      "value": 1.0,
+      "source_line": 161,
+      "source_declaration": "input double          InpTrailStartRR          = 1.0;            // R:R to start ATR trailing (0 = at breakeven trigger)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMaxSpreadPointsCost": {
+      "value": 0.0,
+      "source_line": 162,
+      "source_declaration": "input double          InpMaxSpreadPointsCost   = 0.0;            // Cap spread (points) inside cost buffers (0 = no cap)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpGateManualTrades": {
+      "value": false,
+      "source_line": 163,
+      "source_declaration": "input bool            InpGateManualTrades      = false;          // Apply Rule 1-3 confluence gate to manual button trades",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpMinDailyRangeAtrMult": {
+      "value": 0.6,
+      "source_line": 164,
+      "source_declaration": "input double          InpMinDailyRangeAtrMult   = 0.60;           // v1.48: Prev D1 range must be >= this x D1 ATR (dead-zone gate; 0 = disabled)",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpLogDailyGate": {
+      "value": true,
+      "source_line": 165,
+      "source_declaration": "input bool            InpLogDailyGate           = false;          // v1.48: Log dead-zone pauses once per D1 day",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRegimeGateMode": {
+      "value": 0,
+      "source_line": 166,
+      "source_declaration": "input int             InpRegimeGateMode        = 0;               // v1.48/H1: 0 = baseline control (no H1 gate), 1 = enable H1 regime gate",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRegimePrevRangeMult": {
+      "value": 1.0,
+      "source_line": 167,
+      "source_declaration": "input double          InpRegimePrevRangeMult   = 1.00;            // H1: suppress when prior D1 range >= this x D1 ATR14",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpRegimeTrendMult": {
+      "value": 1.5,
+      "source_line": 168,
+      "source_declaration": "input double          InpRegimeTrendMult       = 1.50;            // H1: suppress when 5-day D1 move >= this x D1 ATR14",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    },
+    "InpLogRegimeGate": {
+      "value": true,
+      "source_line": 169,
+      "source_declaration": "input bool            InpLogRegimeGate         = true;            // H1: log regime-gate suppressions once per D1 day",
+      "port_disposition": "REQUIRES_SEMANTICS_REVIEW"
+    }
+  },
+  "experiment_management": {
+    "status": "ON_HOLD",
+    "reason": "Owner requested setup cleanup and alternative backtest-system review; preserve QC platform-failure evidence",
+    "previous_spec_path": "spec.yaml",
+    "bootstrap_path": "research/quantconnect_smoke/bootstrap.md",
+    "cleanup_backup_path": "C:\\Users\\aungp\\.codex\\backups\\edgelab-cleanup-20261210T122817Z",
+    "cloud_run_performed_by_cleanup": false
+  }
+}

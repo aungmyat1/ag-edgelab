@@ -1,0 +1,177 @@
+﻿{
+  "status": "DESCRIPTIVE_ONLY",
+  "clock_basis": "BROKER_SERVER",
+  "standard_offset_hours": null,
+  "eu_dst_auto": null,
+  "grouping": "ENTRY_FILL_TIME_NOT_ORDER_SUBMISSION_TIME",
+  "all": {
+    "trades": 13,
+    "reported_pnl_usd": -144.98,
+    "winners": 5,
+    "losers": 8,
+    "win_rate_pct": 38.46153846153846,
+    "profit_factor": 0.624948261589404,
+    "reported_pnl_per_trade_usd": -11.152307692307692,
+    "spread_to_stop": "NOT_RECORDED_AT_SUBMISSION",
+    "equity_drawdown_contribution": "NOT_ESTIMABLE_FROM_CLOSED_TRADE_PARTITION"
+  },
+  "weekday": {
+    "trades": 12,
+    "reported_pnl_usd": -95.37,
+    "winners": 5,
+    "losers": 7,
+    "win_rate_pct": 41.666666666666664,
+    "profit_factor": 0.7169609734381955,
+    "reported_pnl_per_trade_usd": -7.9475,
+    "spread_to_stop": "NOT_RECORDED_AT_SUBMISSION",
+    "equity_drawdown_contribution": "NOT_ESTIMABLE_FROM_CLOSED_TRADE_PARTITION"
+  },
+  "weekend": {
+    "trades": 1,
+    "reported_pnl_usd": -49.61,
+    "winners": 0,
+    "losers": 1,
+    "win_rate_pct": 0.0,
+    "profit_factor": 0.0,
+    "reported_pnl_per_trade_usd": -49.61,
+    "spread_to_stop": "NOT_RECORDED_AT_SUBMISSION",
+    "equity_drawdown_contribution": "NOT_ESTIMABLE_FROM_CLOSED_TRADE_PARTITION"
+  },
+  "rows": [
+    {
+      "sequence": 1,
+      "entry_server": "2026.08.03 18:41:27",
+      "entry_classification_time": "2026-08-03T18:41:27",
+      "entry_day": "Monday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-08-03T18:55:28",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -50.29
+    },
+    {
+      "sequence": 2,
+      "entry_server": "2026.08.03 19:06:05",
+      "entry_classification_time": "2026-08-03T19:06:05",
+      "entry_day": "Monday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-08-03T22:35:11",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 44.57
+    },
+    {
+      "sequence": 3,
+      "entry_server": "2026.08.05 18:10:53",
+      "entry_classification_time": "2026-08-05T18:10:53",
+      "entry_day": "Wednesday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-08-05T18:16:07",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -50.16
+    },
+    {
+      "sequence": 4,
+      "entry_server": "2026.08.19 16:48:50",
+      "entry_classification_time": "2026-08-19T16:48:50",
+      "entry_day": "Wednesday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-08-19T17:06:35",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 42.07
+    },
+    {
+      "sequence": 5,
+      "entry_server": "2026.08.23 16:41:13",
+      "entry_classification_time": "2026-08-23T16:41:13",
+      "entry_day": "Sunday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-08-23T17:07:39",
+      "group": "weekend",
+      "reported_profit_plus_commission_swap_usd": -49.61
+    },
+    {
+      "sequence": 6,
+      "entry_server": "2026.08.24 16:50:06",
+      "entry_classification_time": "2026-08-24T16:50:06",
+      "entry_day": "Monday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-08-24T17:00:44",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 44.95
+    },
+    {
+      "sequence": 7,
+      "entry_server": "2026.08.24 17:10:58",
+      "entry_classification_time": "2026-08-24T17:10:58",
+      "entry_day": "Monday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-08-24T17:23:11",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 58.31
+    },
+    {
+      "sequence": 8,
+      "entry_server": "2026.08.27 17:35:55",
+      "entry_classification_time": "2026-08-27T17:35:55",
+      "entry_day": "Thursday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-08-27T17:42:10",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 51.68
+    },
+    {
+      "sequence": 9,
+      "entry_server": "2026.09.09 19:10:43",
+      "entry_classification_time": "2026-09-09T19:10:43",
+      "entry_day": "Wednesday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-09-09T19:31:59",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -48.85
+    },
+    {
+      "sequence": 10,
+      "entry_server": "2026.09.17 17:12:07",
+      "entry_classification_time": "2026-09-17T17:12:07",
+      "entry_day": "Thursday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-09-17T18:01:19",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -46.11
+    },
+    {
+      "sequence": 11,
+      "entry_server": "2026.09.17 19:01:42",
+      "entry_classification_time": "2026-09-17T19:01:42",
+      "entry_day": "Thursday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-09-17T19:33:00",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -49.06
+    },
+    {
+      "sequence": 12,
+      "entry_server": "2026.09.17 20:01:34",
+      "entry_classification_time": "2026-09-17T20:01:34",
+      "entry_day": "Thursday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-09-17T20:49:00",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -47.3
+    },
+    {
+      "sequence": 13,
+      "entry_server": "2026.09.30 16:45:01",
+      "entry_classification_time": "2026-09-30T16:45:01",
+      "entry_day": "Wednesday",
+      "classification_clock": "server",
+      "exit_classification_time": "2026-09-30T17:18:17",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -45.18
+    }
+  ],
+  "new_backtest_run": false,
+  "weekday_counterfactual_established": false,
+  "edge_status": "UNVERIFIED",
+  "capture_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1485_VolSpread_20261210\\evidence\\R_P1485CAPTURE_20261210T1717Z\\A_deals.json",
+  "capture_sha256": "d6313d19dba36ba8a236b579feba895f71101118abe498ba5927552dfd371ea4"
+}

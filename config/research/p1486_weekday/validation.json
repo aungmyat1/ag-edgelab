@@ -1,0 +1,25 @@
+{
+  "status": "PASS_PREPARATION_BACKTESTS_NOT_RUN",
+  "full_suite": {
+    "passed": 1951,
+    "skipped": 23,
+    "seconds": 189.41
+  },
+  "targeted_checks_passed": 22,
+  "compile_errors": 0,
+  "compile_warnings": 0,
+  "nominated_target": "AVX2 + FMA3",
+  "native_boundary_selftests_executed": false,
+  "market_backtests_launched": 0,
+  "arms": [
+    "ALL_DAYS",
+    "WEEKDAYS",
+    "ALL_DAYS_24H",
+    "WEEKDAYS_24H"
+  ],
+  "protected_parents_unchanged": true,
+  "live_terminal_changes": false,
+  "edge_status": "UNVERIFIED",
+  "worktree_clean": false,
+  "prior_validation_attempts": "One stale-collected-assertion failure during source editing; next run interrupted on owner scope extension. Final unchanged-source full suite passed."
+}

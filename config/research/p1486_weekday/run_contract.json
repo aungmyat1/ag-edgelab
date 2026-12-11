@@ -1,0 +1,95 @@
+{
+  "schema": "P1486_WEEKDAY_DEVELOPMENT_V1",
+  "strategy_id": "P1486_M5_WEEKDAY_SESSION_2X2_V1",
+  "parent_source_sha256": "2189aca7c7422c69b637444ebd25d59165c91988e66c2549f3cf7856e5cc8265",
+  "purpose": "Fixed 2x2 weekday exclusion and session-schedule comparison; owner requested both schedules before launch",
+  "status": "PREPARED_NOT_LAUNCHED",
+  "data_role": "PREVIOUSLY_INSPECTED_DEVELOPMENT",
+  "edge_status": "UNVERIFIED",
+  "window": {
+    "from_broker_date": "2026.08.01",
+    "to_broker_date_exclusive": "2026.10.01"
+  },
+  "tester": {
+    "symbol": "BTCUSD",
+    "timeframe": "M5",
+    "model": 4,
+    "deposit_usd": 10000,
+    "leverage": "1:500",
+    "risk_pct": 0.5,
+    "magic": 20261266,
+    "delay_ms_assumption": 0,
+    "optimization": false,
+    "forward": false,
+    "remote_agents": false,
+    "cloud_agents": false,
+    "shutdown_terminal": false
+  },
+  "arms": {
+    "ALL_DAYS": {
+      "InpWeekdaysOnlyUtc": false,
+      "InpUtcGateEnable": true
+    },
+    "WEEKDAYS": {
+      "InpWeekdaysOnlyUtc": true,
+      "InpUtcGateEnable": true
+    },
+    "ALL_DAYS_24H": {
+      "InpWeekdaysOnlyUtc": false,
+      "InpUtcGateEnable": false
+    },
+    "WEEKDAYS_24H": {
+      "InpWeekdaysOnlyUtc": true,
+      "InpUtcGateEnable": false
+    }
+  },
+  "constant_inputs": {
+    "InpUseVolSpreadFilter": false,
+    "InpMaxSpreadToSL": 12.0
+  },
+  "weekend_policy": {
+    "clock": "Inherited UTC+2 standard, EU DST auto; historical broker alignment not independently proven",
+    "blocked_submission_interval": "Saturday 00:00 UTC inclusive through Monday 00:00 UTC exclusive",
+    "existing_positions": "Continue management",
+    "existing_pending_orders": "Continue management and allow fills; no added cancellation",
+    "friday_forced_close": false
+  },
+  "prelaunch": [
+    "Commit exact artifacts and pin commit receipt",
+    "Record owner current-terminal authorization for this pair",
+    "Verify artifact hashes and loadability",
+    "Check tester idle; preserve existing configuration",
+    "Freeze exact native data/settings"
+  ],
+  "postrun": [
+    "Export native tables immediately per run",
+    "ALL_DAYS baseline trade identity before WEEKDAYS launch",
+    "Verify exact inputs/model/window/completion",
+    "No generated-tick fallback",
+    "Reconcile submission weekday and allowed weekend fills",
+    "Reconcile native monetary and equity metrics"
+  ],
+  "additional_authority": "Does not silently amend historical run contracts",
+  "new_market_runs": 0,
+  "oos_accessed": false,
+  "sealed_holdout_accessed": false,
+  "comparisons": [
+    [
+      "ALL_DAYS",
+      "WEEKDAYS"
+    ],
+    [
+      "ALL_DAYS_24H",
+      "WEEKDAYS_24H"
+    ],
+    [
+      "ALL_DAYS",
+      "ALL_DAYS_24H"
+    ],
+    [
+      "WEEKDAYS",
+      "WEEKDAYS_24H"
+    ]
+  ],
+  "weekday_submission_policy_unchanged": true
+}

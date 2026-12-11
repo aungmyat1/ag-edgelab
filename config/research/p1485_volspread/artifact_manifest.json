@@ -1,0 +1,122 @@
+{
+  "schema": "P1485_BUILD_MANIFEST_V1",
+  "files": [
+    {
+      "path": "config\\research\\p1485_volspread\\audit_run.py",
+      "sha256": "80b152f5015e92a5fa2af9f79d7dc7dbe5d013c7042c9813c2763a2fdbe2455b",
+      "bytes": 4898
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\compile.log",
+      "sha256": "49aaeeb9235343ab34e2f6c9627436ef33b76f95d1c9a2ef08f133d011d4f4b8",
+      "bytes": 8618
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\P148_TfHelpers.pinned.mqh",
+      "sha256": "964436579603fc38c8398217309d37a96fa8b82100bcf896d36c606545c78164",
+      "bytes": 21403
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\P148_VolSpreadFilter.mqh",
+      "sha256": "234b21cf9e73e877a1cebbe07988a9d9c0daf1e1b5fc4883d2a3c4c76c37720d",
+      "bytes": 6171
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\P148_VolSpreadRules.mqh",
+      "sha256": "39ac0cf5d99b2e858212870a4a1d220d993a1830cf3c50c9ef3549433704638d",
+      "bytes": 2532
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\PivotEmaRsiScalper_v1485_VolSpreadResearch.mq5",
+      "sha256": "2189aca7c7422c69b637444ebd25d59165c91988e66c2549f3cf7856e5cc8265",
+      "bytes": 69347
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\prepare.py",
+      "sha256": "bff79330ae35bda7aa18dadece5cfb667c64d9eb28b1a4cfd4b5cce4e48104e2",
+      "bytes": 7017
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\protected_after.json",
+      "sha256": "5f60a6f5deaf06bea893ae81f6d8d9d93de912291b41ab2a92d9e4078d6bd2a0",
+      "bytes": 4537
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\protected_before.json",
+      "sha256": "18d553f050e94bbd5e831611d1f3f816b2a9d604426c858d1f132ebecddbf17f",
+      "bytes": 4228
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\README.md",
+      "sha256": "a1567eca3ba06d17f16181b3858d2258d0107dea5f927e3b052e8203eea885b6",
+      "bytes": 6861
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\results.json",
+      "sha256": "f0ababbc5b7909e24ec81e5c70fc78fe9d93b245d017fb357a4b28e1f8f2da3a",
+      "bytes": 3272
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_A.ini.template",
+      "sha256": "e2ec8b53c7c983089e4a64eeb428cfd52b596c2d1d94bab3adc4b678a4739446",
+      "bytes": 820
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_A.set",
+      "sha256": "ce6eec6ef1399b93bfc9438999162442ac7bd4bca75949afda2aedd0fa5260f6",
+      "bytes": 2976
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_B.ini.template",
+      "sha256": "faa9fe8fc3fbcb1f55edacc37e53d90aae9f79eeace59a0db02b592f16172c55",
+      "bytes": 820
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_B.set",
+      "sha256": "367aba1d15982751678cdb4b5dc3b1de9fbb1d0c2c22ed10d17134a31a9ad3d0",
+      "bytes": 2972
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_C.ini.template",
+      "sha256": "97d7a9034b82bdbf9c8ddfc62dba0f9f9c2564c8da559d2f00f859696a8e6c31",
+      "bytes": 820
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_C.set",
+      "sha256": "b846c2c84d3d2ee888e74b77d300e040410cdc354b3a994b75f485b243b2140f",
+      "bytes": 2966
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_contract.json",
+      "sha256": "47302ec2fbe44b40e0ab0005efaa59186be38952629de7268f15e0e6cf564d86",
+      "bytes": 2773
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_D.ini.template",
+      "sha256": "23982464ab40a7e765304ae82f9be9a17bbdc41bbfeed556611f78c08fd3a34a",
+      "bytes": 820
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_D.set",
+      "sha256": "ee3ff290473cb9fd674b610daa2bc20be2a9253c61fec9f43b9604dab2e979bd",
+      "bytes": 2974
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\validation.json",
+      "sha256": "4998d35d322ccbd7fc1104bdd8b9432134271a5d585e2d24f555c10ef1c7e068",
+      "bytes": 753
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1485_VolSpread_20261210\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_485\\PivotEmaRsiScalper_v1485_VolSpreadResearch.ex5",
+      "sha256": "d1348e64254c390061fa9d1b2c601685c7cca8d60fe5aba06b8086b48352c0c9",
+      "bytes": 90894
+    }
+  ],
+  "compile": {
+    "errors": 0,
+    "warnings": 0,
+    "log": "compile.log",
+    "mql_runtime_tested": false
+  },
+  "external_release": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1485_VolSpread_20261210\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_485"
+}

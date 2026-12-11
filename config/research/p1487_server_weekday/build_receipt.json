@@ -1,0 +1,79 @@
+{
+  "status": "COMPILED_NOT_RUNTIME_TESTED",
+  "strategy_id": "P1487_M5_SERVER_WEEKDAY_SESSION_2X2_V1",
+  "compiler_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MetaEditor64.exe",
+  "compiler_sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af",
+  "target": "AVX2 + FMA3",
+  "compiler_flags": [
+    "/portable",
+    "/avx2",
+    "/compile",
+    "/include",
+    "/log"
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "source_sha256": "eee820d8ff6e771a255ccd99849b88c3b57b0b71d4371d9b5a43d3941cc1c761",
+  "binary_sha256": "d63b5c4e827288d0f663ef3f141da8e883830dc443c18d1cc5c60eb6a163cd9b",
+  "binary_bytes": 88002,
+  "dependencies": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\Trade.mqh",
+      "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed",
+      "bytes": 69541
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Object.mqh",
+      "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35",
+      "bytes": 2036
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\StdLibErr.mqh",
+      "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b",
+      "bytes": 683
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+      "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999",
+      "bytes": 22087
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+      "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8",
+      "bytes": 20018
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+      "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897",
+      "bytes": 15820
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\DealInfo.mqh",
+      "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880",
+      "bytes": 16313
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1487_ServerWeekday_20261211\\P148_VolSpreadFilter.mqh",
+      "sha256": "234b21cf9e73e877a1cebbe07988a9d9c0daf1e1b5fc4883d2a3c4c76c37720d",
+      "bytes": 6171
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1487_ServerWeekday_20261211\\P148_TfHelpers.pinned.mqh",
+      "sha256": "964436579603fc38c8398217309d37a96fa8b82100bcf896d36c606545c78164",
+      "bytes": 21403
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1487_ServerWeekday_20261211\\P148_VolSpreadRules.mqh",
+      "sha256": "39ac0cf5d99b2e858212870a4a1d220d993a1830cf3c50c9ef3549433704638d",
+      "bytes": 2532
+    }
+  ],
+  "native_selftest_cases_compiled": {
+    "weekday": 4,
+    "atr": 11
+  },
+  "native_selftests_executed": false,
+  "loadability_verified": false,
+  "new_market_runs": 0,
+  "weekday_clock": "BROKER_SERVER_TimeCurrent_DIRECT"
+}

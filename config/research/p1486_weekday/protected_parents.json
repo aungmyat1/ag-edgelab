@@ -1,0 +1,172 @@
+{
+  "files": [
+    {
+      "path": "config\\research\\p1485_volspread\\artifact_manifest.json",
+      "sha256": "ffc382f9278268b5a73906c2736468181f38ec2c9dc4b56f3b5767bb4ed38807"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\audit_run.py",
+      "sha256": "80b152f5015e92a5fa2af9f79d7dc7dbe5d013c7042c9813c2763a2fdbe2455b"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\compile.log",
+      "sha256": "49aaeeb9235343ab34e2f6c9627436ef33b76f95d1c9a2ef08f133d011d4f4b8"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\P148_TfHelpers.pinned.mqh",
+      "sha256": "964436579603fc38c8398217309d37a96fa8b82100bcf896d36c606545c78164"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\P148_VolSpreadFilter.mqh",
+      "sha256": "234b21cf9e73e877a1cebbe07988a9d9c0daf1e1b5fc4883d2a3c4c76c37720d"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\P148_VolSpreadRules.mqh",
+      "sha256": "39ac0cf5d99b2e858212870a4a1d220d993a1830cf3c50c9ef3549433704638d"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\PivotEmaRsiScalper_v1485_VolSpreadResearch.mq5",
+      "sha256": "2189aca7c7422c69b637444ebd25d59165c91988e66c2549f3cf7856e5cc8265"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\prepare.py",
+      "sha256": "bff79330ae35bda7aa18dadece5cfb667c64d9eb28b1a4cfd4b5cce4e48104e2"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\protected_after.json",
+      "sha256": "5f60a6f5deaf06bea893ae81f6d8d9d93de912291b41ab2a92d9e4078d6bd2a0"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\protected_before.json",
+      "sha256": "18d553f050e94bbd5e831611d1f3f816b2a9d604426c858d1f132ebecddbf17f"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\README.md",
+      "sha256": "a1567eca3ba06d17f16181b3858d2258d0107dea5f927e3b052e8203eea885b6"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\results.json",
+      "sha256": "f0ababbc5b7909e24ec81e5c70fc78fe9d93b245d017fb357a4b28e1f8f2da3a"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_A.ini.template",
+      "sha256": "e2ec8b53c7c983089e4a64eeb428cfd52b596c2d1d94bab3adc4b678a4739446"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_A.set",
+      "sha256": "ce6eec6ef1399b93bfc9438999162442ac7bd4bca75949afda2aedd0fa5260f6"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_B.ini.template",
+      "sha256": "faa9fe8fc3fbcb1f55edacc37e53d90aae9f79eeace59a0db02b592f16172c55"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_B.set",
+      "sha256": "367aba1d15982751678cdb4b5dc3b1de9fbb1d0c2c22ed10d17134a31a9ad3d0"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_C.ini.template",
+      "sha256": "97d7a9034b82bdbf9c8ddfc62dba0f9f9c2564c8da559d2f00f859696a8e6c31"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_C.set",
+      "sha256": "b846c2c84d3d2ee888e74b77d300e040410cdc354b3a994b75f485b243b2140f"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_contract.json",
+      "sha256": "47302ec2fbe44b40e0ab0005efaa59186be38952629de7268f15e0e6cf564d86"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_D.ini.template",
+      "sha256": "23982464ab40a7e765304ae82f9be9a17bbdc41bbfeed556611f78c08fd3a34a"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\run_D.set",
+      "sha256": "ee3ff290473cb9fd674b610daa2bc20be2a9253c61fec9f43b9604dab2e979bd"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\validation.json",
+      "sha256": "4998d35d322ccbd7fc1104bdd8b9432134271a5d585e2d24f555c10ef1c7e068"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_432\\PivotEmaRsiScalper_v1432_UtcGateResearch.mq5",
+      "expected_sha256": "3f932b23328ca2546c90b1fedfad01143274ef78fdb8e3d84ba20ff57d25d4ef",
+      "actual_sha256": "3f932b23328ca2546c90b1fedfad01143274ef78fdb8e3d84ba20ff57d25d4ef",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Research\\P148_TfHelpers.mqh",
+      "expected_sha256": "964436579603fc38c8398217309d37a96fa8b82100bcf896d36c606545c78164",
+      "actual_sha256": "964436579603fc38c8398217309d37a96fa8b82100bcf896d36c606545c78164",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P143_Recommended1R\\v1_431\\PivotEmaRsiScalper_v1431_TrailGap5.ex5",
+      "expected_sha256": "c817e2f3348044066c2ca47ae3fc905088cecb4fdff02d0ac68e207b780d0d1c",
+      "actual_sha256": "c817e2f3348044066c2ca47ae3fc905088cecb4fdff02d0ac68e207b780d0d1c",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P143_Recommended1R\\v1_431\\PivotEmaRsiScalper_v1431_TrailGap5.mq5",
+      "expected_sha256": "ca83353c0c6068470ca0263e02690fae850bc7dbc2191857874f9bc76c1a858b",
+      "actual_sha256": "ca83353c0c6068470ca0263e02690fae850bc7dbc2191857874f9bc76c1a858b",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_432\\PivotEmaRsiScalper_v1432_UtcGateResearch.ex5",
+      "expected_sha256": "71a6762391a849d3f65fa32dfd9f507642a104068a699a36175e1fcbd5e35bbc",
+      "actual_sha256": "71a6762391a849d3f65fa32dfd9f507642a104068a699a36175e1fcbd5e35bbc",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_433\\PivotEmaRsiScalper_v1433_Exp5H1SlopeRsi.ex5",
+      "expected_sha256": "3ee85fe1f42e37809bfcb6e29e8d1b62e5ba79407bdf9574220078619a23c8ec",
+      "actual_sha256": "3ee85fe1f42e37809bfcb6e29e8d1b62e5ba79407bdf9574220078619a23c8ec",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_433\\PivotEmaRsiScalper_v1433_Exp5H1SlopeRsi.mq5",
+      "expected_sha256": "988deb32c997dd0f3808c2ae6464fa43aeb042edafcb6eb1d75812cdb40ba8e2",
+      "actual_sha256": "988deb32c997dd0f3808c2ae6464fa43aeb042edafcb6eb1d75812cdb40ba8e2",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.ex5",
+      "expected_sha256": "91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be",
+      "actual_sha256": "91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.mq5",
+      "expected_sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a",
+      "actual_sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_484\\P148_TfGateFixture_v1484.ex5",
+      "expected_sha256": "452779cb0702cec1748e4bd3895e7db8f234f235a77197bb8214ca1e75140670",
+      "actual_sha256": "452779cb0702cec1748e4bd3895e7db8f234f235a77197bb8214ca1e75140670",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_484\\P148_TfGateFixture_v1484.mq5",
+      "expected_sha256": "a0760377dbbd68cf497475aabe47ec13a2fcd46fe52254b812b4068c5642ed6d",
+      "actual_sha256": "a0760377dbbd68cf497475aabe47ec13a2fcd46fe52254b812b4068c5642ed6d",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P148v4_v1431_live.set",
+      "expected_sha256": "3d984dbe5aacc6d5790d03af6120053161c2fb5706d92913fe76c5a9a857fe9c",
+      "actual_sha256": "3d984dbe5aacc6d5790d03af6120053161c2fb5706d92913fe76c5a9a857fe9c",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P148v4_v148M15_live.set",
+      "expected_sha256": "3cfc110681de70bb67538480018fa9a4f644e1b79d5eda2cee6d4e09cad474b6",
+      "actual_sha256": "3cfc110681de70bb67538480018fa9a4f644e1b79d5eda2cee6d4e09cad474b6",
+      "unchanged": true
+    }
+  ],
+  "original_protected_files_unchanged": 13,
+  "v1485_snapshot_role": "Current immutable parent snapshot; not a pre-run historical claim"
+}

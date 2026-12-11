@@ -1,0 +1,26 @@
+{
+  "status": "PASS_IMPLEMENTATION_BACKTESTS_BLOCKED",
+  "compile_errors": 0,
+  "compile_warnings": 0,
+  "full_suite": {
+    "passed": 1941,
+    "skipped": 23,
+    "seconds": 177.86
+  },
+  "latest_targeted_tests": {
+    "passed": 12
+  },
+  "protected_files_unchanged": 13,
+  "mql_boundary_checks_compiled": 11,
+  "mql_boundary_checks_executed": false,
+  "market_backtests_launched": 0,
+  "live_orders_placed": 0,
+  "live_chart_changes": 0,
+  "sealed_holdout_accessed": false,
+  "broker_execution_capability_added": false,
+  "tester_only_child_added": true,
+  "unrelated_worktree_changes_preserved": true,
+  "worktree_clean": false,
+  "parent_commit": "5d93f9a6618514068638fe162e0484f79e2c7732",
+  "edge_status": "UNVERIFIED"
+}
