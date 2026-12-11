@@ -1,6 +1,6 @@
 # OR4H fakeout — separate strategy-family variant
 
-Status: background baseline completed; Sprint 1 analysis completed with cost/data authority gaps; edge_status UNVERIFIED. Candidate `OR4H_M5_FIXED0700_FAKEOUT_R1`. See [background results](BACKGROUND_RESULTS.md) and [Sprint 1 findings](SPRINT1_FINDINGS.md). No broader batch or OOS evaluation has started.
+Status: background baseline completed; Sprint 1 closed with verdict `INSUFFICIENT_EVIDENCE` (candidate neither rejected nor promoted); edge_status UNVERIFIED. Candidate `OR4H_M5_FIXED0700_FAKEOUT_R1`. See [background results](BACKGROUND_RESULTS.md), [Sprint 1 findings](SPRINT1_FINDINGS.md) and the [Sprint 1 gate record](SPRINT1_GATE_RECORD.md). No broader batch or OOS evaluation has started.
 This is a strategy-family comparison, not another PivotEmaRsiScalper entry toggle. Previous packages and budgets remain immutable; the owner's new request authorizes this additional comparison arm.
 
 Research records: [event ledger](CHANGELOG_LEDGER.md), [candidate index](CANDIDATE_REGISTRY.md), [baseline specification](versions/v1_00_baseline/SPEC.md), [run summary](versions/v1_00_baseline/runs/R_20261211T054051Z/SUMMARY.md), [future-version templates](templates/SPEC.md), and [deferred ideas](IDEAS.md). These indexes reference existing source/presets and external raw evidence; governance ledgers retain authority.
@@ -16,6 +16,8 @@ Latest live-account evidence: [Live 5 cost findings](LIVE5_COST_FINDINGS.md) con
 [Optional telemetry and Live 5 adapter](telemetry/README.md): observation-only indicator compiled cleanly but not installed/attached; partial observed binding and explicit-input cost stress prepared. Missing embedded costs/slippage remain NOT_ESTIMABLE; Sprint 2/OOS remain paused.
 
 Subsequent [Sprint 1 continuation](SPRINT1_CONTINUATION.md) reconstructs conditional baseline spreads for all 92 positions, captures 56 sampled Live 5 windows across seven days, and records broker order/fill reference differences. Full execution-cost and historical-data qualification remain incomplete; no strategy replay or OOS started.
+
+Sprint 1 closure: [gate record](SPRINT1_GATE_RECORD.md) issues verdict `INSUFFICIENT_EVIDENCE` (candidate neither rejected nor promoted) over [execution_cost_model.json](execution_cost_model.json), [historical_cost_transfer_policy.md](historical_cost_transfer_policy.md) and [data_qualification_audit.json](data_qualification_audit.json). Five cost tiers are published; the spread-only row reproduces the committed `+318.30395` scenario exactly, and every authority-carrying tier stays positive while the absolute upper envelope does not. Remaining blockers are account-specific execution-cost authority, a dated financing schedule, contemporaneous spread transfer and `DQ-1`/`DQ-3`/`DQ-4`/`DQ-5`. Sprint 2/3 stay paused.
 
 ## Exact rules
 

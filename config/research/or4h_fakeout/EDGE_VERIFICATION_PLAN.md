@@ -6,6 +6,40 @@ Prepared 2026-12-11. Planning only: no new backtest, OOS access, data acquisitio
 
 Attempt to falsify the unchanged `OR4H_M5_FIXED0700_FAKEOUT_R1` quickly. A valid outcome is EDGE_VERIFIED, NO_EDGE or INSUFFICIENT_EVIDENCE; profitable results and a completion date cannot be guaranteed.
 
+### Sprint 1 status as of 2026-12-11
+
+The seven-day spread study (`601,127` updates across `56` windows) confirms the `$17.03 / $17.11` profile is tight
+and stable (`$17.12` at `p99`), adding only `$1.36` across all `92` positions at `p95` and leaving `+$318.30` net
+before additional execution costs (`~$3.46`/position). Sprint 2 and OOS stay paused: the `95%` expectancy interval
+still crosses zero (`-0.218R` to `+0.368R`), observed stop-loss reference differences reach `$21.85` per BTC, and
+`edge_status` remains `UNVERIFIED`.
+
+| Area | Current state | Meaning for Sprint 1 exit |
+| --- | --- | --- |
+| Live spread stability | `$17.03` median, `$17.11` p95, `$17.12` p99 across `601,127` updates (`56` windows, 7 days); `$1.36` extra across 92 trades (`+$318.30` remaining). | Spread is characterised for the sampled window and adds minor incremental cost versus the `$319.66` baseline. |
+| Tail SL reference variance | Observed stop-loss reference differences up to `$21.85/BTC` in broker history. | Real execution/reference dispersion; must be bound by explicit execution-cost assumptions, not treated as a fixed guarantee. |
+| Statistical and data readiness | 95% expectancy CI spans `-0.218R` to `+0.368R`; `edge_status` is `UNVERIFIED`. | Needs a historical cost-transfer policy and DEVELOPMENT data qualification (tick/M5 coverage plus the Aug 15/29 skips) before Sprint 2. |
+
+Sprint 1 closure artifacts: [execution_cost_model.json](execution_cost_model.json),
+[historical_cost_transfer_policy.md](historical_cost_transfer_policy.md),
+[data_qualification_audit.json](data_qualification_audit.json), [sprint1_gate_record.json](sprint1_gate_record.json).
+The gate verdict is `INSUFFICIENT_EVIDENCE`; the candidate is neither rejected nor promoted.
+
+### Remaining steps to a clean Sprint 1 gate
+
+1. **Lock justified execution-cost assumptions.** Convert the `$21.85/BTC` observed SL-reference tail and any
+   slippage/latency bound into a documented conservative execution-cost model rather than `$0` extra cost. Check
+   how much of the remaining `+$318.30` survives realistic execution costs plus the `-20%` annual long swap and
+   `3x` Friday swap. Requires account-specific client request/fill or latency evidence, which does not yet exist.
+2. **Apply the historical cost-transfer policy.** Use [historical_cost_transfer_policy.md](historical_cost_transfer_policy.md)
+   to avoid double-counting embedded spread and to define how `1.0x`, `1.25x` and `1.5x` stress applies to
+   incremental and explicit costs only.
+3. **Complete DEVELOPMENT data qualification.** Audit tick and 48-bar `[07:00, 11:00)` M5 coverage for candidate
+   dates, keeping the August 15 (`0/48` bars) and August 29 (`12/48` bars, `2,455` first-hour ticks) skips intact
+   without synthesising bars.
+4. **Take the Sprint 1 verdict.** Ready for Sprint 2 only when all three gates close with provenance and
+   after-cost economics leave viable headroom; otherwise stop with `INSUFFICIENT_EVIDENCE` or `NO_EDGE`.
+
 Primary scope: VT Markets BTCUSD CFD on MT5 M5, fixed broker-server 07:00–11:00 opening range, all broker days, existing risk/entry/exit rules. Bybit BTCUSDT perpetuals require a separate adaptation and venue-specific evidence campaign. Broker-clock semantics, spread, financing and contract sizing cannot be transferred silently.
 
 Current DEVELOPMENT baseline: +319.66 USD, PF 1.1105, 92 closed positions, 7.74% equity DD on [2026.08.01, 2026.10.01). Net includes swap -42.95 and observed commission zero. Average net is 3.4746 USD/position. The baseline is known evidence and cannot become fresh OOS. Two incomplete opening-range sessions are disclosed. See BACKGROUND_RESULTS.md and its 52-file external evidence manifest.

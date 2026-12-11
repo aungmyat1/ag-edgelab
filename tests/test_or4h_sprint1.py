@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 from decimal import Decimal as D
 
@@ -7,6 +8,8 @@ import pytest
 ROOT=Path(__file__).resolve().parents[1]/'config/research/or4h_fakeout'
 spec=importlib.util.spec_from_file_location('or4h_sprint1',ROOT/'sprint1_gate.py')
 gate=importlib.util.module_from_spec(spec); spec.loader.exec_module(gate)
+spec=importlib.util.spec_from_file_location('or4h_sprint1_closure',ROOT/'sprint1_closure.py')
+closure=importlib.util.module_from_spec(spec); spec.loader.exec_module(closure)
 
 
 def fixture():
@@ -65,3 +68,61 @@ def test_duplicate_accepted_order_fails():
     log='\n'.join(['OR4H_PLAN id=1 entry=100','OR4H_PLAN id=2 entry=101',
         'OR4H_END id=1 reason=REQUEST_ACCEPTED order=2','OR4H_END id=2 reason=REQUEST_ACCEPTED order=2'])
     with pytest.raises(ValueError,match='Duplicate accepted order'): gate.parse_records(log)
+
+
+def closure_fixture():
+    """Minimal two-position slice: one adverse stop exit and one clean target exit."""
+    trades=[
+        {'trade_id':'t-sl','side':'LONG','volume':'0.50','entry_price':'100.00','exit_price':'94.80',
+         'planned_sl_price':'95.00','planned_tp_price':'110.00','exit_comment':'sl 95.00',
+         'entry_time_broker':'2026.08.02 07:00:00','exit_time_broker':'2026.08.03 09:00:00',
+         'swap_usd':'0.00','net_pnl_usd':'-2.60'},
+        {'trade_id':'t-tp','side':'LONG','volume':'0.25','entry_price':'200.00','exit_price':'210.00',
+         'planned_sl_price':'190.00','planned_tp_price':'210.00','exit_comment':'tp 210.00',
+         'entry_time_broker':'2026.08.02 07:00:00','exit_time_broker':'2026.08.02 12:00:00',
+         'swap_usd':'-1.00','net_pnl_usd':'2.50'},
+    ]
+    quotes=[{'trade_id':'t-sl','conditional_roundtrip_spread_usd_interval':['0.50','0.50']},
+            {'trade_id':'t-tp','conditional_roundtrip_spread_usd_interval':['0.25','0.25']}]
+    return trades,quotes
+
+
+def test_reference_dispersion_signs_and_buckets():
+    trades,_=closure_fixture()
+    result=closure.reference_dispersion(trades)
+    assert result['sl_exits']==1 and result['tp_exits']==1
+    assert D(result['sl_adverse_positive_only']['max_price_units_per_btc'])==D('0.20')
+    assert D(result['tp_adverse_max_price_units_per_btc'])==0
+
+
+def test_swap_reconciliation_only_charges_undercharged_nights():
+    trades,_=closure_fixture()
+    result=closure.swap_reconciliation(trades)
+    # Long overnight: 20% * 100.00 * 0.50 / 360 = 0.0277.., negative for a long.
+    assert D(result['expected_swap_usd'])==D('-0.02777777777777777777777777778')
+    assert D(result['recorded_swap_usd'])==D('-1.00')
+    # Only the undercharged position is carried: recorded 0.00 minus expected -0.0277..
+    assert D(result['conservative_extra_financing_if_current_schedule_applies_usd'])==\
+        D('0.02777777777777777777777777778')
+    assert result['friday_triple_multiplier_applied'] is False
+
+
+def test_assumptions_charge_undercharge_never_credit_overcharge():
+    trades,quotes=closure_fixture()
+    rows=[{'trade_id':'t-sl','recorded_usd':'0.00','expected_usd':'-0.50'},
+          {'trade_id':'t-tp','recorded_usd':'-2.00','expected_usd':'-0.10'}]
+    built=closure.build_assumptions(trades,quotes,D('1'),D(0),rows)
+    assert D(built['t-sl']['extra_financing_cost_usd'])==D('0.50')
+    assert D(built['t-tp']['extra_financing_cost_usd'])==0
+    # Stop exits take the per-BTC extra slippage scaled by their own volume.
+    assert D(built['t-sl']['extra_slippage_usd'])==D('0.50')
+    assert D(built['t-tp']['extra_slippage_usd'])==0
+
+
+def test_known_pins_match_committed_records():
+    trades=[json.loads(line) for line in
+            (closure.SPRINT1/'canonical_trades.jsonl').read_text().splitlines() if line.strip()]
+    assert closure.sha(closure.SPRINT1/'canonical_trades.jsonl')==closure.PIN_CANONICAL_TRADES
+    assert len(trades)==92
+    dispersion=closure.reference_dispersion(trades)
+    assert dispersion['sl_exits']+dispersion['tp_exits']+len(dispersion['non_level_exits'])==92
