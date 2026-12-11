@@ -1,0 +1,15 @@
+# OR4H research event ledger
+
+Created 2026-12-11 from existing committed records. Entries below are **retrospective imports**, not newly preregistered experiments. Append corrections with a new event ID and reference the corrected event; do not erase failed attempts or rejected hypotheses.
+
+This is a strategy-local navigation ledger. It does not replace the authoritative [candidate ledger](../../governance/candidate_ledger.json), [OOS access log](../../governance/oos_access_log.json) or exposure registry. Evidence references and commits resolve the original records.
+
+| Event | Date | Version / parent | Change or milestone | Population / role | Net cash / total R | PF / DD | Decision and evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OR4H-001 | 2026-12-11 | R1 / supplier draft (not parity-equivalent) | Repaired research EA and common comparison preset prepared | BTCUSD M5; no performance evaluation | Not run | Not run | Preparation only; commit `7b92bea`; [original contract](run_contract.json) |
+| OR4H-002 | 2026-12-11 | R1 unchanged | Connector/startup and Common/Files executable loading failures | No completed native run from these failures | Not available | Not available | Operational failures retained in original receipts; [runtime relocation](isolated_runtime_relocation.json); no provenance inference from binary size |
+| OR4H-003 | 2026-12-11 | R1 unchanged | Isolated native control parity and OR4H background baseline completed | BTCUSD M5 [2026.08.01,2026.10.01), DEVELOPMENT | +319.66 USD; R pending at this event | Cash PF 1.11051; equity DD 7.74% | DEV_BASELINE_UNVERIFIED; commit `f33a0ae`; [results](BACKGROUND_RESULTS.md) |
+| OR4H-004 | 2026-12-11 | R1 unchanged | Verification plan recorded | No new replay or OOS access | Reused baseline only | Reused baseline only | Plan only; commit `666415a`; [plan](EDGE_VERIFICATION_PLAN.md) |
+| OR4H-005 | 2026-12-11 | R1 unchanged | Canonical DEVELOPMENT adapter, uncertainty, cost headroom and skipped-session audit | Same 92 baseline positions; not a second independent sample | +319.66 USD / +6.80510R | Cash PF 1.11051 / R PF 1.11461; equity DD 7.74% / closed-R DD 15.00880R | HOLD/PARK pending Standard STP live cost/data authority; 95% trade CI [-0.21765,+0.36829]R; commit `82fdcd1`; [findings](SPRINT1_FINDINGS.md) |
+
+No Sprint 2/3 execution or v0.2 run exists in this ledger. Proposed work belongs in [IDEAS.md](IDEAS.md), not a completed-run row. Human KEEP/REJECT/PARK decisions never confer EDGE_VERIFIED authority.

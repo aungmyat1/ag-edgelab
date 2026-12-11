@@ -1,0 +1,38 @@
+{
+  "strategy_id": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "native_version": "1.00",
+  "documentation_alias": "v0.1",
+  "record_type": "RETROSPECTIVE_NAVIGATION_NOT_PREREGISTRATION",
+  "source_snapshot_commit": "7b92bea",
+  "baseline_results_commit": "f33a0ae",
+  "sprint1_commit": "82fdcd1",
+  "artifacts": [
+    {
+      "path_from_version_directory": "../../OR4H_Fakeout_Research_v100.mq5",
+      "bytes": 11083,
+      "sha256": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549"
+    },
+    {
+      "path_from_version_directory": "../../OR4H_Fakeout_Research_v100.ex5",
+      "bytes": 37906,
+      "sha256": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141"
+    },
+    {
+      "path_from_version_directory": "../../or4h_FIXED0700_COMPARISON_R1.set",
+      "bytes": 536,
+      "sha256": "ab166e72f84509f52b7ad83ce11e80a1507555b67299ce4c3911351bf1824d5d"
+    }
+  ],
+  "external_manifests": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Isolated_Execution\\R_20261211T054051Z\\FINAL_MANIFEST.json",
+      "sha256": "efaf4bc56856c68186c7de3b3b16d35bfd38cb5b0b22e23f3445a58104fe2dd6",
+      "verified_entries": 52
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Sprint1\\R_20261211_COST_DATA_V1\\MANIFEST.json",
+      "sha256": "557d62d1456a47db546c96036d09b97e180431e0029d374bc633bfee4443f323",
+      "verified_entries": 18
+    }
+  ]
+}

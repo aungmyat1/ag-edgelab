@@ -3,6 +3,8 @@
 Status: background baseline completed; Sprint 1 analysis completed with cost/data authority gaps; edge_status UNVERIFIED. Candidate `OR4H_M5_FIXED0700_FAKEOUT_R1`. See [background results](BACKGROUND_RESULTS.md) and [Sprint 1 findings](SPRINT1_FINDINGS.md). No broader batch or OOS evaluation has started.
 This is a strategy-family comparison, not another PivotEmaRsiScalper entry toggle. Previous packages and budgets remain immutable; the owner's new request authorizes this additional comparison arm.
 
+Research records: [event ledger](CHANGELOG_LEDGER.md), [candidate index](CANDIDATE_REGISTRY.md), [baseline specification](versions/v1_00_baseline/SPEC.md), [run summary](versions/v1_00_baseline/runs/R_20261211T054051Z/SUMMARY.md), [future-version templates](templates/SPEC.md), and [deferred ideas](IDEAS.md). These indexes reference existing source/presets and external raw evidence; governance ledgers retain authority.
+
 ## Exact rules
 
 - A session starts at **07:00 fixed broker-server time**, ends at next day's07:00. All seven broker days where the symbol trades. No UTC, local-computer or New York conversion, no DST adjustment. The supplier's assertion that7 always corresponds to New York midnight is not accepted as verified. This tests the supplied fixed-clock hypothesis only.
@@ -29,7 +31,7 @@ This is a strategy-family comparison, not another PivotEmaRsiScalper entry toggl
 9. Structure adjustment cannot widen the stop. ATR unavailable means skip rather than silently bypassing the enabled rule.
 10. Log each candidate terminal reason and pre-request plan, inspect method retcode, distinguish accepted requests from actual fills. Check outstanding orders as well as positions.
 
-Nine native anchor/size/boundary fixture cases are compiled into init; not yet executed. Targeted Python tests cover trace closure/contradictions, encoding, stale broker fields and source boundaries. These do not prove native performance or all-market correctness.
+Nine native anchor/size/boundary fixture cases passed in the recorded background run. Targeted Python tests cover trace closure/contradictions, encoding, stale broker fields, source boundaries and Sprint 1 accounting. These do not prove all-market correctness or a verified edge.
 
 ## Rules comparison, not a result
 
@@ -40,10 +42,10 @@ Nine native anchor/size/boundary fixture cases are compiled into init; not yet e
 | Risk/spread |0.5% /12% |0.5% /12% |0.5% /12% |0.5% /12% |
 | Exit | Half1R, BE, ATR runner | Same | Same | Full SL or2R TP |
 | Eligible time | All broker hours | Same | Same | Signals after4H range until next07:00 |
-| Current performance | Sealed reference net-41.22,5positions | NOT_RUN | NOT_RUN | NOT_RUN |
+| Recorded DEVELOPMENT performance | Net-41.22,5positions | Net-132.83,12positions | Net-164.36,8positions | Net+319.66,92positions |
 
 Comparative differences include the setup, time eligibility, stop and exit model. Do not attribute a difference to one indicator or the range filter alone. The original three-arm comparison stays unchanged. The new four-arm package is separately registered in run_contract.json; identical fully captured existing runs may be reused only with complete identity/window/cost/data matching.
 
-Run BTCUSD M5, Model4, `[2026.08.01,2026.10.01)` broker dates, USD10000,1:500, local current terminal only. No longer-window search or tuning. Use RUN_AGENT_PROMPT.md for native execution and comparison. `audit_log.py` checks this family's short OR4H log protocol; P1489_OBS auditor does not apply to this source.
+Original prepared comparison scope: BTCUSD M5, Model4, `[2026.08.01,2026.10.01)` broker dates, USD10000,1:500. The owner later superseded current-terminal-only execution with the retained isolated terminal, documented in ISOLATED_EXECUTION_ADDENDUM.md and isolated_runtime_relocation.json. No broader search or tuning has been run. RUN_AGENT_PROMPT.md is the historical preparation handoff, not a new launch authorization. `audit_log.py` checks this family's short OR4H log protocol; P1489_OBS auditor does not apply to this source.
 
-No comparison backtest can be launched from this preparation session: no MT5 tester/compile/backtest connector tools are exposed. MetaEditor compilation and safe staging do not establish native loadability. See preparation_receipt.json for exact handoff/installed paths and build_receipt.json for tested compiler/source/binary hashes. All previous installed and sealed research files remain protected.
+The original preparation session lacked a tester connector; that historical block was later resolved through native startup INI execution. See BACKGROUND_RESULTS.md for completed evidence, preparation_receipt.json for historical staging paths, and build_receipt.json for compiler/source/binary hashes. Original sealed receipts are preserved; no build-size comparison establishes source equivalence.
