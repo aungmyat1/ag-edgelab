@@ -12,6 +12,14 @@ def write(path, value):
     path.write_text(json.dumps(value,indent=2,default=str)+'\n',encoding='utf-8',newline='\n')
 
 
+def research_guards_confirmed(record):
+    """Require explicit native booleans; a missing field is not a safe default."""
+    terminal=record.get('terminal',{})
+    return (terminal.get('trade_allowed') is False
+            and terminal.get('tradeapi_disabled') is True
+            and terminal.get('dlls_allowed') is False)
+
+
 def summarize_ticks(rows, start, end):
     if rows is None:
         return {'status':'API_ERROR','count':None}
@@ -49,7 +57,7 @@ def main(output, probe):
         terminal=mt5.terminal_info()
         if Path(terminal.data_path).resolve()!=runtime.resolve():raise RuntimeError('Wrong terminal')
         account=mt5.account_info()
-        record['terminal']={k:getattr(terminal,k,None) for k in ('build','connected','maxbars','trade_allowed','tradeapi_disabled','ping_last')}
+        record['terminal']={k:getattr(terminal,k,None) for k in ('build','connected','maxbars','trade_allowed','tradeapi_disabled','dlls_allowed','ping_last')}
         record['account']={k:getattr(account,k,None) for k in ('server','company','currency','trade_mode')}
         record['account_type_authority']='Trade mode identifies demo/live; Standard STP product tier is not proved by this API.'
         symbol=mt5.symbol_info('BTCUSD')

@@ -7,6 +7,8 @@ Research records: [event ledger](CHANGELOG_LEDGER.md), [candidate index](CANDIDA
 
 Latest: [read-only blocker diagnostics](BLOCKER_DIAGNOSTICS.md) recovered bounded tick queries and documented the two opening-range gaps. Standard STP live cost authority and M1 history remain unresolved. The current native snapshot does not confirm the earlier disabled-trading assumption; see its explicit correction. Sprint 2/3 remain on hold.
 
+Subsequent [gap-closure progress](GAP_CLOSURE_PROGRESS.md) confirms research algorithmic trading off, external Python trading blocked and DLL imports off after an owner-authorized research-only settings correction. Cost binding and data qualification remain incomplete. [Live-cost evidence checklist](STANDARD_STP_EVIDENCE_CHECKLIST.md).
+
 ## Exact rules
 
 - A session starts at **07:00 fixed broker-server time**, ends at next day's07:00. All seven broker days where the symbol trades. No UTC, local-computer or New York conversion, no DST adjustment. The supplier's assertion that7 always corresponds to New York midnight is not accepted as verified. This tests the supplied fixed-clock hypothesis only.

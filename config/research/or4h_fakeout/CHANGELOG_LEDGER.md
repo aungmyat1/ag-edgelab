@@ -17,3 +17,7 @@ No Sprint 2/3 execution or v0.2 run exists in this ledger. Proposed work belongs
 ## Appended event OR4H-006 — 2026-12-11
 
 R1 unchanged; read-only blocker diagnostics, not another backtest. Bounded tick reads recovered: Aug 15 range empty; Aug 29 range 2,455 ticks in twelve M5 bins. Integer/datetime control arrays match. M1 responses remain out of range. Live Standard STP costs remain unbound because only demo context was observed. Current native flags do not confirm prior disabled-trading claims; this corrects those statements' certainty without altering sealed evidence or asserting their historical state. Full-verification readiness INSUFFICIENT_EVIDENCE, edge_status UNVERIFIED; HOLD Sprint 2/3. [Diagnostic evidence](BLOCKER_DIAGNOSTICS.md).
+
+## Appended event OR4H-007 — 2026-12-11
+
+R1 source/binary/preset unchanged. Owner-authorized research-only Options correction applied and independently verified: trade_allowed=false, tradeapi_disabled=true, dlls_allowed=false. Main trading terminal untouched. Public cost guides captured; exact live cost/account binding remains missing. Owner requested `.env` metadata inspection; file path unresolved after scoped searches, credentials never printed. No new replay, variant, OOS or broker order. HOLD Sprint 2/3; readiness INSUFFICIENT_EVIDENCE, edge_status UNVERIFIED. [Gap-closure progress](GAP_CLOSURE_PROGRESS.md).

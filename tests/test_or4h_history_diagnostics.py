@@ -1,6 +1,7 @@
 import ast
 import importlib.util
 from pathlib import Path
+import pytest
 
 ROOT=Path(__file__).resolve().parents[1]/'config/research/or4h_fakeout'
 spec=importlib.util.spec_from_file_location('or4h_history',ROOT/'diagnose_readonly_history.py')
@@ -32,3 +33,15 @@ def test_native_API_surface_is_read_only():
            and node.func.value.id=='mt5'}
     assert calls<={'initialize','last_error','terminal_info','account_info','symbol_info','symbol_info_tick',
                    'copy_rates_range','copy_ticks_range','shutdown'}
+
+
+def test_explicit_research_controls_confirmed():
+    assert module.research_guards_confirmed({'terminal':{'trade_allowed':False,'tradeapi_disabled':True,'dlls_allowed':False}})
+
+
+@pytest.mark.parametrize('field,value',[('trade_allowed',True),('trade_allowed',None),
+    ('tradeapi_disabled',False),('tradeapi_disabled',None),('dlls_allowed',True),('dlls_allowed',None)])
+def test_missing_or_unsafe_guard_never_passes(field,value):
+    flags={'trade_allowed':False,'tradeapi_disabled':True,'dlls_allowed':False}
+    flags[field]=value
+    assert not module.research_guards_confirmed({'terminal':flags})
