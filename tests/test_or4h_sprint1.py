@@ -82,6 +82,9 @@ def closure_fixture():
          'entry_time_broker':'2026.08.02 07:00:00','exit_time_broker':'2026.08.02 12:00:00',
          'swap_usd':'-1.00','net_pnl_usd':'2.50'},
     ]
+    for trade in trades:
+        trade['commission_usd']='0'
+        trade['planned_risk_usd']='2.5'
     quotes=[{'trade_id':'t-sl','conditional_roundtrip_spread_usd_interval':['0.50','0.50']},
             {'trade_id':'t-tp','conditional_roundtrip_spread_usd_interval':['0.25','0.25']}]
     return trades,quotes
@@ -91,38 +94,56 @@ def test_reference_dispersion_signs_and_buckets():
     trades,_=closure_fixture()
     result=closure.reference_dispersion(trades)
     assert result['sl_exits']==1 and result['tp_exits']==1
-    assert D(result['sl_adverse_positive_only']['max_price_units_per_btc'])==D('0.20')
-    assert D(result['tp_adverse_max_price_units_per_btc'])==0
+    assert D(result['sl_max_price_per_btc'])==D('0.20')
 
 
-def test_swap_reconciliation_only_charges_undercharged_nights():
+def test_swap_authority_missing_never_becomes_guessed_surcharge():
     trades,_=closure_fixture()
     result=closure.swap_reconciliation(trades)
-    # Long overnight: 20% * 100.00 * 0.50 / 360 = 0.0277.., negative for a long.
-    assert D(result['expected_swap_usd'])==D('-0.02777777777777777777777777778')
+    assert result['expected_swap_usd'] is None
     assert D(result['recorded_swap_usd'])==D('-1.00')
-    # Only the undercharged position is carried: recorded 0.00 minus expected -0.0277..
-    assert D(result['conservative_extra_financing_if_current_schedule_applies_usd'])==\
-        D('0.02777777777777777777777777778')
-    assert result['friday_triple_multiplier_applied'] is False
+    assert result['extra_financing_cost_usd'] is None
+    assert result['calendar_midnight_exposures']['t-sl']==1
 
 
-def test_assumptions_charge_undercharge_never_credit_overcharge():
+def test_partial_grid_scales_explicit_costs_without_proxy_financing():
     trades,quotes=closure_fixture()
-    rows=[{'trade_id':'t-sl','recorded_usd':'0.00','expected_usd':'-0.50'},
-          {'trade_id':'t-tp','recorded_usd':'-2.00','expected_usd':'-0.10'}]
-    built=closure.build_assumptions(trades,quotes,D('1'),D(0),rows)
-    assert D(built['t-sl']['extra_financing_cost_usd'])==D('0.50')
-    assert D(built['t-tp']['extra_financing_cost_usd'])==0
-    # Stop exits take the per-BTC extra slippage scaled by their own volume.
-    assert D(built['t-sl']['extra_slippage_usd'])==D('0.50')
-    assert D(built['t-tp']['extra_slippage_usd'])==0
+    by_id={q['trade_id']:q for q in quotes}
+    one=closure.partial_stress(trades,by_id,sl_buffer=1,uniform_buffer=0,multiplier=1)
+    stressed=closure.partial_stress(trades,by_id,sl_buffer=1,uniform_buffer=0,multiplier='1.5')
+    assert D(stressed['adjusted_net_usd'])<D(one['adjusted_net_usd'])
+    assert stressed['historical_financing_delta_usd'] is None
 
 
-def test_known_pins_match_committed_records():
-    trades=[json.loads(line) for line in
-            (closure.SPRINT1/'canonical_trades.jsonl').read_text().splitlines() if line.strip()]
-    assert closure.sha(closure.SPRINT1/'canonical_trades.jsonl')==closure.PIN_CANONICAL_TRADES
-    assert len(trades)==92
+def test_reference_population_closure_without_machine_local_files():
+    trades,_=closure_fixture()
     dispersion=closure.reference_dispersion(trades)
-    assert dispersion['sl_exits']+dispersion['tp_exits']+len(dispersion['non_level_exits'])==92
+    assert dispersion['sl_exits']+dispersion['tp_exits']+len(dispersion['non_level_exits'])==len(trades)
+
+
+def test_calendar_boundary_crosses_month_and_year():
+    assert closure.calendar_midnights('2026.08.31 23:00:00','2026.09.01 01:00:00')==1
+    assert closure.calendar_midnights('2026.12.31 23:00:00','2027.01.01 01:00:00')==1
+
+
+def test_uniform_price_buffer_is_lot_scaled_and_not_stacked():
+    trades,_=closure_fixture();trades=trades[:1];trades[0]['volume']='.1'
+    quotes={'t-sl':{'conditional_roundtrip_spread_usd_interval':['1.711','1.711']}}
+    result=closure.partial_stress(trades,quotes,sl_buffer='21.85',uniform_buffer='21.85',multiplier=1)
+    assert D(result['extra_cost_usd'])==D('2.185')
+
+
+def test_regenerated_manifest_does_not_bypass_pinned_root(tmp_path):
+    payload=tmp_path/'data';payload.write_bytes(b'original')
+    manifest=tmp_path/'manifest.json'
+    def emit():
+        manifest.write_text(json.dumps({'files':[{'path':'data','bytes':payload.stat().st_size,'sha256':closure.sha(payload)}]}))
+    emit();pin=closure.sha(manifest)
+    assert closure.verify_manifest(manifest,pin,1)['verified_files']==1
+    payload.write_bytes(b'replaced');emit()
+    with pytest.raises(ValueError,match='root hash'):closure.verify_manifest(manifest,pin,1)
+
+
+def test_wrong_manifest_count_fails(tmp_path):
+    p=tmp_path/'manifest.json';p.write_text('{"files":[]}')
+    with pytest.raises(ValueError,match='population'):closure.verify_manifest(p,closure.sha(p),1)

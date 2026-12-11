@@ -23,14 +23,13 @@ still crosses zero (`-0.218R` to `+0.368R`), observed stop-loss reference differ
 Sprint 1 closure artifacts: [execution_cost_model.json](execution_cost_model.json),
 [historical_cost_transfer_policy.md](historical_cost_transfer_policy.md),
 [data_qualification_audit.json](data_qualification_audit.json), [sprint1_gate_record.json](sprint1_gate_record.json).
-The gate verdict is `INSUFFICIENT_EVIDENCE`; the candidate is neither rejected nor promoted.
+The corrected V2 readiness assessment is `INSUFFICIENT_EVIDENCE`; the candidate is neither rejected nor promoted. The assessment is complete, while evidence gaps remain open. See [rework record](SPRINT1_CLOSURE_REWORK.md). The V1 guessed financing surcharge and uniform-tail cash figures are withdrawn.
 
 ### Remaining steps to a clean Sprint 1 gate
 
 1. **Lock justified execution-cost assumptions.** Convert the `$21.85/BTC` observed SL-reference tail and any
    slippage/latency bound into a documented conservative execution-cost model rather than `$0` extra cost. Check
-   how much of the remaining `+$318.30` survives realistic execution costs plus the `-20%` annual long swap and
-   `3x` Friday swap. Requires account-specific client request/fill or latency evidence, which does not yet exist.
+   how much of the remaining `+$318.30` survives justified additional execution costs. Retain recorded financing once; a historical financing difference stays unavailable until dated terms, rollover boundaries/prices and daily multipliers are bound. Current rates cannot be added again over the baseline. Requires account-specific request/fill or justified execution evidence, which does not yet exist.
 2. **Apply the historical cost-transfer policy.** Use [historical_cost_transfer_policy.md](historical_cost_transfer_policy.md)
    to avoid double-counting embedded spread and to define how `1.0x`, `1.25x` and `1.5x` stress applies to
    incremental and explicit costs only.

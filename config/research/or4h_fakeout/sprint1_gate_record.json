@@ -1,185 +1,73 @@
 {
-  "record_version": "OR4H_SPRINT1_GATE_RECORD_V1",
+  "record_version": "OR4H_SPRINT1_GATE_V2",
   "candidate": "OR4H_M5_FIXED0700_FAKEOUT_R1",
-  "recorded_at_utc": "2026-12-11",
-  "sprint": 1,
+  "readiness": "INSUFFICIENT_EVIDENCE",
+  "recorded_at_utc": "2026-12-11T12:06:51.368728+00:00",
+  "generator_sha256": "aa20fa45cc8d92b90bd814affe78f6762433e7fc2479243c90bfcd4c6f11d9db",
   "verdict": "INSUFFICIENT_EVIDENCE",
   "verdict_is_not_a_production_verdict": true,
-  "readiness": "INSUFFICIENT_EVIDENCE",
   "edge_status": "UNVERIFIED",
   "decision": "HOLD_SPRINT2_AND_SPRINT3",
-  "candidate_disposition": "NOT_REJECTED_NOT_PROMOTED",
-  "closed_gates": [
-    {
-      "gate": "Baseline spread decomposition",
-      "status": "CLOSED",
-      "evidence": "All 92 positions decomposed; embedded round-trip spread 279.07750 USD charged once, not twice."
-    },
-    {
-      "gate": "Observed venue cost binding",
-      "status": "CLOSED_FOR_OBSERVATION_ONLY",
-      "evidence": "VTMarkets-Live 5, real account mode, USD, BTCUSD, zero observed commission and fee rows across 1546 deals."
-    },
-    {
-      "gate": "Live spread characterisation",
-      "status": "CLOSED_FOR_SAMPLED_WINDOW",
-      "evidence": "601127 quote updates over 56 windows; median 17.03, p95 17.11, p99 17.12 per BTC."
-    },
-    {
-      "gate": "Explicit execution-cost tiers",
-      "status": "PUBLISHED_WITH_AUTHORITY_DISCLOSURE",
-      "evidence": "execution_cost_model.json publishes four tiers and the break-even ceiling."
-    },
-    {
-      "gate": "Historical cost-transfer policy",
-      "status": "CLOSED_AS_POLICY",
-      "evidence": "historical_cost_transfer_policy.md"
-    }
+  "assessment_complete": true,
+  "all_evidence_gaps_closed": false,
+  "closed_recorded_checks": [
+    "Spread arithmetic and sampled live coverage",
+    "Recorded post-correction research controls",
+    "Cost-transfer policy documented"
   ],
-  "blocked_gates": [
-    {
-      "gate": "Account-specific execution-cost authority",
-      "blocker": "No client request/fill receipt or measured latency bound exists. The observed 21.85/BTC stop-reference gap is broker-stored reference drift, so it is a stress reference, not a defensible future slippage cap.",
-      "required_evidence": "Account-bound client request-to-fill receipts or a preregistered native execution-delay scenario with stated units and benchmark.",
-      "outcome_if_unavailable": "INSUFFICIENT_EVIDENCE"
-    },
-    {
-      "gate": "Historical financing authority",
-      "blocker": "Recorded swap is retained, but the visible -20% annual long / 0% short / triple Friday schedule has no established historical effective date.",
-      "required_evidence": "Dated account financing schedule covering the evaluation window.",
-      "outcome_if_unavailable": "INSUFFICIENT_EVIDENCE"
-    },
-    {
-      "gate": "Historical spread transfer authority",
-      "blocker": "The December 2026 sampled spread establishes current venue behaviour only; it cannot be transferred onto August-September 2026 fills.",
-      "required_evidence": "Spread evidence contemporaneous with each evaluated window, or an explicit conservative floor policy that is preregistered.",
-      "outcome_if_unavailable": "INSUFFICIENT_EVIDENCE"
-    },
-    {
-      "gate": "Data qualification DQ-1/DQ-3/DQ-4/DQ-5",
-      "blocker": "Tick authority, DST offset integrity, broader-batch partition registration and a confirmed execution guard are unresolved.",
-      "required_evidence": "data_qualification_audit.json gates moved to PASS.",
-      "outcome_if_unavailable": "INSUFFICIENT_EVIDENCE"
-    },
-    {
-      "gate": "Statistical sufficiency",
-      "blocker": "The canonical 95% expectancy interval still spans -0.2176R to +0.3683R.",
-      "required_evidence": "A larger preregistered DEVELOPMENT population.",
-      "outcome_if_unavailable": "INSUFFICIENT_EVIDENCE"
-    }
+  "blocked": [
+    "Justified account execution-cost authority",
+    "Historical financing/transfer evidence",
+    "Full data qualification and broader partition lock"
   ],
-  "economics": {
-    "baseline_net_usd": "319.66",
-    "remaining_after_p95_spread_anchor_usd": "318.30395",
-    "remaining_usd_per_position": "3.459825543478260869565217391",
-    "tier_summary": [
-      {
-        "tier0_spread_only_crosscheck": {
-          "adjusted_net_usd": "318.30395",
-          "positive_after_cost": true,
-          "authority": "NONE"
-        }
-      },
-      {
-        "tier1_baseline_empirical_bound": {
-          "adjusted_net_usd": "302.1978138888888888888888889",
-          "positive_after_cost": true,
-          "authority": "SPREAD_AND_FINANCING_ONLY"
-        }
-      },
-      {
-        "tier2a_measured_dispersion_p95": {
-          "adjusted_net_usd": "140.4616588888888888888888889",
-          "positive_after_cost": true,
-          "authority": "BASELINE_OBSERVED"
-        }
-      },
-      {
-        "tier2b_observed_live_reference_tail": {
-          "adjusted_net_usd": "85.6643138888888888888888889",
-          "positive_after_cost": true,
-          "authority": "OBSERVED_VENUE_REFERENCE_NOT_A_CAP"
-        }
-      },
-      {
-        "tier2c_reference_tail_uniform": {
-          "adjusted_net_usd": "-1924.535686111111111111111111",
-          "positive_after_cost": false,
-          "authority": "OBSERVED_VENUE_REFERENCE_NOT_A_CAP"
-        }
-      }
-    ],
-    "all_authority_carrying_tiers_positive": true,
-    "decisive_note": "The spread-only reconciliation row reproduces the existing baseline scenario exactly. Every tier that carries an authority class stays positive, including the deliberately adversarial tail charge on stop exits; only the absolute upper envelope, which applies the observed tail to target exits too, turns negative. Which tier is realistic is exactly the unresolved authority question, so no economic PASS or rejection is issued from this arithmetic."
-  },
-  "evidence_gaps_separated": {
-    "observed_execution_differences": "Measured inside pinned artifacts: baseline exit dispersion, live SL reference drift, sampled spread.",
-    "assumed_stress_costs": "Tier 2b and Tier 2c tail charges, applied adversarially and labelled as assumptions, never as measurements."
-  },
-  "financing_already_in_baseline": true,
-  "sprint2_status": "PAUSED",
-  "sprint3_status": "PAUSED",
-  "oos_opened": false,
+  "statistics": "Known-sample 95% interval crosses zero; not a production NO_EDGE finding.",
   "new_backtests": 0,
-  "strategy_mutations": 0,
+  "oos_opened": false,
   "broker_order_calls": 0,
+  "strategy_mutations": 0,
   "pins": {
-    "strategy_source_sha256": {
-      "observed": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
-      "pinned": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
-      "match": true
+    "artifacts": {
+      "source": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+      "binary": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
+      "installed_research_binary": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
+      "preset": "ab166e72f84509f52b7ad83ce11e80a1507555b67299ce4c3911351bf1824d5d",
+      "canonical_trades": "892bed028e7bda3713dca37e9a7def8083319421afca811725b887f8147688a5"
     },
-    "tested_binary_sha256": {
-      "observed": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
-      "pinned": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
-      "match": true
-    },
-    "canonical_trades_sha256": {
-      "observed": "892bed028e7bda3713dca37e9a7def8083319421afca811725b887f8147688a5",
-      "pinned": "892bed028e7bda3713dca37e9a7def8083319421afca811725b887f8147688a5",
-      "match": true
-    },
-    "manifest_verified::baseline_quote_audit": {
-      "observed": "95",
-      "pinned": "95",
-      "match": true
-    },
-    "manifest_verified::live5_execution_reference": {
-      "observed": "3",
-      "pinned": "3",
-      "match": true
-    },
-    "manifest_verified::live5_spread_week": {
-      "observed": "60",
-      "pinned": "60",
-      "match": true
-    },
-    "manifest_verified::live5_costs": {
-      "observed": "4",
-      "pinned": "4",
-      "match": true
-    },
-    "manifest_verified::isolated_execution_baseline": {
-      "observed": "52",
-      "pinned": "52",
-      "match": true
+    "manifests": {
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_BaselineQuoteAudit\\R_20261211_V1\\MANIFEST.json": {
+        "root_sha256": "8d5c23e02a471b39955eea7d8fb4d1d617d681b5e6b7aea79f6cfac459093788",
+        "verified_files": 95
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Live5_SpreadWeek\\R_20261211_V1\\MANIFEST.json": {
+        "root_sha256": "6d1201ede7c29041bcb3ec87829684f948bfaa442a3ab95c10da2c9cee4f8806",
+        "verified_files": 60
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Live5_ExecutionReference\\R_20261211_V1\\MANIFEST.json": {
+        "root_sha256": "8ccfe1c80ed62a5b4ef9bf9ead5d9bb28a8c305659aafa43956b4c508793517f",
+        "verified_files": 3
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Live5_Costs\\R_20261211_READONLY_V1\\MANIFEST.json": {
+        "root_sha256": "ea98a01d1df818eea29d2393b928fdfb140ea14891239d94e8fed63212310085",
+        "verified_files": 4
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Isolated_Execution\\R_20261211T054051Z\\FINAL_MANIFEST.json": {
+        "root_sha256": "efaf4bc56856c68186c7de3b3b16d35bfd38cb5b0b22e23f3445a58104fe2dd6",
+        "verified_files": 52
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Sprint1\\R_20261211_COST_DATA_V1\\MANIFEST.json": {
+        "root_sha256": "557d62d1456a47db546c96036d09b97e180431e0029d374bc633bfee4443f323",
+        "verified_files": 18
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_GapClosure\\R_20261211_GUARDS_COST_V1\\MANIFEST.json": {
+        "root_sha256": "28c76ce9bee7476d0b300db3bcc158445c5230248be1e21dc58eeebc9da0bb38",
+        "verified_files": 6
+      }
     }
   },
-  "authorities": [
-    "README.md",
-    "docs/ARCHITECTURE.md",
-    "docs/AGENT_IMPLEMENTATION_GUIDE.md",
-    "config/governance/candidate_ledger.json",
-    "config/governance/oos_access_log.json",
-    "config/governance/candidate_contamination_registry.json",
-    "config/governance/friction_authority_gap.json",
-    "config/governance/data_authority_gap.json",
-    "config/governance/edge_status_vocabulary.json",
-    "src/ag_edgelab/verification/production.py"
-  ],
+  "correction": "V1 outputs preserved in external pre_rework backup. No financing proxy or uniform-tail unit error is carried into V2.",
   "artifact_hashes": {
-    "execution_cost_model.json": "b872e7ea413085114d440cc71189999a2d852fa5a73f7e70cbdaa34fe920d879",
-    "data_qualification_audit.json": "dc4296abf5135503aa4e8800095dfce9312e0525743ebbd522ee332c508787ab",
-    "historical_cost_transfer_policy.md": "22119271009987da9c57182f248e7dfd0b5f91d18357cd299336b478e7ff68b4"
+    "execution_cost_model.json": "854a37c3982493d73fcb4b754e6a0320248c01d2d94e2fff91c76d67bebe7d29",
+    "data_qualification_audit.json": "363bce335acf486fac202c1d124545fd60679a1c3cceef3ceb8586f5816833f1",
+    "historical_cost_transfer_policy.md": "38d81f8a6b69deb2ef44178f814f14ae0f44b23d5a986f825147a0dbf914f3b4"
   }
 }

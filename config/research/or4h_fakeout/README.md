@@ -1,6 +1,6 @@
 # OR4H fakeout — separate strategy-family variant
 
-Status: background baseline completed; Sprint 1 closed with verdict `INSUFFICIENT_EVIDENCE` (candidate neither rejected nor promoted); edge_status UNVERIFIED. Candidate `OR4H_M5_FIXED0700_FAKEOUT_R1`. See [background results](BACKGROUND_RESULTS.md), [Sprint 1 findings](SPRINT1_FINDINGS.md) and the [Sprint 1 gate record](SPRINT1_GATE_RECORD.md). No broader batch or OOS evaluation has started.
+Status: background baseline completed; corrected Sprint 1 assessment complete with evidence gaps still open, readiness `INSUFFICIENT_EVIDENCE`; edge_status UNVERIFIED. Candidate `OR4H_M5_FIXED0700_FAKEOUT_R1`. See [background results](BACKGROUND_RESULTS.md), [rework record](SPRINT1_CLOSURE_REWORK.md) and the [Sprint 1 gate record](SPRINT1_GATE_RECORD.md). No broader batch or OOS evaluation has started.
 This is a strategy-family comparison, not another PivotEmaRsiScalper entry toggle. Previous packages and budgets remain immutable; the owner's new request authorizes this additional comparison arm.
 
 Research records: [event ledger](CHANGELOG_LEDGER.md), [candidate index](CANDIDATE_REGISTRY.md), [baseline specification](versions/v1_00_baseline/SPEC.md), [run summary](versions/v1_00_baseline/runs/R_20261211T054051Z/SUMMARY.md), [future-version templates](templates/SPEC.md), and [deferred ideas](IDEAS.md). These indexes reference existing source/presets and external raw evidence; governance ledgers retain authority.
