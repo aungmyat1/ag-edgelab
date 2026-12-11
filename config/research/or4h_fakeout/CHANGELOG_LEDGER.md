@@ -25,3 +25,7 @@ R1 source/binary/preset unchanged. Owner-authorized research-only Options correc
 ## Appended event OR4H-008 — 2026-12-11
 
 Owner supplied intended server as `VT market - Live 5`; likely MT5 label `VTMarkets-Live 5` remains unverified by native connection. [Owner declaration](owner_server_declaration.json) records this separately from the currently observed demo account. Server naming does not establish Standard STP tier, entity or BTCUSD costs. No account switch, credential access, backtest or OOS open. Cost qualification remains incomplete.
+
+## Appended event OR4H-009 — 2026-12-11
+
+Owner supplied specification screenshot. Recorded 1 BTC contract, legal lot bounds, floating spread, current-price percentage swap long -20/short 0, Friday multiplier 3 and scheduled seven-day 24-hour quote/trade sessions. Symbol/server/tier/date are not visible; account association is owner context only. Commission and measured execution/spread costs remain unknown. [Specification review](OWNER_SPECIFICATION_REVIEW.md). No replay or OOS open; UNVERIFIED.
