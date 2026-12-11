@@ -13,3 +13,7 @@ This is a strategy-local navigation ledger. It does not replace the authoritativ
 | OR4H-005 | 2026-12-11 | R1 unchanged | Canonical DEVELOPMENT adapter, uncertainty, cost headroom and skipped-session audit | Same 92 baseline positions; not a second independent sample | +319.66 USD / +6.80510R | Cash PF 1.11051 / R PF 1.11461; equity DD 7.74% / closed-R DD 15.00880R | HOLD/PARK pending Standard STP live cost/data authority; 95% trade CI [-0.21765,+0.36829]R; commit `82fdcd1`; [findings](SPRINT1_FINDINGS.md) |
 
 No Sprint 2/3 execution or v0.2 run exists in this ledger. Proposed work belongs in [IDEAS.md](IDEAS.md), not a completed-run row. Human KEEP/REJECT/PARK decisions never confer EDGE_VERIFIED authority.
+
+## Appended event OR4H-006 — 2026-12-11
+
+R1 unchanged; read-only blocker diagnostics, not another backtest. Bounded tick reads recovered: Aug 15 range empty; Aug 29 range 2,455 ticks in twelve M5 bins. Integer/datetime control arrays match. M1 responses remain out of range. Live Standard STP costs remain unbound because only demo context was observed. Current native flags do not confirm prior disabled-trading claims; this corrects those statements' certainty without altering sealed evidence or asserting their historical state. Full-verification readiness INSUFFICIENT_EVIDENCE, edge_status UNVERIFIED; HOLD Sprint 2/3. [Diagnostic evidence](BLOCKER_DIAGNOSTICS.md).
