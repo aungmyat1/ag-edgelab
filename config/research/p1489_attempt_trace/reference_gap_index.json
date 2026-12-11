@@ -1,0 +1,443 @@
+{
+  "source_journal_sha256": "d49054f6c95f6794be9b3da0a4e2f1edc8d568acd6095830c0644d951bafef10",
+  "signals": [
+    {
+      "signal": 1,
+      "bar_server": "2026.08.02 17:20",
+      "side": "SELL",
+      "entry": "63109.19000000",
+      "stop": "63128.83000000",
+      "tp": "62686.74000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 2,
+      "bar_server": "2026.08.02 19:10",
+      "side": "SELL",
+      "entry": "63109.19000000",
+      "stop": "63129.67000000",
+      "tp": "62686.74000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 3,
+      "bar_server": "2026.08.05 20:35",
+      "side": "BUY",
+      "entry": "64729.14000000",
+      "stop": "64587.66000000",
+      "tp": "65121.05000000",
+      "legacy_reasons": [
+        "PLACEMENT_REPORTED"
+      ]
+    },
+    {
+      "signal": 4,
+      "bar_server": "2026.08.07 16:40",
+      "side": "BUY",
+      "entry": "65355.81000000",
+      "stop": "65180.73000000",
+      "tp": "65881.05000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 5,
+      "bar_server": "2026.08.09 19:00",
+      "side": "BUY",
+      "entry": "65231.09000000",
+      "stop": "65206.70000000",
+      "tp": "65391.83000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 6,
+      "bar_server": "2026.08.10 17:35",
+      "side": "SELL",
+      "entry": "64801.02000000",
+      "stop": "64858.79000000",
+      "tp": "64472.12000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 7,
+      "bar_server": "2026.08.13 20:15",
+      "side": "SELL",
+      "entry": "63106.46000000",
+      "stop": "63212.93000000",
+      "tp": "62621.45000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 8,
+      "bar_server": "2026.08.17 03:45",
+      "side": "SELL",
+      "entry": "62882.48000000",
+      "stop": "62939.99000000",
+      "tp": "62707.43000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 9,
+      "bar_server": "2026.08.23 09:35",
+      "side": "SELL",
+      "entry": "76255.49000000",
+      "stop": "76343.90000000",
+      "tp": "75207.26000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 10,
+      "bar_server": "2026.08.24 20:05",
+      "side": "BUY",
+      "entry": "79095.03000000",
+      "stop": "78823.11000000",
+      "tp": "79910.79000000",
+      "legacy_reasons": [
+        "PLACEMENT_REPORTED"
+      ]
+    },
+    {
+      "signal": 11,
+      "bar_server": "2026.08.25 07:10",
+      "side": "BUY",
+      "entry": "80391.21000000",
+      "stop": "80358.23000000",
+      "tp": "81856.23000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 12,
+      "bar_server": "2026.08.30 21:25",
+      "side": "BUY",
+      "entry": "78973.74000000",
+      "stop": "78849.93000000",
+      "tp": "79345.17000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 13,
+      "bar_server": "2026.08.31 17:20",
+      "side": "SELL",
+      "entry": "77896.02000000",
+      "stop": "78073.28000000",
+      "tp": "77206.92000000",
+      "legacy_reasons": [
+        "PLACEMENT_REPORTED"
+      ]
+    },
+    {
+      "signal": 14,
+      "bar_server": "2026.08.31 19:15",
+      "side": "BUY",
+      "entry": "78644.20000000",
+      "stop": "78505.54000000",
+      "tp": "79333.30000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 15,
+      "bar_server": "2026.09.01 20:40",
+      "side": "SELL",
+      "entry": "77485.34000000",
+      "stop": "77619.65000000",
+      "tp": "76116.62000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 16,
+      "bar_server": "2026.09.03 11:25",
+      "side": "BUY",
+      "entry": "78033.83000000",
+      "stop": "77825.02000000",
+      "tp": "78673.10000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 17,
+      "bar_server": "2026.09.07 13:55",
+      "side": "SELL",
+      "entry": "79372.89000000",
+      "stop": "79405.47000000",
+      "tp": "78845.11000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 18,
+      "bar_server": "2026.09.08 10:40",
+      "side": "SELL",
+      "entry": "78417.58000000",
+      "stop": "78597.86000000",
+      "tp": "77604.54000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 19,
+      "bar_server": "2026.09.08 11:50",
+      "side": "SELL",
+      "entry": "78417.58000000",
+      "stop": "78511.76000000",
+      "tp": "77604.54000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 20,
+      "bar_server": "2026.09.08 14:35",
+      "side": "SELL",
+      "entry": "78417.58000000",
+      "stop": "78488.31000000",
+      "tp": "77604.54000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 21,
+      "bar_server": "2026.09.08 16:15",
+      "side": "SELL",
+      "entry": "78417.58000000",
+      "stop": "78476.98000000",
+      "tp": "77604.54000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 22,
+      "bar_server": "2026.09.08 17:35",
+      "side": "SELL",
+      "entry": "78417.58000000",
+      "stop": "78397.32000000",
+      "tp": "77604.54000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 23,
+      "bar_server": "2026.09.08 22:40",
+      "side": "SELL",
+      "entry": "78417.58000000",
+      "stop": "78513.90000000",
+      "tp": "77604.54000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 24,
+      "bar_server": "2026.09.09 00:20",
+      "side": "SELL",
+      "entry": "78527.20000000",
+      "stop": "78562.48000000",
+      "tp": "77573.21000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 25,
+      "bar_server": "2026.09.09 19:05",
+      "side": "SELL",
+      "entry": "78527.20000000",
+      "stop": "78775.41000000",
+      "tp": "77573.21000000",
+      "legacy_reasons": [
+        "PLACEMENT_REPORTED"
+      ]
+    },
+    {
+      "signal": 26,
+      "bar_server": "2026.09.14 03:20",
+      "side": "SELL",
+      "entry": "76752.92000000",
+      "stop": "76884.07000000",
+      "tp": "76166.18000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 27,
+      "bar_server": "2026.09.14 04:10",
+      "side": "SELL",
+      "entry": "76752.92000000",
+      "stop": "76875.32000000",
+      "tp": "76166.18000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 28,
+      "bar_server": "2026.09.14 13:40",
+      "side": "BUY",
+      "entry": "77994.24000000",
+      "stop": "77914.75000000",
+      "tp": "78232.71000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 29,
+      "bar_server": "2026.09.18 15:25",
+      "side": "BUY",
+      "entry": "77970.62000000",
+      "stop": "77974.64000000",
+      "tp": "77982.68000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 30,
+      "bar_server": "2026.09.20 20:20",
+      "side": "BUY",
+      "entry": "81305.18000000",
+      "stop": "81146.97000000",
+      "tp": "81780.06000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 31,
+      "bar_server": "2026.09.21 09:45",
+      "side": "BUY",
+      "entry": "81672.19000000",
+      "stop": "81395.90000000",
+      "tp": "82258.76000000",
+      "legacy_reasons": [
+        "PLACEMENT_REPORTED"
+      ]
+    },
+    {
+      "signal": 32,
+      "bar_server": "2026.09.25 09:05",
+      "side": "SELL",
+      "entry": "84052.98000000",
+      "stop": "84226.85000000",
+      "tp": "83176.84000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 33,
+      "bar_server": "2026.09.25 09:25",
+      "side": "SELL",
+      "entry": "84052.98000000",
+      "stop": "84205.68000000",
+      "tp": "83176.84000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 34,
+      "bar_server": "2026.09.27 03:30",
+      "side": "BUY",
+      "entry": "84363.21000000",
+      "stop": "84253.29000000",
+      "tp": "84701.80000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 35,
+      "bar_server": "2026.09.27 08:00",
+      "side": "BUY",
+      "entry": "84363.21000000",
+      "stop": "84310.03000000",
+      "tp": "84701.80000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    },
+    {
+      "signal": 36,
+      "bar_server": "2026.09.27 08:05",
+      "side": "BUY",
+      "entry": "84363.21000000",
+      "stop": "84363.43000000",
+      "tp": "84701.80000000",
+      "legacy_reasons": []
+    },
+    {
+      "signal": 37,
+      "bar_server": "2026.09.30 17:45",
+      "side": "BUY",
+      "entry": "83640.49000000",
+      "stop": "83531.92000000",
+      "tp": "84517.04000000",
+      "legacy_reasons": [
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP",
+        "SPREAD_TO_STOP"
+      ]
+    }
+  ],
+  "previously_unlogged_signal_ids": [
+    4,
+    15,
+    16,
+    18,
+    20,
+    22,
+    28,
+    29,
+    30,
+    32,
+    33,
+    36
+  ],
+  "previously_unlogged_attempt_count": 38,
+  "attempt_gap_basis": "parent101 - logged_spread58 - logged_placement5; not all 38 are assumed to belong to the 12 silent signals",
+  "classification": "Historical messages only; no unobserved rejection reason inferred"
+}

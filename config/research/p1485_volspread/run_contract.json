@@ -1,0 +1,122 @@
+{
+  "schema": "P1485_VOLSPREAD_DEVELOPMENT_V1",
+  "strategy_id": "P1485_M5_UTC_ON_VOLSPREAD_V1",
+  "parent": "M5_v1432_UTC_ON",
+  "parent_source_sha256": "3f932b23328ca2546c90b1fedfad01143274ef78fdb8e3d84ba20ff57d25d4ef",
+  "edge_status": "UNVERIFIED",
+  "data_role": "PREVIOUSLY_INSPECTED_DEVELOPMENT",
+  "window": {
+    "from_broker_date": "2026.08.01",
+    "to_broker_date_exclusive": "2026.10.01",
+    "coverage_verified": false,
+    "longest_window_claim": false
+  },
+  "tester": {
+    "symbol": "BTCUSD",
+    "timeframe": "M5",
+    "model": 4,
+    "deposit_usd": 10000,
+    "leverage": "1:500",
+    "risk_pct": 0.5,
+    "magic": 20261266,
+    "optimization": false,
+    "forward": false,
+    "delay_ms_assumption": 0,
+    "delay_measured": false,
+    "local_agents_only": true
+  },
+  "arms": {
+    "A": {
+      "set": "run_A.set",
+      "ini_template": "run_A.ini.template"
+    },
+    "B": {
+      "set": "run_B.set",
+      "ini_template": "run_B.ini.template"
+    },
+    "C": {
+      "set": "run_C.set",
+      "ini_template": "run_C.ini.template"
+    },
+    "D": {
+      "set": "run_D.set",
+      "ini_template": "run_D.ini.template"
+    }
+  },
+  "new_inputs": {
+    "A": [
+      false,
+      0,
+      0.5,
+      2.5,
+      15
+    ],
+    "B": [
+      true,
+      0,
+      0.5,
+      2.5,
+      0
+    ],
+    "C": [
+      true,
+      0,
+      0,
+      0,
+      15
+    ],
+    "D": [
+      true,
+      0,
+      0.5,
+      2.5,
+      15
+    ]
+  },
+  "new_input_order": [
+    "InpUseVolSpreadFilter",
+    "InpMinAtrPrice",
+    "InpMinRangeToAtr",
+    "InpMaxRangeToAtr",
+    "InpMaxSpreadToSlPct"
+  ],
+  "inherited_spread_gate_pct": 12,
+  "existing_recovery_contract_superseded": false,
+  "launch_status": "NOT_ADMITTED",
+  "blockers": [
+    "Isolated tester runtime unproven",
+    "Bounded tick/clock/symbol admission incomplete",
+    "Parent parity unproven"
+  ],
+  "net_economics_blockers": [
+    "Commission/financing/execution-cost authority missing",
+    "Native deals and initial risk not reconciled"
+  ],
+  "prelaunch": [
+    "Commit this contract and pin run receipt",
+    "Resolve isolated runtime and bounded data admission",
+    "Retain active-terminal prohibition"
+  ],
+  "postrun": [
+    "Selftest PASS",
+    "Actual inputs/model/date verification",
+    "No tick fallback",
+    "Zero eval errors",
+    "Counter/mask closure",
+    "Logical lifecycle",
+    "Parent parity and repeatability",
+    "Native trade reconciliation"
+  ],
+  "search_budget": {
+    "arms": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "optional_E": false,
+    "threshold_search": false
+  },
+  "oos_accessed": false,
+  "sealed_holdout_accessed": false
+}

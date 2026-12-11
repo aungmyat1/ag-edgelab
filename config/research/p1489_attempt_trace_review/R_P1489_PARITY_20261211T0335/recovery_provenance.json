@@ -1,0 +1,35 @@
+{
+  "source_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Tester\\9BB124B7D418C7FB69DF2865535BA9BF\\Agent-127.0.0.1-3000\\logs\\20261211.log",
+  "source_encoding": "utf-16-bom",
+  "source_bytes": 2308024,
+  "source_sha256": "299cb461d9579cda87b721e47eea2bb7073ab3a37dfd34b59575f00e685f4a7a",
+  "first_source_line_1based": 6691,
+  "last_source_line_1based": 7372,
+  "byte_range_start_inclusive": 1940080,
+  "byte_range_end_exclusive": 2307736,
+  "slice_encoding": "utf-8; source line terminators retained",
+  "source_scope": "Loaded child v1.489 92270-byte expert through matching thread-finished line",
+  "trace_record_count": 176,
+  "ordered_forwarded_prefix_matches": 176,
+  "complete_attempts": 101,
+  "agent_attempt_payload_lengths": {
+    "845": 13,
+    "844": 1,
+    "850": 8,
+    "851": 1,
+    "846": 26,
+    "853": 15,
+    "852": 14,
+    "847": 23
+  },
+  "terminal_attempt_payload_lengths": {
+    "479": 101
+  },
+  "source_unchanged_during_capture": true,
+  "audit_script_path": "config\\research\\p1489_attempt_trace\\audit_trace.py",
+  "audit_script_sha256": "09cfd3788198447457d2851f00b9150cd4d973d17cd077904d90eca352c1dcc3",
+  "original_sealed_manifest_sha256": "af7931a1a364dafa2c65b1aaa56a40ef5517739fd692bd40ed1d6d8009d4f6e5",
+  "recovery_used_existing_records_only": true,
+  "new_tester_runs": 0,
+  "code_or_parameters_changed": false
+}

@@ -1,0 +1,24 @@
+{
+  "status": "COMPILED_NOT_RUNTIME_TESTED",
+  "compiler_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MetaEditor64.exe",
+  "compiler_sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af",
+  "nominated_target": "AVX2 + FMA3",
+  "errors": 0,
+  "warnings": 0,
+  "source_sha256": "12bb90cf3e5a2db5c11e71a6737808806762c4cfbad6c5f6e1080b3648f1dd22",
+  "binary_sha256": "c0acd50865c97a3d3648f50e5250628352c68f56d3132f770ddb5bcba492b90a",
+  "binary_bytes": 87864,
+  "native_weekday_boundary_selftests": {
+    "compiled": 4,
+    "executed": false
+  },
+  "native_atr_selftests": {
+    "compiled": 11,
+    "executed": false
+  },
+  "loadability_verified": false,
+  "original_protected_files_unchanged": 13,
+  "parent_package_unchanged": true,
+  "capture_native_xlsx_hash_verified": true,
+  "strategy_id": "P1486_M5_WEEKDAY_SESSION_2X2_V1"
+}

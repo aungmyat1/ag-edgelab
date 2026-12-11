@@ -1,0 +1,29 @@
+{
+  "compiler_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MetaEditor64.exe",
+  "compiler_sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af",
+  "target": "AVX2 + FMA3",
+  "native_loadability_verified": false,
+  "native_selftests_executed": false,
+  "builds": [
+    {
+      "source": "PivotEmaRsiScalper_v1490_IndicatorMarketResearch.mq5",
+      "source_sha256": "428e65f855e053e4353a38ae362ae6c7f68559ace7c584a2752245cfdcea9fe0",
+      "binary": "PivotEmaRsiScalper_v1490_IndicatorMarketResearch.ex5",
+      "binary_sha256": "785594c64bd0ec36a6e6f6180aaa9a7ea103a970c8b61077b5d015c868b46953",
+      "binary_bytes": 91274,
+      "log_sha256": "68ac74814d8af0802d3e3f303408c38b50e1b1b3d96863a21edb3941b2485410",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "source": "PivotEmaRsiScalper_v1491_IndicatorMarketResearch.mq5",
+      "source_sha256": "1f784e5164e58e7f4b2f4ddecde30e58aed82469096ebeb66befdda5ff22ea28",
+      "binary": "PivotEmaRsiScalper_v1491_IndicatorMarketResearch.ex5",
+      "binary_sha256": "3d1d4a40687aaa2d72404ccdf23812f7e4d8778c6b871dcd91932606653f9f77",
+      "binary_bytes": 87676,
+      "log_sha256": "88b4616f64247c6e1394f1b7e565e6f96a72fe44fbcb4abbc5f535991b979128",
+      "errors": 0,
+      "warnings": 0
+    }
+  ]
+}

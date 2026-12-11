@@ -1,0 +1,43 @@
+{
+  "schema": "OR4H_OWNER_APPROVED_EXECUTION_PREFLIGHT_V1",
+  "recorded_at_utc": "2026-12-11T04:56:06.167713+00:00",
+  "owner_approval": "Approved for bounded fourth-arm execution in current terminal",
+  "candidate_id": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "status": "AUTHORIZED_BLOCKED_CONTROL_UNAVAILABLE",
+  "edge_status": "UNVERIFIED",
+  "tester_connector_exposed": false,
+  "desktop_inventory": {
+    "apps": 0,
+    "browsers": 0,
+    "error": "failed to launch codex app-server: The system cannot find the path specified. (os error 3)"
+  },
+  "handoff": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Fakeout_R1_20261211T043248Z",
+  "handoff_files_verified": 47,
+  "installed_files_verified": 4,
+  "new_runs_launched": 0,
+  "source_binary_preset_contract_changed": false,
+  "native_selftests": "NOT_RUN_BY_THIS_SESSION",
+  "latest_agent_log_checks": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Tester\\9BB124B7D418C7FB69DF2865535BA9BF\\Agent-127.0.0.1-3000\\logs\\20261211.log",
+      "sha256": "c72334d550ff4d000aad22daeb751170a79bf824ccda87fb863c665078f8a09d",
+      "bytes": 3032024,
+      "OR4H_INIT_markers": 0,
+      "OR4H_SUMMARY_markers": 0
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Tester\\9BB124B7D418C7FB69DF2865535BA9BF\\Agent-127.0.0.1-3000\\logs\\20261210.log",
+      "sha256": "2393f59aad3accc8b8f86eaa02b366cb36215a83baf9d9a3863a496acba229ba",
+      "bytes": 116112482,
+      "OR4H_INIT_markers": 0,
+      "OR4H_SUMMARY_markers": 0
+    }
+  ],
+  "audit_limits": [
+    "audit_log.py checks recorded candidate/terminal/request/plan closure only",
+    "Native fills, position cash/volume and realized R need independent reconciliation",
+    "Range rejection messages are not distinct-session skip counts; group and review separately",
+    "Real-tick Model4 is a selection, not advance proof of complete history or no fallback",
+    "Results go to a new evidence bundle, not immutable run_contract.json"
+  ]
+}

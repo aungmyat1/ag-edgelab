@@ -1,0 +1,218 @@
+{
+  "schema": "P1487_SERVER_WEEKDAY_HANDOFF_V1",
+  "root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1487_ServerWeekday_20261211",
+  "paths_relative_to": "root",
+  "nominated_binary": "MQL5/Experts/Research_Releases/P148_SpecA/v1_487/PivotEmaRsiScalper_v1487_WeekdayResearch.ex5",
+  "files": [
+    {
+      "path": "ALL_DAYS.ini.template",
+      "sha256": "c4e1a2ba7bad2d33488c9029da175bce9dacc8c3097102e64e242c9a82c3662f",
+      "bytes": 778
+    },
+    {
+      "path": "ALL_DAYS.set",
+      "sha256": "1c9a8ef2cb91e79352333bb9a2a5447d089440a569c8db0eaa37daa29cec06dd",
+      "bytes": 3034
+    },
+    {
+      "path": "ALL_DAYS_24H.ini.template",
+      "sha256": "4819a8bd0b3964f915121bee1e732821ebbf509803bcb2d9cb42b11ccee0a50b",
+      "bytes": 786
+    },
+    {
+      "path": "ALL_DAYS_24H.set",
+      "sha256": "fbf374770be4b5df8aba9b89e4e9141d5d2a1ba0f7eb177ffe0910612f9a9ecb",
+      "bytes": 3036
+    },
+    {
+      "path": "analyze_weekends.py",
+      "sha256": "c31132a2c191b9ace649b9486b6a14073f8f08e231d4f05e8163e6d22a282bbd",
+      "bytes": 5296
+    },
+    {
+      "path": "authority_snapshot/AGENTS.md",
+      "sha256": "7d8f8445dfe5743c97b1cca408374b596b7eae0c22e66c19fdd73376bb69c7b0",
+      "bytes": 407
+    },
+    {
+      "path": "authority_snapshot/config/governance/candidate_ledger.json",
+      "sha256": "7f0ba87bf906a451a7fab41fb0c3ea692b33427df467e76431c2bad0a74924f0",
+      "bytes": 22493
+    },
+    {
+      "path": "authority_snapshot/config/governance/oos_access_log.json",
+      "sha256": "316ec2b0839d4ffa077ee16ce463519642a9bfe42b6cb69ef52af69d03e44f01",
+      "bytes": 6520
+    },
+    {
+      "path": "authority_snapshot/docs/AGENT_IMPLEMENTATION_GUIDE.md",
+      "sha256": "d076b46b4afcbaff4971c2449f3c20a7cfaf2790b7fc9ed6f00e44458fb843e5",
+      "bytes": 6327
+    },
+    {
+      "path": "authority_snapshot/docs/ARCHITECTURE.md",
+      "sha256": "617e0e3d341155fd1ff030e3f70c768a12762507e41d408212a4bd4425c2814a",
+      "bytes": 7484
+    },
+    {
+      "path": "authority_snapshot/docs/FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md",
+      "sha256": "5ebf6411a97034ab3649ad91ebdf4dc0b8e2ce68be12590e4d82b6cd30cc94e1",
+      "bytes": 12716
+    },
+    {
+      "path": "authority_snapshot/docs/FUNNEL_MODEL.md",
+      "sha256": "08beae99a4cb288164b036d961a12ef23254afa6540f262ca0bc4edb3b9a07f0",
+      "bytes": 5229
+    },
+    {
+      "path": "authority_snapshot/docs/governance/BRANCHING_POLICY_V1.md",
+      "sha256": "203f20a369fef927cbd9486cad6bab837204e5e53508a261620bbcec876b2a46",
+      "bytes": 871
+    },
+    {
+      "path": "authority_snapshot/README.md",
+      "sha256": "7a4744575c8c19ba669e9a37d7f0cfaafde09610ef510d2f9339a143c7089c93",
+      "bytes": 11639
+    },
+    {
+      "path": "build_receipt.json",
+      "sha256": "908163f53d88201418d821f5080dcb80cb32515af80abd90e53ec9b330ba7615",
+      "bytes": 3728
+    },
+    {
+      "path": "compile_avx2.log",
+      "sha256": "486e4f0a8abfbd88a0a351d0b6d13b5cde70445aa8f7040ee282f9a6e71cdaa0",
+      "bytes": 8674
+    },
+    {
+      "path": "MQL5/Experts/Research_Releases/P148_SpecA/v1_487/P148_TfHelpers.pinned.mqh",
+      "sha256": "964436579603fc38c8398217309d37a96fa8b82100bcf896d36c606545c78164",
+      "bytes": 21403
+    },
+    {
+      "path": "MQL5/Experts/Research_Releases/P148_SpecA/v1_487/P148_VolSpreadFilter.mqh",
+      "sha256": "234b21cf9e73e877a1cebbe07988a9d9c0daf1e1b5fc4883d2a3c4c76c37720d",
+      "bytes": 6171
+    },
+    {
+      "path": "MQL5/Experts/Research_Releases/P148_SpecA/v1_487/P148_VolSpreadRules.mqh",
+      "sha256": "39ac0cf5d99b2e858212870a4a1d220d993a1830cf3c50c9ef3549433704638d",
+      "bytes": 2532
+    },
+    {
+      "path": "MQL5/Experts/Research_Releases/P148_SpecA/v1_487/PivotEmaRsiScalper_v1487_WeekdayResearch.ex5",
+      "sha256": "d63b5c4e827288d0f663ef3f141da8e883830dc443c18d1cc5c60eb6a163cd9b",
+      "bytes": 88002
+    },
+    {
+      "path": "MQL5/Experts/Research_Releases/P148_SpecA/v1_487/PivotEmaRsiScalper_v1487_WeekdayResearch.mq5",
+      "sha256": "eee820d8ff6e771a255ccd99849b88c3b57b0b71d4371d9b5a43d3941cc1c761",
+      "bytes": 70967
+    },
+    {
+      "path": "p1487_ALL_DAYS.set",
+      "sha256": "1c9a8ef2cb91e79352333bb9a2a5447d089440a569c8db0eaa37daa29cec06dd",
+      "bytes": 3034
+    },
+    {
+      "path": "p1487_ALL_DAYS_24H.set",
+      "sha256": "fbf374770be4b5df8aba9b89e4e9141d5d2a1ba0f7eb177ffe0910612f9a9ecb",
+      "bytes": 3036
+    },
+    {
+      "path": "p1487_WEEKDAYS.set",
+      "sha256": "9b5527107dd196f267f310b31977b1b72e20acb57be72789342cca33cda5ea2f",
+      "bytes": 3032
+    },
+    {
+      "path": "p1487_WEEKDAYS_24H.set",
+      "sha256": "f8dc6fa7a9e68d0cf8164ad4a92275ca0de2699bfe18e59c2167660a864cf114",
+      "bytes": 3034
+    },
+    {
+      "path": "P148_TfHelpers.pinned.mqh",
+      "sha256": "964436579603fc38c8398217309d37a96fa8b82100bcf896d36c606545c78164",
+      "bytes": 21403
+    },
+    {
+      "path": "P148_VolSpreadFilter.mqh",
+      "sha256": "234b21cf9e73e877a1cebbe07988a9d9c0daf1e1b5fc4883d2a3c4c76c37720d",
+      "bytes": 6171
+    },
+    {
+      "path": "P148_VolSpreadRules.mqh",
+      "sha256": "39ac0cf5d99b2e858212870a4a1d220d993a1830cf3c50c9ef3549433704638d",
+      "bytes": 2532
+    },
+    {
+      "path": "PivotEmaRsiScalper_v1487_WeekdayResearch.ex5",
+      "sha256": "d63b5c4e827288d0f663ef3f141da8e883830dc443c18d1cc5c60eb6a163cd9b",
+      "bytes": 88002
+    },
+    {
+      "path": "PivotEmaRsiScalper_v1487_WeekdayResearch.mq5",
+      "sha256": "eee820d8ff6e771a255ccd99849b88c3b57b0b71d4371d9b5a43d3941cc1c761",
+      "bytes": 70967
+    },
+    {
+      "path": "prepare.py",
+      "sha256": "559ea28c7f9f6dabd4ada18b70ceb65298732eec71696272a1be76ef1f383904",
+      "bytes": 4294
+    },
+    {
+      "path": "protected_parents.json",
+      "sha256": "4c40b4bd8fcf1aee1fb683dabaab0b29e5a4ad38fb81304b6b1878390149f1f4",
+      "bytes": 13435
+    },
+    {
+      "path": "README.md",
+      "sha256": "23f9f10323e84e6da4d7bc791b127105ad6aa3c0d67529ed8df3e93b9e0a8c9f",
+      "bytes": 4055
+    },
+    {
+      "path": "results.json",
+      "sha256": "d942d0a071385b246c66f7ff23145d6852400be99dc7e097658eb508c8e4356c",
+      "bytes": 921
+    },
+    {
+      "path": "RUN_AGENT_PROMPT.md",
+      "sha256": "7a16f255bc3a222d80cebb0a12ac3f6b60901842f7d376dea4ad9269d0012adc",
+      "bytes": 4467
+    },
+    {
+      "path": "run_contract.json",
+      "sha256": "8989a8f7a5b6f8caa1ea5a1cd3ea51908ea764ece6ac28f5f5192210ab5850af",
+      "bytes": 3579
+    },
+    {
+      "path": "validation.json",
+      "sha256": "6a60b3968a42416ddb20a15476948dc5a714ec404b9610fde7b6a9bdc0f35b2d",
+      "bytes": 630
+    },
+    {
+      "path": "WEEKDAYS.ini.template",
+      "sha256": "f3781b2aad4049873b2b29dad17bf9efaacd3d2bf3d0647765f3c8e409b445d4",
+      "bytes": 778
+    },
+    {
+      "path": "WEEKDAYS.set",
+      "sha256": "9b5527107dd196f267f310b31977b1b72e20acb57be72789342cca33cda5ea2f",
+      "bytes": 3032
+    },
+    {
+      "path": "WEEKDAYS_24H.ini.template",
+      "sha256": "84dad1fe7a168f7ceeef28b5fd4790c13e63d6d89b63662ab201035be474282c",
+      "bytes": 786
+    },
+    {
+      "path": "WEEKDAYS_24H.set",
+      "sha256": "f8dc6fa7a9e68d0cf8164ad4a92275ca0de2699bfe18e59c2167660a864cf114",
+      "bytes": 3034
+    },
+    {
+      "path": "weekend_attribution_server.json",
+      "sha256": "4183b5535f14cc8e97bf7972002988fd184ea6c1ca15c16fec77971a88273e14",
+      "bytes": 6331
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "targeted_tests_passed": 31,
+  "targeted_tests_failed": 0,
+  "compile_errors": 0,
+  "compile_warnings": 0,
+  "sealed_files_verified": 47,
+  "installed_hashes_verified": 4,
+  "protected_files_unchanged": 203,
+  "original_supplier_preserved": true,
+  "native_selftests": "NOT_RUN",
+  "native_loadability": "NOT_RUN",
+  "backtest_comparison": "NOT_RUN_NO_TESTER_CONNECTOR_AVAILABLE",
+  "live_demo_capability_added": false,
+  "holdout_accessed": false,
+  "edge_status": "UNVERIFIED",
+  "unrelated_worktree_changes_preserved": true
+}

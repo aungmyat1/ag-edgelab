@@ -1,0 +1,58 @@
+{
+  "schema": "P1490_P1491_INDICATOR_MARKET_COMPARISON_V1",
+  "status": "PREPARED_NOT_RUN",
+  "edge_status": "UNVERIFIED",
+  "parent_source_sha256": "c31a4907a4fa91d72ca6e46abe9afcca5a791f81f0a8a141602bc41d78e5b22d",
+  "arms": [
+    {
+      "id": "P1489_M5_OBSERVATION_CHILD_OF_P1488_V1",
+      "role": "CONTROL"
+    },
+    {
+      "id": "P1490_M5_DIV_MARKET_V1",
+      "parent": "P1489_M5_OBSERVATION_CHILD_OF_P1488_V1",
+      "changes": [
+        "first tick market execution",
+        "one attempt no delayed retry",
+        "market-entry geometry and TP"
+      ]
+    },
+    {
+      "id": "P1491_M5_RSI_RECOVERY_MARKET_V1",
+      "parent": "P1490_M5_DIV_MARKET_V1",
+      "changes": [
+        "RSI14 recovery 40/60 replaces divergence and range band",
+        "strict pivot touch/reclaim replaces tolerant location"
+      ]
+    }
+  ],
+  "window": {
+    "from_server": "2026.08.01 00:00",
+    "to_server_exclusive": "2026.10.01 00:00",
+    "symbol": "BTCUSD",
+    "period": "M5",
+    "model": 4,
+    "deposit_usd": 10000,
+    "leverage": "1:500",
+    "execution_delay": "ZERO_ASSUMPTION",
+    "schedule": "ALL_BROKER_HOURS_ALL_DAYS"
+  },
+  "search_budget": {
+    "planned_arms": 3,
+    "conditional_capture_repeat_max": 1,
+    "threshold_tuning": false,
+    "new_window": false
+  },
+  "current_terminal_tester": true,
+  "launch_by_preparation": false,
+  "live_demo_execution": false,
+  "sealed_holdout_access": false,
+  "native_results": "NOT_RUN",
+  "baseline_native_reference": {
+    "net_usd": "-41.22",
+    "closed_positions": 5,
+    "trading_deals": 12,
+    "exit_deals": 7
+  },
+  "comparison_attribution": "Execution bundle then confirmation/location bundle; no RSI-only causality claim"
+}

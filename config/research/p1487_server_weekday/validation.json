@@ -1,0 +1,21 @@
+{
+  "status": "PASS_PREPARATION_BACKTESTS_NOT_RUN",
+  "full_suite": {
+    "passed": 1968,
+    "skipped": 23,
+    "seconds": 196.15
+  },
+  "latest_targeted_server_checks_passed": 17,
+  "combined_targeted_checks_passed": 39,
+  "compile_errors": 0,
+  "compile_warnings": 0,
+  "nominated_target": "AVX2 + FMA3",
+  "native_selftests_executed": false,
+  "market_backtests_launched": 0,
+  "weekday_time_basis": "BROKER_SERVER",
+  "restricted_session_basis": "EXISTING_UTC_BAR_STAMP",
+  "protected_parents_unchanged": true,
+  "live_terminal_changes": false,
+  "edge_status": "UNVERIFIED",
+  "worktree_clean": false
+}

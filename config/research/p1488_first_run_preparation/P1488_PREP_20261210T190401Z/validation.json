@@ -1,0 +1,17 @@
+{
+  "status": "PASS_FILE_PREPARATION_NATIVE_CHECK_PENDING",
+  "checks": {
+    "original_handoff_entries": 26,
+    "installed_file_hashes": 4,
+    "protected_records_verified_after": 16,
+    "idempotent_repeat": "PASS",
+    "invalid_identifier_refused": "PASS",
+    "overwrite_refused_before_any_installation": "PASS"
+  },
+  "source_or_preset_changed": false,
+  "tester_started": false,
+  "native_loadability_verified": false,
+  "native_selftests_executed": false,
+  "new_market_backtest_results": false,
+  "edge_status": "UNVERIFIED"
+}

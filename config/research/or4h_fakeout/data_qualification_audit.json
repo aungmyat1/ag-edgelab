@@ -1,0 +1,65 @@
+{
+  "record_version": "OR4H_SPRINT1_DATA_QUALIFICATION_AUDIT_V1",
+  "candidate": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "scope": "Known DEVELOPMENT window plus candidate broader-batch readiness",
+  "status": "BLOCKED_PENDING_TICK_AUTHORITY_AND_POPULATION_REGISTRATION",
+  "edge_status": "UNVERIFIED",
+  "gates": [
+    {
+      "id": "DQ-1",
+      "name": "Real-tick availability (Model 4)",
+      "known_window_result": "FAIL_CLOSED_SESSIONS_RETAINED",
+      "evidence": "August 15 opening range returns a successful empty tick response; August 29 returns 2455 ticks confined to the first hour.",
+      "broader_batch_result": "NOT_AUDITED_NO_DATES_ASSIGNED",
+      "outcome": "BLOCKED",
+      "no_synthetic_ticks": true
+    },
+    {
+      "id": "DQ-2",
+      "name": "Opening-range bar completeness",
+      "known_window_result": "PASS_WITH_DISCLOSED_SKIPS",
+      "evidence": "2 disclosed incomplete sessions retained; no bars synthesised; no session dropped after inspection. 62 calendar sessions minus 2 disclosed incomplete sessions equals the 60 opening ranges recorded independently by the strict log audit, so the two artifacts agree.",
+      "broader_batch_result": "NOT_AUDITED_NO_DATES_ASSIGNED",
+      "outcome": "PARTIAL"
+    },
+    {
+      "id": "DQ-3",
+      "name": "Broker clock and DST offset integrity",
+      "known_window_result": "PARTIAL_PUBLISHED_SCHEDULE_ONLY",
+      "evidence": "Published venue schedule, not server-specific attestation. Do not extend this constant offset across DST or elevate to production authority.",
+      "broader_batch_result": "NOT_AUDITED; the constant offset is not extensible across DST",
+      "outcome": "BLOCKED"
+    },
+    {
+      "id": "DQ-4",
+      "name": "Contamination and partition lock",
+      "known_window_result": "KNOWN_DEVELOPMENT_ONLY",
+      "evidence": "dataset_roles.json registers the known window and leaves OOS and walk-forward empty; absence from the ledger is not proof of unseen data.",
+      "broader_batch_result": "NOT_REGISTERED",
+      "outcome": "BLOCKED"
+    },
+    {
+      "id": "DQ-5",
+      "name": "Terminal safety and log integrity",
+      "known_window_result": "LOG_AUDIT_PASS_EXECUTION_GUARD_UNRESOLVED",
+      "evidence": "strict_log_audit status PASS_RECORDED_CLOSURE; a later read-only capture reports native trade_allowed=true and tradeapi_disabled=false, which contradicts earlier blanket claims that research trading was disabled.",
+      "broader_batch_result": "BLOCKED_BEFORE_ANY_EXECUTION_STEP",
+      "outcome": "BLOCKED"
+    }
+  ],
+  "population_yield": {
+    "calendar_sessions_in_window": 62,
+    "known_window_sessions": 62,
+    "disclosed_incomplete_sessions": 2,
+    "known_window_sessions_with_full_48_bars": 60,
+    "cross_check": "strict_log_audit ranges=60 equals calendar sessions minus disclosed incomplete sessions",
+    "known_window_positions": 92,
+    "target_broader_batch_positions": "300-500 diagnostic only, not a proof threshold",
+    "yield_estimate_for_broader_batch": "NOT_COMPUTABLE; no candidate dates are assigned or audited"
+  },
+  "no_dates_assigned": true,
+  "no_history_patched": true,
+  "no_days_removed": true,
+  "new_backtests": 0,
+  "oos_opened": false
+}

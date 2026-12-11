@@ -1,0 +1,174 @@
+{
+  "schema": "LSR_ENVIRONMENT_EVIDENCE_OBSERVED_V1",
+  "created_at_utc": "2026-12-09T20:40:00.000000+00:00",
+  "candidate": "LiquiditySweepReclaim_v010_RegimeON",
+  "candidate_manifest_sha256": "55a56dcbad9ba64524631b20a0fc7e12ecd2528447c3819da50d21be4197b7a0",
+  "status": "PRESENT_DAY_SNAPSHOT_ONLY_NOT_HISTORICAL_AUTHORITY",
+  "purpose": "Record what could be observed read-only about the broker, terminal build and symbol properties, and explicitly separate it from the dated authority that the pins require.",
+
+  "terminal_build": {
+    "path": "C:\\Program Files (VT Markets (Pty) MT5 Terminal\\terminal64.exe",
+    "sha256": "b647454e42cdb56fb750738f2f1497577e71cf9dd9593ac37f500048b688e67f",
+    "file_version": "5.0.0.6380",
+    "product_version": "5.0.0.6380",
+    "company": "MetaQuotes Ltd.",
+    "note": "Matches the engine binary already pinned in p148-isolated-tester/stage-20261209-01/package_manifest.json, so a portable copy would use the same build."
+  },
+
+  "observation_context": {
+    "account": "1144985",
+    "server_group": "VTMarkets-Demo",
+    "margin_system": "Hedge",
+    "observed_balance_usd": 42.45,
+    "observed_equity_usd": 42.45,
+    "observed_free_margin_usd": 0.00,
+    "observed_swaps_usd": 0.00,
+    "observed_commissions_usd": 0.00,
+    "leverage": "NOT_OBSERVED_IN_THIS_PASS",
+    "deposit_currency": "USD (inferred from the USD balance label only; not a pinned fact)",
+    "important": "The candidate requires a USD 10,000 deposit at 1:100. This demo account holds 42.45 USD and must not be used as the smoke-test account. The staged tester INI already declares Deposit=10000 / Leverage=1:100 inside the tester, which is independent of the live account balance."
+  },
+
+  "symbol_specification_snapshot": {
+    "symbol": "BTCUSD",
+    "source": "Read-only Symbols dialog > Specification tab in the running terminal",
+    "captured_utc": "2026-12-09T20:14Z",
+    "fields_observed": {
+      "description": "BTCUSD, Bitcoin",
+      "exchange": "XCCC",
+      "sector": "Crypto Currency",
+      "digits": 2,
+      "contract_size": "1 BTC",
+      "spread": "floating",
+      "stops_level_points": 0,
+      "margin_currency": "BTC"
+    },
+    "fields_not_verified_in_this_pass": [
+      "point",
+      "tick_size",
+      "tick_value_profit",
+      "tick_value_loss",
+      "volume_min",
+      "volume_max",
+      "volume_step",
+      "volume_limit",
+      "freeze_level",
+      "calc_mode",
+      "trade_mode",
+      "execution_mode",
+      "order_mode",
+      "filling_mode",
+      "expiration_mode",
+      "currency_base",
+      "currency_profit",
+      "margin_initial",
+      "margin_maintenance",
+      "margin_hedged",
+      "margin_rates",
+      "quote_sessions",
+      "trade_sessions",
+      "first_trade_date",
+      "last_trade_date",
+      "commission_schedule",
+      "swap_long",
+      "swap_short",
+      "swap_weekday_multipliers",
+      "swap_rollover_clock"
+    ],
+    "admissibility": "NOT_ADMITTED_AS_PIN_EVIDENCE",
+    "reasons": [
+      "This is a present-day snapshot (2026-12-09), not a dated historical contract applicable to 2024-11 through 2026-12.",
+      "docs/LSR_PINNING_INPUT_AUDIT.md explicitly forbids deriving tick size from digits=2 or assuming contract/tick values by analogy.",
+      "No raw bytes, no UI capture hash and no broker-published contract document back this snapshot.",
+      "It was observed through an accessibility tree, so pixel-exact transcription of every numeric field is not guaranteed.",
+      "The live terminal is concurrently owned by another agent session; extended read-only mining of its property pages was avoided."
+    ]
+  },
+
+  "cost_model_authority": {
+    "commission_observed_as_zero_in_current_account_state": true,
+    "zero_commission_is_authority": false,
+    "reason": "The observed 0.00 figure is the current account's accumulated commissions, not a dated schedule. Explicit zero is admissible only with authoritative evidence.",
+    "swap_authority": "MISSING",
+    "spread_policy_authority": "MISSING (symbol reports 'floating'; no measured historical bid/ask distribution is pinned)",
+    "rollover_clock_and_weekday_multipliers": "MISSING"
+  },
+
+  "broker_clock_authority": {
+    "observations": "See artifacts/lsr_export_intake/20261210/native_export_route_inspection.json -> broker_clock_evidence_observed",
+    "server_offset_at_observation_hours": 2.0,
+    "verified": false,
+    "historical_dst_rule": "MISSING",
+    "quote_sessions": "MISSING",
+    "trade_sessions": "MISSING",
+    "broker_daily_boundary": "MISSING",
+    "utc_mapping": "NOT_ESTABLISHED",
+    "policy_note": "Timestamps in any future export must stay raw broker time until a dated clock contract is obtained. Labelling them UTC would violate docs/LSR_PINNING_INPUT_AUDIT.md."
+  },
+
+  "history_availability_observed": {
+    "bar_containers": [
+      {"file": "2024.hcc", "bytes": 26284041, "modified_utc": "2026-10-24T14:52:42Z", "scope": "ENTIRE_CALENDAR_YEAR_EXCEEDS_AUTHORIZED_RANGE"},
+      {"file": "2025.hcc", "bytes": 30716124, "modified_utc": "2026-10-24T14:52:26Z", "scope": "ENTIRE_CALENDAR_YEAR_EXCEEDS_AUTHORIZED_RANGE (dev window ends 2025-08-13)"},
+      {"file": "2026.hcc", "bytes": 32558283, "modified_utc": "2026-12-09T11:49:17Z", "scope": "ENTIRE_CALENDAR_YEAR_EXCEEDS_AUTHORIZED_RANGE (dev window ends 2026-12-03)"}
+    ],
+    "warmup_only_monthly_tick_containers_hashed": [
+      {"file": "202411.tkc", "bytes": 43064453, "modified_utc": "2026-12-07T19:35:38Z", "sha256": "a436c0cc8741df63f607171ff48cc21a55298bda5e3fb5765b630dcb982c01e6", "maps_to_authorized_window": "2025 warm-up (2024-11-01..2025-01-01)"},
+      {"file": "202412.tkc", "bytes": 42305006, "modified_utc": "2026-12-07T19:34:08Z", "sha256": "ac075e1f808ef2005ec67c31fc00a13656188e25003df174ba2e01b147d4c668", "maps_to_authorized_window": "2025 warm-up (2024-11-01..2025-01-01)"},
+      {"file": "202511.tkc", "bytes": 50865112, "modified_utc": "2026-10-25T08:26:18Z", "sha256": "2f5ba913ecf024911d853720073f3b79f47edd3feed9bdd6ade5ae7c704e4c95", "maps_to_authorized_window": "2026 warm-up (2025-11-01..2026-01-01)"},
+      {"file": "202512.tkc", "bytes": 42697162, "modified_utc": "2026-10-25T08:26:05Z", "sha256": "267d0dbc952bf6614ae0753333052d90e45bc3e4feaf3fbbf688202d3a799061", "maps_to_authorized_window": "2026 warm-up (2025-11-01..2026-01-01)"}
+    ],
+    "what_the_hashes_prove": "Only that four warm-up-aligned monthly tick containers exist at known bytes and hashes. They are NOT admitted data: they have not been decoded, coverage-audited, clock-mapped or proven equal to the bytes the broker served.",
+    "what_the_hashes_do_not_prove": [
+      "coverage of the requested range",
+      "tick completeness or real-tick fraction",
+      "that the container holds only the authorized month (a .tkc is a monthly cache, but its content has not been parsed)",
+      "provenance to the VTMarkets-Demo server versus a previously synchronized feed",
+      "clock alignment"
+    ],
+    "container_format_decode_attempt": {
+      "performed": true,
+      "file": "202411.tkc",
+      "result": "FAILED_TO_DECODE_WITH_A_FIXED_STRIDE",
+      "observed": "UTF-16LE header 'Copyright 2000-2026, MetaQuotes Ltd. / Ticks / BTCUSD'; a 1733011216 (u32 epoch-seconds) value appears near offset 232 followed by 323063, but no constant record stride reproduced a monotonic nondecreasing time sequence.",
+      "conclusion": "The undocumented .tkc layout is not safely reproducible here. Do not infer completeness from a partially decoded cache. This reinforces that a native, documented export is required rather than cache mining.",
+      "no_payload_was_written_or_copied": true
+    }
+  },
+
+  "isolation_state": {
+    "portable_terminal_exists": false,
+    "explanation": "All discovered MetaQuotes terminal folders were checked for a portable marker; all are non-portable roaming profiles, including the active 9BB124B7... instance. The two previously portable instances are P143/P148 build workspaces with no BTCUSD market data.",
+    "live_credentials_present_in_candidate_environment": "YES_IN_THE_ACTIVE_TERMINAL (VTMarkets-Demo 1144985 and VTMarkets-Live 5 group are reachable). This is exactly why the active terminal is unusable for the export or the smoke test.",
+    "remote_or_cloud_agents_configured": "UNKNOWN; not inspected, and not enabled for any candidate run",
+    "network_synchronization_disabled": false
+  },
+
+  "verified_facts": [
+    "MT5 build 5.0.0.6380 at the recorded install path and hash.",
+    "The broker clock is not UTC at the observation instant (two independent reads, ~2 hour offset).",
+    "BTCUSD is a floating-spread crypto symbol with digits=2, contract size '1 BTC', stops level 0, margin currency BTC (present-day snapshot).",
+    "BTCUSD M1 bar history exists as annual containers that all exceed every authorized range.",
+    "Tick history exists as monthly containers, four of which align exactly with the two warm-up windows and now have recorded hashes.",
+    "No portable/isolated terminal with BTUSD market data exists yet."
+  ],
+
+  "unresolved_facts": [
+    "Dated historical symbol specification applicable to 2024-11..2026-12",
+    "Dated commission schedule (mode, units, rates, application, charge timing)",
+    "Dated swap schedule including weekday multipliers and rollover clock",
+    "Measured historical spread distribution / floating-spread policy authority",
+    "Historical broker clock, DST rule and daily boundary",
+    "Quote and trade sessions",
+    "Bounded M1 and tick exports for the authorized ranges",
+    "M1 duplicate-timestamp and tick sequence audit results",
+    "Real-tick fraction reachable in the tester for the chosen slice"
+  ],
+
+  "mt5_launched_or_configured": false,
+  "tester_launched": false,
+  "account_changed": false,
+  "files_written_to_terminal_directories": false,
+  "holdout_accessed": false,
+  "candidate_modified": false
+}

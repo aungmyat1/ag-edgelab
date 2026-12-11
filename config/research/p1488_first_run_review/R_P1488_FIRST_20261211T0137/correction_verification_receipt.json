@@ -1,0 +1,16 @@
+{
+  "schema": "P1488_CORRECTION_VERIFICATION_RECEIPT_V1",
+  "run_id": "7717755001441216881",
+  "correction_root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1488_PivotOnly_20261211\\corrections\\R_P1488_CORRECTION_20261211T0155",
+  "correction_manifest_sha256": "9c71a2f57a1478beaa93c67c3bdfd2b4aa0cd0f3d80bcddccaf2a0d1f4cebca8",
+  "correction_files_verified": 14,
+  "sealed_original_files_verified": 15,
+  "protected_records_match_current_read": 16,
+  "status": "CORRECTIONS_VERIFIED",
+  "edge_status": "UNVERIFIED",
+  "module_status": "PARKED",
+  "strategy_source_or_inputs_changed": false,
+  "new_backtest_launched": false,
+  "minor_wording_clarification": "USD 3.6996 is excess loss over order-price planned risk, not a pure exit-slippage measure; entry-fill differences also affect that comparison.",
+  "next_research_candidate_not_authorized_or_implemented": "Complete rejection logging in a separate observation-only child, with trade parity, before interpreting all rejected signals"
+}

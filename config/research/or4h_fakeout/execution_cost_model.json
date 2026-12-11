@@ -1,0 +1,904 @@
+{
+  "record_version": "OR4H_SPRINT1_EXECUTION_COST_MODEL_V1",
+  "candidate": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "status": "TIERS_PUBLISHED_NO_ACCOUNT_SPECIFIC_EXECUTION_AUTHORITY",
+  "edge_status": "UNVERIFIED",
+  "intended_account": "VT Markets Standard STP live (owner-selected tier; not API-derived)",
+  "observed_account": "VTMarkets-Live 5",
+  "authority_verdict": "INSUFFICIENT_EVIDENCE",
+  "baseline": {
+    "positions": 92,
+    "net_usd": "319.66",
+    "recorded_swap_usd": "-42.95",
+    "recorded_commission_usd": "0.00",
+    "embedded_roundtrip_spread_usd": "279.07750",
+    "embedded_spread_note": "Already inside the original fills; charged once, never again.",
+    "source": "canonical_trades.jsonl sha256 892bed028e7bda3713dca37e9a7def8083319421afca811725b887f8147688a5"
+  },
+  "observed_inputs": {
+    "live5_spread_quantiles_per_btc": {
+      "median": "17.03",
+      "p95": "17.11",
+      "p99": "17.12",
+      "quote_updates": 601127,
+      "windows": 56,
+      "window_raw_dates": "2026.12.04-2026.12.10"
+    },
+    "live5_spread_sample_limits": "Sampled multi-session quote evidence from one December week; not continuous coverage and not August-September live authority.",
+    "live5_sl_reference_tail_per_btc": "21.85",
+    "live5_sl_reference_p95_per_btc": "7.667",
+    "live5_sl_exits_observed": 34,
+    "live5_sl_reference_limits": "Broker-stored reference drift; client request price and network latency are not captured, so this is not a slippage measurement and not a defensible future cap.",
+    "commission_observed_usd": "0.00",
+    "commission_scope": "Observed charges on this account only; no published BTCUSD schedule was bound, so zero is not projected forward.",
+    "baseline_exit_reference_dispersion": {
+      "scope": "Tester fill versus planned TP/SL level inside the pinned baseline; not live client-request slippage and not a future bound.",
+      "sl_exits": 58,
+      "tp_exits": 33,
+      "non_level_exits": [
+        "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:184"
+      ],
+      "sl_adverse_positive_only": {
+        "count": 58,
+        "p95_price_units_per_btc": "16.3205",
+        "max_price_units_per_btc": "34.55000000"
+      },
+      "tp_adverse_max_price_units_per_btc": "-0.10000000",
+      "sl_volume_btc": "9.91",
+      "comparison_to_live5_reference_tail": "The baseline already contains adverse SL dispersion up to 34.55000000/BTC, which is 12.70000000/BTC larger than the Live 5 observed maximum of 21.85/BTC. The live tail is therefore a stress reference that is not even at the edge of what these own fills already show; it is not a cap."
+    },
+    "swap_reconciliation": {
+      "scope": "Independent order-of-magnitude recomputation; not an account financing authority.",
+      "formula": "annual_percent / 100 * entry_price * volume / 360 per overnight, long leg only",
+      "bank_year_days": "360",
+      "long_annual_percent": "-20",
+      "short_annual_percent": "0",
+      "friday_triple_multiplier_applied": false,
+      "calendar_day_boundary_caveat": "Rollover count is the calendar-day difference of the broker timestamps and ignores the exact server rollover moment, so it can undercount or overcount by one night.",
+      "long_overnights": 10,
+      "expected_swap_usd": "-59.01607494444444444444444445",
+      "recorded_swap_usd": "-42.95",
+      "expected_minus_recorded_usd": "-16.06607494444444444444444445",
+      "conservative_extra_financing_if_current_schedule_applies_usd": "16.10613611111111111111111111",
+      "conservative_extra_financing_scope": "Sum over positions of max(0, recorded - expected). Positions already charged more than the recomputation are not credited.",
+      "rows": [
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:2",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:4",
+          "side": "LONG",
+          "rollovers": 1,
+          "expected_usd": "-11.62962533333333333333333333",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:6",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:8",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:10",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-26",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:12",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:14",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:16",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:18",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:20",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:22",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:24",
+          "side": "LONG",
+          "rollovers": 1,
+          "expected_usd": "-7.892866666666666666666666667",
+          "recorded_usd": "-7.87",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:26",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:28",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:30",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:32",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0.000000",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:34",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:36",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-7",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:38",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:40",
+          "side": "LONG",
+          "rollovers": 3,
+          "expected_usd": "-14.706888",
+          "recorded_usd": "-14.68",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:42",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:44",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:46",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:48",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:50",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:52",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:54",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:56",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:58",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0.000000",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:60",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:62",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:64",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:66",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:68",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:70",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:72",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:74",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0.000000",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:76",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:78",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:80",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:82",
+          "side": "LONG",
+          "rollovers": 1,
+          "expected_usd": "-2.579711",
+          "recorded_usd": "-2.58",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:84",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:86",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:88",
+          "side": "LONG",
+          "rollovers": 1,
+          "expected_usd": "-4.426756111111111111111111111",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:90",
+          "side": "LONG",
+          "rollovers": 1,
+          "expected_usd": "-9.219757166666666666666666667",
+          "recorded_usd": "-9.24",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:92",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:94",
+          "side": "LONG",
+          "rollovers": 1,
+          "expected_usd": "-3.045652555555555555555555556",
+          "recorded_usd": "-3.05",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:96",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:98",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:100",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:102",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:104",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:106",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0.000000",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:108",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:110",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:112",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:114",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:116",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-26",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:118",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:120",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:122",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0.000000",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:124",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:126",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:128",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:130",
+          "side": "LONG",
+          "rollovers": 1,
+          "expected_usd": "-5.514818111111111111111111111",
+          "recorded_usd": "-5.53",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:132",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:134",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:136",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:138",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:140",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:142",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:144",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-7",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:146",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:148",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:150",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:152",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:154",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:156",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:158",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:160",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:162",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:164",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:166",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-27",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:168",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-26",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:170",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:172",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:174",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:176",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:178",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:180",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:182",
+          "side": "LONG",
+          "rollovers": 0,
+          "expected_usd": "-0E-26",
+          "recorded_usd": "0.00",
+          "note": "Single-rate nights only; Friday triple multiplier not applied."
+        },
+        {
+          "trade_id": "OR4H_M5_FIXED0700_FAKEOUT_R1:entry_order:184",
+          "side": "SHORT",
+          "rollovers": 0,
+          "expected_usd": "0",
+          "recorded_usd": "0.00",
+          "note": "Short leg carries a 0% annual rate in the visible specification."
+        }
+      ],
+      "conclusion": "The single-rate recomputation, which excludes the 3x Friday multiplier and any weekend multiplier and is therefore a lower bound on financing magnitude under the visible specification, is already more negative than the recorded swap. The recorded value is retained and no financing credit is taken; instead the clipped gap is carried as an additional conservative cost, because the visible specification has no established historical effective date and must not be substituted retroactively."
+    }
+  },
+  "tiers": [
+    {
+      "tier": "tier0_spread_only_crosscheck",
+      "label": "Spread-only cross-check",
+      "authority": "NONE",
+      "note": "Reproduces the existing baseline spread-decomposition scenario exactly; it carries no financing gap and no slippage authority, so it is a reconciliation row only.",
+      "spread_anchor_per_btc": "17.11",
+      "sl_extra_slippage_per_btc": "0",
+      "all_position_extra_slippage_per_btc": "0",
+      "conservative_extra_financing_usd": "0",
+      "extra_cash_cost_usd": "1.35605",
+      "adjusted_net_usd": "318.30395",
+      "expectancy_r": 0.07366863579865031,
+      "profit_factor": 1.114108185321642,
+      "max_drawdown_r": 15.023740417737928,
+      "positive_after_cost": true
+    },
+    {
+      "tier": "tier1_baseline_empirical_bound",
+      "label": "Tier 1 baseline empirical bound",
+      "authority": "SPREAD_AND_FINANCING_ONLY",
+      "note": "Live p95 spread floor plus the conservative financing gap, with no slippage or latency authority at all. This is a floor, not a measured cost, and it is not a PASS.",
+      "spread_anchor_per_btc": "17.11",
+      "sl_extra_slippage_per_btc": "0",
+      "all_position_extra_slippage_per_btc": "0",
+      "conservative_extra_financing_usd": "16.10613611111111111111111111",
+      "extra_cash_cost_usd": "17.46218611111111111111111111",
+      "adjusted_net_usd": "302.1978138888888888888888889",
+      "expectancy_r": 0.07012296449328248,
+      "profit_factor": 1.1084436527903907,
+      "max_drawdown_r": 15.118760802281459,
+      "positive_after_cost": true
+    },
+    {
+      "tier": "tier2a_measured_dispersion_p95",
+      "label": "Tier 2a measured baseline dispersion",
+      "authority": "BASELINE_OBSERVED",
+      "note": "Charges the p95 adverse SL dispersion already present in these own baseline fills, applied to stop exits only.",
+      "spread_anchor_per_btc": "17.11",
+      "sl_extra_slippage_per_btc": "16.3205",
+      "all_position_extra_slippage_per_btc": "0",
+      "conservative_extra_financing_usd": "16.10613611111111111111111111",
+      "extra_cash_cost_usd": "179.1983411111111111111111111",
+      "adjusted_net_usd": "140.4616588888888888888888889",
+      "expectancy_r": 0.03443269120518256,
+      "profit_factor": 1.0504640877280162,
+      "max_drawdown_r": 17.377516349628728,
+      "positive_after_cost": true
+    },
+    {
+      "tier": "tier2b_observed_live_reference_tail",
+      "label": "Tier 2b observed live reference tail",
+      "authority": "OBSERVED_VENUE_REFERENCE_NOT_A_CAP",
+      "note": "Charges the single largest observed Live 5 adverse SL reference gap to every stop exit. Deliberately adversarial: the venue record does not establish this as an average or a cap.",
+      "spread_anchor_per_btc": "17.11",
+      "sl_extra_slippage_per_btc": "21.85",
+      "all_position_extra_slippage_per_btc": "0",
+      "conservative_extra_financing_usd": "16.10613611111111111111111111",
+      "extra_cash_cost_usd": "233.9956861111111111111111111",
+      "adjusted_net_usd": "85.6643138888888888888888889",
+      "expectancy_r": 0.022340576003653908,
+      "profit_factor": 1.0321718951706267,
+      "max_drawdown_r": 18.142798589698373,
+      "positive_after_cost": true
+    },
+    {
+      "tier": "tier2c_reference_tail_uniform",
+      "label": "Tier 2c reference tail on every position",
+      "authority": "OBSERVED_VENUE_REFERENCE_NOT_A_CAP",
+      "note": "Applies the same tail reference gap to every round trip, including target exits. An absolute upper envelope, not a forecast.",
+      "spread_anchor_per_btc": "17.11",
+      "sl_extra_slippage_per_btc": "21.85",
+      "all_position_extra_slippage_per_btc": "21.85",
+      "conservative_extra_financing_usd": "16.10613611111111111111111111",
+      "extra_cash_cost_usd": "2244.195686111111111111111111",
+      "adjusted_net_usd": "-1924.535686111111111111111111",
+      "expectancy_r": -0.42744630852798654,
+      "profit_factor": 0.5649824474311617,
+      "max_drawdown_r": 47.87958246072739,
+      "positive_after_cost": false
+    }
+  ],
+  "break_even_ceiling": {
+    "source": "baseline_quote_audit_summary.json scenario anchor 17.11, re-derived here and asserted equal to the committed value",
+    "flat_break_even_usd_per_position": "3.474565217391304347826086957",
+    "flat_break_even_usd_per_entry_lot_round_turn": "19.50335570469798657718120805",
+    "p95_anchor_remaining_cushion_usd": "318.30395",
+    "p95_anchor_remaining_usd_per_position": "3.459825543478260869565217391",
+    "p95_anchor_remaining_usd_per_entry_lot": "19.42061928004881025015253203",
+    "p95_anchor_break_even_extra_price_units_per_btc_cash": "19.42061928004881025015253203",
+    "p95_anchor_break_even_extra_price_units_per_btc_R": "20.29484001765213108632178203",
+    "observed_tail_as_share_of_ceiling_pct": "112.5092855429535197411153710",
+    "interpretation": "The observed tail reference gap alone exceeds the remaining per-lot cushion, so a uniform full-tail charge on every position is decisive. Charging the same tail to stop exits only leaves a positive result. Whether any tier is realistic is the unresolved authority question, so no economic PASS or rejection is issued from these arithmetic tiers."
+  },
+  "transfer_policy": "historical_cost_transfer_policy.md",
+  "gate_consequence": "Sprint 1 economics cannot be closed to PASS without account-specific client request/fill or latency evidence. No NO_EDGE rejection is issued either: the same evidence is what would be needed to reject.",
+  "new_backtests": 0,
+  "oos_opened": false,
+  "broker_order_calls": 0
+}

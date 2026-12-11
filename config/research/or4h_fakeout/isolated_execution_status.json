@@ -1,0 +1,136 @@
+{
+  "status": "WAITING_OWNER_DEMO_SIGNIN",
+  "recorded_at_utc": "2026-12-11T05:46:29.594686+00:00",
+  "research_pid": 34716,
+  "research_window_id": 922296,
+  "active_demo_pid_unchanged": 19160,
+  "separate_agent_port": 3301,
+  "cleanup_removed_duplicate_files": 29,
+  "cleanup_removed_logical_bytes": 2116480208,
+  "retained_terminal_installations": 3,
+  "pinned_research_files_verified": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\control\\PivotEmaRsiScalper_v1489_AttemptTraceResearch.mq5",
+      "sha256": "c31a4907a4fa91d72ca6e46abe9afcca5a791f81f0a8a141602bc41d78e5b22d",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\control\\PivotEmaRsiScalper_v1489_AttemptTraceResearch.ex5",
+      "sha256": "aba464ee9baa4c261cbc9a79e56a0543bac3bfc2d6ff56c1e973638898371c05",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\control\\P1489_AttemptTrace.mqh",
+      "sha256": "55d495963f36fed51d76d9961fefcf6703bd871a1f57470ce5d8dfbb44480d8d",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1490\\PivotEmaRsiScalper_v1490_IndicatorMarketResearch.mq5",
+      "sha256": "428e65f855e053e4353a38ae362ae6c7f68559ace7c584a2752245cfdcea9fe0",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1490\\PivotEmaRsiScalper_v1490_IndicatorMarketResearch.ex5",
+      "sha256": "b84c8caae84412128ce9da3751c6d96c17d38056c146e9d392830da62e31a489",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1490\\P1489_AttemptTrace.mqh",
+      "sha256": "55d495963f36fed51d76d9961fefcf6703bd871a1f57470ce5d8dfbb44480d8d",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1491\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.mq5",
+      "sha256": "1f784e5164e58e7f4b2f4ddecde30e58aed82469096ebeb66befdda5ff22ea28",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1491\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.ex5",
+      "sha256": "3d1d4a40687aaa2d72404ccdf23812f7e4d8778c6b871dcd91932606653f9f77",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1491\\P1489_AttemptTrace.mqh",
+      "sha256": "55d495963f36fed51d76d9961fefcf6703bd871a1f57470ce5d8dfbb44480d8d",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\or4h\\OR4H_Fakeout_Research_v100.mq5",
+      "sha256": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+      "match": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\or4h\\OR4H_Fakeout_Research_v100.ex5",
+      "sha256": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
+      "match": true
+    }
+  ],
+  "full_attempt_records_recovered": 154,
+  "existing_comparison_arms": {
+    "control": {
+      "trace_status": "PASS_TRACE_CLOSURE",
+      "counts": {
+        "signals": 37,
+        "signal_ends": 37,
+        "attempts": 101,
+        "results": 101,
+        "returned_true": 5,
+        "parent_signals": 37,
+        "parent_attempts": 101
+      },
+      "first_failure_counts": {
+        "SPREAD_TO_STOP": 58,
+        "RETURN_TRUE": 5,
+        "PIVOT_WRONG_SIDE_OF_MARKET": 29,
+        "SELL_STOP_NOT_ABOVE_ENTRY": 3,
+        "BUY_STOP_NOT_BELOW_ENTRY": 6
+      }
+    },
+    "p1490": {
+      "trace_status": "PASS_TRACE_CLOSURE",
+      "counts": {
+        "signals": 37,
+        "signal_ends": 37,
+        "attempts": 37,
+        "results": 37,
+        "returned_true": 12,
+        "parent_signals": 37,
+        "parent_attempts": 37
+      },
+      "first_failure_counts": {
+        "SPREAD_TO_STOP": 25,
+        "RETURN_TRUE": 12
+      }
+    },
+    "p1491": {
+      "trace_status": "PASS_TRACE_CLOSURE",
+      "counts": {
+        "signals": 16,
+        "signal_ends": 16,
+        "attempts": 16,
+        "results": 16,
+        "returned_true": 8,
+        "parent_signals": 16,
+        "parent_attempts": 16
+      },
+      "first_failure_counts": {
+        "RETURN_TRUE": 8,
+        "SPREAD_TO_STOP": 8
+      }
+    }
+  },
+  "native_signin_ui": {
+    "mode": "Connect with an existing trade account",
+    "server": "VTMarkets-Demo",
+    "login_prefilled": 1144985,
+    "password_provided": false,
+    "finish_clicked": false
+  },
+  "native_control_load_observation": "Expert load failed before account setup; must recheck after sign-in, no parent rebuild authorized",
+  "completed_new_backtests": 0,
+  "native_control_fidelity_gate": "NOT_REACHED",
+  "OR4H_result": "NOT_RUN",
+  "live_orders_or_charts_changed": false,
+  "credentials_copied_or_written": false,
+  "edge_status": "UNVERIFIED"
+}

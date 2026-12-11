@@ -1,0 +1,87 @@
+{
+  "schema": "P1488_FIRST_RUN_INDEPENDENT_REVIEW_V1",
+  "run_id": "7717755001441216881",
+  "status": "ENGINEERING_OBSERVED_REPORT_CORRECTIONS_REQUIRED",
+  "edge_status": "UNVERIFIED",
+  "sealed_evidence_root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1488_PivotOnly_20261211\\evidence\\R_P1488_FIRST_20261211T0137",
+  "sealed_manifest_sha256": "04ea9ff0d8f9d25bad87c152af1e39fe9802f4b418911feac37ef6ff1d57db3a",
+  "sealed_artifacts_verified": 15,
+  "workbook_sha256": "64f68672fa895ca274d4ef0b905ab83da35b0510d3a493bc3476424d93e85adc",
+  "history_quality": {
+    "sheet": "Sheet1",
+    "cell": "D85",
+    "xml_type": "s",
+    "shared_string_index": 92,
+    "decoded_value": "100% real ticks",
+    "reported_92_percent": "WITHDRAW_SHARED_STRING_DECODING_ERROR",
+    "fallback_disclosures": 0,
+    "independent_tick_population_certification": false,
+    "mt5_definition_reference": "https://www.metatrader5.com/en/terminal/help/algotrading/testing_report"
+  },
+  "performance": {
+    "net_usd": "-41.22",
+    "closed_positions": 5,
+    "winning_positions": 2,
+    "position_win_rate_pct": 40,
+    "exit_deals": 7,
+    "winning_exit_deals": 4,
+    "position_expectancy_usd": "-8.244",
+    "sum_R_using_rounded_planned_risk_fields": "-0.647672098014593533009552291",
+    "sum_R_using_rounded_actual_fill_risk_fields": "-0.687563281268767607413586351",
+    "R_note": "Approximate: reconciliation risk denominators are rounded; do not sum already-rounded per-position R values"
+  },
+  "management_log": {
+    "trail_mod": 117,
+    "be_mod": 2,
+    "sltp_requests": 119,
+    "reported_119_trailing": "119 includes 2 BE requests; native summary records 117 trailing modifications"
+  },
+  "take_profit_review": {
+    "source": "config/research/p1488_pivot_ema_rsi_only/PivotEmaRsiScalper_v1488_PivotOnlyResearch.mq5",
+    "lines": "543-579",
+    "behavior": "Nearest qualifying daily pivot target; 3R only when no suitable target exists",
+    "matches_prepared_README": true,
+    "hard_3R_cap_implemented": false,
+    "change_authorized": false
+  },
+  "planned_risk_rows": [
+    {
+      "position": 1,
+      "balance_before": "10000",
+      "planned_risk_pct_on_current_balance": "0.481"
+    },
+    {
+      "position": 2,
+      "balance_before": "10041.6",
+      "planned_risk_pct_on_current_balance": "0.4874721159974506054811982154"
+    },
+    {
+      "position": 3,
+      "balance_before": "9989.16",
+      "planned_risk_pct_on_current_balance": "0.4968385730131462505355805693"
+    },
+    {
+      "position": 4,
+      "balance_before": "9938.53",
+      "planned_risk_pct_on_current_balance": "0.4994702435873313256588247960"
+    },
+    {
+      "position": 5,
+      "balance_before": "9889.68",
+      "planned_risk_pct_on_current_balance": "0.4470316531980812321531131442"
+    }
+  ],
+  "protected_records_match_current_read": 16,
+  "unattributed_signals": 12,
+  "rebuilt_binary_note": "Sealed manifest archives predecessor EX5s, not the tested rebuilt EX5; preserve rebuilt executable/full hash additively before future replacement. Source identity alone is not binary equivalence.",
+  "market_runs_started_by_review": 0,
+  "source_or_parameters_changed": false,
+  "sealed_originals_modified": false,
+  "next_action": "Correct report/extractor additively; no source cap change, optimization, promotion or new launch",
+  "observed_installed_binary": {
+    "bytes": 82794,
+    "sha256": "4750226c5a501c99f206bf0e78773d11a1b3e68288d28495d64d9de2d0a9f69c",
+    "copy_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1488_PivotOnly_20261211\\reviews\\R_P1488_FIRST_20261211T0137\\observed_installed_after_run.ex5",
+    "role": "Read-only post-run observation; size matches loaded-size record but no retroactive tested-byte identity claim"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "files": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_432\\PivotEmaRsiScalper_v1432_UtcGateResearch.mq5",
+      "sha256": "3f932b23328ca2546c90b1fedfad01143274ef78fdb8e3d84ba20ff57d25d4ef",
+      "bytes": 66371,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Research\\P148_TfHelpers.mqh",
+      "sha256": "964436579603fc38c8398217309d37a96fa8b82100bcf896d36c606545c78164",
+      "bytes": 21403,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P143_Recommended1R\\v1_431\\PivotEmaRsiScalper_v1431_TrailGap5.ex5",
+      "sha256": "c817e2f3348044066c2ca47ae3fc905088cecb4fdff02d0ac68e207b780d0d1c",
+      "bytes": 76114,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P143_Recommended1R\\v1_431\\PivotEmaRsiScalper_v1431_TrailGap5.mq5",
+      "sha256": "ca83353c0c6068470ca0263e02690fae850bc7dbc2191857874f9bc76c1a858b",
+      "bytes": 60944,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_432\\PivotEmaRsiScalper_v1432_UtcGateResearch.ex5",
+      "sha256": "71a6762391a849d3f65fa32dfd9f507642a104068a699a36175e1fcbd5e35bbc",
+      "bytes": 76594,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_433\\PivotEmaRsiScalper_v1433_Exp5H1SlopeRsi.ex5",
+      "sha256": "3ee85fe1f42e37809bfcb6e29e8d1b62e5ba79407bdf9574220078619a23c8ec",
+      "bytes": 80830,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_433\\PivotEmaRsiScalper_v1433_Exp5H1SlopeRsi.mq5",
+      "sha256": "988deb32c997dd0f3808c2ae6464fa43aeb042edafcb6eb1d75812cdb40ba8e2",
+      "bytes": 69633,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.ex5",
+      "sha256": "91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be",
+      "bytes": 84440,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.mq5",
+      "sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a",
+      "bytes": 81648,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_484\\P148_TfGateFixture_v1484.ex5",
+      "sha256": "452779cb0702cec1748e4bd3895e7db8f234f235a77197bb8214ca1e75140670",
+      "bytes": 28898,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_484\\P148_TfGateFixture_v1484.mq5",
+      "sha256": "a0760377dbbd68cf497475aabe47ec13a2fcd46fe52254b812b4068c5642ed6d",
+      "bytes": 14562,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P148v4_v1431_live.set",
+      "sha256": "3d984dbe5aacc6d5790d03af6120053161c2fb5706d92913fe76c5a9a857fe9c",
+      "bytes": 5906,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P148v4_v148M15_live.set",
+      "sha256": "3cfc110681de70bb67538480018fa9a4f644e1b79d5eda2cee6d4e09cad474b6",
+      "bytes": 6526,
+      "unchanged": true
+    }
+  ],
+  "all_unchanged": true,
+  "live_account_snapshot_taken": false
+}

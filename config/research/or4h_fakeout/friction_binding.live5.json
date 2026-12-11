@@ -1,0 +1,86 @@
+{
+  "campaign": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "status": "PARTIAL_OBSERVED_VENUE_BINDING",
+  "edge_status": "UNVERIFIED",
+  "full_friction_qualification": "NOT_ESTIMABLE",
+  "venue": {
+    "server": "VTMarkets-Live 5",
+    "company": "VT Markets (Pty) Ltd",
+    "currency": "USD",
+    "trade_mode": 2
+  },
+  "symbol": {
+    "name": "BTCUSD",
+    "path": "Crypto Currency\\Crypto Major\\BTCUSD",
+    "description": "Bitcoin",
+    "digits": 2,
+    "point": 0.01,
+    "trade_contract_size": 1.0,
+    "trade_tick_size": 0.01,
+    "trade_tick_value": 0.01,
+    "trade_tick_value_profit": 0.01,
+    "trade_tick_value_loss": 0.01,
+    "currency_profit": "USD",
+    "currency_margin": "BTC",
+    "volume_min": 0.01,
+    "volume_step": 0.01,
+    "volume_max": 100.0,
+    "trade_stops_level": 0,
+    "trade_freeze_level": 0,
+    "spread": 1710,
+    "spread_float": true,
+    "trade_calc_mode": 5,
+    "swap_mode": 5,
+    "swap_long": -20.0,
+    "swap_short": 0.0,
+    "swap_rollover3days": 5
+  },
+  "capture_utc": "2026-12-11T07:39:10.620286+00:00",
+  "source_manifest": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Live5_Costs\\R_20261211_READONLY_V1\\MANIFEST.json",
+  "source_manifest_sha256": "ea98a01d1df818eea29d2393b928fdfb140ea14891239d94e8fed63212310085",
+  "observed_fees": {
+    "deals": 1546,
+    "entry_deals": 773,
+    "exit_deals": 773,
+    "volume_closed_positions": 773,
+    "commission_observed_all_deals_usd": 0,
+    "fee_observed_all_deals_usd": 0,
+    "swap_observed_all_deals_usd": 0,
+    "observed_charge_scope": "Observed BTCUSD charges on the queried live account only; not a guarantee of future charges or a published commission schedule.",
+    "no_overnight_inference": "All-zero historical swap does not prove swap-free treatment or waive specified financing.",
+    "first_returned_raw_label": "2026.10.23 07:18:32",
+    "last_returned_raw_label": "2026.12.07 10:50:42",
+    "timestamp_note": "Raw SDK label rendering, not independent broker/UTC clock attestation. These records postdate the August-September baseline."
+  },
+  "future_commission_schedule": null,
+  "spread_observation": {
+    "status": "VALID_RANGE_RESPONSE",
+    "request_raw_epoch": [
+      1796980150,
+      1796981950
+    ],
+    "count": 8900,
+    "valid_quotes": 8900,
+    "price_units": {
+      "median": 17.029999999998836,
+      "p75": 17.07999999999447,
+      "p95": 17.110000000000582,
+      "max": 17.12000000000262
+    },
+    "weighting": "Quote-update weighted; one 30-minute window only, not full session/rollover/weekend coverage",
+    "raw_file": "live5_recent_ticks.npz",
+    "raw_sha256": "39aee917760912c44d8ca0663995b23d9452614f9076c8ca3aada8f6edf42b36"
+  },
+  "spread_semantics": "Total quoted spread, not an additive charge above baseline fills. Quantiles are observed-window anchors, not per-trade historical values.",
+  "swap_semantics": "Keep recorded baseline swap once. Current raw specification is not historical financing authority.",
+  "remaining": [
+    "Representative session/rollover/weekend coverage and historical-transfer policy",
+    "Per-position embedded spread/slippage decomposition",
+    "Measured or bounded extra execution costs",
+    "Live financing difference method",
+    "Data qualification and population preregistration"
+  ],
+  "sprint2_status": "PAUSED",
+  "OOS_opened": false,
+  "new_backtests": 0
+}

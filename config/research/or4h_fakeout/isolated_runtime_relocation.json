@@ -1,0 +1,10 @@
+{
+  "status": "PASS_RUNTIME_RELOCATION",
+  "old_runtime": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal",
+  "new_runtime": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research",
+  "files_hash_verified": 816,
+  "strategy_or_binary_changes": false,
+  "new_terminal_installation_created": false,
+  "native_root_cause": "MT5 disallows executable modules from Common/Files subfolders",
+  "old_compiler_reference_paths": "RELOCATED; resolve using this receipt, do not launch under Common/Files"
+}

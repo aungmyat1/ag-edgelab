@@ -1,0 +1,75 @@
+{
+  "schema": "LSR_V011_SYNTHETIC_FIXTURE_PREPARATION_V1",
+  "created_at_utc": "2026-12-09T22:08:21.401736+00:00",
+  "status": "COMPILED_NOT_EXECUTED",
+  "compile": "0 errors, 0 warnings",
+  "case_names": [
+    "valid_buy",
+    "valid_sell",
+    "off_tick",
+    "off_volume_step",
+    "max_volume",
+    "crossed_limit",
+    "crossed_quote",
+    "missing_quote",
+    "broker_stop_distance",
+    "wrong_direction_mode",
+    "minimum_rr",
+    "spread_ratio",
+    "check_boolean_false",
+    "check_code_failure",
+    "intent_write_failure",
+    "send_definite_reject",
+    "timeout_no_duplicate",
+    "reinit_store_preserved",
+    "placed_missing_identity",
+    "partial_acceptance_quarantine",
+    "done_deal_identity",
+    "false_send_with_success_code",
+    "reject_with_order_identity",
+    "clear_failure_no_duplicate",
+    "non_tester_submission_refused",
+    "startup_not_validated"
+  ],
+  "offline_fixture_isolation_checks_passed": 3,
+  "files": [
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v011\\LSR_V011_ExecutionFixtures.mq5",
+      "sha256": "518e53fce62ca0a6e604b9d4ad1fd544d65e530fc5e950d3df65357abbea329a"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v011\\LSR_V011_Execution.mqh",
+      "sha256": "97e70872581cf290075f79919d235acbf5934de76885cff989c176f83a605152"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\fixtures-20261210-01\\MQL5\\Scripts\\LSR_V011_ExecutionFixtures.log",
+      "sha256": "61a43d0dc83096f8c5131d9fc46525eee2364fc676d6c245980d1741dc95e5a4"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\fixtures-20261210-01\\MQL5\\Scripts\\LSR_V011_ExecutionFixtures.ex5",
+      "sha256": "cb86b7819a4d174214cef1c3a906ff3a70436457dce527b72324afccaed75d10"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\fixtures-20261210-01\\MetaEditor64.exe",
+      "sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\tests\\test_lsr_v011_fixture_isolation.py",
+      "sha256": "e3d4f27da0d7bbfe81dc8154c46db3904aba533f0e4c53bf034d4f2cf22aedbf"
+    }
+  ],
+  "candidate_manifest_sha256": "3e40a919f89b3caeee7ca9a05da410d6f6b8020ecc7e820fb653ff9a1b8f5c06",
+  "candidate_bytes_modified": false,
+  "tester_launched": false,
+  "fixture_executed": false,
+  "native_runtime_pass_count": null,
+  "economic_evidence": false,
+  "execution_requirements": [
+    "Use a separately verified offline, credential-free isolated terminal; never attach on active charts",
+    "Set InpIsolatedDataPath to exact observed TERMINAL_DATA_PATH; do not guess portable state from marker files",
+    "Run script only after isolation is demonstrated and preserve terminal journal with all 26 case rows and FINAL",
+    "Native expected outcome is passed=26 failed=0; compilation and offline checks do not establish it",
+    "Mocks do not validate broker behavior, terminal-global persistence, full EA integration, fee accounting or economic edge"
+  ],
+  "remaining_blocker": "Native script execution route and runtime isolation have not been demonstrated; no active-terminal attachment authorized"
+}

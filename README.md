@@ -217,6 +217,16 @@ External engines are evidence producers, never EdgeLab verification authority.
 
 ## Current direction
 
+Setup cleanup and engine selection review (2026-12-10):
+[Bybit backtesting recommendation](docs/BYBIT_BACKTEST_SYSTEM_REVIEW_20261210.md).
+The stalled QuantConnect probe is preserved under `research/quantconnect_smoke/`
+and is on hold. This review does not change canonical verification authority or
+the existing implementation sequence.
+
+Implementation tracking: [Crypto backtesting checklist and roadmap](docs/CRYPTO_BACKTEST_IMPLEMENTATION_ROADMAP.md)
+and [current project checkpoint](docs/CRYPTO_BACKTEST_PROJECT_STATUS.md).
+Run `python scripts/crypto_backtest_status.py` for read-only local readiness observations.
+
 The project is now **verification-throughput oriented**. Infrastructure exists to support rigorous falsification; the next priority is to shorten the safe path from an unverified strategy to an edge verdict.
 
 The operating priority is:

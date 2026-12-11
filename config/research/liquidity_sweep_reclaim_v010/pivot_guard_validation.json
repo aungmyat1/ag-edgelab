@@ -1,0 +1,114 @@
+{
+  "schema": "LSR_D1_PIVOT_GUARD_VALIDATION_V1",
+  "created_at_utc": "2026-12-09T18:39:39.687176+00:00",
+  "candidate_version": "0.10.0-draft.3",
+  "status": "COMPILE_AND_STATIC_INTEGRATION_PASS_RUNTIME_NOT_TESTED",
+  "compiler": {
+    "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MetaEditor64.exe",
+    "sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af"
+  },
+  "previous_manifest": {
+    "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\previous_manifest.json",
+    "sha256": "63b49b17d1c6b7da300d3b3aedea0cc572afa5b10a2f6b2e4dfeff86d54a4d56"
+  },
+  "previous_source": {
+    "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\previous_source.mq5",
+    "sha256": "971bab7a7f3addc75667ddfea75b5aec6839c397174364753ae1a07ae4845c8a"
+  },
+  "adapted_request": {
+    "path": "C:\\Users\\aungp\\.codex\\attachments\\bdcc6bf3-7a98-440a-a17c-bb8f0dbcc57b\\Pasted text.txt",
+    "sha256": "b16f53251111dd7cd193d8afbf7c307b832cd4e5f8f31648cf9c893a293b33cd"
+  },
+  "guard_header": {
+    "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\D1PivotGuard.mqh",
+    "sha256": "179b52e0d34edc7cb76ff752774528f41064430b57e7809ab9749ff57f404495"
+  },
+  "standard_include_pins": [
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Include\\Object.mqh",
+      "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Include\\StdLibErr.mqh",
+      "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Include\\Trade\\DealInfo.mqh",
+      "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+      "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+      "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+      "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Include\\Trade\\Trade.mqh",
+      "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed"
+    }
+  ],
+  "builds": [
+    {
+      "source": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.mq5",
+        "sha256": "5da3270b1b24f1fc15e86575df3bc38024f69fdc65655f1a320fef17598b6050"
+      },
+      "binary": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.ex5",
+        "sha256": "5da56a0b7420877c3e787bce7e9dade17b147af66017a5560b07799d1163ba43"
+      },
+      "log": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.log",
+        "sha256": "0791a4f0bdb32360f1222af74c2ba96f57f9ce5e6ba0bfa90ed87086a60176e6"
+      },
+      "summary": "Result: 0 errors, 0 warnings, 3100 ms elapsed, cpu='X64 Regular'",
+      "executed": false
+    },
+    {
+      "source": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Experts\\D1PivotGuard_Fixtures.mq5",
+        "sha256": "25bc433d1fc1ec2277ba09ae9cff2c17749bf8cf2de61f99c2230493cdce62d2"
+      },
+      "binary": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Experts\\D1PivotGuard_Fixtures.ex5",
+        "sha256": "610d788365732df020d833b3ec69a8b3cbc612d38e9b6e3b1eb382735154d2ae"
+      },
+      "log": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\MQL5\\Experts\\D1PivotGuard_Fixtures.log",
+        "sha256": "517c2372b7f6412c30a22fdb902bea886384471540c6649529236053dfd0f1f1"
+      },
+      "summary": "Result: 0 errors, 0 warnings, 602 ms elapsed, cpu='X64 Regular'",
+      "executed": false
+    }
+  ],
+  "consumers": [
+    "SWEEP_SIGNAL returns no signal",
+    "MARKET_REPRICE returns false before submission",
+    "LIMIT_PLACEMENT returns false before submission",
+    "MANUAL_PATH returns before submission"
+  ],
+  "formula_policy": "Exact ancestor classic PP/R1/R2/S1/S2 formulas and normalization order retained; example high/low/midpoint formula not adopted",
+  "new_rejections": [
+    "CopyRates error/partial history",
+    "Invalid or unordered completed-bar timestamps",
+    "Invalid OHLC including open/close outside high-low",
+    "Invalid digits",
+    "Nonfinite/nonpositive derived levels",
+    "Unordered derived support/pivot/resistance levels"
+  ],
+  "no_parameter_changes": true,
+  "ancestor_unchanged": true,
+  "fixture_cases_prepared": 10,
+  "fixture_cases_executed": 0,
+  "runtime_fault_injection": "NOT_RUN",
+  "tester_jobs": 0,
+  "account_or_chart_state_accessed": false,
+  "holdout_accessed": false,
+  "economic_claim": null
+}

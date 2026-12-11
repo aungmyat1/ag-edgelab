@@ -1,0 +1,55 @@
+{
+  "preparation_id": "P1488_PREP_20261210T190401Z",
+  "status": "DRY_RUN_PASS",
+  "strategy_id": "P1488_M5_PIVOT_EMA_RSI_DIV_50_ATR_V1",
+  "baseline_commit": "74fe55604178f42b785dc09bccddaf42ebf83815",
+  "manifest_sha256": "7421b29b8a7fa0d082efe445cf2af444cc7ecc5825fb00e8c38a960dd179a58b",
+  "files": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_488\\PivotEmaRsiScalper_v1488_PivotOnlyResearch.mq5",
+      "sha256": "1a19b5e6913fb778411697e11132b80757383ddf1fb6b76a554134f97fb664a4",
+      "bytes": 79921,
+      "action": "ALREADY_IDENTICAL"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_488\\PivotEmaRsiScalper_v1488_PivotOnlyResearch.ex5",
+      "sha256": "f78045840706dd91882e8994587e1b1cfc6db53931fbc9b28f25c7c50e972c4a",
+      "bytes": 81174,
+      "action": "ALREADY_IDENTICAL"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\p1488_FIRST_M5_ALL_HOURS.set",
+      "sha256": "3ba18020f762540cb2e5cc35f039a4d3aa2a05cf4f81fe84d57f761f262a5ea7",
+      "bytes": 3028,
+      "action": "ALREADY_IDENTICAL"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P1488_PREP_20261210T190401Z\\FIRST_M5_ALL_HOURS.ini",
+      "sha256": "75027ccd4dfcdc2a5490c247535755146efe69dbe5a890911c7693c4e3fd8e2b",
+      "bytes": 802,
+      "action": "ALREADY_IDENTICAL"
+    }
+  ],
+  "expected_evidence_directory": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1488_PivotOnly_20261211\\evidence\\P1488_PREP_20261210T190401Z",
+  "protected_files_verified_after": 16,
+  "schedule": "ALL_DAYS_ALL_BROKER_SERVER_HOURS_SUBJECT_TO_NATIVE_SESSIONS",
+  "parameters": {
+    "symbol": "BTCUSD",
+    "period": "M5",
+    "model": 4,
+    "from_broker_date": "2026.08.01",
+    "to_broker_date_exclusive": "2026.10.01",
+    "deposit_usd": 10000,
+    "leverage": "1:500",
+    "risk_target_pct": 0.5,
+    "magic": 20261266
+  },
+  "native_expert_load_checked": false,
+  "native_selftests_executed": false,
+  "tester_started": false,
+  "terminal_restarted": false,
+  "live_charts_orders_positions_settings_changed": false,
+  "daily_loss_limit_added": false,
+  "stalled_trade_exit_added": false,
+  "edge_status": "UNVERIFIED"
+}

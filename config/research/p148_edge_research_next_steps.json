@@ -1,0 +1,97 @@
+{
+  "schema": "P148_EDGE_RESEARCH_NEXT_STEPS_V1",
+  "status": "DEVELOPMENT_DIAGNOSTIC_COMPLETE_NO_VERIFIED_SURVIVOR",
+  "instrument_scope": "VT Markets BTCUSD CFD, M5; not Bybit BTCUSDT",
+  "parent_strategy": "PivotEmaRsiScalper_v148_H1",
+  "parent_disposition": "RETIRED_NOT_PROMOTED",
+  "parent_rejection_preserved": true,
+  "audit_script": "scripts/audit_p148_exports.py",
+  "audit_result": "artifacts/p148_revalidation/20261209T164606Z/independent_accounting_audit.json",
+  "data_role": "DEVELOPMENT_ALREADY_INSPECTED",
+  "historical_comparisons": {
+    "saved_run_count": 12,
+    "saved_configuration_count": 6,
+    "same_positions_reused_across_exit_variants": true,
+    "new_parameter_search_executed": false,
+    "new_replay_executed": false,
+    "entry_tags_inspected": ["AUTO_PIVOT_EMA_RSI", "AUTO_SWEEP_REJECT"],
+    "entry_tag_selection_is_additional_research_exposure": true
+  },
+  "exploratory_hypothesis": {
+    "hypothesis_id": "P148_SWEEP_ONLY_H1_REGIME_RESEARCH_HYPOTHESIS_V1",
+    "status": "HYPOTHESIS_ONLY_NOT_AN_EXECUTABLE_FROZEN_CANDIDATE",
+    "description": "Investigate whether the existing sweep-rejection entry branch has independent economic value with the additional regime gate enabled and partial exits disabled.",
+    "observational_subset": "H1onP0U / AUTO_SWEEP_REJECT",
+    "observed_positions": 9,
+    "observed_net_usd": 249.25,
+    "observed_position_net_pf": 2.009927,
+    "selection_bias": "Chosen after inspecting six saved configurations and their entry-tag subsets. Not confirmatory evidence.",
+    "limitations": [
+      "Nine positions cannot establish a reliable economic edge",
+      "Removing another entry branch may change available capital, open-position conflicts, limit-order state and subsequent opportunities",
+      "Filtering saved fills is not a counterfactual branch-only backtest",
+      "No threshold adjustment against these results is authorized as fresh verification"
+    ],
+    "proposed_next_experiment_count": 1,
+    "new_code_and_contract_identity": null,
+    "full_replay_required": true,
+    "search_budget_before_execution": "One declared branch-only child, zero parameter optimization; log all outcomes and prior exposures",
+    "promotion_policy": "Use an applicable preregistered policy; no PF-only promotion and no invented passing thresholds",
+    "numerical_gates": null
+  },
+  "required_next_steps_in_order": [
+    {
+      "step": 1,
+      "action": "Establish an isolated MT5 tester route or a reviewed offline adapter with matching strategy semantics",
+      "status": "PENDING",
+      "evidence_needed": "Pinned engine/build and source-to-binary build provenance; no control of the running trading terminal"
+    },
+    {
+      "step": 2,
+      "action": "Pin broker symbol specification, server timezone and historical cost/data provenance",
+      "status": "PENDING",
+      "evidence_needed": "BTCUSD contract/tick values and sizing, volume limits, historical bid/ask or tick data, commissions, swap, slippage/latency and limit-fill policy"
+    },
+    {
+      "step": 3,
+      "action": "Define and version a sweep-only child contract and preregister its development experiment",
+      "status": "PENDING",
+      "evidence_needed": "Explicit branch dispatch and order-management semantics, exact source diff, one-child budget, authorized DEVELOPMENT dataset identity and numerical gates before replay"
+    },
+    {
+      "step": 4,
+      "action": "Replay and diagnose on authorized development evidence with position/fill reconciliation",
+      "status": "NOT_STARTED",
+      "evidence_needed": "Full canonical event ledger including rejects; net economics, uncertainty, cost stress, temporal/regime stability and concentration"
+    },
+    {
+      "step": 5,
+      "action": "Freeze only a survivor, then register a genuinely unseen verification window before opening it",
+      "status": "NOT_ELIGIBLE",
+      "evidence_needed": "Immutable candidate and dataset/code hashes, exposure ledger, frozen policy, approved friction evidence, preregistration and untouched eligible evaluation population"
+    },
+    {
+      "step": 6,
+      "action": "Run production verification and independently reproduce required evidence",
+      "status": "NOT_ELIGIBLE",
+      "evidence_needed": "Policy-complete canonical evidence, approved independent-engine parity where required; retain NO_EDGE or INSUFFICIENT_EVIDENCE outcomes"
+    }
+  ],
+  "current_execution_limitations": {
+    "mt5_tester_tool_connected": false,
+    "isolated_tester_environment_established": false,
+    "backtestloop_profile": "Configured read-only; no native tools exposed in the inspected session",
+    "bybit_alternative": "Separate instrument/campaign; acquisition catalog absent and independent technical review pending. Not a substitute for this CFD evidence."
+  },
+  "prohibited_status_claims": [
+    "Do not call historical reproduction fresh OOS",
+    "Do not convert the retired parent into a promoted candidate",
+    "Do not call this plan or accounting audit EDGE_VERIFIED",
+    "Do not reuse unpinned risk-unit totals as verified R",
+    "Do not claim that a profitable strategy is guaranteed to emerge"
+  ],
+  "official_edge_verdict": null,
+  "fresh_oos_accessed": false,
+  "sealed_holdout_accessed": false,
+  "live_or_demo_execution_authority": false
+}

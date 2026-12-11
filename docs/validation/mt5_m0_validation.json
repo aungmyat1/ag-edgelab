@@ -1,0 +1,717 @@
+{
+  "status": "M0_SYNTHETIC_CONTRACT_VALIDATED_REVIEW_PENDING",
+  "reference_validation": {
+    "source_reference_sha256": "85efb173b7889d672df1c4c40beae38dc28a1672a89e552a5ed7932176e81ce9",
+    "source_reference_bytes": 59908,
+    "source_version_label": "1.43",
+    "source_header_version_markers": [
+      "1.41",
+      "1.42",
+      "1.43",
+      "1.43b"
+    ],
+    "version_label_discrepancy": "DECLARED_NOT_RESOLVED",
+    "settings_reference_sha256": "8caf5c6ea82848c584f707014de2c11852efef8f2de0ccdad5b2508be4967952",
+    "preparation_settings_pin_sha256": "f56a55a52852c6ee2cab1d61009403d41416ed8afadb41bb1e0468d3620b1316",
+    "preparation_settings_pin_kind": "FILE_BYTES_OF_config/mt5_reference_inputs.json",
+    "preparation_settings_pin_status": "DISTINCT_OBJECT_IDENTITIES",
+    "references_validated": true,
+    "source_file_sha256": "85efb173b7889d672df1c4c40beae38dc28a1672a89e552a5ed7932176e81ce9",
+    "tester_file_sha256": "8caf5c6ea82848c584f707014de2c11852efef8f2de0ccdad5b2508be4967952",
+    "canonical_settings_sha256": "561a795b0c72e80b733bd9125ea431aaeb45c85e6a7820a045a92d2eb9406417",
+    "settings_compared": 55,
+    "portable_reference_identity": "19aef063f76c98a107f849f519392df780b71d7f7631ca51d06a79cb7c2ca0a0"
+  },
+  "synthetic_cases": [
+    {
+      "case": "sweep_success",
+      "synthetic_bundle_sha256": "8a210689ee635fcbe2f79ab8e5085eb64c4a81bf0c57dc499132d7f1da5fdd01",
+      "candidates": 1,
+      "observations": 7,
+      "fills": 0,
+      "outcomes": 0
+    },
+    {
+      "case": "fallback",
+      "synthetic_bundle_sha256": "af5850119b7a7403b7eed80d5a58f70ae632216809380827ed759a03e99858e9",
+      "candidates": 1,
+      "observations": 9,
+      "fills": 2,
+      "outcomes": 1
+    },
+    {
+      "case": "rejection",
+      "synthetic_bundle_sha256": "dbad0ceb588a38ed3e2b54fc86183799458df40a4a2627731fe58fb889f2a3a8",
+      "candidates": 1,
+      "observations": 4,
+      "fills": 0,
+      "outcomes": 0
+    },
+    {
+      "case": "partial_then_closed",
+      "synthetic_bundle_sha256": "c4a0e07dadaf2f3c649393e5ccf8b440752b31c7f1173eb7e39dd84006371bc7",
+      "candidates": 1,
+      "observations": 8,
+      "fills": 3,
+      "outcomes": 1
+    }
+  ],
+  "existing_staged_files_preserved": 33,
+  "index_unchanged": false,
+  "observation_catalog_sha256": "8d488ebc64a4c609c31e0484b43a057608273c233cfe983afd7cd3726f2503a7",
+  "actual_evidence": {
+    "compiled_ea_sha256": null,
+    "instrumented_source_sha256": null,
+    "history_sha256": null,
+    "symbol_spec_sha256": null,
+    "historical_clock_proof_sha256": null,
+    "tester_build": null
+  },
+  "baseline_wp1": {
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/test_btcusdt_legacy_m5_binding.py -o addopts= -q"
+  },
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "ADAPTER_CONTRACT_PREPARATION",
+  "SEALED_HOLDOUT_ACCESSED": "NO",
+  "EXECUTION_CAPABILITY_ADDED": "NO",
+  "workspace": {
+    "path": "D:/edge lab bybit/ag-edgelab",
+    "branch": "feat/bybit-public-data",
+    "BASE_PARENT_SHA": "9affbd9d94d5b0aeb40bcce5b6417acbebb6e63d",
+    "FINAL_SHA": "9affbd9d94d5b0aeb40bcce5b6417acbebb6e63d",
+    "HEAD_TREE_SHA": "ba3b6717be820a0199ce28771837c334bdef147b",
+    "WORKTREE_CLEAN": false
+  },
+  "prior_report_not_reproduced": {
+    "focused": {
+      "passed": 109,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/test_btcusdt_legacy_m5_binding.py tests/test_mt5_export_contract.py -o addopts= -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+      "duration_seconds": 4.66
+    },
+    "full_regression": {
+      "command": ".venv/Scripts/python.exe -X utf8 -m pytest -o addopts= -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+      "passed": 1782,
+      "failed": 0,
+      "skipped": 23,
+      "exit_code": 0,
+      "duration_seconds": 356.4
+    },
+    "test_count_comparison": {
+      "wp1_baseline": 61,
+      "wp1_final": 61,
+      "m0_added": 48,
+      "focused_final": 109,
+      "preexisting_tests_in_final_run": 1734,
+      "full_final": 1782,
+      "full_skipped": 23
+    },
+    "diff_review": {
+      "tracked_unstaged_changes": 0,
+      "new_m0_files": 7,
+      "new_file_trailing_whitespace": 0,
+      "git_diff_check_exit": 0,
+      "git_diff_cached_check_exit": 2,
+      "preexisting_staged_whitespace_diagnostics": 583,
+      "preexisting_changes_preserved": true
+    }
+  },
+  "review_start": {
+    "index_sha256": "55001e55f28ebf8f276ab036c6d13cd5030554f4e8f24279d503fc55d0b26f2b",
+    "staged_worktree_sha256": {
+      "config/governance/acquisition_registry.proposed.json": "0706da7edba86d80a3666abd5e076e621e0ff5c5f87bc79da6ec864362ede472",
+      "config/governance/btcusdt_legacy_m5_binding.json": "a0800da022d54da1600d594019a3a8fb117f2a4b21dfa23a47ecd09522bd9af5",
+      "config/validation/bybit_wp21_fixture.json": "9abc223d69d0fd3023577c92c6973bc4425d3d0913529897aaa58aad8049a0ba",
+      "docs/BYBIT_PUBLIC_CONNECTIVITY_WP21.md": "c1c93329df94289fa84a4d10d541a557b4d27c452b423f3501a36b5bb264e1e1",
+      "docs/BYBIT_PUBLIC_DATA_ADAPTER_WP2.md": "080ec409ec24efd920bc4699bd35d7e94b9140c85589f5d93a72c3f7196135fb",
+      "docs/governance/rulings/PROPOSED_C11_GITATTRIBUTES_EOL.md": "b7137c13d42cd62b6513e54838e04d8ee22607fcde23962b4ce4056974f52c6f",
+      "docs/governance/rulings/PROPOSED_C12_SETTINGS_HASH_CANONICALIZATION.md": "7a0eaf9d098f484f6dbcd509680a1bff397c9b27098fa75b8e142d9d21af582a",
+      "docs/governance/rulings/PROPOSED_C13_CRYPTO_SESSION_CONTRACT.md": "fe10847b92cbdf8ae774ccaa7f158813f927c96bc1c403767ef5621a0fd86002",
+      "docs/governance/rulings/PROPOSED_C2_FUNNEL_DEFINITION_AUTHORITY.md": "02f33444d314ef6c0fae3670853595996e6f882a7eba49fbbd65b460e6a439d4",
+      "docs/governance/rulings/PROPOSED_C3_FUNNEL_EVENT_IDENTITY.md": "385f556eaafe7fcd20b906571c17f86f6476b07f4676d3b290a25b870169f4ae",
+      "docs/governance/rulings/PROPOSED_C4_CRYPTO_PRICE_DECIMALS.md": "5e9b290588a564cc54fea3955d40064536a8c245a25a0b1ad88df16348f7e6d9",
+      "docs/governance/rulings/PROPOSED_C7_DAILY_PIVOT_BOUNDARY.md": "6b1a37f2ca10a5fe3067b4d0a3902307d63e9d6e67f3e1320f2b325324e1dd73",
+      "docs/governance/rulings/PROPOSED_C8_MT5_POINT_CONTRACT.md": "7aa9ecd2d785a954d58b64feeae8bcd3083edeaf2041f748528271bc06da4f89",
+      "docs/governance/rulings/PROPOSED_WP21_ACQUISITION_REGISTRATION.md": "f54bc8afb7d2648f4e27eefd70c05a0449ceb79a84207326db69cb39d262080b",
+      "docs/governance/rulings/PROPOSED_WP21_PIPELINE_VALIDATION_EXPOSURE.md": "2677e816de27c740d935d09454c67d244778b6b613da64839af715b605c06354",
+      "docs/proposals/MT5_EDGELAB_DONOR_IMPLEMENTATION_PLAN.json": "e08b37985017347bf6e279076ae276ef011ea59403d430ec476a86e877d7b711",
+      "docs/proposals/MT5_FUNNEL_EXPORT_CONTRACT_DRAFT.json": "909956bf0621a3508ff38ca3c6c427d55586a9f5a5f135297788a16b57a05d79",
+      "docs/proposals/wp21_registration_identity.patch": "912d9fe7fbfc49f815d12596f94b6c440e8b42ad181e0da7614d2b1a5d352479",
+      "docs/validation/bybit_registration_review.json": "28c261473432fd3f250684aa348ad8735a48139cbc683a4f50d933244a458e10",
+      "docs/validation/bybit_wp21_connectivity_result.json": "13ef4f34ebbe67a2e4be62c8a17dcb317ac448061c0bb69c00aabf879a5909a7",
+      "scripts/acquire_bybit_public.py": "d8e067d4f68529cac25be4877dcae4e241ded2d69f14e82fe17c374bdaeca987",
+      "scripts/network_tests/test_bybit_connectivity.py": "335df4eca4fef7b35b8c7eb9927f5ab9dd172b4cc0f24c7d2f882b3ba3bbef22",
+      "scripts/validate_bybit_public.py": "c9c54496c319c7b92f78ab150311942be8433c3b5079ebb495227af215082299",
+      "src/ag_edgelab/data/authority/acquisition_registration.py": "dda5d1e67b5c9deb2dddf468e7db75ef1d8f50346419dcae760a2b47bd236a7e",
+      "src/ag_edgelab/data/authority/schema.py": "9a376c36ea52866a7c290984aad12f287afd8f0fd7d3a7a20f38c0468557f5d3",
+      "src/ag_edgelab/data/authority/sources/bybit_acquisition.py": "40a8bc3d19bce92f3c99a1580448d96ed95722c62374c339518d1096c3fe4f18",
+      "src/ag_edgelab/data/authority/sources/bybit_public.py": "a5afce04c311f588abeee64aa3ff60cf21b4b92ebe20f090036828ade3b94d67",
+      "src/ag_edgelab/data/authority/sources/bybit_validation.py": "afb6db630e9d047c5061f4cfd57f2bf4030d93be9c1edfac327c1257fca9c056",
+      "src/ag_edgelab/strategies/btcusdt_legacy_m5_binding.py": "adccadb99a23d5857d9edd50a2cbc78a87ceeb9405ff694498bda7cd6bd38680",
+      "tests/test_acquisition_registration.py": "e62253b0b17653e446861f888608cb8559771663d2e9de6f58a7dc72fcd27f6a",
+      "tests/test_btcusdt_legacy_m5_binding.py": "f7d9e66670602c39ae1fac31ebc34e7019a946c33cc379cf9c9047cb44509309",
+      "tests/test_bybit_public_data.py": "25bc87000cb8cbfd10abb6170d6015a8a5d0ef7b907e8ad7bb1c18140a5d5b0c",
+      "tests/test_bybit_validation.py": "df90e75aa99b05056f488727a736b0fdaeb895a44acbc6e6280f6c9f18786dd3"
+    },
+    "status": "A  config/governance/acquisition_registry.proposed.json\nA  config/governance/btcusdt_legacy_m5_binding.json\nA  config/validation/bybit_wp21_fixture.json\nA  docs/BYBIT_PUBLIC_CONNECTIVITY_WP21.md\nA  docs/BYBIT_PUBLIC_DATA_ADAPTER_WP2.md\nA  docs/governance/rulings/PROPOSED_C11_GITATTRIBUTES_EOL.md\nA  docs/governance/rulings/PROPOSED_C12_SETTINGS_HASH_CANONICALIZATION.md\nA  docs/governance/rulings/PROPOSED_C13_CRYPTO_SESSION_CONTRACT.md\nA  docs/governance/rulings/PROPOSED_C2_FUNNEL_DEFINITION_AUTHORITY.md\nA  docs/governance/rulings/PROPOSED_C3_FUNNEL_EVENT_IDENTITY.md\nA  docs/governance/rulings/PROPOSED_C4_CRYPTO_PRICE_DECIMALS.md\nA  docs/governance/rulings/PROPOSED_C7_DAILY_PIVOT_BOUNDARY.md\nA  docs/governance/rulings/PROPOSED_C8_MT5_POINT_CONTRACT.md\nA  docs/governance/rulings/PROPOSED_WP21_ACQUISITION_REGISTRATION.md\nA  docs/governance/rulings/PROPOSED_WP21_PIPELINE_VALIDATION_EXPOSURE.md\nA  docs/proposals/MT5_EDGELAB_DONOR_IMPLEMENTATION_PLAN.json\nA  docs/proposals/MT5_FUNNEL_EXPORT_CONTRACT_DRAFT.json\nA  docs/proposals/wp21_registration_identity.patch\nA  docs/validation/bybit_registration_review.json\nA  docs/validation/bybit_wp21_connectivity_result.json\nA  scripts/acquire_bybit_public.py\nA  scripts/network_tests/test_bybit_connectivity.py\nA  scripts/validate_bybit_public.py\nA  src/ag_edgelab/data/authority/acquisition_registration.py\nM  src/ag_edgelab/data/authority/schema.py\nA  src/ag_edgelab/data/authority/sources/bybit_acquisition.py\nA  src/ag_edgelab/data/authority/sources/bybit_public.py\nA  src/ag_edgelab/data/authority/sources/bybit_validation.py\nA  src/ag_edgelab/strategies/btcusdt_legacy_m5_binding.py\nA  tests/test_acquisition_registration.py\nA  tests/test_btcusdt_legacy_m5_binding.py\nA  tests/test_bybit_public_data.py\nA  tests/test_bybit_validation.py\n?? docs/M0_MT5_EXPORT_CHECKPOINT.md\n?? docs/contracts/\n?? docs/governance/rulings/PROPOSED_M0_MT5_EXPORT_MAPPING.md\n?? docs/validation/mt5_m0_validation.json\n?? src/ag_edgelab/contracts/mt5_export.py\n?? tests/test_mt5_export_contract.py\n"
+  },
+  "reproduction": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/test_btcusdt_legacy_m5_binding.py tests/test_mt5_export_contract.py -o addopts= -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+    "passed": 108,
+    "failed": 1,
+    "exit_code": 1,
+    "duration_seconds": 3.55,
+    "failure": "test_ruling_proposals_are_unanswered: missing ## Owner answer in PROPOSED_M0_MT5_EXPORT_MAPPING.md"
+  },
+  "focused": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/test_btcusdt_legacy_m5_binding.py tests/test_mt5_export_contract.py -o addopts= -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+    "passed": 112,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "duration_seconds": 3.3,
+    "wp1_passed": 61,
+    "m0_passed": 51
+  },
+  "synthetic_diagnostic_example": {
+    "funnel_sha256": "9f80b943ee1f76547782aa21aea3fafd48834cb779c18758dfb201b9a1ec9ee9",
+    "dataset_role": "DEVELOPMENT",
+    "candidate_n": 4,
+    "node_stats": [
+      {
+        "node_id": "CONFLUENCE_PATH:LONG:CONFLUENCE_CONFIRMATION",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "CONFLUENCE_PATH:LONG:EMA_ALIGNMENT",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "CONFLUENCE_PATH:NONE:CONFLUENCE_CONFIRMATION",
+        "input_n": 1,
+        "passed_or_routed_n": 0,
+        "rejected_n": 1,
+        "pass_rate": 0.0,
+        "route_counts": [
+          [
+            "FAIL",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "CONFLUENCE_PATH:SHORT:EMA_ALIGNMENT",
+        "input_n": 1,
+        "passed_or_routed_n": 0,
+        "rejected_n": 1,
+        "pass_rate": 0.0,
+        "route_counts": [
+          [
+            "FAIL",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SHARED:LONG:MARGIN_CHECK",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SHARED:LONG:QUANTITY_SIZING",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SHARED:LONG:SPREAD_GATE",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SHARED:LONG:STOP_GEOMETRY",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SHARED:SHORT:MARGIN_CHECK",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SHARED:SHORT:QUANTITY_SIZING",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SHARED:SHORT:SPREAD_GATE",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SHARED:SHORT:STOP_GEOMETRY",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SWEEP_PATH:LONG:H1_TREND",
+        "input_n": 2,
+        "passed_or_routed_n": 1,
+        "rejected_n": 1,
+        "pass_rate": 0.5,
+        "route_counts": [
+          [
+            "FAIL",
+            1
+          ],
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SWEEP_PATH:LONG:SWEEP_REJECTION",
+        "input_n": 1,
+        "passed_or_routed_n": 0,
+        "rejected_n": 1,
+        "pass_rate": 0.0,
+        "route_counts": [
+          [
+            "FAIL",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SWEEP_PATH:NONE:SWEEP_REJECTION",
+        "input_n": 1,
+        "passed_or_routed_n": 0,
+        "rejected_n": 1,
+        "pass_rate": 0.0,
+        "route_counts": [
+          [
+            "FAIL",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SWEEP_PATH:SHORT:H1_TREND",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      },
+      {
+        "node_id": "SWEEP_PATH:SHORT:SWEEP_REJECTION",
+        "input_n": 1,
+        "passed_or_routed_n": 1,
+        "rejected_n": 0,
+        "pass_rate": 1.0,
+        "route_counts": [
+          [
+            "PASS",
+            1
+          ]
+        ],
+        "route_future_expectancy_r": [],
+        "terminal_trade_n": 0,
+        "win_rate": null,
+        "avg_win_r": null,
+        "avg_loss_r": null,
+        "expectancy_r": null,
+        "profit_factor": null,
+        "max_drawdown_r": null,
+        "pass_future_expectancy_r": null,
+        "fail_future_expectancy_r": null
+      }
+    ],
+    "trade_count": 0,
+    "win_rate": null,
+    "expectancy_r": null,
+    "profit_factor": null,
+    "max_drawdown_r": null
+  },
+  "diagnostic_limits": {
+    "boolean_stage_adapter": "Selected-path CandidateRecord stages exclude alternative paths and have no stages when selected_branch is absent. Use filtered diagnostic_runs with existing compute_branching_analytics for reached populations.",
+    "economic_outcomes": "No TradeResult or rejected-candidate R fabricated; all economics unavailable in example."
+  },
+  "full_regression": {
+    "status": "PASSED",
+    "command": "$env:PYTHONUTF8='1'\n.venv/Scripts/python.exe -X utf8 -m pytest -o addopts= -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+    "environment": {
+      "PYTHONUTF8": "1"
+    },
+    "passed": 1785,
+    "failed": 0,
+    "skipped": 23,
+    "exit_code": 0,
+    "duration_seconds": 181.87
+  },
+  "review_preservation": {
+    "index_sha256": "55001e55f28ebf8f276ab036c6d13cd5030554f4e8f24279d503fc55d0b26f2b",
+    "index_unchanged": false,
+    "staged_worktree_files_unchanged": 33,
+    "tracked_unstaged_files": [],
+    "cached_diff_check_exit": 2,
+    "cached_whitespace_diagnostics": 583,
+    "unstaged_diff_check_exit": 0,
+    "final_index_sha256": "1767a4a7cfd74a946d42882ad4bd7819ad6e03a2a20fc8ca5f7c3aa80e80a983",
+    "index_note": "Index byte hash changed after Git status refresh; no staging operations performed. Do not claim final byte identity.",
+    "wp1_test_identical_to_index": true,
+    "reviewed_m0_trailing_whitespace_lines": 0
+  },
+  "branching_regression": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/test_branching_analytics.py tests/test_branching_contracts.py tests/test_branching_reference.py -o addopts= -q",
+    "passed": 7,
+    "failed": 0,
+    "exit_code": 0,
+    "duration_seconds": 1.16
+  },
+  "full_regression_attempt_without_child_utf8": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest -o addopts= -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+    "environment": {
+      "PYTHONUTF8": "not set by this invocation"
+    },
+    "passed": 1784,
+    "failed": 1,
+    "skipped": 23,
+    "exit_code": 1,
+    "duration_seconds": 319.14,
+    "failure": "TestEvidenceVerifier.test_verifier_passes_on_a_clean_checkout: subprocess UTF-8 decode error (child default Windows encoding); warning promoted to error"
+  },
+  "encoding_isolation": {
+    "command": "$env:PYTHONUTF8='1'; .venv/Scripts/python.exe -X utf8 -m pytest tests/test_data_authority_r1.py::TestEvidenceVerifier::test_verifier_passes_on_a_clean_checkout -o addopts= -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+    "passed": 1,
+    "failed": 0,
+    "exit_code": 0,
+    "duration_seconds": 1.86
+  },
+  "focused_repeat": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/test_btcusdt_legacy_m5_binding.py tests/test_mt5_export_contract.py -o addopts= -q -W error::pytest.PytestUnhandledThreadExceptionWarning",
+    "passed": 112,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "duration_seconds": 4.02,
+    "wp1_passed": 61,
+    "m0_passed": 51,
+    "environment": {
+      "PYTHONUTF8": "1"
+    }
+  },
+  "test_count_comparison": {
+    "wp1_final": 61,
+    "m0_final": 51,
+    "focused_final": 112,
+    "preexisting_passes": 1734,
+    "full_final": 1785,
+    "full_skipped": 23
+  },
+  "reviewed_status": "A  config/governance/acquisition_registry.proposed.json\nA  config/governance/btcusdt_legacy_m5_binding.json\nA  config/validation/bybit_wp21_fixture.json\nA  docs/BYBIT_PUBLIC_CONNECTIVITY_WP21.md\nA  docs/BYBIT_PUBLIC_DATA_ADAPTER_WP2.md\nA  docs/governance/rulings/PROPOSED_C11_GITATTRIBUTES_EOL.md\nA  docs/governance/rulings/PROPOSED_C12_SETTINGS_HASH_CANONICALIZATION.md\nA  docs/governance/rulings/PROPOSED_C13_CRYPTO_SESSION_CONTRACT.md\nA  docs/governance/rulings/PROPOSED_C2_FUNNEL_DEFINITION_AUTHORITY.md\nA  docs/governance/rulings/PROPOSED_C3_FUNNEL_EVENT_IDENTITY.md\nA  docs/governance/rulings/PROPOSED_C4_CRYPTO_PRICE_DECIMALS.md\nA  docs/governance/rulings/PROPOSED_C7_DAILY_PIVOT_BOUNDARY.md\nA  docs/governance/rulings/PROPOSED_C8_MT5_POINT_CONTRACT.md\nA  docs/governance/rulings/PROPOSED_WP21_ACQUISITION_REGISTRATION.md\nA  docs/governance/rulings/PROPOSED_WP21_PIPELINE_VALIDATION_EXPOSURE.md\nA  docs/proposals/MT5_EDGELAB_DONOR_IMPLEMENTATION_PLAN.json\nA  docs/proposals/MT5_FUNNEL_EXPORT_CONTRACT_DRAFT.json\nA  docs/proposals/wp21_registration_identity.patch\nA  docs/validation/bybit_registration_review.json\nA  docs/validation/bybit_wp21_connectivity_result.json\nA  scripts/acquire_bybit_public.py\nA  scripts/network_tests/test_bybit_connectivity.py\nA  scripts/validate_bybit_public.py\nA  src/ag_edgelab/data/authority/acquisition_registration.py\nM  src/ag_edgelab/data/authority/schema.py\nA  src/ag_edgelab/data/authority/sources/bybit_acquisition.py\nA  src/ag_edgelab/data/authority/sources/bybit_public.py\nA  src/ag_edgelab/data/authority/sources/bybit_validation.py\nA  src/ag_edgelab/strategies/btcusdt_legacy_m5_binding.py\nA  tests/test_acquisition_registration.py\nA  tests/test_btcusdt_legacy_m5_binding.py\nA  tests/test_bybit_public_data.py\nA  tests/test_bybit_validation.py\n?? docs/M0_MT5_EXPORT_CHECKPOINT.md\n?? docs/contracts/\n?? docs/governance/rulings/PROPOSED_M0_MT5_EXPORT_MAPPING.md\n?? docs/validation/mt5_m0_validation.json\n?? src/ag_edgelab/contracts/mt5_export.py\n?? tests/test_mt5_export_contract.py\n",
+  "reviewed_m0_sha256": {
+    "docs/M0_MT5_EXPORT_CHECKPOINT.md": "78752157c4e25c130bc5f5869143d3e18e50e32c826e5fe213b316b886aadf75",
+    "docs/contracts/MT5_FUNNEL_EXPORT_V1.schema.json": "c41972191bec765fc3ce356643aaeba1fc59daf862230b1d22feb16257f26f95",
+    "docs/contracts/MT5_FUNNEL_EXPORT_V1.mapping.json": "638cac890db86e646a6d0f3055729849cfd614b3130a519900437b5c5fed25fd",
+    "docs/governance/rulings/PROPOSED_M0_MT5_EXPORT_MAPPING.md": "7fa9de6846160487dddcb00f42425957c928d6312f970684db4cbc21ed72ba18",
+    "src/ag_edgelab/contracts/mt5_export.py": "ebc6dd104136133331c072a82db4522d055100d4236a96b68c7a570221328d96",
+    "tests/test_mt5_export_contract.py": "1924f0784e912d8875af59490c6335ac9a7e77eca5f65626075e6eb9157318ca"
+  },
+  "reviewed_index_entries": [
+    "100644 a4e32f6891354bd084821679705bce81e00c415e 0\tconfig/governance/acquisition_registry.proposed.json",
+    "100644 bee8100c227fc48e3220808e36d4c7c5923e30c1 0\tconfig/governance/btcusdt_legacy_m5_binding.json",
+    "100644 bd65ff869e4b9ae5c66345d104190b67f0c7da43 0\tconfig/validation/bybit_wp21_fixture.json",
+    "100644 ef7a002ded5e6a6c01e2243147e4e4ef164a8e59 0\tdocs/BYBIT_PUBLIC_CONNECTIVITY_WP21.md",
+    "100644 ecbfbbde2c89edda0cd12c60a1ef5591ad5a21c5 0\tdocs/BYBIT_PUBLIC_DATA_ADAPTER_WP2.md",
+    "100644 5915e09256a587fba31bd3724eeda0241d540d71 0\tdocs/governance/rulings/PROPOSED_C11_GITATTRIBUTES_EOL.md",
+    "100644 7a5f4e3b242cdb87f3dec8fa131cf9b66d07ab97 0\tdocs/governance/rulings/PROPOSED_C12_SETTINGS_HASH_CANONICALIZATION.md",
+    "100644 b6c5c04d2b785dfd39eb22aea34be5f4abf45ccd 0\tdocs/governance/rulings/PROPOSED_C13_CRYPTO_SESSION_CONTRACT.md",
+    "100644 06cb72e4c25a99a20f750576342a05d00a5e531d 0\tdocs/governance/rulings/PROPOSED_C2_FUNNEL_DEFINITION_AUTHORITY.md",
+    "100644 d7ac67c44ea9efecaddeed83ccd7945c05b1d5e4 0\tdocs/governance/rulings/PROPOSED_C3_FUNNEL_EVENT_IDENTITY.md",
+    "100644 a08e7376e8a69f6f41436576f720040e83a305cf 0\tdocs/governance/rulings/PROPOSED_C4_CRYPTO_PRICE_DECIMALS.md",
+    "100644 bb5d2db93c44f2037af112efb6a950ac153016e9 0\tdocs/governance/rulings/PROPOSED_C7_DAILY_PIVOT_BOUNDARY.md",
+    "100644 dd23981f111f02289ace55d8100fdf003d00b0b6 0\tdocs/governance/rulings/PROPOSED_C8_MT5_POINT_CONTRACT.md",
+    "100644 f3d8f592983be7205d40fc91c0c51cf926f826f0 0\tdocs/governance/rulings/PROPOSED_WP21_ACQUISITION_REGISTRATION.md",
+    "100644 802a09851b84650206df5dee065057f58614849e 0\tdocs/governance/rulings/PROPOSED_WP21_PIPELINE_VALIDATION_EXPOSURE.md",
+    "100644 4d0235dd7f0ce1f18ac43bd9d0aa341cd7d65ea3 0\tdocs/proposals/MT5_EDGELAB_DONOR_IMPLEMENTATION_PLAN.json",
+    "100644 c482545a344a35959da6c327fc3142738b21f028 0\tdocs/proposals/MT5_FUNNEL_EXPORT_CONTRACT_DRAFT.json",
+    "100644 26f6242117c721bb84d6aed691949bd154d6f5d0 0\tdocs/proposals/wp21_registration_identity.patch",
+    "100644 755be7887f4b0265a6c03062f7a2afd82bb40be3 0\tdocs/validation/bybit_registration_review.json",
+    "100644 3c7dfb2ff6a09c74990b993bd1878c893e5553a8 0\tdocs/validation/bybit_wp21_connectivity_result.json",
+    "100644 2c1d0a5933006395f8d26816328b015f5ed3671c 0\tscripts/acquire_bybit_public.py",
+    "100644 0b2a2ef0d8c86ad704c9a4d2ffed8d4f0287e038 0\tscripts/network_tests/test_bybit_connectivity.py",
+    "100644 a50a5c5c4cc94d5535a88375737d7a8ab5ee2cff 0\tscripts/validate_bybit_public.py",
+    "100644 f04188361fee1e15077dc6d3000ec22c9a62b952 0\tsrc/ag_edgelab/data/authority/acquisition_registration.py",
+    "100644 f1294424e191dda3c66b19d51a7445731b8f6fe6 0\tsrc/ag_edgelab/data/authority/schema.py",
+    "100644 c19102896d71da01e0018c3143613b1253c2a3ab 0\tsrc/ag_edgelab/data/authority/sources/bybit_acquisition.py",
+    "100644 36bbe913a270effed072e76e7b618dadfe230239 0\tsrc/ag_edgelab/data/authority/sources/bybit_public.py",
+    "100644 d7d80fd2b89e1fcd79bdd249d581da08a9f8ccbd 0\tsrc/ag_edgelab/data/authority/sources/bybit_validation.py",
+    "100644 80145003e0e311d942dc6009c3a6372e66161cff 0\tsrc/ag_edgelab/strategies/btcusdt_legacy_m5_binding.py",
+    "100644 9a817a9a4fa44afd2a0f38db201fa8f2e46433aa 0\ttests/test_acquisition_registration.py",
+    "100644 d2735d414e49624824632b911bb067a78f4e94fa 0\ttests/test_btcusdt_legacy_m5_binding.py",
+    "100644 171147ed712053a55a235c4c6365c8737818a0b4 0\ttests/test_bybit_public_data.py",
+    "100644 f76d4ee278beda41279b8eb6da772f26822f1811 0\ttests/test_bybit_validation.py"
+  ],
+  "scope": {
+    "M1_started": false,
+    "synthetic_only": true,
+    "historical_runs": false,
+    "broker_execution": false,
+    "authority_changes": false,
+    "commits_pushes_merges": false
+  }
+}

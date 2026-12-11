@@ -1,0 +1,794 @@
+{
+  "schema": "P148_INDEPENDENT_ACCOUNTING_AUDIT_V1",
+  "observed_at_utc": "2026-12-09T16:49:29.387719+00:00",
+  "status": "ACCOUNTING_RECONCILED_NOT_EDGE_VERIFIED",
+  "data_role": "DEVELOPMENT_ALREADY_INSPECTED",
+  "runs": {
+    "H1off_2025": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1off_2025.xlsx",
+        "sha256": "1fb989a472d3099fe7443781a58f7c8a9d427b9587ffb34e3b17ea5839acdcdc"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1off_2025.json",
+        "sha256": "ba7b06c145f04b1cf0262a0e1765f4c394f7d0926ac124095af4bba5880a9042"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 136,
+        "net_usd": -720.87,
+        "position_net_pf": 0.825592,
+        "mean_net_usd": -5.300515,
+        "win_rate_pct": 37.5,
+        "commission_usd": 0.0,
+        "swap_usd": -10.64
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 115,
+          "net_usd": -678.62,
+          "position_net_pf": 0.805915,
+          "mean_net_usd": -5.901043,
+          "win_rate_pct": 37.3913,
+          "commission_usd": 0.0,
+          "swap_usd": -10.64
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 21,
+          "net_usd": -42.25,
+          "position_net_pf": 0.933644,
+          "mean_net_usd": -2.011905,
+          "win_rate_pct": 38.0952,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1off_2026": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1off_2026.xlsx",
+        "sha256": "4471d13b22d9e8299e02a2d74e1184b8040cf8cef85c9a2712c5e1493199b20a"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1off_2026.json",
+        "sha256": "4eb9a6ba3fb52cf05c406e912f85590a9a8dd60410b58d7f2035e7223b527add"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 115,
+        "net_usd": 141.7,
+        "position_net_pf": 1.042091,
+        "mean_net_usd": 1.232174,
+        "win_rate_pct": 41.7391,
+        "commission_usd": 0.0,
+        "swap_usd": -28.24
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 99,
+          "net_usd": 347.13,
+          "position_net_pf": 1.122771,
+          "mean_net_usd": 3.506364,
+          "win_rate_pct": 43.4343,
+          "commission_usd": 0.0,
+          "swap_usd": -28.24
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 16,
+          "net_usd": -205.43,
+          "position_net_pf": 0.618889,
+          "mean_net_usd": -12.839375,
+          "win_rate_pct": 31.25,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1on_2025": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1on_2025.xlsx",
+        "sha256": "3d9ec87ea43af380d8c47e7d8030e42d92efded95bd6f843c16c36e32ff9845c"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1on_2025.json",
+        "sha256": "2afceac7d4b890e5eef5bad33f23d7d247c902228199db0df507cc7a6c6b6a52"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 59,
+        "net_usd": -199.79,
+        "position_net_pf": 0.890657,
+        "mean_net_usd": -3.386271,
+        "win_rate_pct": 37.2881,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 54,
+          "net_usd": -266.34,
+          "position_net_pf": 0.84133,
+          "mean_net_usd": -4.932222,
+          "win_rate_pct": 37.037,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 5,
+          "net_usd": 66.55,
+          "position_net_pf": 1.447847,
+          "mean_net_usd": 13.31,
+          "win_rate_pct": 40.0,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1on_2026": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1on_2026.xlsx",
+        "sha256": "3bfa8847133d636a0cae7f30f2bec3cd63823831b5de8408fcd8945761d66646"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1on_2026.json",
+        "sha256": "b2ebb03d21df305739942caaff07f748a1b572b11aef9c4cb5c47c5b4852ef4b"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 42,
+        "net_usd": -520.15,
+        "position_net_pf": 0.600392,
+        "mean_net_usd": -12.384524,
+        "win_rate_pct": 35.7143,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 38,
+          "net_usd": -603.95,
+          "position_net_pf": 0.497646,
+          "mean_net_usd": -15.893421,
+          "win_rate_pct": 34.2105,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 4,
+          "net_usd": 83.8,
+          "position_net_pf": 1.842974,
+          "mean_net_usd": 20.95,
+          "win_rate_pct": 50.0,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1offP0_2025": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0_2025.xlsx",
+        "sha256": "f59dfce5810a6d9df50470ea1bd5eb95ff12f02aab49b3bbe9ee665a81d15c38"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0_2025.json",
+        "sha256": "1926b56897e4bd1f58063091f21737088e6f2eb3ce34f348470fb17519d737ea"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 136,
+        "net_usd": -832.57,
+        "position_net_pf": 0.798081,
+        "mean_net_usd": -6.121838,
+        "win_rate_pct": 37.5,
+        "commission_usd": 0.0,
+        "swap_usd": -19.28
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 115,
+          "net_usd": -831.31,
+          "position_net_pf": 0.761506,
+          "mean_net_usd": -7.228783,
+          "win_rate_pct": 37.3913,
+          "commission_usd": 0.0,
+          "swap_usd": -19.28
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 21,
+          "net_usd": -1.26,
+          "position_net_pf": 0.998024,
+          "mean_net_usd": -0.06,
+          "win_rate_pct": 38.0952,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1offP0_2026": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0_2026.xlsx",
+        "sha256": "d78d678ec751f604e0006e7741a7df9bf8567d48311a29ac13d0cc007c9d193a"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0_2026.json",
+        "sha256": "70136f3edb10ecf4cd952c40b9514515404909f61c54b41bbc0a95d49d958416"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 115,
+        "net_usd": 433.13,
+        "position_net_pf": 1.127542,
+        "mean_net_usd": 3.766348,
+        "win_rate_pct": 41.7391,
+        "commission_usd": 0.0,
+        "swap_usd": -28.24
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 99,
+          "net_usd": 650.5,
+          "position_net_pf": 1.226925,
+          "mean_net_usd": 6.570707,
+          "win_rate_pct": 43.4343,
+          "commission_usd": 0.0,
+          "swap_usd": -28.24
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 16,
+          "net_usd": -217.37,
+          "position_net_pf": 0.589403,
+          "mean_net_usd": -13.585625,
+          "win_rate_pct": 31.25,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1onP0_2025": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1onP0_2025.xlsx",
+        "sha256": "375b4a24affadad2935aecf39101b1ecb58ed92ba26ab636fb89a3342ad10ee0"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1onP0_2025.json",
+        "sha256": "aeb9c0671b488a43ec022c22152b573aee502b2924a329e5a2883274aaef1398"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 59,
+        "net_usd": -132.9,
+        "position_net_pf": 0.927856,
+        "mean_net_usd": -2.252542,
+        "win_rate_pct": 37.2881,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 54,
+          "net_usd": -285.69,
+          "position_net_pf": 0.831306,
+          "mean_net_usd": -5.290556,
+          "win_rate_pct": 37.037,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 5,
+          "net_usd": 152.79,
+          "position_net_pf": 2.028197,
+          "mean_net_usd": 30.558,
+          "win_rate_pct": 40.0,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1onP0_2026": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1onP0_2026.xlsx",
+        "sha256": "0a660ade9db1626beb170b8090395f936fa3e10759e71190e46cc02b589ae867"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1onP0_2026.json",
+        "sha256": "0bfecd842ac10a9b58d046760f02c9a8e4c9eca2f6e33dfaa679dbc77c01dc16"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 42,
+        "net_usd": -757.24,
+        "position_net_pf": 0.414051,
+        "mean_net_usd": -18.029524,
+        "win_rate_pct": 35.7143,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 38,
+          "net_usd": -846.46,
+          "position_net_pf": 0.291149,
+          "mean_net_usd": -22.275263,
+          "win_rate_pct": 34.2105,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 4,
+          "net_usd": 89.22,
+          "position_net_pf": 1.908554,
+          "mean_net_usd": 22.305,
+          "win_rate_pct": 50.0,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1offP0U_2025": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0U_2025.xlsx",
+        "sha256": "eb8424f1289c8c29b0ce2254e83e28970a2e22b9913ed8cf56245b15368b1e1e"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0U_2025.json",
+        "sha256": "cc6e5abf12ead7b0fe8760b4b4fb820f8664f495904431e3bfbe784a3bbf0e93"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 136,
+        "net_usd": -830.99,
+        "position_net_pf": 0.798696,
+        "mean_net_usd": -6.110221,
+        "win_rate_pct": 37.5,
+        "commission_usd": 0.0,
+        "swap_usd": -20.61
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 115,
+          "net_usd": -831.52,
+          "position_net_pf": 0.76166,
+          "mean_net_usd": -7.230609,
+          "win_rate_pct": 37.3913,
+          "commission_usd": 0.0,
+          "swap_usd": -20.61
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 21,
+          "net_usd": 0.53,
+          "position_net_pf": 1.000829,
+          "mean_net_usd": 0.025238,
+          "win_rate_pct": 38.0952,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1offP0U_2026": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0U_2026.xlsx",
+        "sha256": "962c2b37c2d5f1d8b1d6d849477cf7200acb0e6ee028086bae91b4b6acbb03a7"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0U_2026.json",
+        "sha256": "4e0341d28cf184fc2b27678f627c4c53850dae48bdf6c6fb9d3d92e074dd69e0"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 115,
+        "net_usd": 437.67,
+        "position_net_pf": 1.128945,
+        "mean_net_usd": 3.805826,
+        "win_rate_pct": 41.7391,
+        "commission_usd": 0.0,
+        "swap_usd": -28.24
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 99,
+          "net_usd": 658.81,
+          "position_net_pf": 1.229963,
+          "mean_net_usd": 6.654646,
+          "win_rate_pct": 43.4343,
+          "commission_usd": 0.0,
+          "swap_usd": -28.24
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 16,
+          "net_usd": -221.14,
+          "position_net_pf": 0.582282,
+          "mean_net_usd": -13.82125,
+          "win_rate_pct": 31.25,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1onP0U_2025": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1onP0U_2025.xlsx",
+        "sha256": "462d31522b22f09a802a0e44c7c2f6e6a5c53f6a9636fa8be99d1593d008cd38"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1onP0U_2025.json",
+        "sha256": "1485c32ce82bac207ffd90bf5a66d5016a613a3de271f60e81880fa0f03420b8"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 59,
+        "net_usd": -119.15,
+        "position_net_pf": 0.93546,
+        "mean_net_usd": -2.019492,
+        "win_rate_pct": 37.2881,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 54,
+          "net_usd": -279.4,
+          "position_net_pf": 0.835409,
+          "mean_net_usd": -5.174074,
+          "win_rate_pct": 37.037,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 5,
+          "net_usd": 160.25,
+          "position_net_pf": 2.078398,
+          "mean_net_usd": 32.05,
+          "win_rate_pct": 40.0,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1onP0U_2026": {
+      "xlsx": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1onP0U_2026.xlsx",
+        "sha256": "633b786229d5b7a8db439e4a6b82ca90a3220f5d0951415aea205b9fd0bd508b"
+      },
+      "json": {
+        "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1onP0U_2026.json",
+        "sha256": "b322f7b8bdd25e9d153d641da2fa4c6cb70e592be65c0dc138e477874801bf6f"
+      },
+      "status": "ACCOUNTING_RECONCILED",
+      "metrics": {
+        "positions": 42,
+        "net_usd": -772.22,
+        "position_net_pf": 0.401844,
+        "mean_net_usd": -18.38619,
+        "win_rate_pct": 35.7143,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 38,
+          "net_usd": -861.22,
+          "position_net_pf": 0.277985,
+          "mean_net_usd": -22.663684,
+          "win_rate_pct": 34.2105,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 4,
+          "net_usd": 89.0,
+          "position_net_pf": 1.906314,
+          "mean_net_usd": 22.25,
+          "win_rate_pct": 50.0,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    }
+  },
+  "combined": {
+    "H1off": {
+      "all": {
+        "positions": 251,
+        "net_usd": -579.17,
+        "position_net_pf": 0.922775,
+        "mean_net_usd": -2.30745,
+        "win_rate_pct": 39.4422,
+        "commission_usd": 0.0,
+        "swap_usd": -38.88
+      },
+      "b4_by_entry_time": {
+        "positions": 12,
+        "net_usd": 928.01,
+        "position_net_pf": 4.662089,
+        "mean_net_usd": 77.334167,
+        "win_rate_pct": 58.3333,
+        "commission_usd": 0.0,
+        "swap_usd": -14.36
+      },
+      "excluding_b4": {
+        "positions": 239,
+        "net_usd": -1507.18,
+        "position_net_pf": 0.792008,
+        "mean_net_usd": -6.306192,
+        "win_rate_pct": 38.4937,
+        "commission_usd": 0.0,
+        "swap_usd": -24.52
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 214,
+          "net_usd": -331.49,
+          "position_net_pf": 0.947582,
+          "mean_net_usd": -1.549019,
+          "win_rate_pct": 40.1869,
+          "commission_usd": 0.0,
+          "swap_usd": -38.88
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 37,
+          "net_usd": -247.68,
+          "position_net_pf": 0.789343,
+          "mean_net_usd": -6.694054,
+          "win_rate_pct": 35.1351,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1on": {
+      "all": {
+        "positions": 101,
+        "net_usd": -719.94,
+        "position_net_pf": 0.769901,
+        "mean_net_usd": -7.128119,
+        "win_rate_pct": 36.6337,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "b4_by_entry_time": {
+        "positions": 5,
+        "net_usd": -157.97,
+        "position_net_pf": 0.194236,
+        "mean_net_usd": -31.594,
+        "win_rate_pct": 20.0,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "excluding_b4": {
+        "positions": 96,
+        "net_usd": -561.97,
+        "position_net_pf": 0.808383,
+        "mean_net_usd": -5.853854,
+        "win_rate_pct": 37.5,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 92,
+          "net_usd": -870.29,
+          "position_net_pf": 0.697902,
+          "mean_net_usd": -9.459674,
+          "win_rate_pct": 35.8696,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 9,
+          "net_usd": 150.35,
+          "position_net_pf": 1.606226,
+          "mean_net_usd": 16.705556,
+          "win_rate_pct": 44.4444,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1offP0": {
+      "all": {
+        "positions": 251,
+        "net_usd": -399.44,
+        "position_net_pf": 0.946878,
+        "mean_net_usd": -1.591394,
+        "win_rate_pct": 39.4422,
+        "commission_usd": 0.0,
+        "swap_usd": -47.52
+      },
+      "b4_by_entry_time": {
+        "positions": 12,
+        "net_usd": 1600.74,
+        "position_net_pf": 7.317297,
+        "mean_net_usd": 133.395,
+        "win_rate_pct": 58.3333,
+        "commission_usd": 0.0,
+        "swap_usd": -14.36
+      },
+      "excluding_b4": {
+        "positions": 239,
+        "net_usd": -2000.18,
+        "position_net_pf": 0.724716,
+        "mean_net_usd": -8.368954,
+        "win_rate_pct": 38.4937,
+        "commission_usd": 0.0,
+        "swap_usd": -33.16
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 214,
+          "net_usd": -180.81,
+          "position_net_pf": 0.971536,
+          "mean_net_usd": -0.844907,
+          "win_rate_pct": 40.1869,
+          "commission_usd": 0.0,
+          "swap_usd": -47.52
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 37,
+          "net_usd": -218.63,
+          "position_net_pf": 0.812658,
+          "mean_net_usd": -5.908919,
+          "win_rate_pct": 35.1351,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1onP0": {
+      "all": {
+        "positions": 101,
+        "net_usd": -890.14,
+        "position_net_pf": 0.716016,
+        "mean_net_usd": -8.813267,
+        "win_rate_pct": 36.6337,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "b4_by_entry_time": {
+        "positions": 5,
+        "net_usd": -182.52,
+        "position_net_pf": 0.04987,
+        "mean_net_usd": -36.504,
+        "win_rate_pct": 20.0,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "excluding_b4": {
+        "positions": 96,
+        "net_usd": -707.62,
+        "position_net_pf": 0.759507,
+        "mean_net_usd": -7.371042,
+        "win_rate_pct": 37.5,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 92,
+          "net_usd": -1132.15,
+          "position_net_pf": 0.607937,
+          "mean_net_usd": -12.305978,
+          "win_rate_pct": 35.8696,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 9,
+          "net_usd": 242.01,
+          "position_net_pf": 1.980592,
+          "mean_net_usd": 26.89,
+          "win_rate_pct": 44.4444,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1offP0U": {
+      "all": {
+        "positions": 251,
+        "net_usd": -393.32,
+        "position_net_pf": 0.947713,
+        "mean_net_usd": -1.567012,
+        "win_rate_pct": 39.4422,
+        "commission_usd": 0.0,
+        "swap_usd": -48.85
+      },
+      "b4_by_entry_time": {
+        "positions": 12,
+        "net_usd": 1647.66,
+        "position_net_pf": 7.502467,
+        "mean_net_usd": 137.305,
+        "win_rate_pct": 58.3333,
+        "commission_usd": 0.0,
+        "swap_usd": -14.36
+      },
+      "excluding_b4": {
+        "positions": 239,
+        "net_usd": -2040.98,
+        "position_net_pf": 0.719217,
+        "mean_net_usd": -8.539665,
+        "win_rate_pct": 38.4937,
+        "commission_usd": 0.0,
+        "swap_usd": -34.49
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 214,
+          "net_usd": -172.71,
+          "position_net_pf": 0.972817,
+          "mean_net_usd": -0.807056,
+          "win_rate_pct": 40.1869,
+          "commission_usd": 0.0,
+          "swap_usd": -48.85
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 37,
+          "net_usd": -220.61,
+          "position_net_pf": 0.811223,
+          "mean_net_usd": -5.962432,
+          "win_rate_pct": 35.1351,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    },
+    "H1onP0U": {
+      "all": {
+        "positions": 101,
+        "net_usd": -891.37,
+        "position_net_pf": 0.715865,
+        "mean_net_usd": -8.825446,
+        "win_rate_pct": 36.6337,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "b4_by_entry_time": {
+        "positions": 5,
+        "net_usd": -182.88,
+        "position_net_pf": 0.041359,
+        "mean_net_usd": -36.576,
+        "win_rate_pct": 20.0,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "excluding_b4": {
+        "positions": 96,
+        "net_usd": -708.49,
+        "position_net_pf": 0.759538,
+        "mean_net_usd": -7.380104,
+        "win_rate_pct": 37.5,
+        "commission_usd": 0.0,
+        "swap_usd": 0.0
+      },
+      "entry_tag_diagnostics": {
+        "AUTO_PIVOT_EMA_RSI": {
+          "positions": 92,
+          "net_usd": -1140.62,
+          "position_net_pf": 0.605368,
+          "mean_net_usd": -12.398043,
+          "win_rate_pct": 35.8696,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        },
+        "AUTO_SWEEP_REJECT": {
+          "positions": 9,
+          "net_usd": 249.25,
+          "position_net_pf": 2.009927,
+          "mean_net_usd": 27.694444,
+          "win_rate_pct": 44.4444,
+          "commission_usd": 0.0,
+          "swap_usd": 0.0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No new strategy replay or fresh OOS",
+    "Position IDs reconstructed from validated single-open-position volume sequence",
+    "Entry-tag subsets are observational, not replays with the other branch disabled",
+    "Net PF includes exported commission and swap; differs from tester trading-profit PF",
+    "R unavailable without independently pinned original risk and symbol contract",
+    "No UTC conversion without broker timezone authority",
+    "No continuous equity or pooled drawdown claim across independent deposit resets",
+    "Model and fill/cost realism not independently established"
+  ]
+}

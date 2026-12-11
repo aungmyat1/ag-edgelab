@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "targeted_tests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "full_suite": {
+    "collected": 2018,
+    "passed": 1994,
+    "skipped": 23,
+    "failed": 1,
+    "failure": "Existing subprocess git text decoding in test_r1_ledger_records_retain_semantic_identity_to_062265c under Windows default encoding",
+    "isolated_rerun_command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/test_governance_consolidation_r2.py::test_r1_ledger_records_retain_semantic_identity_to_062265c -q",
+    "isolated_rerun": "PASS",
+    "governance_files_changed": false
+  },
+  "builds": "Both 0 errors, 0 warnings AVX2 + FMA3",
+  "sealed_handoff_files_verified": 26,
+  "installed_hashes_verified": 11,
+  "protected_files_unchanged": 119,
+  "native_loadability_and_selftests": "NOT_RUN",
+  "backtests_launched": 0,
+  "edge_status": "UNVERIFIED",
+  "sealed_holdout_accessed": false,
+  "live_demo_execution_capability_added": false,
+  "worktree_clean": false,
+  "unrelated_changes_preserved": true
+}

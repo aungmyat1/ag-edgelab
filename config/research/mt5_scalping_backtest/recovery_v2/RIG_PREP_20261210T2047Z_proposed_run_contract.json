@@ -1,0 +1,116 @@
+{
+  "schema": "MT5_SCALPING_PROPOSED_RUN_CONTRACT_V1",
+  "status": "PROPOSED_NOT_COMMITTED_NOT_AUTHORITATIVE",
+  "run_id": "RIG_PREP_20261210T2047Z",
+  "prepared_at_utc": "2026-12-10T14:17:00Z",
+  "prepared_by": "MetaTrader Assistant (research-only, isolated-preparation scope)",
+  "purpose": "Proposal for a coding agent with write access to the ORIGINAL repository to record/commit before any research evaluation. This file is NOT canonical authority and must not be treated as a committed contract.",
+  "original_repository": {
+    "root": "D:\\edge lab bybit\\ag-edgelab",
+    "head": "05bcaae1e67d7cb892d2d7fe1182f46e79623d7c",
+    "tree": "9406b3a486bf57cd5694bf357b5a12a9af5dae3b"
+  },
+  "handoff": {
+    "root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z",
+    "manifest_sha256": "3422eb71837f41b7db3c49ab213c0745e9856f0e4996fd9088436c4dfcc3177d",
+    "verified_files": 84,
+    "verification_report": "evidence/handoff_file_verification_20261210T2047Z.txt"
+  },
+  "scope": {
+    "venue": "VT_MARKETS_MT5_BROKER_SPECIFIC_CFD",
+    "original_symbol": "BTCUSD",
+    "bybit_backtest": false,
+    "optimization": false,
+    "forward_test": false,
+    "live_or_demo_execution_authorized": false,
+    "fresh_oos": false,
+    "sealed_holdout_access_allowed": false,
+    "optional_m5_v1483": "EXCLUDED_UNLESS_SEPARATELY_SELECTED"
+  },
+  "tester_config_common": {
+    "model_id": 4,
+    "model_name": "EVERY_TICK_BASED_ON_REAL_TICKS",
+    "deposit_usd": 10000,
+    "leverage": "1:500",
+    "use_local_agents": true,
+    "remote_agents": false,
+    "mql5_cloud": false,
+    "optimization": 0,
+    "forward_mode": 0,
+    "windows": {
+      "smoke": { "from": "2026.01.05", "to": "2026.01.07" },
+      "development": { "from": "2026.01.01", "to": "2026.09.30" }
+    },
+    "date_semantics": "MT5_NATIVE_BROKER_DATES_REQUIRE_CLOCK_AND_BOUNDARY_REVIEW"
+  },
+  "engine_files": [
+    { "name": "terminal64.exe", "sha256": "b647454e42cdb56fb750738f2f1497577e71cf9dd9593ac37f500048b688e67f", "bytes": 125286088 },
+    { "name": "MetaEditor64.exe", "sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af", "bytes": 71163312 },
+    { "name": "metatester64.exe", "sha256": "f9f2273e44b15eb2cbefb390f81a905c0d0ca9d20101cd7c8e9096d092625230", "bytes": 24575416 }
+  ],
+  "arms": [
+    {
+      "lane": "m5_v1432",
+      "timeframe": "M5",
+      "risk_pct": 0.5,
+      "management": "cash-based, no partial exits",
+      "feature_toggle": "InpUtcGateEnable",
+      "source_sha256": "3f932b23328ca2546c90b1fedfad01143274ef78fdb8e3d84ba20ff57d25d4ef",
+      "binary_sha256_pinned": "71a6762391a849d3f65fa32dfd9f507642a104068a699a36175e1fcbd5e35bbc",
+      "arms": [
+        { "arm": "control", "set_sha256": "8c859ab32cefaa399f535ba88fa5c0a7f258318122bd22a5940b04c583fe1031", "feature": false,
+          "templates": { "smoke": "9f0f2f324743c0062acb393de3d12349190a536adf48bb6fc2f08052c0288460", "development": "cb2d1aa6f9b384956cae31c926138842c0c40e117ca34918f76f441b66b0a5f6" } },
+        { "arm": "candidate", "set_sha256": "2d01a721b7bc4c23639e3afe9dd17a595aba64ec2ae3a9f5fd239533194ea4d4", "feature": true,
+          "templates": { "smoke": "246b38bff7d0e529a625718227ef93722b63d4fddbf7a1a423a52b86cce9ebfe", "development": "0b6e012573aa391b3c6c96daa9733cf04e0c13e3f865db4e030e0ebeaf2a4745" } }
+      ]
+    },
+    {
+      "lane": "m15_v1483",
+      "timeframe": "M15",
+      "risk_pct": 0.25,
+      "management": "50% partial, BE and ATR trailing",
+      "feature_toggle": "InpExp5Enable",
+      "semantics": "EXP5 filters only the confluence fallback; sweeps bypass it; H1 RSI dead-zone is nondirectional; preserve pivot-first entry and 1.5R runaway cancellation",
+      "source_sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a",
+      "binary_sha256_pinned": "91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be",
+      "arms": [
+        { "arm": "control", "set_sha256": "c25158020deff3b27ae7fff4e7a7f7edfca8badc1507d49c8894c40c0e0e9a41", "feature": false,
+          "templates": { "smoke": "86c15bf3c06bb7536708ad32bf2396114e5ef05bd704f34c6a7e8d82e79ea4d8", "development": "07735fed609a8690a01efb919b8862349cc3842d4bc5296239def903c4658337" } },
+        { "arm": "candidate", "set_sha256": "b9d6e52c18d1081a5914ee30541b187f68b62f7157f2923e330ca148617d893d", "feature": true,
+          "templates": { "smoke": "a61b7fa46ec578942e1aaaeb49e1685a5886da266d25a87ba0ad9f75300eddfc", "development": "c68e4196ec8293afb6d45dfac963a5e2d5f673a82d774f7d2c509fa9e3df4b1e" } }
+      ]
+    }
+  ],
+  "required_resolutions_before_launch": {
+    "admitted_isolated_symbol": null,
+    "source_clock_dst_and_session_contract_sha256": null,
+    "dated_symbol_contract_path_and_sha256": null,
+    "dated_cost_and_delay_policy_sha256": null,
+    "dataset_admission_and_exposure_record": null,
+    "raw_ticks_and_derived_history_manifest_sha256": null,
+    "history_import_and_no_fallback_report_sha256": null,
+    "source_binary_and_include_manifest_sha256": null,
+    "compiler_build_log_path_and_sha256": null,
+    "portable_terminal_and_agent_roots": null,
+    "unique_isolated_agent_port": null,
+    "resolved_execution_delay_setting": null
+  },
+  "checks_required_true_before_launch": [
+    "source_build_parity",
+    "terminal_agent_and_chart_isolation",
+    "no_broker_mutations",
+    "model4_real_tick_coverage_without_fallback",
+    "control_candidate_common_population_and_warmup",
+    "all_required_management_branches_exercised",
+    "fees_swap_spread_and_initial_risk_reconciled",
+    "closed_position_and_partial_volume_reconciliation",
+    "results_reproducible"
+  ],
+  "outcome_expected": {
+    "edge_status": "UNVERIFIED",
+    "verification_stage": "DEVELOPMENT_BACKTEST",
+    "fresh_oos": false,
+    "promotion_allowed": false,
+    "net_economics": "ESTIMABLE_ONLY_AFTER_COSTS_BOUND"
+  }
+}

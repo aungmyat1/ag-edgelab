@@ -1,0 +1,35 @@
+; DISABLED TEMPLATE. Evidence and isolation placeholders must be resolved.
+; Never use with the running terminal. No account credentials supplied.
+[Common]
+NewsEnable=0
+CertInstall=0
+[Charts]
+ProfileLast=SCALPING_RESEARCH_EMPTY
+SaveDeleted=0
+[Experts]
+Enabled=0
+AllowLiveTrading=0
+AllowDllImport=0
+[Tester]
+Expert=Research_Releases\P148_SpecA\v1_483\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.ex5
+ExpertParameters=m15_v1483_control.set
+Symbol=__REQUIRED_ADMITTED_ISOLATED_SYMBOL__
+Period=M15
+Model=4
+Optimization=0
+ForwardMode=0
+FromDate=2026.01.05
+ToDate=2026.01.07
+Deposit=10000
+Currency=USD
+Leverage=1:500
+ProfitInPips=0
+ExecutionMode=__REQUIRED_REVIEWED_EXECUTION_DELAY_SETTING__
+UseLocal=1
+UseRemote=0
+UseCloud=0
+Port=__REQUIRED_UNIQUE_ISOLATED_AGENT_PORT__
+Visual=0
+Report=reports\__REQUIRED_UNIQUE_RUN_ID___m15_v1483_control_smoke
+ReplaceReport=0
+ShutdownTerminal=1

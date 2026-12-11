@@ -1,0 +1,42 @@
+{
+  "schema": "P1489_AGENT_LOG_RECOVERY_V1",
+  "status": "PASS_TRACE_RECOVERY_AND_OBSERVED_NATIVE_PARITY",
+  "scope": "Declared DEVELOPMENT window only; no universal behavioral or tick-population certification",
+  "recovery_id": "R_P1489_AGENT_RECOVERY_20261210T215546Z",
+  "recovery_root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1489_AttemptTrace_20261211\\recoveries\\R_P1489_AGENT_RECOVERY_20261210T215546Z",
+  "parent_run_id": "7717785185759120369",
+  "child_run_id": "7717785859753483871",
+  "trace_counts": {
+    "signals": 37,
+    "signal_ends": 37,
+    "attempts": 101,
+    "results": 101,
+    "returned_true": 5,
+    "parent_signals": 37,
+    "parent_attempts": 101
+  },
+  "first_failure_counts": {
+    "SPREAD_TO_STOP": 58,
+    "RETURN_TRUE": 5,
+    "PIVOT_WRONG_SIDE_OF_MARKET": 29,
+    "SELL_STOP_NOT_ABOVE_ENTRY": 3,
+    "BUY_STOP_NOT_BELOW_ENTRY": 6
+  },
+  "signals_fingerprints_match": 37,
+  "silent_signal_count": 12,
+  "previously_unlogged_attempts": 38,
+  "gap_all_accounted": true,
+  "native_parity_all_three_comparisons": "PASS",
+  "new_market_runs": 0,
+  "EA_or_input_changes": false,
+  "original_sealed_artifacts_unchanged": true,
+  "edge_status": "UNVERIFIED",
+  "module_status": "PARKED",
+  "corrections_to_prior_report": [
+    "Complete per-attempt reasons persist in agent log; only terminal-forwarded mirror is truncated",
+    "Class-A recorded EA reasons recovered for all 101 attempts",
+    "38 early failures never reached risk/spread calculation; zero spread field was a placeholder",
+    "gap_attribution.json remainder=7 includes 5 successful placements; failed remainder is 2 from signal 34",
+    "No new persistence EA or rerun is needed to close this historical mission"
+  ]
+}

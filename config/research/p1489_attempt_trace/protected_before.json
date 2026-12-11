@@ -1,0 +1,101 @@
+{
+  "files": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_432\\PivotEmaRsiScalper_v1432_UtcGateResearch.mq5",
+      "sha256": "3f932b23328ca2546c90b1fedfad01143274ef78fdb8e3d84ba20ff57d25d4ef"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Research\\P148_TfHelpers.mqh",
+      "sha256": "964436579603fc38c8398217309d37a96fa8b82100bcf896d36c606545c78164"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P143_Recommended1R\\v1_431\\PivotEmaRsiScalper_v1431_TrailGap5.ex5",
+      "sha256": "c817e2f3348044066c2ca47ae3fc905088cecb4fdff02d0ac68e207b780d0d1c"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P143_Recommended1R\\v1_431\\PivotEmaRsiScalper_v1431_TrailGap5.mq5",
+      "sha256": "ca83353c0c6068470ca0263e02690fae850bc7dbc2191857874f9bc76c1a858b"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_432\\PivotEmaRsiScalper_v1432_UtcGateResearch.ex5",
+      "sha256": "71a6762391a849d3f65fa32dfd9f507642a104068a699a36175e1fcbd5e35bbc"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_433\\PivotEmaRsiScalper_v1433_Exp5H1SlopeRsi.ex5",
+      "sha256": "3ee85fe1f42e37809bfcb6e29e8d1b62e5ba79407bdf9574220078619a23c8ec"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_433\\PivotEmaRsiScalper_v1433_Exp5H1SlopeRsi.mq5",
+      "sha256": "988deb32c997dd0f3808c2ae6464fa43aeb042edafcb6eb1d75812cdb40ba8e2"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.ex5",
+      "sha256": "91ac36e66a4e36c67e660af392d25c1ab28ec9b9fbbb508bbfd385734677f1be"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_483\\PivotEmaRsiScalper_v148_Exp5H1SlopeRsi.mq5",
+      "sha256": "750e911604a9c8ec8b5b1f56ec8bae23cdeef5b78e79aed200b24e9006453b6a"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_484\\P148_TfGateFixture_v1484.ex5",
+      "sha256": "452779cb0702cec1748e4bd3895e7db8f234f235a77197bb8214ca1e75140670"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_484\\P148_TfGateFixture_v1484.mq5",
+      "sha256": "a0760377dbbd68cf497475aabe47ec13a2fcd46fe52254b812b4068c5642ed6d"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P148v4_v1431_live.set",
+      "sha256": "3d984dbe5aacc6d5790d03af6120053161c2fb5706d92913fe76c5a9a857fe9c"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\P148v4_v148M15_live.set",
+      "sha256": "3cfc110681de70bb67538480018fa9a4f644e1b79d5eda2cee6d4e09cad474b6"
+    },
+    {
+      "path": "config\\research\\p1485_volspread\\PivotEmaRsiScalper_v1485_VolSpreadResearch.mq5",
+      "sha256": "2189aca7c7422c69b637444ebd25d59165c91988e66c2549f3cf7856e5cc8265"
+    },
+    {
+      "path": "config\\research\\p1486_weekday\\PivotEmaRsiScalper_v1486_WeekdayResearch.mq5",
+      "sha256": "12bb90cf3e5a2db5c11e71a6737808806762c4cfbad6c5f6e1080b3648f1dd22"
+    },
+    {
+      "path": "config\\research\\p1487_server_weekday\\PivotEmaRsiScalper_v1487_WeekdayResearch.mq5",
+      "sha256": "eee820d8ff6e771a255ccd99849b88c3b57b0b71d4371d9b5a43d3941cc1c761"
+    },
+    {
+      "path": "config\\research\\p1488_pivot_ema_rsi_only\\PivotEmaRsiScalper_v1488_PivotOnlyResearch.mq5",
+      "sha256": "1a19b5e6913fb778411697e11132b80757383ddf1fb6b76a554134f97fb664a4"
+    },
+    {
+      "path": "config\\research\\p1488_pivot_ema_rsi_only\\FIRST_M5_ALL_HOURS.set",
+      "sha256": "3ba18020f762540cb2e5cc35f039a4d3aa2a05cf4f81fe84d57f761f262a5ea7"
+    },
+    {
+      "path": "config\\research\\p1488_pivot_ema_rsi_only\\run_contract.json",
+      "sha256": "593c084dc80e4e0282e40c3e81f370b1bca5960c8ba343f5bfa6696fe0dda93b"
+    },
+    {
+      "path": "config\\research\\p1488_pivot_ema_rsi_only\\artifact_manifest.json",
+      "sha256": "7421b29b8a7fa0d082efe445cf2af444cc7ecc5825fb00e8c38a960dd179a58b"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_488\\PivotEmaRsiScalper_v1488_PivotOnlyResearch.ex5",
+      "sha256": "4750226c5a501c99f206bf0e78773d11a1b3e68288d28495d64d9de2d0a9f69c"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_488\\PivotEmaRsiScalper_v1488_PivotOnlyResearch.mq5",
+      "sha256": "1a19b5e6913fb778411697e11132b80757383ddf1fb6b76a554134f97fb664a4"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1488_PivotOnly_20261211\\evidence\\R_P1488_FIRST_20261211T0137\\artifact_manifest.json",
+      "sha256": "04ea9ff0d8f9d25bad87c152af1e39fe9802f4b418911feac37ef6ff1d57db3a"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1488_PivotOnly_20261211\\corrections\\R_P1488_CORRECTION_20261211T0155\\artifact_manifest.json",
+      "sha256": "9c71a2f57a1478beaa93c67c3bdfd2b4aa0cd0f3d80bcddccaf2a0d1f4cebca8"
+    }
+  ],
+  "role": "Hashes before child staging; includes currently observed rebuilt parent, not retroactive tested-byte proof"
+}

@@ -1,0 +1,25 @@
+{
+  "seed": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_scalping_backtest\\optional_m5_v1483\\optional_m5_v1483_candidate.set",
+  "overrides": {
+    "InpTimeframe": "5",
+    "InpRiskPct": "0.5",
+    "InpMagicAuto": "20261266",
+    "InpRequireRsiDiv": "true",
+    "InpExp5Enable": "false",
+    "InpTrendUse3Ema": "false",
+    "InpManageManualTrades": "false",
+    "InpGateManualTrades": "true",
+    "InpEnsureNetProfit": "false",
+    "InpMaxSpreadToSL": "12.0",
+    "InpMinDailyRangeAtrMult": "0.0",
+    "InpManageMode": "0",
+    "InpUsePartial": "true",
+    "InpPartialClosePct": "50.0",
+    "InpPartialTriggerRR": "1.0",
+    "InpUseBreakeven": "true",
+    "InpBeTriggerRR": "1.0",
+    "InpUseTrail": "true",
+    "InpTrailStartRR": "1.0",
+    "InpTrailAtrMult": "2.0"
+  }
+}
