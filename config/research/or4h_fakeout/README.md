@@ -15,6 +15,8 @@ Latest live-account evidence: [Live 5 cost findings](LIVE5_COST_FINDINGS.md) con
 
 [Optional telemetry and Live 5 adapter](telemetry/README.md): observation-only indicator compiled cleanly but not installed/attached; partial observed binding and explicit-input cost stress prepared. Missing embedded costs/slippage remain NOT_ESTIMABLE; Sprint 2/OOS remain paused.
 
+Subsequent [Sprint 1 continuation](SPRINT1_CONTINUATION.md) reconstructs conditional baseline spreads for all 92 positions, captures 56 sampled Live 5 windows across seven days, and records broker order/fill reference differences. Full execution-cost and historical-data qualification remain incomplete; no strategy replay or OOS started.
+
 ## Exact rules
 
 - A session starts at **07:00 fixed broker-server time**, ends at next day's07:00. All seven broker days where the symbol trades. No UTC, local-computer or New York conversion, no DST adjustment. The supplier's assertion that7 always corresponds to New York midnight is not accepted as verified. This tests the supplied fixed-clock hypothesis only.

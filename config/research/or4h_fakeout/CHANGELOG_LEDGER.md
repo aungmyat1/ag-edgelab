@@ -41,3 +41,7 @@ Owner opened Live 5; native read-only capture confirmed real server/account mode
 ## Appended event OR4H-012 — 2026-12-11
 
 Integrated hash-verified Live 5 evidence into a partial strategy-local binding and prepared an explicit-input fixed-fill stress adapter. Optional v1.10 quote-sampling indicator compiled 0 errors/0 warnings; not installed, attached or runtime-validated. Corrected previous-session ownership before 07:00, file rotation, value fallbacks and complete-tick claims. No actual full-friction pass inferred from missing embedded spread/slippage. 76 targeted checks pass; all 3 EA artifact pins unchanged. [Telemetry/adapter details](telemetry/README.md). HOLD Sprint 2/3; UNVERIFIED.
+
+## Appended event OR4H-013 — 2026-12-11
+
+Preregistered 92-position archival quote audit and fixed 56-window live spread sample. Recovered conditional entry/exit spreads with original cache hashes unchanged; p95 spread scenario costs only 1.35605 USD extra, leaving +318.30395 USD before additional execution costs. After owner reopened Live 5, captured 601,127 quote updates over December 4–10 samples. Read 1,546 broker order/fill references separately; observed SL adverse differences up to 21.85 price units, not a live client-latency bound. No strategy replay or OOS evaluation; R1 unchanged. [Continuation](SPRINT1_CONTINUATION.md); hold pending execution/historical data qualification.

@@ -1,0 +1,62 @@
+{
+  "status": "CONDITIONAL_BASELINE_SPREAD_DECOMPOSITION_COMPLETE",
+  "population": 92,
+  "entry_spreads_unique_grid": 92,
+  "exit_same_second_fill_price_matches": 92,
+  "exit_common_spread_across_matching_quotes": 92,
+  "entry_spread_price_min": "16.94",
+  "entry_spread_price_max": "17.12",
+  "baseline_requested_entry_equals_fill": true,
+  "original_tick_cache_hashes_unchanged": true,
+  "scenarios": [
+    {
+      "anchor_total_spread_per_btc": "17.03",
+      "positions": 92,
+      "conditional_embedded_spread_usd": "279.07750",
+      "extra_spread_only_usd": "0.24810",
+      "remaining_cash_before_additional_execution_costs": "319.41190",
+      "mean_R_before_additional_execution_costs": "0.07391354550186694009847611363",
+      "additional_roundtrip_adverse_price_units_break_even_cash": "19.48821842586943258084197682",
+      "additional_roundtrip_adverse_price_units_break_even_R": "20.36230975143595289904954497",
+      "scope": "Conditional fixed-fill spread-only scenario using one short Live 5 sample; no measured live slippage, no historical-transfer or full-friction PASS",
+      "known_costs_preserved": "Baseline swap/commission/embedded spread retained once; no better-spread credit",
+      "execution_cost_bound": null,
+      "edge_status": "UNVERIFIED"
+    },
+    {
+      "anchor_total_spread_per_btc": "17.11",
+      "positions": 92,
+      "conditional_embedded_spread_usd": "279.07750",
+      "extra_spread_only_usd": "1.35605",
+      "remaining_cash_before_additional_execution_costs": "318.30395",
+      "mean_R_before_additional_execution_costs": "0.07366863579865030555768973647",
+      "additional_roundtrip_adverse_price_units_break_even_cash": "19.42061928004881025015253203",
+      "additional_roundtrip_adverse_price_units_break_even_R": "20.29484001765213108632178203",
+      "scope": "Conditional fixed-fill spread-only scenario using one short Live 5 sample; no measured live slippage, no historical-transfer or full-friction PASS",
+      "known_costs_preserved": "Baseline swap/commission/embedded spread retained once; no better-spread credit",
+      "execution_cost_bound": null,
+      "edge_status": "UNVERIFIED"
+    },
+    {
+      "anchor_total_spread_per_btc": "17.12",
+      "positions": 92,
+      "conditional_embedded_spread_usd": "279.07750",
+      "extra_spread_only_usd": "1.51930",
+      "remaining_cash_before_additional_execution_costs": "318.14070",
+      "mean_R_before_additional_execution_costs": "0.07363248219105071208844747849",
+      "additional_roundtrip_adverse_price_units_break_even_cash": "19.41065893837705918242830995",
+      "additional_roundtrip_adverse_price_units_break_even_R": "20.28488012529983963048811901",
+      "scope": "Conditional fixed-fill spread-only scenario using one short Live 5 sample; no measured live slippage, no historical-transfer or full-friction PASS",
+      "known_costs_preserved": "Baseline swap/commission/embedded spread retained once; no better-spread credit",
+      "execution_cost_bound": null,
+      "edge_status": "UNVERIFIED"
+    }
+  ],
+  "no_full_friction_verdict": "Live slippage and representative multi-session spread still missing; exit matching candidates lack native fill milliseconds.",
+  "live5_state": "Closed at continuation check; not launched by this work. Further live sampling waits for owner reopening.",
+  "new_backtests": 0,
+  "OOS_opened": false,
+  "readiness": "INSUFFICIENT_EVIDENCE",
+  "edge_status": "UNVERIFIED",
+  "evidence": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_BaselineQuoteAudit\\R_20261211_V1"
+}
