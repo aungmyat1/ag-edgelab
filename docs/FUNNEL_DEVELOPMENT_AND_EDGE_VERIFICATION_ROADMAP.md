@@ -62,6 +62,29 @@ DEVELOPMENT MARKET DATA
 
 A good development result is not `EDGE_VERIFIED`. Any behavior-changing strategy modification after freeze creates a new candidate and validation campaign.
 
+## First strategy campaign — OR4H Fakeout v1.00
+
+Immediate objective: determine whether governed backtests establish a
+verified edge for unchanged OR4H Fakeout v1.00. The existing evidence is a
+previously reported VT Markets BTCUSD CFD DEVELOPMENT baseline (92 closed positions,
++$319.66 net, PF 1.1105, 7.74% equity drawdown); its 95% expectancy interval
+crosses zero. These aggregates were not independently verified by the offline
+Sprint 1 audit. Unresolved execution/financing and data/exposure gaps remain,
+and no OOS has been opened. Current readiness is `INSUFFICIENT_EVIDENCE`,
+`edge_status=UNVERIFIED`; neither `EDGE_VERIFIED` nor production `NO_EDGE` is
+supported. The prior diagnostic-run budget is consumed, so no additional run
+is currently authorized.
+
+The immutable contract and offline preflight are in
+`src/ag_edgelab/contracts/or4h.py`. The upgraded
+[OR4H edge-determination plan](OR4H_VALIDATION_PLAN.md) retains the existing
+Sprint 1 / Sprint 2 / Sprint 3 structure: close evidence gaps offline before a
+new run, gate and preregister any unchanged-rule DEVELOPMENT qualification,
+then freeze and seek separate authorization before any fresh OOS verification.
+The BTCUSD CFD results are venue-specific and do not satisfy the broader FX-
+and-crypto objective; those bindings require separate evidence. Completing
+contract validation does not establish an edge or authorize execution.
+
 ## 2. MVP V0.1 — Weak Funnel Diagnostic
 
 Goal: answer reliably: **Which strategy-rule funnel appears to reduce candidate quality toward the final trade outcome, measured first by downstream/final win rate, and by how much?**

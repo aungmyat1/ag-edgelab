@@ -52,6 +52,11 @@ As of 2026-12-12:
   authority remains insufficient; synthetic crypto data is not edge evidence.
 - Repository-level friction authority remains missing. Strategy-level economic
   claims therefore remain blocked wherever required friction is not established.
+- OR4H Fakeout v1.00 is recorded as `UNVERIFIED` / `DEV_SCREENED` in the
+  authoritative candidate ledger; no
+  production edge verdict exists. A BTCUSD CFD DEVELOPMENT baseline is
+  recorded, but its uncertainty and unresolved cost/data/exposure authority
+  leave Sprint 1 at `INSUFFICIENT_EVIDENCE`; no OOS has been opened.
 - Generic funnel, identity, ledger, analytics, and verification foundations
   exist. The real-strategy Funnel MVP is still incomplete: authoritative
   candidate generation, event/run identity and complete accounting, and a
@@ -59,6 +64,16 @@ As of 2026-12-12:
 
 These are implementation/evidence states, not candidate verdicts. The
 authoritative registries and their tests govern any later status change.
+
+The immediate OR4H campaign objective is to determine whether governed
+backtests establish an edge for the unchanged owner-supplied OR4H Fakeout
+v1.00. Existing results are from a known BTCUSD CFD DEVELOPMENT window; they
+are not unseen verification evidence and do not establish an edge. Sprint 1
+is `INSUFFICIENT_EVIDENCE`, OOS has not been opened, and the prior replay
+budget is consumed. The campaign plan defines the evidence-gated next steps.
+This single-market campaign does not by itself satisfy the broader FX-and-
+crypto owner objective; other markets need independent bindings and evidence.
+See the [OR4H edge-determination plan](OR4H_VALIDATION_PLAN.md).
 
 ## Development method
 
@@ -121,6 +136,15 @@ authoritative registries and their tests govern any later status change.
    authorized market-specific verification gate under the governing registries.
    Do not expose OOS or holdout to development. Consider demo validation only
    after a verified candidate and separate authorization.
+
+The immediate strategy-specific objective is to determine whether existing
+and, only after gates and authorization, future governed backtests support a
+verified edge for OR4H Fakeout v1.00. The existing BTCUSD CFD baseline is
+DEVELOPMENT-known and remains inconclusive; the consumed replay budget and
+open Sprint 1 evidence gaps block further runs. Follow the upgraded
+[OR4H campaign plan](OR4H_VALIDATION_PLAN.md). This does not replace or bypass
+the generic Funnel MVP, data, friction, exposure, or verification work packages
+above, and it does not establish the overall FX-and-crypto objective.
 
 Detailed package acceptance criteria are in
 [the implementation roadmap](FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md);

@@ -116,6 +116,21 @@ offset another. The aggregation rule must itself be explicit and versioned.
 This is a required product contract, not a claim that the current Funnel MVP
 already implements complete cross-market candidate generation or verification.
 
+### OR4H first-campaign specialization
+
+The initial strategy campaign is the owner-supplied, tester-only OR4H Fakeout
+v1.00. Its frozen rule identity is represented by
+`contracts/or4h.py`; each market binds an M5 instrument, broker clock, separate
+DEVELOPMENT and later OOS manifests, source/build/preset pins, data and
+exposure authority, friction authority, and its own acceptance policy.
+
+The offline contract loader verifies the contract and pinned authority-file
+hashes only. It does not open dataset artifact paths, read OOS bytes, launch a
+tester, or issue an edge verdict. All declared markets must independently pass;
+missing/incomplete results fail acceptance. The campaign-specific objective,
+current evidence status, and sequence are in
+[the OR4H edge-determination plan](OR4H_VALIDATION_PLAN.md).
+
 ### Verification evidence
 
 Content-addressed records resolved by the production verifier. Caller-supplied aggregates are not authoritative.

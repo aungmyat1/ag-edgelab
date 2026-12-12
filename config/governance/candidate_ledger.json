@@ -328,6 +328,59 @@
         "owner_decision_issues": ["AMB_1", "AMB_2", "AMB_3", "AMB_4"]
       },
       "note": "The V2.1 contract is the hardened successor to V2, but no historical replay is allowed until the owner resolves the four unresolved ambiguity items (AMB_1..AMB_4). This status is a governance block, not an evidence-backed edge claim."
+    },
+    {
+      "CANDIDATE_ID": "OR4H_FAKEOUT_V1_00",
+      "CANDIDATE_HASH": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+      "HISTORICAL_CAMPAIGN_CANDIDATE_ID": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+      "STATUS": "SPRINT1_HOLD_INSUFFICIENT_EVIDENCE",
+      "EDGE_STATUS": "UNVERIFIED",
+      "FAILURE_STAGE": "SPRINT1_EVIDENCE_READINESS",
+      "OOS_VERDICT": "NOT_RUN",
+      "ECONOMIC_VERDICT": "INSUFFICIENT_EVIDENCE_FOR_VERIFICATION",
+      "OOS_WINDOW": "NOT_OPENED",
+      "OOS_ROLE": "NOT_CONSUMED",
+      "RELATED_MODEL_SELECTION_REUSE": "NOT_APPLICABLE",
+      "HOLDOUT_TOUCHED": "NO",
+      "lifecycle": "DEV_SCREENED",
+      "verification_stage": "DEVELOPMENT_BASELINE_AND_SPRINT1_GATE",
+      "candidate_contract": "src/ag_edgelab/contracts/or4h.py",
+      "campaign_plan": "docs/OR4H_VALIDATION_PLAN.md",
+      "strategy_identity": {
+        "strategy_id": "OR4H_FAKEOUT",
+        "strategy_version": "1.00",
+        "RULES_CHANGED": "NO",
+        "rule_version_bump": "NONE",
+        "source_sha256": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+        "source_location": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\MQL5\\Experts\\EdgeLab_Parallel\\or4h\\OR4H_Fakeout_Research_v100.mq5"
+      },
+      "development_baseline": {
+        "market": "VT Markets BTCUSD CFD on MT5 M5",
+        "window": "[2026-08-01, 2026-10-01)",
+        "closed_positions": 92,
+        "net_usd": 319.66,
+        "profit_factor": 1.1105,
+        "equity_drawdown_pct": 7.74,
+        "recorded_swap_usd": -42.95,
+        "observed_commission_usd": 0.0,
+        "expectancy_95pct_interval_r": [-0.218, 0.368],
+        "classification": "KNOWN_DEVELOPMENT_NOT_UNSEEN_VERIFICATION"
+      },
+      "readiness": "INSUFFICIENT_EVIDENCE",
+      "blockers": [
+        "account-specific execution-cost authority",
+        "historical financing/transfer evidence",
+        "complete tick/M5 and broker-clock qualification",
+        "exposure reconciliation and partition lock",
+        "disclosed incomplete opening-range coverage"
+      ],
+      "launch_budget": {
+        "diagnostic_run_budget": "CONSUMED",
+        "new_backtests_authorized": 0,
+        "oos_opened": false
+      },
+      "friction": "Sampled spread-transfer result is conditional on fixed fills; historical execution and financing authority remain incomplete.",
+      "note": "No verified edge is established. Sprint 1 readiness is INSUFFICIENT_EVIDENCE; this is neither a production NO_EDGE verdict nor promotion. A prior diagnostic attempt has a reproduction-drift/invalid-run disposition, which is a process failure, not edge evidence. The supplied EA remains tester-only; no replay, OOS access, mutation, demo/live execution, or new launch is authorized."
     }
   ]
 }

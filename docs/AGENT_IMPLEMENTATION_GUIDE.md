@@ -115,6 +115,12 @@ Every implementation must preserve:
 - explicit, preregistered, identity-bound per-market bindings for a cross-market claim
 - independent acceptance gates per market; no pooled result may mask a market failure
 
+For the first OR4H campaign, preserve the exact tester-only v1.00 rule identity.
+The contract preflight is metadata/hash validation only: do not read OOS market
+data, launch a replay, modify the supplied EA, or treat a contract pass as
+evidence of edge or run authorization. Follow the
+[OR4H edge-determination plan](OR4H_VALIDATION_PLAN.md) for status and gates.
+
 ## 6. Candidate accounting
 
 For every node/rule, assert where applicable:

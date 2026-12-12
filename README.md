@@ -4,6 +4,8 @@ Standalone, strategy-agnostic research system for rapidly checking, diagnosing, 
 
 > **Owner objective:** develop and independently verify one strategy candidate intended to run across both FX and crypto, using shared strategy rules with explicit, preregistered market-specific bindings. Both markets must pass their own gates; one cannot compensate for the other. This is an ambition, not a guaranteed result.
 >
+> **Immediate OR4H objective:** determine whether governed backtests establish a verified edge for the unchanged OR4H Fakeout v1.00. Current status is `UNVERIFIED` / `INSUFFICIENT_EVIDENCE`: the existing BTCUSD CFD DEVELOPMENT baseline is not unseen verification, and no production verdict or new replay is authorized. See the [OR4H edge-determination plan](docs/OR4H_VALIDATION_PLAN.md).
+>
 > **Product success:** produce the evidence-supported terminal verdict—`EDGE_VERIFIED`, `NO_EDGE`, or `INSUFFICIENT_EVIDENCE`—without forcing a positive outcome. EdgeLab is research-only; any demo/live execution is a separately governed downstream activity. See the [canonical project charter](docs/PROJECT_CHARTER.md).
 >
 > **Canonical mental model:** `UNVERIFIED STRATEGY -> CHECK RULES -> FUNNEL DIAGNOSIS -> CONTROLLED DEVELOPMENT OPTIMIZATION -> PROMOTION GATE -> FREEZE -> EDGE VERIFICATION -> EDGE_VERIFIED | NO_EDGE | INSUFFICIENT_EVIDENCE`. The system is optimized for fast falsification and fast promotion of genuine survivors, not for making every strategy pass.

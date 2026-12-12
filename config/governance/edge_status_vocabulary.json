@@ -32,6 +32,7 @@
     "Never reduce DEV_REJECTED, OOS_REJECTED, and VERIFICATION_FAILED to a single 'failed' label: they carry different evidence and different reuse consequences."
   ],
   "current_ledger_snapshot": [
+    {"candidate": "OR4H_FAKEOUT_V1_00", "edge_status": "UNVERIFIED", "verification_stage": "DEVELOPMENT_BASELINE_AND_SPRINT1_GATE", "lifecycle": "DEV_SCREENED"},
     {"candidate": "TARGET_POLICY_C3_V1", "edge_status": "NO_EDGE", "verification_stage": "SEALED_STRUCTURAL_OOS_V1", "lifecycle": "OOS_REJECTED"},
     {"candidate": "SESSION_TRADE_V2_v2.0.0_e1ffe9f1e5cc", "edge_status": "NO_EDGE", "verification_stage": "FROZEN_CAMPAIGN_ECONOMIC_VERIFICATION", "lifecycle": "OOS_REJECTED"},
     {"candidate": "ST_MTF_CONTROL_SHIFT_V1@1.0.0", "edge_status": "INSUFFICIENT_EVIDENCE", "verification_stage": "DEV_REPLAY_AND_TRIGGER_AUTHORITY_AUDIT", "lifecycle": "DEV_REJECTED"},
