@@ -1,6 +1,9 @@
 # AG EdgeLab — Funnel Development MVP and Edge Verification Roadmap
 
-Status: architecture / implementation plan. The implementation status below records what exists in the R0 foundation integration candidate; remaining roadmap items are not implied to be implemented.
+Status: current architecture / implementation plan, aligned to the owner-approved
+[Project Charter](PROJECT_CHARTER.md) as of 2026-12-12. The implementation
+status below records what exists in the mainline; remaining roadmap items are
+not implied to be implemented.
 
 ## Current implementation status
 
@@ -13,12 +16,32 @@ The work-package sequence below is a roadmap, not a completion checklist. In par
 
 ## 1. Objective
 
+The owner objective is to develop and independently verify one strategy
+candidate intended to run across FX and crypto. It uses shared, versioned rules
+with explicit, preregistered market-specific bindings included in one frozen
+identity. Each market must independently pass its required gates; pooling may
+not conceal a failure. This is an ambition, not a guaranteed positive result.
+
+Product success is a trustworthy evidence-supported verdict:
+`EDGE_VERIFIED`, `NO_EDGE`, or `INSUFFICIENT_EVIDENCE`. A good development
+result is not `EDGE_VERIFIED`.
+
 AG EdgeLab has two separate authority domains:
 
 1. **Funnel Development Engine (Funnel Lab)** — market data flows through versioned strategy-rule funnels. The first MVP has one narrow job: describe the flow and identify **weak funnel candidates** whose PASS population shows deterioration in downstream/final win rate. Researchers then modify the identified strategy rule on DEVELOPMENT data and compare the new funnel version.
 2. **Edge Verification Engine** — receives an immutable frozen candidate and attempts to falsify it using evidence not used to develop the strategy. Only the production verification policy may issue `EDGE_VERIFIED`.
 
-No broker/Demo/Live execution is in scope.
+No broker/Demo/Live execution is in scope. “Run across FX and crypto” means
+validate the frozen research candidate under both market contracts; any later
+demo or live activity belongs to a separately governed downstream system.
+
+For cross-market acceptance, bind the shared rule/funnel identity and all
+market-specific symbols, timeframes, parameters, sessions, data roles,
+execution assumptions, and friction evidence before results are examined.
+Evaluate each market independently under preregistered gates. Do not pool
+outcomes to rescue a failed or unsupported market. Current crypto data
+authority and repository-level friction authority remain blockers; see the
+[Project Charter](PROJECT_CHARTER.md) and governance records.
 
 ```text
 DEVELOPMENT MARKET DATA

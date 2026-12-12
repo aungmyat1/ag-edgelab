@@ -99,9 +99,25 @@ Deterministic final trade/outcome representation used for development attributio
 Derived development metrics. Never verification authority by themselves.
 
 ### FrozenStrategyManifest
+
 Immutable handoff containing graph/rules/parameters, development dataset identity, engine/code identity, ledger/trade hashes and freeze time.
 
+### Cross-market candidate contract
+
+For the owner objective of one candidate intended for FX and crypto, the frozen
+identity binds the shared rule/funnel core and every declared market-specific
+symbol, timeframe, parameter, session, data, execution, and friction contract.
+Any allowed market-specific variation is explicit, preregistered, hashed, and
+frozen; there are no hidden per-market adjustments.
+
+Verification evaluates each market against its own preregistered population and
+gates. A cross-market claim cannot pass by pooling results or letting one market
+offset another. The aggregation rule must itself be explicit and versioned.
+This is a required product contract, not a claim that the current Funnel MVP
+already implements complete cross-market candidate generation or verification.
+
 ### Verification evidence
+
 Content-addressed records resolved by the production verifier. Caller-supplied aggregates are not authoritative.
 
 ## 4. Real funnel semantics

@@ -2,7 +2,14 @@
 
 Updated: 2026-10-06
 
-## Objective
+> **Historical plan:** this document preserves the plan and baseline recorded on
+> 2026-10-06. Its objective wording, repository status, six-hour mission, and
+> sequencing are not current status or launch authorization. The current owner
+> objective and development method are in [PROJECT_CHARTER.md](PROJECT_CHARTER.md);
+> the current engineering sequence is in
+> [FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md](FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md).
+
+## Historical Objective (at plan creation)
 
 The goal is the shortest governed route from an UNVERIFIED strategy to a trustworthy terminal verdict, ending with at least one FX and one crypto strategy that is EDGE_VERIFIED and eligible for separately governed AG Profit Trading demo validation.
 

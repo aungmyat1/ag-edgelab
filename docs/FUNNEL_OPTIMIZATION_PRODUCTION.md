@@ -56,7 +56,11 @@ A future `EDGE_VERIFIED` artifact requires all mandatory gates to pass under the
 
 Failure does not authorize tuning on the same holdout. The exposed holdout becomes research evidence; a revised strategy requires a new untouched validation population.
 
-## Current migration plan
+## Historical migration sequence
+
+The R3-R8 sequence below records the earlier production migration. For current
+owner objective and package order, use the [Project Charter](PROJECT_CHARTER.md)
+and [implementation roadmap](FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md).
 
 - R3: funnel observability + immutable mutation/variant contracts
 - R4: leave-one-out ablation and stage contribution
@@ -67,4 +71,10 @@ Failure does not authorize tuning on the same holdout. The exposed holdout becom
 
 ## Current objective
 
-The product objective remains one honestly verified FX edge and one honestly verified crypto edge. Negative or inconclusive evidence is a valid production outcome; the engine must never manufacture a positive edge to satisfy the objective.
+The owner objective is one honestly verified strategy candidate intended for
+both FX and crypto. The shared rule/funnel core and every preregistered
+market-specific binding belong to one frozen identity; each market must pass its
+own gates, and results may not be pooled to hide a failure. Negative or
+inconclusive evidence remains valid; the engine must never manufacture a
+positive edge to satisfy the objective. EdgeLab remains research-only; any
+demo/live activity is separately governed.

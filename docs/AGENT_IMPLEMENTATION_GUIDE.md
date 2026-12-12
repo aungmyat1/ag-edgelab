@@ -5,10 +5,11 @@ Use this document before making implementation changes.
 ## 1. Required reading order
 
 1. `README.md`
-2. `docs/ARCHITECTURE.md`
-3. `docs/FUNNEL_MODEL.md`
-4. `docs/FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md`
-5. relevant source/tests/audit documents for the requested work package
+2. `docs/PROJECT_CHARTER.md`
+3. `docs/ARCHITECTURE.md`
+4. `docs/FUNNEL_MODEL.md`
+5. `docs/FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md`
+6. relevant source/tests/audit documents for the requested work package
 
 Do not infer missing trading rules from names such as `SWEEP`, `POI`, `DISPLACEMENT`, `BIAS`, `RETEST`, `OB` or `FVG`. A rule name is not a specification.
 
@@ -111,6 +112,8 @@ Every implementation must preserve:
 - parent/child lineage
 - no broker/live execution
 - fail-closed verification behavior
+- explicit, preregistered, identity-bound per-market bindings for a cross-market claim
+- independent acceptance gates per market; no pooled result may mask a market failure
 
 ## 6. Candidate accounting
 

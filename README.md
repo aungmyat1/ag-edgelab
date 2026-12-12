@@ -2,7 +2,9 @@
 
 Standalone, strategy-agnostic research system for rapidly checking, diagnosing, optimizing, and edge-verifying unverified trading strategies under fail-closed evidence governance.
 
-> **Primary objective:** take an `UNVERIFIED` strategy with explicit rules, measure its funnel on DEVELOPMENT data, identify which rules improve or damage economic quality, run controlled rule experiments quickly, freeze the first candidate that satisfies the promotion gates, and move that immutable candidate through Edge Verification as efficiently as possible without weakening OOS, friction, provenance, or holdout controls.
+> **Owner objective:** develop and independently verify one strategy candidate intended to run across both FX and crypto, using shared strategy rules with explicit, preregistered market-specific bindings. Both markets must pass their own gates; one cannot compensate for the other. This is an ambition, not a guaranteed result.
+>
+> **Product success:** produce the evidence-supported terminal verdict—`EDGE_VERIFIED`, `NO_EDGE`, or `INSUFFICIENT_EVIDENCE`—without forcing a positive outcome. EdgeLab is research-only; any demo/live execution is a separately governed downstream activity. See the [canonical project charter](docs/PROJECT_CHARTER.md).
 >
 > **Canonical mental model:** `UNVERIFIED STRATEGY -> CHECK RULES -> FUNNEL DIAGNOSIS -> CONTROLLED DEVELOPMENT OPTIMIZATION -> PROMOTION GATE -> FREEZE -> EDGE VERIFICATION -> EDGE_VERIFIED | NO_EDGE | INSUFFICIENT_EVIDENCE`. The system is optimized for fast falsification and fast promotion of genuine survivors, not for making every strategy pass.
 
@@ -11,10 +13,11 @@ Standalone, strategy-agnostic research system for rapidly checking, diagnosing, 
 Before implementing or auditing EdgeLab, read:
 
 1. `README.md` — project authority, terminology, lifecycle and invariants.
-2. `docs/ARCHITECTURE.md` — canonical system boundaries and component contracts.
-3. `docs/FUNNEL_MODEL.md` — real six-phase strategy funnel, scoring and weak-funnel semantics.
-4. `docs/FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md` — MVP-to-production implementation sequence.
-5. `docs/AGENT_IMPLEMENTATION_GUIDE.md` — rules for implementation agents and definition of done.
+2. `docs/PROJECT_CHARTER.md` — owner objective, development method, and current priorities.
+3. `docs/ARCHITECTURE.md` — canonical system boundaries and component contracts.
+4. `docs/FUNNEL_MODEL.md` — real six-phase strategy funnel, scoring and weak-funnel semantics.
+5. `docs/FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md` — MVP-to-production implementation sequence.
+6. `docs/AGENT_IMPLEMENTATION_GUIDE.md` — rules for implementation agents and definition of done.
 
 If code and documentation disagree, **do not silently reinterpret strategy or verification authority**. Stop, report the conflict, and resolve it explicitly.
 
