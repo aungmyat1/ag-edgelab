@@ -217,7 +217,10 @@ Audit base commit: `85f50a64d2c2524a929a96656e13925fda9109b6`;
 base tree: `a0014e34f0e851509ac5a9f2f857562362eb22d9`.
 The worktree already contained modified and untracked campaign files. These
 observations concern the current local bytes, not a committed evidence bundle.
-This plan is currently untracked and is not a published campaign record.
+At the time of that audit this plan was untracked and unpublished; it was
+subsequently committed and pushed on `feat/or4h-validation-contract` as
+`0c1d9fa`. The audit observations above still describe the local bytes
+examined then, not a committed evidence bundle.
 
 ### Identity and input pins
 
@@ -378,4 +381,209 @@ Only this evidence-report section was added during intake. No EA, governance
 record, adapter or evidence artifact was changed. No test/replay code was run;
 the in-memory HTML cash check above was the only calculation. No MT5/tester,
 ablation, Sprint 2, OOS, holdout, acquisition, broker tool, order, commit or push
-occurred. The plan remains an untracked, unpublished local report.
+occurred. At that time the plan was an untracked, unpublished local report; it
+was later committed and pushed on `feat/or4h-validation-contract` as `0c1d9fa`.
+
+## Common Files review addendum — 2026-12-12
+
+**EDGE_STATUS=UNVERIFIED; Sprint 1=INSUFFICIENT_EVIDENCE; OOS=NOT_RUN;
+PRODUCTION_VERDICT=NOT_ISSUED; NEW_BACKTESTS_AUTHORIZED=0.** No candidate or
+governance status is changed. Earlier sections remain historical observations
+under their stated search scopes. Their missing-file findings must not be
+read as global absence: the subsequently cited Common Files archives contain
+the baseline manifests, logs, native exports and canonical files.
+
+### Exact evidence locations and scope
+
+All aliases below are relative to
+`C:/Users/aungp/AppData/Roaming/MetaQuotes/Terminal/Common/Files/`:
+
+| Alias | Directory |
+|---|---|
+| A | `EdgeLab_OR4H_Isolated_Execution/R_20261211T054051Z` |
+| B | `EdgeLab_OR4H_Fakeout_R1_20261211T043248Z` |
+| C | `EdgeLab_OR4H_Sprint1/R_20261211_COST_DATA_V1` |
+| D | `EdgeLab_OR4H_ClosureRework/R_20261211_V2/post_rework` |
+| Q | `EdgeLab_OR4H_BaselineQuoteAudit/R_20261211_V1` |
+| W | `EdgeLab_OR4H_Live5_SpreadWeek/R_20261211_V1` |
+| E | `EdgeLab_OR4H_Live5_ExecutionReference/R_20261211_V1` |
+| L | `EdgeLab_OR4H_Live5_Costs/R_20261211_READONLY_V1` |
+| G | `EdgeLab_OR4H_GapClosure/R_20261211_GUARDS_COST_V1` |
+
+The bounded review used D's manifest/gate record and selected members of the
+directly pinned packages. It did not follow references inside those members
+to further evidence, inspect an account, or independently recompute raw quote
+archives. Package integrity and recorded findings are distinct from economic
+authority or backtest reproduction.
+
+### Independently supported checks
+
+Measured manifest hashes:
+
+| Path | SHA-256 |
+|---|---|
+| A/FINAL_MANIFEST.json | `efaf4bc56856c68186c7de3b3b16d35bfd38cb5b0b22e23f3445a58104fe2dd6` |
+| B/artifact_manifest.json | `5381dcbbc1e80eda348885a03e981da2e5bff5af2380af44f2056f9b66caed99` |
+| C/MANIFEST.json | `557d62d1456a47db546c96036d09b97e180431e0029d374bc633bfee4443f323` |
+| D/manifest.json | `219abcfb8ec18c14928446dc0bdb23029628569cd6c67803f21ca85bd8ef4e16` |
+| Q/MANIFEST.json | `8d5c23e02a471b39955eea7d8fb4d1d617d681b5e6b7aea79f6cfac459093788` |
+| W/MANIFEST.json | `6d1201ede7c29041bcb3ec87829684f948bfaa442a3ab95c10da2c9cee4f8806` |
+| E/MANIFEST.json | `8ccfe1c80ed62a5b4ef9bf9ead5d9bb28a8c305659aafa43956b4c508793517f` |
+| L/MANIFEST.json | `ea98a01d1df818eea29d2393b928fdfb140ea14891239d94e8fed63212310085` |
+| G/MANIFEST.json | `28c76ce9bee7476d0b300db3bcc158445c5230248be1e21dc58eeebc9da0bb38` |
+
+D/sprint1_gate_record.json hashes to
+`e428ad218ae7677978c18fb60ab189b4ef619ada78de1d9ef4d6b3da4e0d75fd`.
+Its seven referenced manifest pins (A/C/Q/W/E/L/G) match the measured bytes.
+Selected reviewed member sizes/hashes also match their enclosing manifests;
+this is not a claim that every referenced raw archive was analyzed.
+
+The earlier bounded Common Files check independently established:
+
+- A/or4h_native_background/native_report.htm matches
+  `f15561e916fe63dd85aa8546e3237a9bde2fb373e6a2ba940c28e7ac1773af04`.
+  A's manifest pins the native report, orders, deals, derived positions and logs.
+- C/canonical_trades.jsonl matches
+  `892bed028e7bda3713dca37e9a7def8083319421afca811725b887f8147688a5`;
+  C/canonical_trade_list.development.json matches
+  `76f6dda4e48ac6846ad60d74ea35e0e87dbdb0684ca000f32c61d56af2c531bf`.
+  All 92 detailed canonical rows reference A's measured deals hash and agree
+  with native exports on checked entry/exit order references, times, prices,
+  volumes and net cash; no mismatches were found in those fields. Their net
+  cash sums to $319.66, and ordered trade IDs agree between canonical files.
+  This does not independently validate every canonical field, net R or schema.
+- A's bounded log matches the provenance-recorded lines 708–2457 of its
+  archived UTF-16 snapshot after decoding. It contains INIT/RANGE/SIGNAL/PLAN/
+  END/SUMMARY records; SUMMARY records 127 candidates, 127 terminals, 92
+  requests, 92 accepted and 60 ranges. Completeness here is limited to that
+  documented run slice; a snapshot is not a newly collected full agent log.
+- B's build receipt binds the pinned research source/binary/compile log;
+  A's preparation receipt records matching source/binary/preset copy hashes.
+  These provide a captured provenance chain, not independent engine parity.
+
+The $319.66 cash result therefore has internal native/canonical corroboration.
+The reported 7.74% equity drawdown and expectancy interval remain unverified
+by this review. Report arithmetic and selected-field agreement do not establish
+a reproduced run or an independently verified edge.
+
+### Evidence authority and remaining gates
+
+The baseline is **VTMarkets-Demo BTCUSD CFD**, August–September 2026.
+The intended **Standard STP live** account is a separate owner-declared target.
+Archived **VTMarkets-Live 5** observations are a third evidence scope. Shared
+broker/company names do not establish product-tier or historical applicability.
+
+| Cited evidence | Supported scope | Gate limitation |
+|---|---|---|
+| D/execution_cost_model.json; D/historical_cost_transfer_policy.md | December 11 V2 accounting policy and hypothetical component sensitivities | Full friction remains NOT_ESTIMABLE; no empirical execution bound. Retain embedded spread and recorded swap once. Earlier financing proxy is explicitly withdrawn. |
+| Q/summary.json; Q/quote_decomposition.json | Recorded conditional spread decomposition for 92 baseline trades, linked to canonical hashes | Exit quotes lack native fill milliseconds. The $318.30395 transfer scenario is conditional on fixed fills and excludes unknown execution/financing differences; raw quote arithmetic was not independently recomputed here. |
+| W/capture_plan.json; W/coverage_groups.json; W/summary.json | Live 5 December 4–10 sampled-window records: 56 windows, 601,127 valid updates as recorded | Contemporary sampled spreads, not August–September historical-cost authority or full-session coverage. |
+| E/plan.json; E/broker_reference.json; E/summary.json | Archived October 23–December 8 request scope; broker-stored execution references | Recorded 21.85 maximum adverse SL-reference difference is neither client-request slippage nor a guaranteed bound; client latency is unproved. |
+| L/live_cost_summary.json | December 11 capture; returned October 23–December 7 Live 5 deal labels | Recorded zero commission/fees/swap is not a future tariff or swap-free authority. Standard STP tier remains owner-declared. |
+| C/friction_binding.json; G/live_cost_evidence.pending.json | Declares intended Standard STP live target and missing bindings | Intended entity/server, applicable charges and execution bound remain unresolved; early pending state is not a denial of later Live 5 observations. |
+| G/snapshot.json; G/gap_closure_status.json | December 11 07:17/07:22 UTC Demo snapshot and point-in-time corrected research controls | Not historical/live specifications or permission for another launch. |
+| G/public_cost_source_manifest.json; G/cost_guide.html; G/standard_stp_guide.html | General official guides captured December 11 07:19 UTC; HTML checksums verified | No account/entity-specific BTCUSD authority follows. |
+| C/coverage_audit.json; D/data_qualification_audit.json | Known-window disclosures: 60 full ranges, two incomplete sessions | August 15 CopyRates=-1 denotes API failure/unavailability, not zero bars; August 29 observed 12. Later observations cannot recreate tester-time availability. Full tick/M1 qualification and causes remain unresolved. |
+| C/timestamp_binding.json; C/sources/source_manifest.json | Published summer UTC+3 binding scoped to July 31–October 1; source captures December 11 | Not server-specific attestation or a full-span independent clock binding; do not extend across DST. No referenced web pages were fetched. |
+| C/dataset_roles.json; C/exposure_review.json | Known DEVELOPMENT, disclosed comparison/selection history; preliminary exposure review | Composite run identity is not approved raw-tick authority. Broader partitions and OOS/WF remain unassigned; absence of exposure events is not unseen clearance. |
+
+### Explicit unresolved provenance and outcome requirements
+
+| Requirement | Current evidence and disposition | Existing evidence owner/custodian must supply |
+|---|---|---|
+| Original adapter and schema | **UNRESOLVED.** C/campaign_contract.json records adapter hash `ac5e01d1838d067b9ae55b24b28e84de2f95d49fd28360f4d842f2ca968855b6` and schema names TradeListRecord/TradeOutcome. These declarations and matching output rows do not validate the original adapter implementation/schema version. No cited governing requirement waives them. D/sprint1_closure.py is a closure generator, not established as that adapter. | Original adapter author/run producer: existing adapter source at the recorded hash, exact schema/version and conversion receipt binding native inputs to canonical outputs. Do not reconstruct the adapter. |
+| Equity path and outcome policy | **UNRESOLVED.** Native deal balances support realized cash/balance checks, not intratrade equity DD. One end-of-test exit requires explicit treatment. No cited policy waives outcome reconciliation or makes the reported 7.74% independently measured here. | Original tester/export custodian: captured mark-to-market equity path and original outcome/boundary-close policy. If never captured, state unavailable. |
+| Supplier-to-research repair lineage | **UNRESOLVED.** B/run_contract.json explicitly says source_equivalent_to_supplier=false and distinguishes supplier hash `3e83713857177b3c5e34d891325a70d3ce1dc05da4a7099e9e2e2859098540e5` from research hash `c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549`. B/supplier_provenance.json records preservation, not execution, of supplier code. These records do not independently adjudicate each repair or its approved strategy identity. | Original source/build custodian and owner: existing repair inventory/diff, rationale and identity-adoption approval tying the supplier draft to the pinned research candidate. No new repair/diff reconstruction is authorized. |
+
+Accordingly, “unchanged v1.00” means the fixed pinned research candidate in
+this campaign, not demonstrated equivalence to the supplier draft. The current
+ledger's canonical ID OR4H_FAKEOUT_V1_00 and historical alias
+OR4H_M5_FIXED0700_FAKEOUT_R1 must remain distinguishable from per-signal
+candidate ordinals in trade rows. Archive scope does not amend current policy.
+
+Native API run/operator IDs are not explicit required fields of the inspected
+OR4HValidationContract. Their absence alone is not an additional gate failure;
+required identity/provenance must still be demonstrated by the captured chain.
+No missing requirement is waived merely because a manifest validates.
+
+### Remaining owner handoff and stop
+
+In addition to the three unresolved items above, request only already-existing
+evidence from the following custodians:
+
+| Blocker | Custodian and required existing evidence |
+|---|---|
+| Applicable execution-cost authority | Owner/original account-evidence custodian: entity/server/product-tier binding, applicable BTCUSD commission/fee terms and measured or justified execution/latency bound. Do not inspect a live account under this task. |
+| Historical financing | Original financing-evidence custodian: dated August–September terms, actual rollover event boundaries/prices and applicable daily/weekend multipliers. Current terms and calendar-midnight counts do not supply them. |
+| Data qualification / incomplete ranges | Original data/run custodian: captured raw-source identity and quality inventory, M1/tick validation and session-gap disposition. Do not repair history or generate missing coverage. |
+| Broker clock | Original server/data custodian: existing server-specific clock attestation covering warm-up and baseline, including applicable DST conventions. |
+| Exposure and partitions | Owner/governance custodian: existing authoritative exposure reconciliation and preregistered population/partition bindings. Known DEVELOPMENT cannot become unseen evidence. |
+
+If these artifacts were never captured, record them as unavailable rather than
+manufacturing replacements. Missing authority remains INSUFFICIENT_EVIDENCE,
+not DEVELOPMENT_REJECTED or production NO_EDGE. Only a separately authorized,
+preregistered future mission could produce new evidence.
+
+This update appends only to this report. No ledger/status, evidence artifact,
+EA or other repository file was edited. No broad search, reconstruction,
+collection, tester/replay/compile, account inspection, OOS/holdout access,
+commit or push occurred. No tests were rerun for this documentation-only update.
+
+## Canonical trade-field recomputation — 2026-12-12
+
+A read-only Decimal recomputation was performed from
+`C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\Common\Files\EdgeLab_OR4H_Sprint1\R_20261211_COST_DATA_V1\canonical_trades.jsonl`
+(SHA-256 `892bed028e7bda3713dca37e9a7def8083319421afca811725b887f8147688a5`).
+The file contains 92 rows, 92 unique trade IDs and 92 unique entry-order
+references. All rows have positive planned-risk denominators; every stored
+`net_r` equals `net_pnl_usd / planned_risk_usd` to the stored precision.
+
+Recomputed from those canonical fields:
+
+- net cash `+$319.66` = gross price PnL `+$362.61` + swap `-$42.95` +
+  commission `$0.00`; cash PF `1.1105091941`;
+- total R `6.8051005827`, expectancy `0.0739684846R`, R PF `1.1146056015`,
+  closed-position cumulative R drawdown `15.0087989749R`, and maximum
+  consecutive losses `12`.
+
+These match the corresponding values in `baseline_economics.json`
+(SHA-256 `c68132dcab30b7a807ae72b06e155a0f57167c7631ac6581b03da8ca49b5140b`).
+This recomputes metrics from the canonical output; it does not independently
+validate how the adapter derived planned risk, the original adapter/schema,
+native position IDs (all absent), mark-to-market equity drawdown, or the
+reported bootstrap interval. It is not a new backtest or edge verdict.
+
+The owner-selected scope for this recomputation is the pinned research source
+and the VTMarkets-Demo baseline. This does not amend the separate Standard STP
+live target recorded in the existing friction binding; cost applicability
+between those scopes remains unresolved.
+
+`EDGE_STATUS=UNVERIFIED`, Sprint 1=`INSUFFICIENT_EVIDENCE`, and OOS=`NOT_RUN`
+remain unchanged. This addendum used only existing canonical records; no
+evidence artifact or governance record was changed, and no tests were run.
+
+## Owner decision — generated research assets in git — 2026-12-12
+
+Commit `0c1d9fa` committed generated research assets under `config/research/`
+(`.ex5` binaries, `.mq5` sources, `.ini`, `.set`, compile logs; ~4,880
+insertions). This exceeds the `CONTRIBUTING.md` rule 9 externalization
+guidance and the rule 10 delta target.
+
+**Owner decision: keep these assets in git and record an explicit,
+owner-approved exception.** Rationale: the OR4H campaign needs the pinned
+source, binary, preset and compile log to remain retrievable alongside the
+contract and tests while the Sprint 1 evidence gate is open. This is an
+owner-approved exception, not a reinterpretation of the size rules.
+
+Conditions carried forward:
+
+- The exception covers only the already-committed OR4H/P1489–P1491 research
+  assets in `config/research/`; it does not authorize committing further
+  generated evidence or raw datasets.
+- Future large generated evidence should still be externalized through
+  `config/governance/external_artifact_registry.json` unless the owner grants
+  a new explicit exception.
+- No pushed history was rewritten to remove these assets.
+
+This decision changes no candidate status: `EDGE_STATUS=UNVERIFIED`,
+Sprint 1=`INSUFFICIENT_EVIDENCE`, `OOS=NOT_RUN`.
