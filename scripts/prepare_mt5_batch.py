@@ -3,6 +3,7 @@ import argparse
 import configparser
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -85,8 +86,8 @@ def stage(spec_path):
         if candidate.get('clock'):
             origin = Path(candidate['clock']['path'])
             emit(inside(terminal, 'MQL5/Files/' + origin.name), origin.read_bytes(), 'clock_terminal')
-            for agent in agents:
-                emit(inside(terminal, agent.relative_to(terminal) / 'MQL5/Files' / origin.name), origin.read_bytes(), 'clock_agent')
+            # MT5 clears agent sandboxes before a test. Transport must be declared
+            # with tester_file in the compiled EA, never inferred from pre-seeding.
         for phase, dry in [('DIAG', True), ('PERF', False)]:
             run_id = spec['batch_id'] + '_' + label + '_' + phase
             params = parse_set(candidate['preset']['path'])
@@ -151,16 +152,26 @@ def check(manifest_path, policy_path=None, selected_run=None):
     if not Path(m['spec_path']).is_file() or digest(m['spec_path']) != m['spec_sha256']:
         blockers.append('SPEC_CHANGED')
     for a in m['artifacts']:
+        if a['role'] == 'clock_agent':
+            continue  # historical R1 cache, not a persistent transported input
         p = Path(a['path'])
         if not p.is_file() or p.stat().st_size != a['bytes'] or digest(p) != a['sha256']:
             blockers.append('STAGED_ARTIFACT_CHANGED:' + str(p))
-    # A clock must already exist in every currently discoverable local sandbox.
-    clocks = [a for a in m['artifacts'] if a['role'] == 'clock_terminal']
-    for agent in (root / 'Tester').glob('Agent-127.0.0.1-*'):
-        for a in clocks:
-            p = agent / 'MQL5/Files' / Path(a['path']).name
-            if not p.is_file() or digest(p) != a['sha256']:
-                blockers.append('CLOCK_NOT_STAGED_IN_LOCAL_AGENT:' + str(agent))
+    # Observed native failure: a pre-seeded clock vanished at initialization.
+    # Source declaration plus a compile-time file binding are required instead.
+    spec = json.loads(Path(m['spec_path']).read_text(encoding='utf-8')) if Path(m['spec_path']).is_file() else {}
+    for candidate in spec.get('candidates', []):
+        if not candidate.get('clock'):
+            continue
+        name = Path(candidate['clock']['path']).name
+        source = Path(candidate['source']['path'])
+        text = source.read_text(encoding='utf-8-sig') if source.is_file() else ''
+        directive = r'#property\s+tester_file\s+"' + re.escape(name) + r'"'
+        if not re.search(directive, text):
+            blockers.append('TESTER_CLOCK_INPUT_NOT_DECLARED:' + candidate['candidate_id'])
+        binding = candidate.get('tester_file_compile_binding')
+        if not binding or binding.get('file_present_before_compile') is not True or binding.get('sha256') != candidate['clock']['sha256']:
+            blockers.append('TESTER_CLOCK_COMPILE_TIME_BINDING_NOT_AVAILABLE:' + candidate['candidate_id'])
     for run in m['runs']:
         if not Path(run['ini_path']).is_file() or not Path(run['preset_path']).is_file():
             blockers.append('RUN_SETTINGS_MISSING:' + run['run_id'])

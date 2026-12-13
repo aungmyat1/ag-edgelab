@@ -1,5 +1,7 @@
 # Three-strategy MT5 preparation — 2026-12-14
 
+> Current status supersedes the original readiness snapshot below: the adopted review restricts SD8EMA/Pivot to DIAG; the single authorized NY4H DIAG failed OnInit because the pre-seeded clock was cleared and no tester_file transfer was declared. Its allowance is exhausted. The terminal also self-updated, changing its pin. See [native result and source-only transport repair](NY4H_DIAG_RESULT_AND_CLOCK_TRANSPORT_FIX_20261214.md). The repair is NOT_COMPILED; no retry or demo activation occurred.
+
 All three requested new candidates are technically staged for single-pass MT5 testing. Source/binary identities are unchanged. The preparation tool's preflight passes with no technical blockers. This is preparation readiness, not launch permission or native runtime validation. No tester process was started and no order was placed.
 
 Work branch: `research/mt5-three-candidate-readiness`, based on `main` at `85f50a6`. Candidate files and supporting reviews/tests were brought from `feat/or4h-validation-contract` (`64574c6`); no broad merge or unrelated OR4H campaign was performed. The existing P1491 comparison, quarantined P1490, original NY4H dry-run v1.02 and OR4H baseline are not new launch targets.

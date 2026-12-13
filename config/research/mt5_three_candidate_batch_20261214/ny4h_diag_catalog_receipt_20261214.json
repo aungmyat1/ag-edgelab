@@ -1,0 +1,20 @@
+{
+  "run_id": "MT5_DEV_PREP_20261214_R1_NY4H_DIAG",
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "9dc5d31331a4a10846cbb7db368fa31797f9f81340054e62621331c1d64e96a6",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_ny4h_diag_result_20261213T185259Z.sqlite3",
+  "backup_sha256": "85f352a66b26661a512a3384698d7b1a062eb77e62e893a5e4420c677d422e94",
+  "counts": {
+    "strategy_versions": 13,
+    "backtest_runs": 3
+  },
+  "new_run_is_failed_diagnostic_not_performance": true,
+  "performance_rows_added": 0,
+  "signal_trade_rows_added": 0,
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "repair_candidate_status": "SOURCE_ONLY_NOT_COMPILED",
+  "tester_launches_this_task": 1,
+  "remaining": 0,
+  "retries": 0
+}

@@ -25,11 +25,14 @@ def fixture(tmp_path):
         for role, suffix in [('source', '.mq5'), ('binary', '.ex5'), ('preset', '.set')]:
             p = tmp_path / (label + suffix)
             p.write_text('InpDryRun=true\n' + ('InpExecAuthorized=false\nInpRunId=FIXTURE\nInpAuditFile=FIXTURE.csv\n' if label == 'NY4H' else ''), encoding='utf-8')
+            if label == 'NY4H' and role == 'source':
+                p.write_text('#property tester_file "clock.csv"\n' + p.read_text())
             row[role] = {'path': str(p), 'sha256': batch.digest(p)}
         if label == 'NY4H':
             p = tmp_path / 'clock.csv'
             p.write_bytes(b'1,2,25200\n')
             row['clock'] = {'path': str(p), 'sha256': batch.digest(p)}
+            row['tester_file_compile_binding'] = {'file_present_before_compile': True, 'sha256': batch.digest(p)}
         candidates.append(row)
     p = tmp_path / 'spec.json'
     p.write_text(json.dumps(dict(batch_id='UNIT_BATCH', terminal_root=str(terminal), package_root=str(tmp_path / 'package'),
@@ -58,11 +61,11 @@ def test_six_staged_runs_are_phase_bound_and_unauthorized(tmp_path):
         assert parser['Tester']['PipsCalculation'] == '0'
 
 
-def test_clock_in_terminal_and_local_agent_and_idempotent_stage(tmp_path):
+def test_declared_clock_in_terminal_and_idempotent_stage(tmp_path):
     p = fixture(tmp_path)
     first = batch.stage(p)
     assert batch.stage(p) == first
-    for role in ['clock_terminal', 'clock_agent']:
+    for role in ['clock_terminal']:
         assert any(a['role'] == role and Path(a['path']).read_bytes() == b'1,2,25200\n' for a in first['artifacts'])
 
 
@@ -87,13 +90,52 @@ def test_staged_binary_tamper_and_missing_ini_block(tmp_path):
         batch.stage(p)
 
 
-def test_new_local_agent_without_clock_blocks(tmp_path):
+def test_new_local_agent_relies_on_declared_transport_not_preseed(tmp_path):
     p = fixture(tmp_path)
     batch.stage(p)
     (tmp_path / 'MT5Research/Tester/Agent-127.0.0.1-3001').mkdir()
     result = batch.check(tmp_path / 'package/staging_manifest.json')
+    assert result['technical_ready']
+
+
+def test_preseed_without_declared_tester_file_is_not_ready(tmp_path):
+    p = fixture(tmp_path)
+    spec = json.loads(p.read_text())
+    source = Path(spec['candidates'][0]['source']['path'])
+    source.write_text('InpDryRun=true\n')
+    spec['candidates'][0]['source']['sha256'] = batch.digest(source)
+    p.write_text(json.dumps(spec))
+    batch.stage(p)
+    result = batch.check(tmp_path / 'package/staging_manifest.json')
     assert not result['technical_ready']
-    assert any('CLOCK_NOT_STAGED' in b for b in result['technical_blockers'])
+    assert any('TESTER_CLOCK_INPUT_NOT_DECLARED' in b for b in result['technical_blockers'])
+
+
+def test_declared_file_without_compile_time_binding_is_not_ready(tmp_path):
+    p = fixture(tmp_path)
+    spec = json.loads(p.read_text())
+    spec['candidates'][0].pop('tester_file_compile_binding')
+    p.write_text(json.dumps(spec))
+    batch.stage(p)
+    result = batch.check(tmp_path / 'package/staging_manifest.json')
+    assert not result['technical_ready']
+    assert any('COMPILE_TIME_BINDING_NOT_AVAILABLE' in b for b in result['technical_blockers'])
+
+
+def test_ny4h_source_repair_changes_transport_not_strategy_functions():
+    base = (ROOT / 'config/research/ny4h_reentry/exec_v100/NY4H_Reentry_Exec_v100.mq5').read_text()
+    fixed = (ROOT / 'config/research/ny4h_reentry/exec_v101_testerfile/NY4H_Reentry_Exec_v101_TesterFileFix.mq5').read_text()
+    assert '#property tester_file "PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv"' in fixed
+    for name in ['BuildRange', 'Plan', 'OnTick']:
+        def body(text):
+            start = text.index(('bool ' if name == 'BuildRange' else 'void ') + name + '(')
+            brace = text.index('{', start)
+            depth, end = 1, brace + 1
+            while depth:
+                depth += (text[end] == '{') - (text[end] == '}')
+                end += 1
+            return text[start:end]
+        assert body(base) == body(fixed), name
 
 
 def test_destination_escape_and_overwrite_are_rejected(tmp_path):

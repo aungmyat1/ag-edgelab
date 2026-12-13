@@ -1,0 +1,25 @@
+{
+  "record_type": "NY4H_TRANSPORT_REPAIR_VALIDATION_V1",
+  "focused_command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/test_prepare_mt5_batch.py tests/test_pivot_child_a_v101_source_behavior.py tests/test_sd8ema_v101_source_behavior.py tests/test_strategy_journal_ingestion.py -q -W error",
+  "focused_passed": 31,
+  "focused_failed": 0,
+  "pre_run_full_suite_collected": 1606,
+  "pre_run_full_suite_exit_code": 0,
+  "full_suite_repeated_after_transport_patch": false,
+  "native_run_status": "FAILED_INITIALIZATION",
+  "remaining_launches": 0,
+  "retries": 0,
+  "repair_status": "SOURCE_ONLY_NOT_COMPILED",
+  "automatic_review_rejection": "Combined source-preparation/MetaEditor command rejected: blocked by policy; no compiler reroute attempted",
+  "strategy_function_bodies_unchanged": [
+    "BuildRange",
+    "Plan",
+    "OnTick"
+  ],
+  "source_binary_v100_unchanged": true,
+  "sqlite_integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "git_diff_check": "PASS",
+  "oos_launches": 0,
+  "demo_orders": 0
+}

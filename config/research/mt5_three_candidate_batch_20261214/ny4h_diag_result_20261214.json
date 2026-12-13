@@ -1,0 +1,12 @@
+{
+  "run_id": "MT5_DEV_PREP_20261214_R1_NY4H_DIAG",
+  "status": "FAILED_INITIALIZATION",
+  "result_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\MT5_DEV_PREP_20261214_R1\\captures\\MT5_DEV_PREP_20261214_R1_NY4H_DIAG\\result.json",
+  "result_sha256": "6a8ecc5b51d2066d8a2c78ea9c4f2e246da3863bd4836f649138f3e12272f39d",
+  "manifest_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\MT5_DEV_PREP_20261214_R1\\captures\\MT5_DEV_PREP_20261214_R1_NY4H_DIAG\\FINAL_MANIFEST.json",
+  "manifest_sha256": "bb94fb35e436cf97d2d524489d9734d86c04163e9a09a33ed9433b21df438551",
+  "remaining_launches": 0,
+  "retries": 0,
+  "performance": "NOT_MEASURED",
+  "edge_status": "UNVERIFIED"
+}

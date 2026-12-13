@@ -1,0 +1,21 @@
+{
+  "candidate_id": "NY4H_REENTRY_EXEC_V1_01_TESTERFILE_FIX",
+  "parent": "NY4H_REENTRY_EXEC_V1_00",
+  "status": "SOURCE_PREPARED_NOT_COMPILED",
+  "source_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v101_testerfile\\NY4H_Reentry_Exec_v101_TesterFileFix.mq5",
+  "source_sha256": "7db2c7ab79081843cf2dd1af6d87aee3406886989b06380b579e83cd895a7f47",
+  "parent_source_sha256": "626ef2259665c0cd3a5d8667cbb5880ff118085cf56397face3d7b84e50b59e7",
+  "binary_path": null,
+  "binary_sha256": null,
+  "compile_status": "AUTOMATIC_APPROVAL_REVIEW_REJECTED_COMBINED_PREPARATION_METAEDITOR_COMMAND; stated reason: blocked by policy",
+  "declared_tester_input": "PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv",
+  "clock_sha256": "d61504845c555b8302ee417c4579ed48fefa6929a5bc3516fa32d05660e61434",
+  "compile_prerequisite": "Declared clock CSV must be present in compiler terminal MQL5/Files before compile; no placeholder or fabricated historical data",
+  "reference": "https://www.mql5.com/en/book/automation/tester/tester_directives",
+  "strategy_logic": "Core BuildRange, Plan and OnTick bodies unchanged; version/default run ID and input-transfer declaration/open-failure logging only",
+  "launches_authorized": 0,
+  "tester_launches": 0,
+  "edge_status": "UNVERIFIED",
+  "performance": "NOT_MEASURED",
+  "next_task": "Compile this distinct repair through an approved path with clock present at compile time; review frozen hashes and obtain new diagnostic allowance before any Start."
+}
