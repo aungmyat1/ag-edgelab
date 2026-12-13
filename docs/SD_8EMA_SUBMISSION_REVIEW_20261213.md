@@ -49,4 +49,10 @@ AGENTS.md requires: “If code and documentation disagree, stop and report the c
 
 Implementation receipt: STATUS=BLOCKED (strategy implementation), PASS (intake); BASE/PARENT_SHA=b224b857cad7b078772768f17437ecd6edccda2a; FINAL_SHA=NOT_COMMITTED; TREE_SHA=NOT_COMMITTED; WORKTREE_CLEAN=NO; TEST_COUNT=0 new strategy tests (no implementation); TESTS=NOT_RUN; validation=SQLite integrity/FK and source hash preservation; CHANGED_FILES=submission text, extracted source text, submission manifest, intake receipt, this report; SEALED_HOLDOUT_ACCESSED=NO; EXECUTION_CAPABILITY_ADDED=NO.
 
-Next concrete task: owner confirms recommendations 1–4, especially a genuine post-impulse retest versus the supplied two-bar-overlap behavior. Engineering then creates the tester-only diagnostic child and rule tests without launching it.
+## Subsequent owner diagnostic submission
+
+The owner supplied `SD_8EMA_Diag_TesterOnly.mq5` as the implementation of the four confirmed rules and asked to apply it. This resolves the earlier pending rule choices. The new submission specifically requires overlap on the signal candle itself, a stricter rule than the earlier proposed touch-or-next-bar alternative. It also starts impulse detection at shift 3 rather than shift 2. Those explicit submitted choices are preserved in the derived v1.01 child.
+
+Current engineering status and exact artifact identities: [SD_8EMA_DIAGNOSTIC_V101_20261213.md](SD_8EMA_DIAGNOSTIC_V101_20261213.md). The original draft and this earlier review remain historical evidence; they are not the current implementation disposition.
+
+Next concrete task: owner selects broker/symbol and exposed DEVELOPMENT dates and grants a diagnostic launch allowance; engineering then freezes the run configuration. No launch is authorized or consumed by the source update.

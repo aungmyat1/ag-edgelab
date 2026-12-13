@@ -1,0 +1,201 @@
+{
+  "record_type": "PIVOT_DUAL_EMA_RSI_POLICY_A_CHILD_BUILD_V101",
+  "candidate_id": "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01",
+  "parent_candidate": "PIVOT_DUAL_EMA_RSI_SUPPLIED_V1_20261214",
+  "authority": "Owner supplied Policy A tester-only child with single-position guard, followed by review and instruction apply suitable",
+  "status": "COMPILED_NOT_LAUNCH_CLEARED",
+  "edge_status": "UNVERIFIED",
+  "performance": "NOT_MEASURED",
+  "parameters": {
+    "InpDryRun": "true",
+    "InpMagicNumber": "1144993",
+    "InpTimeframe": "PERIOD_M5",
+    "InpRiskPercent": "0.25",
+    "InpMaxSpreadPctOfSl": "15.0",
+    "InpTpMode": "CHILD_TP_FIXED_RR",
+    "InpRewardToRisk": "2.0",
+    "InpMinPivotTpRR": "1.5",
+    "InpSinglePosGuard": "true",
+    "InpFastEmaPeriod": "8",
+    "InpSlowEmaPeriod": "21",
+    "InpRsiPeriod": "14",
+    "InpRsiMidline": "50.0",
+    "InpRsiOversold": "35.0",
+    "InpRsiOverbought": "65.0",
+    "InpSlLookbackBars": "12",
+    "InpSlBufferPoints": "10.0"
+  },
+  "artifacts": [
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5",
+      "sha256": "cfd8552cf92ada2e8525b79e4b17113fc48d80066aec99a16f7092603dd22b56",
+      "bytes": 21498
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.ex5",
+      "sha256": "88297ff180999f9086a0f2eeb3d7b7a472b99ddaeadef1342b3905f67bd8b7b0",
+      "bytes": 44722
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5",
+      "sha256": "cfd8552cf92ada2e8525b79e4b17113fc48d80066aec99a16f7092603dd22b56",
+      "bytes": 21498
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\Pivot_Dual_Ema_Rsi_Child_A_v101.ex5",
+      "sha256": "88297ff180999f9086a0f2eeb3d7b7a472b99ddaeadef1342b3905f67bd8b7b0",
+      "bytes": 44722
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\compile.log",
+      "sha256": "bbaabdfcc3fa8432dc2f0d2e99e28672081a16001188a5b9ffd7826139ce514a",
+      "bytes": 6792
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.set.draft",
+      "sha256": "37af0f2672792ea6321bb1ffe40ea989feaa1984f57cf18e3229619140afbf27",
+      "bytes": 398
+    },
+    {
+      "path": "C:\\Program Files\\VT Markets (Pty) MT5 Terminal\\MetaEditor64.exe",
+      "sha256": "197dc3a0bf13409832efc229530c9d834e8259c75ea31adbdf989901fb704b01",
+      "bytes": 70516152
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\tests\\pivot_child_a_v101_source_harness.cjs",
+      "sha256": "dc3338fab8520450f31d1fb09adc492c2ef595a6f4ae174ef84fe4e9773d062a",
+      "bytes": 5888
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\tests\\test_pivot_child_a_v101_source_behavior.py",
+      "sha256": "fcdb9ec37a9de43453a8dd273824844ae1c06d6473e1912fa10eddbe0f849477",
+      "bytes": 1595
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\governance\\pivot_child_a_review_disposition_20261214.json",
+      "sha256": "f1c8814b98e607b737b86e2cc2b7f3ef6c8d97b8403deaff3416b45335489905",
+      "bytes": 1263
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\Trade.mqh",
+      "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed",
+      "bytes": 69541
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\dependency_snapshot\\Trade.mqh",
+      "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed",
+      "bytes": 69541
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Object.mqh",
+      "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35",
+      "bytes": 2036
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\dependency_snapshot\\Object.mqh",
+      "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35",
+      "bytes": 2036
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\StdLibErr.mqh",
+      "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b",
+      "bytes": 683
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\dependency_snapshot\\StdLibErr.mqh",
+      "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b",
+      "bytes": 683
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+      "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999",
+      "bytes": 22087
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\dependency_snapshot\\OrderInfo.mqh",
+      "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999",
+      "bytes": 22087
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+      "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8",
+      "bytes": 20018
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\dependency_snapshot\\HistoryOrderInfo.mqh",
+      "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8",
+      "bytes": 20018
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+      "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897",
+      "bytes": 15820
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\dependency_snapshot\\PositionInfo.mqh",
+      "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897",
+      "bytes": 15820
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\DealInfo.mqh",
+      "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880",
+      "bytes": 16313
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Pivot_Child_A_v101_build_20261214\\dependency_snapshot\\DealInfo.mqh",
+      "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880",
+      "bytes": 16313
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\submissions\\20261214_policy_a\\owner_submission.txt",
+      "sha256": "edd248edb2e0eadb9561ddb7a40ad9bf58facf6c64f63e1436194c1704fbaf15",
+      "bytes": 19429
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\submissions\\20261214_policy_a\\owner_supplied_review.txt",
+      "sha256": "8c1373757f08e7a73a8aeea86a5afb06dc67201acd0d445a27578a6049dc20ed",
+      "bytes": 5188
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\submissions\\20261214_policy_a\\Pivot_Dual_Ema_Rsi_Child_A.mq5.txt",
+      "sha256": "c0c58bb72244f49c0e6747d349b3dcc7c04ef07a734acd9d3bb65162d57efc4c",
+      "bytes": 17574
+    }
+  ],
+  "compiler_result": {
+    "errors": 0,
+    "warnings": 0,
+    "elapsed_ms": 1039,
+    "target": "X64 Regular"
+  },
+  "dry_run_default": true,
+  "tester_order_code_present": true,
+  "tester_launch_allowance": 0,
+  "tester_launches": 0,
+  "performance_launches_authorized": 0,
+  "oos_launches_authorized": 0,
+  "base_parent_sha": "323fca5b66e529c352b40e9866189b55eb06c48a",
+  "engineering_changes": [
+    "Coherent SymbolInfoTick quote; M5 chart and enabled single-position guard required",
+    "Finite input/bar/indicator/profit/volume/margin checks and realized sizing risk cap recheck",
+    "Floor lots without upward epsilon; retain broker volume-step precision",
+    "Directional stop and target tick-grid normalization; minimum stop checks use bid for long / ask for short",
+    "Trade filling mode from symbol; order counters require DONE or DONE_PARTIAL, with result price/order/deal logging",
+    "Log quote, estimated stop cash risk, estimated margin and selected TP rule"
+  ],
+  "rule_decision": {
+    "pivot_policy": "A: long close > P, short close < P; no reclaim or H1 route",
+    "rsi": "Both 50-midline and 35/65 rebound routes enabled",
+    "management": "Fixed full-position SL/TP; no partial/BE/trailing"
+  },
+  "known_limits": [
+    "Synthetic source-derived validation only; native execution parity NOT_ESTABLISHED",
+    "Same-symbol/magic positions only; no pending-order lock or protection from other magics on netting accounts",
+    "Dry-run plans do not reserve capital or simulate fills/positions/exits",
+    "No sequence/gap continuity guard beyond full requested bar population",
+    "Selected counters omit some data/geometry rejection categories; not a complete funnel ledger",
+    "Quote-time risk and margin estimates do not establish fill-time risk or historical broker financing",
+    "No broker/symbol/date/data-model/exposure binding or launch allowance supplied; no guessed INI generated",
+    "Reviewer identity/signature and approval of repaired frozen child NOT_ESTABLISHED"
+  ]
+}

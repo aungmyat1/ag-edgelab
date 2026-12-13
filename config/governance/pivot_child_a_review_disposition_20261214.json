@@ -1,0 +1,19 @@
+{
+  "record_type": "OWNER_SUPPLIED_POLICY_A_REVIEW_DISPOSITION_V1",
+  "candidate_id": "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01",
+  "review_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\submissions\\20261214_policy_a\\owner_supplied_review.txt",
+  "review_sha256": "8c1373757f08e7a73a8aeea86a5afb06dc67201acd0d445a27578a6049dc20ed",
+  "claimed_verdict": "APPROVE_WITH_CONDITIONS_FOR_DRY_RUN_DIAGNOSTIC",
+  "authority_limit": "Owner-supplied review text; independent authorship/signature and frozen-child hash approval NOT_ESTABLISHED. No launch authorization.",
+  "findings": {
+    "C1": "COMPILE_PROOF_ADDED; native runtime, run settings and economic proof still NOT_AVAILABLE",
+    "C2": "REQUESTED_QUOTE_ESTIMATES_AND_RESULT_PRICE_LOGGING_ADDED; historical/fill parity NOT_VERIFIED",
+    "M1": "CLOSED_BAR_SIGNAL_READS_PRESERVED",
+    "M2": "DOCUMENTED: both midline and extreme routes always enabled",
+    "M3": "DOCUMENTED: positions only, same symbol/magic; no pending-order or account-wide protection",
+    "M4": "TP_RULE_LOGGING_ADDED; pivot target otherwise fixed-R fallback",
+    "M5": "NO_ABLATION_OR_OPTIMIZATION_PERFORMED; no sparse-sample or edge claims"
+  },
+  "launches_authorized": 0,
+  "orders_placed": 0
+}

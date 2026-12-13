@@ -1,0 +1,17 @@
+{
+  "manifest_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\submissions\\20261214_dual_ema_v1\\submission_manifest.json",
+  "manifest_sha256": "fce0048d14f127e9362f4b095952e416af012e7d2063ee4d0fa070c9cbff8240",
+  "source_sha256": "f251ff858043c9409e1b165b34e92f28114e6903e435e5ffefd561af6a47f1a3",
+  "attachment_sha256": "4161989f8cbb5a1e0c8aff50dc493812afbfcbf364491086f0f28c9e7baf9d30",
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "c5cd6dc1de9afd24a85e393dd3cadabf7e50fc19fda9b2059f951425fe8a5ad6",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_pivot_dual_ema_intake_20261213T173749Z.sqlite3",
+  "backup_sha256": "56bfacc436d6a7157530ce01eee4c99a288c574ea80594d69d60798c4e124d37",
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "counts": {
+    "strategy_versions": 10,
+    "backtest_runs": 2
+  },
+  "old_p1491_source_sha256_unchanged": "1f784e5164e58e7f4b2f4ddecde30e58aed82469096ebeb66befdda5ff22ea28"
+}

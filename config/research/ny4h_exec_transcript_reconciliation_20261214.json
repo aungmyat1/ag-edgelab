@@ -1,0 +1,83 @@
+{
+  "record_type": "NY4H_EXEC_TRANSCRIPT_RECONCILIATION_V1",
+  "candidate_id": "NY4H_REENTRY_EXEC_V1_00",
+  "status": "EXISTING_BUILD_VERIFIED_CATALOG_REGISTRATION_COMPLETE",
+  "edge_status": "UNVERIFIED",
+  "performance": "NOT_MEASURED",
+  "submission_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\submissions\\20261214_exec_transcript\\owner_submission.txt",
+  "submission_sha256": "be08007f58e6e57c2d990c4e71b2e3c00b775d3078de22816b4bd3f9fd168880",
+  "base_parent_sha": "323fca5b66e529c352b40e9866189b55eb06c48a",
+  "artifact_checks": [
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.mq5",
+      "sha256": "626ef2259665c0cd3a5d8667cbb5880ff118085cf56397face3d7b84e50b59e7",
+      "bytes": 14369,
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_exec_v100_build_20261213\\NY4H_Reentry_Exec_v100.ex5",
+      "sha256": "8b49de27b9e2ab78e82723252f0fc09148a53fd814ccbb169cc638ab69087c5c",
+      "bytes": 45232,
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_exec_v100_build_20261213\\compile.log",
+      "sha256": "4ec6b42ece36ce310ebbf72e372bfd4190ccceeaa2f37b6b17ad3d02fc2bff68",
+      "bytes": 6714,
+      "matches": true
+    },
+    {
+      "path": "C:\\Program Files\\VT Markets (Pty) MT5 Terminal\\MetaEditor64.exe",
+      "sha256": "197dc3a0bf13409832efc229530c9d834e8259c75ea31adbdf989901fb704b01",
+      "bytes": 70516152,
+      "matches": true
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.set.draft",
+      "sha256": "6cc33b4a9d77256af70a0d704ff42e330f98e3f4d56232c6e34bb969be885def",
+      "bytes": 505,
+      "matches": true
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.ini.draft",
+      "sha256": "2416975ef15e5f93ea7ef5389a38fa5eafdcf2e9b88bbfca1c82fb16e7fd72cf",
+      "bytes": 365,
+      "matches": true
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv",
+      "sha256": "d61504845c555b8302ee417c4579ed48fefa6929a5bc3516fa32d05660e61434",
+      "bytes": 87,
+      "matches": true
+    }
+  ],
+  "embedded_source_sha256": "a363d4607d8c57b17dd76eb93d57652cd21168d439778c0f35b14a95b31d56e6",
+  "embedded_source_vs_current": "Only CRLF/LF and one boolean-condition line wrap differ; whitespace-stripped source identical. Failed Create File payload is not the pinned build source.",
+  "diff_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\submissions\\20261214_exec_transcript\\embedded_vs_committed.diff",
+  "original_manifest_sha256": "faa6caf64a386aafd36c618a06c8982e1962c723d9dfc685c06f51b147c3c661",
+  "preregistration_sha256": "6fefdcda3fc79638f0b7fb24b24272736799a322c06da9432f79421bdd2a17d1",
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "74be6784293adfd094f33655ad0801bceffac3b772598a649be4a7360650ed67",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_ny4h_exec_registration_20261213T174932Z.sqlite3",
+  "backup_sha256": "38d770b781133cf20bff1a34aa841c9465121f2a9fd17cb8831784d523790e63",
+  "counts": {
+    "strategy_versions": 12,
+    "backtest_runs": 2
+  },
+  "sqlite_integrity_check": "ok",
+  "foreign_key_check": [],
+  "performance_launches_authorized": 0,
+  "new_compilations": 0,
+  "tester_launches": 0,
+  "git_commit_created": false,
+  "historical_broker_clock": "not available",
+  "independent_reviewer": "PENDING",
+  "known_gaps": [
+    "Provisional +7/+6/+7 schedule is not historical clock proof",
+    "No candidate-specific native execution/cash/deal reconciliation evidence",
+    "Build record does not hash all Trade.mqh include dependencies; exact historical include snapshots not available in manifest",
+    "Dry-run max-lot clamp is not explicitly emitted as SIZE_CLAMPED_TO_MAX_LOT (event occurs only in execution branch), despite broad preregistration wording",
+    "Current worktree contains subsequent changes; transcript clean-tree/test counts are historical snapshots, not current-state claims"
+  ],
+  "next_task": "Engineering prepare reviewer handoff identifying clock, include-provenance and clamp-telemetry gaps; owner chooses concrete run bindings/budget after review. No performance/OOS launch authorized."
+}

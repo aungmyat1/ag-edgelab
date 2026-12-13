@@ -1,0 +1,44 @@
+{
+  "record_type": "OWNER_PIVOT_DUAL_EMA_RSI_UPDATE_INTAKE_V1",
+  "candidate_id": "PIVOT_DUAL_EMA_RSI_SUPPLIED_V1_20261214",
+  "related_candidate": "P1491_M5_RSI_RECOVERY_MARKET_R2",
+  "status": "DRAFT_RULE_CONFLICT_IMPLEMENTATION_BLOCKED",
+  "edge_status": "UNVERIFIED",
+  "performance": "NOT_MEASURED",
+  "owner_request": "update with this",
+  "source_attachment": "C:\\Users\\aungp\\.codex\\attachments\\69515c48-b1ec-4587-9c80-4c29d06a8f62\\Pasted text.txt",
+  "attachment_sha256": "4161989f8cbb5a1e0c8aff50dc493812afbfcbf364491086f0f28c9e7baf9d30",
+  "source_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\submissions\\20261214_dual_ema_v1\\Pivot_Ema_Rsi_Scalper.mq5.txt",
+  "source_sha256": "f251ff858043c9409e1b165b34e92f28114e6903e435e5ffefd561af6a47f1a3",
+  "binary_path": null,
+  "binary_sha256": null,
+  "rules_observed_in_code": {
+    "timeframe": "M5 default",
+    "pivots": "Prior completed broker D1: P, S1, R1",
+    "ema": "EMA8 > EMA21 and close > EMA8 for long; inverse for short",
+    "rsi": "RSI14 upward 50 or 35 crossing for long; downward 50 or 65 crossing for short, including prior threshold equality",
+    "pivot_code": "Every long close > P; every short close < P; no candle/pivot overlap or reclaim required",
+    "h1": "Not implemented",
+    "sl": "12 completed bars extreme including signal bar plus 10 symbol points",
+    "risk_percent": 0.25,
+    "sizing": "OrderCalcProfit intended; final 2-decimal lot rounding is a defect",
+    "spread_max_percent_of_sl": 15,
+    "tp": "2R default; optional R1/S1 if directional and >=1.5R, otherwise fallback to 2R",
+    "management": "Fixed initial SL/TP; no partial close, breakeven or trailing",
+    "execution": "Dry-run default true; submitted source lacks tester-only protection and occupancy cap"
+  },
+  "conflicts": [
+    "Specification permits reclaim above S1 / below R1 as an alternative to P-side alignment; code requires P-side alignment unconditionally"
+  ],
+  "implementation_gaps": [
+    "Optional H1 trend alignment described but absent",
+    "Final lot rounding to 2 decimals can violate finer volume steps and intended risk",
+    "No tester-only lock or optimization/forward rejection",
+    "No margin validation, coherent quote/broker geometry checks, request-result logging or same-symbol/magic occupancy guard"
+  ],
+  "compile_performed": false,
+  "tester_launches": 0,
+  "launch_allowance": 0,
+  "comparison_path": "docs/PIVOT_DUAL_EMA_RSI_UPDATE_REVIEW_20261214.md",
+  "base_parent_sha": "323fca5b66e529c352b40e9866189b55eb06c48a"
+}

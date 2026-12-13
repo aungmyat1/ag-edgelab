@@ -1,0 +1,38 @@
+{
+  "record_type": "PIVOT_CHILD_A_V101_VALIDATION_RECEIPT",
+  "candidate_id": "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01",
+  "focused_pytest": {
+    "passed": 2,
+    "failed": 0,
+    "warnings_as_errors": true
+  },
+  "source_derived_cases": {
+    "passed": 16,
+    "failed": 0,
+    "native_parity": "NOT_ESTABLISHED; translated actual functions and mocked platform APIs"
+  },
+  "full_suite": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest -q -W error",
+    "exit_code": 0,
+    "collected": 1628,
+    "files": 97,
+    "warnings_as_errors": true,
+    "existing_skips_retained": true
+  },
+  "compile": {
+    "errors": 0,
+    "warnings": 0,
+    "elapsed_ms": 1039
+  },
+  "manifest_members_verified": 27,
+  "sqlite_integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "git_diff_check": "PASS",
+  "tester_launches": 0,
+  "launch_allowance": 0,
+  "native_runtime": "NOT_RUN",
+  "performance": "NOT_MEASURED",
+  "edge_status": "UNVERIFIED",
+  "independent_review_of_repaired_hashes": "NOT_ESTABLISHED",
+  "next_action": "Owner approves run bindings and diagnostic budget; engineering freezes run/capture package and gets repaired-package reviewer acceptance before launch"
+}

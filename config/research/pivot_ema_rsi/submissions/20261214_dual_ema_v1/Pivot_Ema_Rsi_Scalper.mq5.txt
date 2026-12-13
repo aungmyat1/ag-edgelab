@@ -1,0 +1,252 @@
+//+------------------------------------------------------------------+
+//|                                        Pivot_Ema_Rsi_Scalper.mq5 |
+//|     Daily Pivot + Dual EMA + RSI Scalper (Closed-Bar MQL5)       |
+//+------------------------------------------------------------------+
+#property copyright "Local Research"
+#property version   "1.00"
+#property strict
+
+#include <Trade/Trade.mqh>
+
+enum ENUM_PIVOT_TP_MODE
+{
+   PIVOT_TP_RR_MULTIPLE = 0, // Fixed R-multiple target
+   PIVOT_TP_NEXT_LEVEL  = 1  // Target R1 (long) / S1 (short) with min R:R check
+};
+
+input group "=== Execution & Risk ==="
+input bool               InpDryRun            = true;                 // Dry-run mode (log only, no order send)
+input ulong              InpMagicNumber        = 1144992;              // EA Magic Number
+input ENUM_TIMEFRAMES    InpTimeframe         = PERIOD_M5;            // Scalping timeframe
+input double             InpRiskPercent       = 0.25;                 // Risk per trade (% of equity)
+input double             InpMaxSpreadPctOfSl  = 15.0;                 // Max spread as % of SL distance
+input ENUM_PIVOT_TP_MODE InpTpMode            = PIVOT_TP_RR_MULTIPLE; // Take-profit mode
+input double             InpRewardToRisk      = 2.0;                  // Target R-multiple (e.g. 2.0 = 2R)
+input double             InpMinTpRR           = 1.5;                  // Min R:R required if targeting R1/S1
+
+input group "=== Pivot, EMA & RSI Parameters ==="
+input int                InpFastEmaPeriod     = 8;                    // Fast EMA period
+input int                InpSlowEmaPeriod     = 21;                   // Slow EMA period
+input int                InpRsiPeriod         = 14;                   // RSI period
+input double             InpRsiMidline        = 50.0;                 // RSI momentum midline
+input bool               InpUseExtremeRebound = true;                 // Also allow oversold/overbought rebound
+input double             InpRsiOversold       = 35.0;                 // Oversold threshold for rebound
+input double             InpRsiOverbought     = 65.0;                 // Overbought threshold for rebound
+input int                InpSlSwingLookback   = 12;                   // Closed bars used for swing SL anchor
+input double             InpSlBufferPoints    = 10.0;                 // Buffer points beyond swing SL
+
+CTrade   g_trade;
+int      g_fast_ema_handle = INVALID_HANDLE;
+int      g_slow_ema_handle = INVALID_HANDLE;
+int      g_rsi_handle      = INVALID_HANDLE;
+datetime g_last_bar_time   = 0;
+
+//+------------------------------------------------------------------+
+//| Compute traditional Daily Pivot (P, S1, R1) from closed D1 bar 1 |
+//+------------------------------------------------------------------+
+bool ComputePrevDayPivots(double &out_p, double &out_s1, double &out_r1)
+{
+   MqlRates d1[];
+   ArraySetAsSeries(d1, true);
+   if(CopyRates(_Symbol, PERIOD_D1, 1, 1, d1) < 1)
+      return false;
+
+   double h = d1[0].high;
+   double l = d1[0].low;
+   double c = d1[0].close;
+
+   out_p  = (h + l + c) / 3.0;
+   out_s1 = 2.0 * out_p - h;
+   out_r1 = 2.0 * out_p - l;
+   return true;
+}
+
+//+------------------------------------------------------------------+
+//| Calculate position size via OrderCalcProfit; reject below min lot|
+//+------------------------------------------------------------------+
+bool ComputeOrderCalcLots(const ENUM_ORDER_TYPE order_type,
+                            const double entry_price,
+                            const double sl_price,
+                            double &out_lots)
+{
+   out_lots = 0.0;
+   double equity = AccountInfoDouble(ACCOUNT_EQUITY);
+   double risk_money = equity * (InpRiskPercent / 100.0);
+   if(risk_money <= 0.0)
+      return false;
+
+   double profit_at_sl = 0.0;
+   if(!OrderCalcProfit(order_type, _Symbol, 1.0, entry_price, sl_price, profit_at_sl))
+      return false;
+
+   double loss_per_lot = MathAbs(profit_at_sl);
+   if(loss_per_lot <= 0.0)
+      return false;
+
+   double raw_lots = risk_money / loss_per_lot;
+   double min_lot  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+   double max_lot  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
+   double step_lot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);
+   if(min_lot <= 0.0 || step_lot <= 0.0)
+      return false;
+
+   double stepped = MathFloor(raw_lots / step_lot) * step_lot;
+   stepped = NormalizeDouble(stepped, 8);
+
+   if(stepped < min_lot - 1e-12)
+      return false;
+
+   if(max_lot > 0.0 && stepped > max_lot)
+      stepped = MathFloor(max_lot / step_lot) * step_lot;
+
+   out_lots = NormalizeDouble(stepped, 2);
+   return (out_lots >= min_lot - 1e-12);
+}
+
+//+------------------------------------------------------------------+
+//| Expert initialization                                            |
+//+------------------------------------------------------------------+
+int OnInit()
+{
+   if(InpFastEmaPeriod <= 0 || InpSlowEmaPeriod <= InpFastEmaPeriod || InpRsiPeriod <= 1)
+      return INIT_PARAMETERS_INCORRECT;
+
+   g_trade.SetExpertMagicNumber(InpMagicNumber);
+   g_fast_ema_handle = iMA(_Symbol, InpTimeframe, InpFastEmaPeriod, 0, MODE_EMA, PRICE_CLOSE);
+   g_slow_ema_handle = iMA(_Symbol, InpTimeframe, InpSlowEmaPeriod, 0, MODE_EMA, PRICE_CLOSE);
+   g_rsi_handle      = iRSI(_Symbol, InpTimeframe, InpRsiPeriod, PRICE_CLOSE);
+
+   if(g_fast_ema_handle == INVALID_HANDLE ||
+      g_slow_ema_handle == INVALID_HANDLE ||
+      g_rsi_handle      == INVALID_HANDLE)
+      return INIT_FAILED;
+
+   return INIT_SUCCEEDED;
+}
+
+void OnDeinit(const int reason)
+{
+   if(g_fast_ema_handle != INVALID_HANDLE) IndicatorRelease(g_fast_ema_handle);
+   if(g_slow_ema_handle != INVALID_HANDLE) IndicatorRelease(g_slow_ema_handle);
+   if(g_rsi_handle      != INVALID_HANDLE) IndicatorRelease(g_rsi_handle);
+}
+
+//+------------------------------------------------------------------+
+//| Closed-bar signal evaluation                                     |
+//+------------------------------------------------------------------+
+void OnTick()
+{
+   datetime bar0_time = iTime(_Symbol, InpTimeframe, 0);
+   if(bar0_time == 0 || bar0_time == g_last_bar_time)
+      return;
+   g_last_bar_time = bar0_time;
+
+   double p = 0.0, s1 = 0.0, r1 = 0.0;
+   if(!ComputePrevDayPivots(p, s1, r1))
+      return;
+
+   int need_bars = MathMax(InpSlSwingLookback + 2, 16);
+   MqlRates bars[];
+   ArraySetAsSeries(bars, true);
+   if(CopyRates(_Symbol, InpTimeframe, 1, need_bars, bars) < need_bars)
+      return;
+
+   double fast_ema[], slow_ema[], rsi[];
+   ArraySetAsSeries(fast_ema, true);
+   ArraySetAsSeries(slow_ema, true);
+   ArraySetAsSeries(rsi, true);
+
+   if(CopyBuffer(g_fast_ema_handle, 0, 1, 2, fast_ema) < 2 ||
+      CopyBuffer(g_slow_ema_handle, 0, 1, 2, slow_ema) < 2 ||
+      CopyBuffer(g_rsi_handle,      0, 1, 2, rsi)      < 2)
+      return;
+
+   double point      = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double ask        = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double bid        = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double spread_pts = (ask - bid) / point;
+
+   // bars[0] = latest closed bar (shift 1); bars[1] = prior closed bar (shift 2)
+   double swing_low = bars[0].low;
+   double swing_high = bars[0].high;
+   for(int i = 0; i < InpSlSwingLookback; i++)
+   {
+      if(bars[i].low  < swing_low)  swing_low  = bars[i].low;
+      if(bars[i].high > swing_high) swing_high = bars[i].high;
+   }
+
+   bool ema_bull = (fast_ema[0] > slow_ema[0] && bars[0].close > fast_ema[0]);
+   bool ema_bear = (fast_ema[0] < slow_ema[0] && bars[0].close < fast_ema[0]);
+
+   bool rsi_bull = (rsi[1] <= InpRsiMidline && rsi[0] > InpRsiMidline) ||
+                   (InpUseExtremeRebound && rsi[1] <= InpRsiOversold && rsi[0] > InpRsiOversold);
+
+   bool rsi_bear = (rsi[1] >= InpRsiMidline && rsi[0] < InpRsiMidline) ||
+                   (InpUseExtremeRebound && rsi[1] >= InpRsiOverbought && rsi[0] < InpRsiOverbought);
+
+   // Long: closed bar above daily Pivot P, bullish EMA alignment, RSI bullish trigger
+   if(bars[0].close > p && ema_bull && rsi_bull)
+   {
+      double sl_price = swing_low - InpSlBufferPoints * point;
+      double sl_dist  = ask - sl_price;
+      double sl_pts   = sl_dist / point;
+      if(sl_pts <= 0.0 || (spread_pts / sl_pts) * 100.0 > InpMaxSpreadPctOfSl)
+         return;
+
+      double tp_price = ask + sl_dist * InpRewardToRisk;
+      if(InpTpMode == PIVOT_TP_NEXT_LEVEL && r1 > ask)
+      {
+         double rr_to_r1 = (r1 - ask) / sl_dist;
+         if(rr_to_r1 >= InpMinTpRR)
+            tp_price = r1;
+      }
+
+      double lots = 0.0;
+      if(!ComputeOrderCalcLots(ORDER_TYPE_BUY, ask, sl_price, lots))
+         return;
+
+      if(InpDryRun)
+      {
+         PrintFormat("[DRY_RUN][BUY][PIVOT+EMA+RSI] %s lots=%.2f P=%.5f R1=%.5f entry=%.5f sl=%.5f tp=%.5f spread=%.1f%% of SL",
+                     _Symbol, lots, p, r1, ask, sl_price, tp_price, (spread_pts / sl_pts) * 100.0);
+      }
+      else
+      {
+         g_trade.Buy(lots, _Symbol, ask, sl_price, tp_price, "PIV_EMA_RSI_L");
+      }
+      return;
+   }
+
+   // Short: closed bar below daily Pivot P, bearish EMA alignment, RSI bearish trigger
+   if(bars[0].close < p && ema_bear && rsi_bear)
+   {
+      double sl_price = swing_high + InpSlBufferPoints * point;
+      double sl_dist  = sl_price - bid;
+      double sl_pts   = sl_dist / point;
+      if(sl_pts <= 0.0 || (spread_pts / sl_pts) * 100.0 > InpMaxSpreadPctOfSl)
+         return;
+
+      double tp_price = bid - sl_dist * InpRewardToRisk;
+      if(InpTpMode == PIVOT_TP_NEXT_LEVEL && s1 < bid)
+      {
+         double rr_to_s1 = (bid - s1) / sl_dist;
+         if(rr_to_s1 >= InpMinTpRR)
+            tp_price = s1;
+      }
+
+      double lots = 0.0;
+      if(!ComputeOrderCalcLots(ORDER_TYPE_SELL, bid, sl_price, lots))
+         return;
+
+      if(InpDryRun)
+      {
+         PrintFormat("[DRY_RUN][SELL][PIVOT+EMA+RSI] %s lots=%.2f P=%.5f S1=%.5f entry=%.5f sl=%.5f tp=%.5f spread=%.1f%% of SL",
+                     _Symbol, lots, p, s1, bid, sl_price, tp_price, (spread_pts / sl_pts) * 100.0);
+      }
+      else
+      {
+         g_trade.Sell(lots, _Symbol, bid, sl_price, tp_price, "PIV_EMA_RSI_S");
+      }
+   }
+}
+

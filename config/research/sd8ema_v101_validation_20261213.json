@@ -1,0 +1,36 @@
+{
+  "record_type": "SD8EMA_V101_VALIDATION_RECEIPT",
+  "candidate_id": "SD_8EMA_DIAG_TESTER_ONLY_V1_01",
+  "focused_pytest": {
+    "passed": 2,
+    "failed": 0,
+    "warnings_as_errors": true
+  },
+  "source_derived_cases": {
+    "passed": 12,
+    "failed": 0,
+    "native_parity": "NOT_ESTABLISHED; translated function bodies with mock APIs"
+  },
+  "full_suite": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest -q -W error",
+    "exit_code": 0,
+    "warnings_as_errors": true,
+    "existing_skips_retained": true,
+    "collected": 1626,
+    "files": 96
+  },
+  "compile": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "manifest_members_verified": 25,
+  "database_integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "tester_launches": 0,
+  "performance": "NOT_MEASURED",
+  "edge_status": "UNVERIFIED",
+  "native_runtime": "NOT_RUN",
+  "sealed_holdout_accessed": false,
+  "git_diff_check": "PASS",
+  "next_action": "Owner approves broker/symbol/DEVELOPMENT dates and diagnostic budget; engineering freezes run-bound configuration and capture package"
+}

@@ -1,0 +1,12 @@
+--- embedded_failed_create
++++ preserved_committed_source
+@@ -241,7 +241,8 @@
+    if(!ToNY(b.time,barNY,bs) || bs!=seg || DateKey(barNY)!=dayKey || b.time+300!=forming ||
+       b.time<=lastObserved) { side=0;extreme=0;Event("SKIP","BAR_CLOCK_OR_SEQUENCE");return; }
+    lastObserved=b.time;TimeToStruct(barNY,d);if(d.hour<4) return;
+-   if(!Valid(b.close) || !Valid(b.low) || !Valid(b.high) || b.low<=0 || b.high<b.low || b.close<b.low || b.close>b.high)
++   if(!Valid(b.close) || !Valid(b.low) || !Valid(b.high) || b.low<=0 || b.high<b.low ||
++      b.close<b.low || b.close>b.high)
+    { side=0;extreme=0;Event("SKIP","INVALID_SIGNAL_BAR");return; }
+    if(b.close>rangeHigh) { extreme=side==1?MathMax(extreme,b.high):b.high;side=1;return; }
+    if(b.close<rangeLow) { extreme=side==-1?MathMin(extreme,b.low):b.low;side=-1;return; }

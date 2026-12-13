@@ -1,0 +1,184 @@
+{
+  "record_type": "SD8EMA_DIAGNOSTIC_ENGINEERING_BUILD_V101",
+  "candidate_id": "SD_8EMA_DIAG_TESTER_ONLY_V1_01",
+  "parent_candidate": "SD_8EMA_SCALP_SUPPLIED_V1_20261213",
+  "authority": "Owner supplied diagnostic implementing four confirmed rules and instructed apply this",
+  "status": "COMPILED_NOT_LAUNCH_CLEARED",
+  "edge_status": "UNVERIFIED",
+  "performance": "NOT_MEASURED",
+  "compiler_result": {
+    "errors": 0,
+    "warnings": 0,
+    "elapsed_ms": 4630,
+    "target": "X64 Regular"
+  },
+  "artifacts": [
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\SD_8EMA_Diag_TesterOnly_v101.mq5",
+      "sha256": "8dcf9411637fcd2074ae220de6e8a59a0e0e5077c659c8f3e8d8cbad63e91c93",
+      "bytes": 14957
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\SD_8EMA_Diag_TesterOnly_v101.ex5",
+      "sha256": "6022fffc5c8d8cd3b39406a5b6f376838a2325eb7ccbf3f46db84c7d01c291f7",
+      "bytes": 37798
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\SD_8EMA_Diag_TesterOnly_v101.mq5",
+      "sha256": "8dcf9411637fcd2074ae220de6e8a59a0e0e5077c659c8f3e8d8cbad63e91c93",
+      "bytes": 14957
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\SD_8EMA_Diag_TesterOnly_v101.ex5",
+      "sha256": "6022fffc5c8d8cd3b39406a5b6f376838a2325eb7ccbf3f46db84c7d01c291f7",
+      "bytes": 37798
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\compile.log",
+      "sha256": "90643f9c801c64173b0ea1bbe58c2392b8d66e3914354bf4d7efa8d67bab0a55",
+      "bytes": 6732
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\SD_8EMA_Diag_TesterOnly_v101.set.draft",
+      "sha256": "4ce77b2e829c066b8973f9c1604d3476a6353ad6532ff0c726cccca6dec20f6a",
+      "bytes": 321
+    },
+    {
+      "path": "C:\\Program Files\\VT Markets (Pty) MT5 Terminal\\MetaEditor64.exe",
+      "sha256": "197dc3a0bf13409832efc229530c9d834e8259c75ea31adbdf989901fb704b01",
+      "bytes": 70516152
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\tests\\sd8ema_v101_source_harness.cjs",
+      "sha256": "494b514ec26e51dc628cc58975c4970ae4f967fb0701930bbcf5c7bb9382da51",
+      "bytes": 4123
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\tests\\test_sd8ema_v101_source_behavior.py",
+      "sha256": "508fc70213843aca1063eb7b81d98dd1516eb444a2882c21ab3b5fab41e2d25d",
+      "bytes": 1489
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\Trade.mqh",
+      "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed",
+      "bytes": 69541
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\dependency_snapshot\\Trade.mqh",
+      "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed",
+      "bytes": 69541
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Object.mqh",
+      "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35",
+      "bytes": 2036
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\dependency_snapshot\\Object.mqh",
+      "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35",
+      "bytes": 2036
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\StdLibErr.mqh",
+      "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b",
+      "bytes": 683
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\dependency_snapshot\\StdLibErr.mqh",
+      "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b",
+      "bytes": 683
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+      "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999",
+      "bytes": 22087
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\dependency_snapshot\\OrderInfo.mqh",
+      "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999",
+      "bytes": 22087
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+      "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8",
+      "bytes": 20018
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\dependency_snapshot\\HistoryOrderInfo.mqh",
+      "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8",
+      "bytes": 20018
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+      "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897",
+      "bytes": 15820
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\dependency_snapshot\\PositionInfo.mqh",
+      "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897",
+      "bytes": 15820
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\DealInfo.mqh",
+      "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880",
+      "bytes": 16313
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\SD8EMA_v101_build_20261213\\dependency_snapshot\\DealInfo.mqh",
+      "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880",
+      "bytes": 16313
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\submissions\\20261213_diagnostic\\owner_submission.txt",
+      "sha256": "51fa8fccae0a5e70ab230610deb68ed21adb3c8ac2527c2dfeb690be985bcc0e",
+      "bytes": 14129
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\submissions\\20261213_diagnostic\\SD_8EMA_Diag_TesterOnly.mq5.txt",
+      "sha256": "59383e070fe92c87e6116fa773e6d5f199f28679d4bba4dd67b1fc113d2dc47a",
+      "bytes": 12347
+    }
+  ],
+  "parameters": {
+    "InpDryRun": "true",
+    "InpMagicNumber": "1144991",
+    "InpTimeframe": "PERIOD_M5",
+    "InpRiskPercent": "0.25",
+    "InpMaxSpreadPctOfSl": "15.0",
+    "InpRewardToRisk": "2.0",
+    "InpEmaPeriod": "8",
+    "InpLookbackBars": "60",
+    "InpBaseMaxBars": "4",
+    "InpImpulseMinMult": "1.8",
+    "InpRequireWickFilter": "true",
+    "InpMinWickRatio": "0.35",
+    "InpSlBufferPoints": "5.0"
+  },
+  "test_scope": "Source-derived synthetic APIs; native parity NOT_ESTABLISHED",
+  "tester_launch_allowance": 0,
+  "tester_launches": 0,
+  "performance_launches": 0,
+  "oos_launches": 0,
+  "dry_run_default": true,
+  "tester_orders_possible_when_dry_run_false": true,
+  "outside_tester_execution_blocked": true,
+  "original_attachment": "C:\\Users\\aungp\\.codex\\attachments\\66f55552-2dfd-4860-875d-a138daaedda3\\Pasted text.txt",
+  "original_attachment_sha256": "51fa8fccae0a5e70ab230610deb68ed21adb3c8ac2527c2dfeb690be985bcc0e",
+  "engineering_changes": [
+    "Broker step precision retained at 8 decimal places, no final 2-decimal lot inflation",
+    "Reject invalid/positive OrderCalcProfit loss estimates; validate risk budget, volume specs and OrderCalcMargin",
+    "Coherent SymbolInfoTick quote and directional tick-grid stop/target and broker stop-distance validation",
+    "Defaults pinned for baseline; M5 chart required; full requested history required",
+    "Count plans only when logged in dry-run; tester order count requires DONE/DONE_PARTIAL retcode"
+  ],
+  "known_limits": [
+    "Diagnostic plans are not fills or P/L; changing equity is not simulated",
+    "Latest eligible zone only; repeated retests allowed; no freshness or invalidation tracking",
+    "Impulse minimum shift 3; signal bar itself must overlap; prior-only touches do not qualify",
+    "No startup or missing-bar continuity rejection beyond full CopyRates population",
+    "Printed funnel counters omit several geometry/data rejection categories; not a complete terminal ledger",
+    "CTrade-false request failures are not individually logged; do not use as a performance evidence build",
+    "No broker/symbol/date/data/modeling run binding or owner launch budget supplied; no INI generated"
+  ],
+  "next_action": "Freeze broker/symbol and exposed DEVELOPMENT dates, request diagnostic-only launch allowance; validate package before Start"
+}

@@ -1,0 +1,17 @@
+{
+  "manifest_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\build_manifest.json",
+  "manifest_sha256": "5d66976b42a83b7f94415d8408b1d211dd3a3a341eb73595ad4ea8afc32341af",
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "37d8f914f0b3330ed25f13a24bdaeab0babae9b1cca1069e06f472b65166917f",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_sd8ema_v101_20261213T172734Z.sqlite3",
+  "backup_sha256": "99bf2ba8cb78bd4d6c8564a84e62f09b1285944f012acf52c788d6e9fb1a4f2c",
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "counts": {
+    "strategy_versions": 9,
+    "backtest_runs": 2
+  },
+  "source_sha256": "8dcf9411637fcd2074ae220de6e8a59a0e0e5077c659c8f3e8d8cbad63e91c93",
+  "binary_sha256": "6022fffc5c8d8cd3b39406a5b6f376838a2325eb7ccbf3f46db84c7d01c291f7",
+  "preset_sha256": "4ce77b2e829c066b8973f9c1604d3476a6353ad6532ff0c726cccca6dec20f6a"
+}

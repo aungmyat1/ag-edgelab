@@ -1,0 +1,23 @@
+{
+  "manifest_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\build_manifest.json",
+  "manifest_sha256": "1c83173914f65e9713ae37f0903605783bbfb3b7c623f980698cfb60d7c54f69",
+  "source_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5",
+  "source_sha256": "cfd8552cf92ada2e8525b79e4b17113fc48d80066aec99a16f7092603dd22b56",
+  "binary_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.ex5",
+  "binary_sha256": "88297ff180999f9086a0f2eeb3d7b7a472b99ddaeadef1342b3905f67bd8b7b0",
+  "preset_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.set.draft",
+  "preset_sha256": "37af0f2672792ea6321bb1ffe40ea989feaa1984f57cf18e3229619140afbf27",
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "9e0940b339fbfa08e9e4af0e0b96ea0287ee0ab1fe163e2b56bf54b8324cc93f",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_pivot_child_a_20261213T174514Z.sqlite3",
+  "backup_sha256": "5bc1a556990fd12276428b94815f8e0d3b514b3645a1d08aec16bb10eb33e056",
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "counts": {
+    "strategy_versions": 11,
+    "backtest_runs": 2
+  },
+  "compile_errors": 0,
+  "compile_warnings": 0,
+  "tester_launches": 0
+}
