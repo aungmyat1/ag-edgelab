@@ -1,5 +1,13 @@
 # OR4H Fakeout v1.00 Backtest Edge-Determination Plan
 
+> **Latest owner disposition — 2026-12-13:** Sprint 1 reconciliation is
+> [closed with declared limitations](OR4H_SPRINT1_CLOSURE_20261213.md).
+> Historical evidence remains INSUFFICIENT_EVIDENCE / UNVERIFIED and
+> non-promotable. The owner clears a fresh instrumented demo-research baseline
+> once concrete prelaunch requirements are satisfied. This supersedes earlier
+> blanket no-new-run statements only for that bounded research scope; it is
+> not a Sprint 2 economic gate pass, OOS authority or execution permission.
+
 **Status:** `UNVERIFIED`; current Sprint 1 readiness is
 `INSUFFICIENT_EVIDENCE`. Existing backtest evidence is not a verified edge.
 Sprint 2, OOS, and new tester runs remain on hold; this plan does not authorize
@@ -587,3 +595,66 @@ Conditions carried forward:
 
 This decision changes no candidate status: `EDGE_STATUS=UNVERIFIED`,
 Sprint 1=`INSUFFICIENT_EVIDENCE`, `OOS=NOT_RUN`.
+
+## MT5 built-in agent access constraint — 2026-12-12
+
+The owner states that the MT5 built-in agent can access only under the MT5
+terminal. Prompts for that agent must be self-contained and use paths relative
+to the selected terminal's data directory. Do not require repository access,
+Copilot session-state access, or access to another terminal's files. Confirm
+the selected terminal data directory before resolving the Expert and preset;
+report missing files rather than substituting or downloading them.
+
+This records an access constraint only. It does not reopen the consumed run
+budget, resolve Sprint 1 evidence gaps, or authorize a new tester run. The
+current state remains `EDGE_STATUS=UNVERIFIED`, Sprint 1 readiness
+`INSUFFICIENT_EVIDENCE`, `OOS=NOT_RUN`, and `new_backtests_authorized=0`.
+
+## Terminal-agent reconciliation handoff — 2026-12-12
+
+The terminal agent saved its additive offline report at
+`C:/Users/aungp/AppData/Roaming/MetaQuotes/Terminal/9BB124B7D418C7FB69DF2865535BA9BF/MQL5/Files/EdgeLab_Agent_Handoff/20261212/OR4H_OFFLINE_RECONCILIATION_20261212.md`.
+This session independently measured its size (15,738 bytes) and SHA-256
+`1811ca9049595b0ad05c80d18b1734cd37a35d89ceaaceb5875a940d3b0999b2`,
+matching the handoff. Report integrity is verified; its underlying evidence
+checks were reported by the terminal agent, not independently repeated here.
+
+The report retracts the missing-baseline-manifest claim and missing-native-run-ID
+standalone blocker. It reconciles 52 manifest members versus 54 directory files
+as including the manifest and checksum index. It reports the $42.09 control
+cash difference as $28.64 financing plus $13.45 from two lot-step differences.
+V4-only risk-budget/specification evidence and its invalid-run disposition
+remain scoped to V4; they do not certify the four-arm control. Shared agent-log
+lineage and byte-identical trace audits do not constitute independent parity.
+
+Original adapter/schema, equity path/outcome policy, supplier-to-research
+lineage, historical financing, and per-run tester configuration remain
+unresolved or unavailable as specified in that report. Previously documented
+execution-cost, data/clock and exposure/partition requirements also remain in
+force; this handoff is not an exhaustive replacement gate checklist.
+No new run is recommended or authorized. `EDGE_STATUS=UNVERIFIED`, Sprint 1
+`INSUFFICIENT_EVIDENCE`, `OOS=NOT_RUN`, and `new_backtests_authorized=0` remain
+unchanged. Only documentation was updated; no tester or evidence code ran.
+
+## Current owner scope and reconciliation — 2026-12-13
+
+The [owner sign-off](OR4H_OWNER_SIGNOFF_20261213.md) records the owner's
+current approval of the pinned repaired research identity and narrows the
+current target to **VTMarkets-Demo research only**. Standard STP live is not
+approved; older live-target declarations are historical. No demo/live order
+authority follows. The owner confirms both existing December 13 diagnostics
+for research reconciliation; prior written/logged approval records are not
+available, and this confirmation does not create them retrospectively.
+
+Original adapter/schema/conversion receipt and original end-of-test policy
+are owner-declared unavailable; equity series is unavailable unless explicitly
+attached in the artifact bundle. Missing mapping artifacts must not be
+inferred or reconstructed. The owner adoption closes current identity-adoption
+approval, not supplier equivalence or historical provenance gaps.
+
+Readiness remains INSUFFICIENT_EVIDENCE; edge status UNVERIFIED; OOS NOT_RUN;
+production verdict NOT_ISSUED; new launches authorized zero. See the
+[updated offline review](OR4H_OFFLINE_READINESS_REVIEW_20261213.md).
+Next task: inspect preserved raw-log evidence for final close-out and applied
+leverage and prepare a prospective demo-research evidence contract. No new
+collection or replay is authorized by this documentation update.

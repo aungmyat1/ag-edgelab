@@ -8,3 +8,11 @@ All agents should start with the [project README](README.md), then consult the
 
 If code and documentation disagree, stop and report the conflict rather than
 reinterpreting authority.
+
+## Owner communication preference
+
+Until the user's objective is achieved, include the next concrete task needed
+to advance that objective in every response. If progress is blocked, state
+the next evidence, decision, or action needed and who must provide it. Keep
+the objective and its completion status explicit; do not imply that a partial
+fix or an evidence-readiness assessment achieves the final objective.

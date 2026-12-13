@@ -1,0 +1,70 @@
+{
+  "record_type": "OR4H_SPRINT1_OWNER_DISPOSITION_V1",
+  "recorded_date_local": "2026-12-13",
+  "timezone": "Asia/Rangoon",
+  "authority": "Explicit owner instruction in this conversation to apply the final Sprint 1 disposition",
+  "candidate_id": "OR4H_FAKEOUT_V1_00",
+  "source_sha256": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+  "scope": "VTMarkets-Demo BTCUSD M5 tester research only",
+  "reconciliation_status": "CLOSED_WITH_DECLARED_LIMITATIONS",
+  "historical_evidence_readiness": "INSUFFICIENT_EVIDENCE",
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "DEVELOPMENT_BASELINE_AND_SPRINT1_GATE",
+  "production_verdict": "NOT_ISSUED",
+  "historical_environment_annotation": "HISTORICAL_ENV_UNVERIFIED",
+  "annotation_is_not_canonical_edge_status": true,
+  "historical_runs_promotable": false,
+  "unavailable_records_disposition": {
+    "original_adapter_schema_conversion_receipt": "NOT_AVAILABLE_DO_NOT_RECONSTRUCT",
+    "original_equity_series": "NOT_AVAILABLE",
+    "original_preregistered_end_of_test_policy": "NOT_AVAILABLE_OBSERVED_TESTER_LIQUIDATION_CONFIRMED",
+    "historical_environment_authority": "NOT_AVAILABLE_DO_NOT_EXTRAPOLATE_CURRENT_CAPTURE"
+  },
+  "current_baseline": {
+    "accepted_by_owner_as_point_in_time_observation": true,
+    "bundle_manifest_sha256": "afba734581d237ad30629305ddbbd740f410b0df2377cda4ac8371a139ddf26d",
+    "manifest_members": 11,
+    "symbol": "BTCUSD",
+    "account_leverage": 100,
+    "swap_long": -20,
+    "swap_short": 0,
+    "friday_swap_multiplier": 3,
+    "observed_server_minus_gmt_seconds": 7200,
+    "permanent_or_historical_clock_authority": false,
+    "refresh_and_compare_before_future_run": true
+  },
+  "notice_applicability": {
+    "notice_date": "2026-12-11",
+    "table_event_dates": ["2026-12-15", "2026-12-18"],
+    "btcusd_crypto_specific_applicability": "NOT_ESTABLISHED",
+    "demo_account_applicability": "NOT_ESTABLISHED",
+    "historical_august_september_applicability": "NOT_ESTABLISHED"
+  },
+  "leverage_disposition": {
+    "historical_mismatch": "QUARANTINED",
+    "root_cause": "UNRESOLVED",
+    "ini_override_or_crypto_cap_explanation": "HYPOTHESIS_ONLY",
+    "future_requested_leverage": "1:100",
+    "actual_tester_setting_must_match_or_run_is_invalid": true,
+    "old_margin_or_live_claims_allowed": false
+  },
+  "future_baseline_clearance": {
+    "owner_cleared_fresh_instrumented_research_baseline": true,
+    "permission_is_not_an_evidence_gate_pass": true,
+    "launchable_now": false,
+    "remaining_prelaunch_requirements": [
+      "Exact window, source-data role/exposure and launch/retry budget recorded in a pinned preregistration",
+      "Versioned prospective evidence conversion and capture design without reconstructing missing historical artifacts",
+      "Equity capture precision and boundary-liquidation accounting specified",
+      "Requested 1:100 leverage checked against actual tester initialization and report",
+      "Current specs refreshed and differences from accepted snapshot dispositioned"
+    ],
+    "parameter_optimization": false,
+    "oos_or_holdout_access": false,
+    "demo_or_live_orders": false,
+    "standard_stp_live_promotion": false,
+    "external_spend_usd": 0
+  },
+  "does_not_modify_historical_candidate_ledger_verdicts": true,
+  "closure_report": "docs/OR4H_SPRINT1_CLOSURE_20261213.md"
+}
