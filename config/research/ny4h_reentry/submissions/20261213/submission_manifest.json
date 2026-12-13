@@ -1,0 +1,26 @@
+{
+  "record_type": "OWNER_SUPPLIED_EA_OFFLINE_COMPARISON_V1",
+  "recorded_date_local": "2026-12-13",
+  "timezone": "Asia/Rangoon",
+  "status": "RECORDED_UNMODIFIED_NOT_COMPILED_NOT_RUN",
+  "source_attachment": "C:\\Users\\aungp\\.codex\\attachments\\ecea5e8b-0a11-49cb-8f56-32d9d86fe0a4\\Pasted text.txt",
+  "artifacts": {
+    "owner_submission.txt": {
+      "sha256": "62562816d1b1f291b02e746a719c709878a8092efb7d234a6571edd3583bc52a",
+      "bytes": 23876
+    },
+    "NY_4H_Range_5M_Reentry_EA.mq5.txt": {
+      "sha256": "50062f19f34a0011f8689179e59efe593aece2e512933ef00a95a425fea83b8d",
+      "bytes": 21172
+    }
+  },
+  "comparison_baseline": {
+    "run_id": "R_DEV_20261213T083207Z",
+    "source_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Sprint2\\R_DEV_20261213T083207Z\\OR4H_Fakeout_Research_v100.mq5",
+    "source_sha256": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549"
+  },
+  "relationship": "DISTINCT_RULE_IMPLEMENTATION_NOT_EQUIVALENT",
+  "candidate_registered": false,
+  "performance_evidence_for_submission": "NONE",
+  "comparison_report": "docs/NY4H_SUBMISSION_COMPARISON_20261213.md"
+}

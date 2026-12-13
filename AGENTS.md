@@ -9,6 +9,10 @@ All agents should start with the [project README](README.md), then consult the
 If code and documentation disagree, stop and report the conflict rather than
 reinterpreting authority.
 
+For MQL5 EA, Strategy Tester, and trading-backtest work, follow the
+[repository MQL5 governance skill](.agents/skills/mql5-quant-governance/SKILL.md).
+It supplements the project authorities above and grants no execution or run allowance.
+
 ## Owner communication preference
 
 Until the user's objective is achieved, include the next concrete task needed
