@@ -1,0 +1,89 @@
+{
+  "record_type": "DEMO_ONE_SHOT_CHART_ACTIVATION_RECEIPT",
+  "candidate_id": "PIVOT_A_DEMO_ONESHOT_DRAFT_V1_00",
+  "status": "ATTACHED_RUNNING_WAITING_SIGNAL",
+  "observed_utc": "2026-12-13T19:03:27.661983+00:00",
+  "account_login": 1144985,
+  "server": "VTMarkets-Demo",
+  "account_mode": "DEMO_HEDGING",
+  "equity": 10000.0,
+  "symbol": "BTCUSD",
+  "timeframe": "M5",
+  "chart_id": "125527843468444",
+  "native_profile": "EDGE_DEMO_ONESHOT_20261214",
+  "terminal_root": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research",
+  "authorized_cash_risk_cap": 10,
+  "authorized_margin_cap": 10,
+  "max_entry_requests": 1,
+  "permit_spent": 0,
+  "entry_deals_observed": 0,
+  "exit_deals_observed": 0,
+  "realized_net_cash_observed": 0.0,
+  "heartbeat_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_DemoOneShot\\PIVOTA_1144985_20261214_01_status.csv",
+  "heartbeat_snapshot": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Demo_OneShot_Forward_20261214\\activation_heartbeat.csv",
+  "heartbeat_snapshot_sha256": "d1f0799d645eccc795fc88efb2d0991734fd766f55377cb819fe93a1558af708",
+  "capture_root": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Demo_OneShot_Forward_20261214",
+  "normal_terminal_untouched": true,
+  "tester_launches_this_activation": 0,
+  "source_tests": {
+    "focused_pytest_passed": 2,
+    "internal_synthetic_cases_passed": 11,
+    "native_broker_parity": "Not established by mocks; actual heartbeat and startup loading independently observed"
+  },
+  "evidence_limits": [
+    "Cash/margin values are capped broker estimates; actual SL execution/fees may change realized cash",
+    "One future signal-triggered request, not a forced immediate market entry",
+    "No completed-trade performance claim at activation",
+    "Other reviewed EAs remain tester-only and were not attached or enabled",
+    "Permit must never be deleted/reset to create an unapproved second entry"
+  ],
+  "latest_heartbeat": {
+    "server_time": "2026.12.13 21:07:45",
+    "account": "1144985",
+    "server": "VTMarkets-Demo",
+    "symbol": "BTCUSD",
+    "chart_id": "125527843468444",
+    "status": "ARMED_WAITING_VALID_SIGNAL",
+    "permit_spent": "0",
+    "equity": "10000.0",
+    "balance": "10000.0",
+    "entry_deals": "0",
+    "exit_deals": "0",
+    "realized_net_cash": "0.0",
+    "bars": "1",
+    "spread_rejections": "0",
+    "lot_rejections": "0",
+    "margin_rejections": "0",
+    "plans": "0",
+    "orders_ok": "0",
+    "orders_fail": "0"
+  },
+  "latest_heartbeat_snapshot": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Demo_OneShot_Forward_20261214\\latest_heartbeat.csv",
+  "latest_heartbeat_snapshot_sha256": "ebad1bd9e46de9f6c9d0a3ad4209099ffbfc217ff346e1f71097c4b28e7da87f",
+  "native_ui_permission_checked": true,
+  "native_ui_inputs_checked": {
+    "InpDryRun": false,
+    "InpDemoAuthorized": true,
+    "InpMagicNumber": 1144994,
+    "InpCashRiskCap": 10,
+    "InpMarginCap": 10,
+    "InpTimeframe": "M5"
+  },
+  "native_bar_processing_observed": true,
+  "validation": {
+    "pytest_passed": 3,
+    "internal_source_cases_passed": 11,
+    "full_suite_repeated": false,
+    "strategy_source_binary_changed_this_activation": false
+  },
+  "evidence_screenshots": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Demo_OneShot_Forward_20261214\\attached_btcusd_m5.jpg",
+      "sha256": "8323cb5c28e87f5a7a8a677b3e85f19accba5352d5f2927cb454326369414483"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Demo_OneShot_Forward_20261214\\ea_permission_checked.jpg",
+      "sha256": "88164802b60b4e3296bc0a1e10df2792d263ebff30eba15e777b232f3f9111db"
+    }
+  ]
+}

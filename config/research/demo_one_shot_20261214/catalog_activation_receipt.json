@@ -1,0 +1,17 @@
+{
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "98de87cea833ffbafe2b19c24bd7dcd4f104503a2242aa7b1c31ff857c5e70c6",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_demo_forward_activation_20261213T190749Z.sqlite3",
+  "backup_sha256": "e5ed4971b2b23d90c93d47aecc2f0fce426b7f136d618e7e39b8e3993b24d40b",
+  "counts": {
+    "strategy_versions": 14,
+    "backtest_runs": 3
+  },
+  "activation_manifest": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Demo_OneShot_Forward_20261214\\activation_manifest.json",
+  "activation_manifest_sha256": "0ed05969efbc2407aba6ae60e6faa5f50c936ba660ae7eaefe71b2b01d9ae99c",
+  "sqlite_integrity_check": "ok",
+  "foreign_key_check": [],
+  "backtest_rows_added": 0,
+  "demo_session": "ACTIVE_WAITING_SIGNAL",
+  "completed_trade_metrics_added": false
+}
