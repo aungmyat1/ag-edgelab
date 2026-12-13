@@ -102,7 +102,7 @@ class TestAuthorityResolution:
         assert res["contract_a_hash"] != res["contract_b_hash"]
 
     def test_pins_match_authoritative_v0_5_artifacts(self):
-        f = json.load(open(ART5 / "final_report.json"))
+        f = json.loads((ART5 / "final_report.json").read_text(encoding="utf-8"))
         assert f["entry_n"] == {"D01": 3183, "T1": 379}
         pq = f["primary_target_quantiles"]["D01"]
         assert round(pq["P25"], 3) == 0.150
@@ -111,7 +111,7 @@ class TestAuthorityResolution:
         assert round(f["furthest_target_quantiles"]["T1"]["P50"], 3) == 2.967
 
     def test_v0_6_parent_reproduction_artifact_green(self):
-        pr = json.load(open(ART6 / "parent_reproduction.json"))
+        pr = json.loads((ART6 / "parent_reproduction.json").read_text(encoding="utf-8"))
         assert pr["all_match"] is True
         assert pr["authoritative_v0_5_sha"] == AUTHORITATIVE_V0_5_SHA
 
@@ -271,15 +271,15 @@ class TestFrozenAndGovernance:
         assert end.isoformat().startswith("2017-09-01")
 
     def test_economics_fail_closed(self):
-        auth = json.load(open(ART6 / "economic_authority.json"))
+        auth = json.loads((ART6 / "economic_authority.json").read_text(encoding="utf-8"))
         assert auth["EXIT_CONTRACT_COMPLETE"] == "NO"
         assert auth["FRICTION_AUTHORITY_COMPLETE"] == "NO"
         assert auth["REALIZED_ECONOMICS_RUN"] == "NO"
-        res = json.load(open(ART6 / "economic_results.json"))
+        res = json.loads((ART6 / "economic_results.json").read_text(encoding="utf-8"))
         assert res["REALIZED_ECONOMICS_RUN"] == "NO"
 
     def test_final_guards_and_determinism(self):
-        f = json.load(open(ART6 / "final_report.json"))
+        f = json.loads((ART6 / "final_report.json").read_text(encoding="utf-8"))
         g = f["guards"]
         assert not any([g["sl_changed"], g["entry_changed"],
                         g["trigger_changed"], g["location_changed"],
@@ -287,7 +287,7 @@ class TestFrozenAndGovernance:
                         g["holdout_touched"], g["v0_7_created"],
                         g["partial_percentage_optimized"],
                         g["policy_promoted"]])
-        det = json.load(open(ART6 / "determinism_report.json"))
+        det = json.loads((ART6 / "determinism_report.json").read_text(encoding="utf-8"))
         assert det["byte_identical"] is True
 
 

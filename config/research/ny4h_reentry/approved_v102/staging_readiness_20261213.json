@@ -1,0 +1,68 @@
+{
+  "record_type": "NY4H_PRE_DIAGNOSTIC_STAGE_READINESS_V1",
+  "candidate_id": "NY4H_REENTRY_RESEARCH_V1_02",
+  "edge_status": "UNVERIFIED",
+  "dry_run": true,
+  "launch_allowance": 1,
+  "launches_consumed": 0,
+  "retries": 0,
+  "performance_launches": 0,
+  "consumption_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_v102_build_20261213\\launch_consumption.json",
+  "clock_authority_status": "not available",
+  "independent_review_status": "PENDING",
+  "native_test_status": "NOT_RUN",
+  "source_derived_tests_status": "PASS",
+  "independent_validation_scope_acceptance": "PENDING",
+  "frozen_launch_package": false,
+  "snapshot_sealed": true,
+  "artifacts": [
+    {
+      "role": "source",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\NY4H_Reentry_Research_v102.mq5",
+      "sha256": "11725fc31498c86c314da13184db4b439b63f1bd639402fabf10934422ca3684",
+      "bytes": 12553
+    },
+    {
+      "role": "source",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\EdgeLab_NY4H_v102\\NY4H_Reentry_Research_v102.mq5",
+      "sha256": "11725fc31498c86c314da13184db4b439b63f1bd639402fabf10934422ca3684",
+      "bytes": 12553
+    },
+    {
+      "role": "binary",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\NY4H_Reentry_Research_v102.ex5",
+      "sha256": "a2215bf7fc82469da8c74cf1a37871357da53cd3ec1ca1e1006b312c35011152",
+      "bytes": 27662
+    },
+    {
+      "role": "binary",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\EdgeLab_NY4H_v102\\NY4H_Reentry_Research_v102.ex5",
+      "sha256": "a2215bf7fc82469da8c74cf1a37871357da53cd3ec1ca1e1006b312c35011152",
+      "bytes": 27662
+    },
+    {
+      "role": "preset",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\NY4H_Reentry_Research_v102_PRE_DIAG_20261213.set",
+      "sha256": "ee9b1620dcd64ddc398910ecfab558b6153858900e7e01a983de692c839c3187",
+      "bytes": 810
+    },
+    {
+      "role": "preset",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\NY4H_Reentry_Research_v102_PRE_DIAG_20261213.set",
+      "sha256": "ee9b1620dcd64ddc398910ecfab558b6153858900e7e01a983de692c839c3187",
+      "bytes": 810
+    },
+    {
+      "role": "tester_configuration",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\NY4H_Reentry_Research_v102_PRE_DIAG_20261213.ini",
+      "sha256": "f3d4b787a116b1a7ec7abe70de103bb4b18beb66debe3931e0c95eedba1c7649",
+      "bytes": 1090
+    },
+    {
+      "role": "tester_configuration",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\NY4H_V102_PRE_DIAGNOSTIC_20261213\\NY4H_Reentry_Research_v102_PRE_DIAG_20261213.ini",
+      "sha256": "f3d4b787a116b1a7ec7abe70de103bb4b18beb66debe3931e0c95eedba1c7649",
+      "bytes": 1090
+    }
+  ]
+}

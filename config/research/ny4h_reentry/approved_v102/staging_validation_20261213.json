@@ -1,0 +1,31 @@
+{
+  "record_type": "NY4H_V102_STAGE_VALIDATION_20261213_V1",
+  "candidate_id": "NY4H_REENTRY_RESEARCH_V1_02",
+  "source_derived_rule_cases": {
+    "passed": 20,
+    "failed": 0,
+    "method": "Actual pinned MQL bodies with limited JS syntax translation; mocked platform APIs; no native parity claim"
+  },
+  "focused_warning_strict_pytest": {
+    "passed": 21,
+    "failed": 0
+  },
+  "full_suite": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest -q -W error",
+    "exit_code": 0,
+    "collected": 1613,
+    "files": 94,
+    "failures": 0,
+    "warnings": 0,
+    "existing_skips_retained": true
+  },
+  "decoding_fix": "Strict UTF-8 child output and parent decode; original assertions retained/strengthened",
+  "resource_fix": "Close legacy test file handles; no assertion changes",
+  "native_execution": "NOT_RUN",
+  "historical_broker_clock": "not available",
+  "independent_review": "PENDING",
+  "launches_consumed": 0,
+  "launches_remaining": 1,
+  "retries": 0,
+  "performance": "NOT_MEASURED"
+}

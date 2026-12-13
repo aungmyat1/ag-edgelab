@@ -1,0 +1,17 @@
+[Tester]
+Expert=NY4H_Repaired_v1.ex5
+ExpertParameters=NY4H_Repaired_v1.set
+Symbol=BTCUSD
+Period=M5
+Model=4
+ExecutionMode=0
+Optimization=0
+FromDate=2026.01.01
+ToDate=2026.12.01
+ForwardMode=0
+Deposit=10000
+Currency=USD
+Leverage=100
+Report=\reports\NY4H_Repaired_v1_BTCUSD_M5_RealTicks
+ReplaceReport=0
+ShutdownTerminal=0
