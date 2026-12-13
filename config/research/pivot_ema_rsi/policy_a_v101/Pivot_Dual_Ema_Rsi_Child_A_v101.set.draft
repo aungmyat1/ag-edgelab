@@ -1,0 +1,18 @@
+; Diagnostic baseline; no launch authorization
+InpDryRun=true
+InpMagicNumber=1144993
+InpTimeframe=5
+InpRiskPercent=0.25
+InpMaxSpreadPctOfSl=15.0
+InpTpMode=0
+InpRewardToRisk=2.0
+InpMinPivotTpRR=1.5
+InpSinglePosGuard=true
+InpFastEmaPeriod=8
+InpSlowEmaPeriod=21
+InpRsiPeriod=14
+InpRsiMidline=50.0
+InpRsiOversold=35.0
+InpRsiOverbought=65.0
+InpSlLookbackBars=12
+InpSlBufferPoints=10.0

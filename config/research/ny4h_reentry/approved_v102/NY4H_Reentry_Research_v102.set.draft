@@ -1,0 +1,16 @@
+InpDryRun=true
+InpRunId=NY4H_DEV_DIAGNOSTIC_20261213_V102
+InpMagicNumber=114498505
+InpRiskPercent=0.25
+InpMaxSpreadToSLPct=15.0
+InpMaxTradesPerNYDay=3
+InpCutoffNYHour=22
+InpRangeLookbackBars=12
+InpAtrPeriod=14
+InpMaxBreakoutATRMult=2.5
+InpSLBufferPoints=10
+InpMinRangePoints=20
+InpRewardToRisk=2.0
+InpClockSchedule=
+InpClockAuthorityId=
+InpAuditFile=NY4H_DEV_DIAGNOSTIC_20261213_V102.csv

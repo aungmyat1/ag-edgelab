@@ -1,0 +1,82 @@
+{
+  "record_type": "NY4H_EXEC_V100_BUILD_V1",
+  "candidate_id": "NY4H_REENTRY_EXEC_V1_00",
+  "edge_status": "UNVERIFIED",
+  "status": "COMPILED_PRELAUNCH_BLOCKED",
+  "distinct_from": "NY4H_REENTRY_RESEARCH_V1_02",
+  "compiler_result": {
+    "errors": 0,
+    "warnings": 0,
+    "elapsed_ms": 2446,
+    "target": "X64 Regular"
+  },
+  "dependencies": "Trade/Trade.mqh (CTrade) plus built-in MQL5 APIs",
+  "order_submission_calls_present": true,
+  "order_path_gating": {
+    "InpDryRun_default": true,
+    "InpExecAuthorized_default": false,
+    "tester_only": true,
+    "chart_demo_live_route": "NONE",
+    "note": "Order path is unreachable unless BOTH InpDryRun=false AND InpExecAuthorized=true, and only inside Strategy Tester."
+  },
+  "dry_run": true,
+  "launch_allowance": 0,
+  "launches_consumed": 0,
+  "retries": 0,
+  "performance_launches": 0,
+  "clock_authority_status": "PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK",
+  "clock_authority_is_historical_evidence": false,
+  "independent_review_status": "PENDING",
+  "native_test_status": "NOT_RUN",
+  "frozen_launch_package": false,
+  "artifacts": [
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.mq5",
+      "sha256": "626ef2259665c0cd3a5d8667cbb5880ff118085cf56397face3d7b84e50b59e7",
+      "bytes": 14369
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_exec_v100_build_20261213\\NY4H_Reentry_Exec_v100.ex5",
+      "sha256": "8b49de27b9e2ab78e82723252f0fc09148a53fd814ccbb169cc638ab69087c5c",
+      "bytes": 45232
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_exec_v100_build_20261213\\compile.log",
+      "sha256": "4ec6b42ece36ce310ebbf72e372bfd4190ccceeaa2f37b6b17ad3d02fc2bff68",
+      "bytes": 6714
+    },
+    {
+      "path": "C:\\Program Files\\VT Markets (Pty) MT5 Terminal\\MetaEditor64.exe",
+      "sha256": "197dc3a0bf13409832efc229530c9d834e8259c75ea31adbdf989901fb704b01",
+      "bytes": 70516152
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.set.draft",
+      "sha256": "6cc33b4a9d77256af70a0d704ff42e330f98e3f4d56232c6e34bb969be885def",
+      "bytes": 505
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.ini.draft",
+      "sha256": "2416975ef15e5f93ea7ef5389a38fa5eafdcf2e9b88bbfca1c82fb16e7fd72cf",
+      "bytes": 365
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv",
+      "sha256": "d61504845c555b8302ee417c4579ed48fefa6929a5bc3516fa32d05660e61434",
+      "bytes": 87
+    }
+  ],
+  "provisional_clock_schedule": {
+    "authority_id": "PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK",
+    "basis": "Owner-authorized provisional assumption: server UTC+3 (EEST) / NY UTC-4 (EDT) = +7h for the exposed DEVELOPMENT window.",
+    "segments": [
+      {"from": 1785542400, "to_exclusive": 1792900800, "server_minus_ny_seconds": 25200, "label": "A_plus7"},
+      {"from": 1792900800, "to_exclusive": 1793520000, "server_minus_ny_seconds": 21600, "label": "B_plus6_transition"},
+      {"from": 1793520000, "to_exclusive": 1798761600, "server_minus_ny_seconds": 25200, "label": "C_plus7"}
+    ],
+    "historical_evidence": "not available",
+    "promotion_effect": "NON_PROMOTABLE_PROVISIONAL_CLOCK",
+    "note": "Segment B is an explicit assumption, not a broker fact. Any day whose 48-bar window straddles a segment boundary is rejected by the EA."
+  },
+  "next_gate": "Owner authorizes the single performance launch (InpDryRun=false + InpExecAuthorized=true) and a separate reviewer audits the frozen package; qualified historical clock records replace the provisional schedule before any promotion."
+}

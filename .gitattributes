@@ -1,0 +1,6 @@
+# Recognize Windows line endings while retaining normal source whitespace checks.
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Research artifacts are hash-bound evidence, including original submissions.
+# Preserve every byte; formatting these files would break their recorded identity.
+config/research/** -text whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

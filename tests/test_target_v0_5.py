@@ -154,8 +154,9 @@ class TestFrozenUpstream:
         assert end.isoformat().startswith("2017-09-01")
 
     def test_parent_v04_artifacts_unchanged(self):
-        fr = json.load(open("data/artifacts/universal_funnel_v0_4_trigger/"
-                            "final_report.json"))
+        with open("data/artifacts/universal_funnel_v0_4_trigger/final_report.json",
+                  encoding="utf-8") as report_file:
+            fr = json.load(report_file)
         assert fr["directional_n"]["D01"] == 9226
         assert fr["directional_n"]["T1"] == 899
         assert fr["separation_pp"]["D01"] == 2.04

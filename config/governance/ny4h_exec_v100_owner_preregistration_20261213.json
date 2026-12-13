@@ -1,0 +1,82 @@
+{
+  "record_type": "NY4H_EXEC_V100_OWNER_PREREGISTRATION_V1",
+  "candidate_id": "NY4H_REENTRY_EXEC_V1_00",
+  "authority": "Owner directive in current conversation: accept the P1491 REJECT/BLOCK verdict; proceed with Path B + Option (b); preregister a separate performance-capable NY4H candidate.",
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "DEVELOPMENT_PERFORMANCE_PREREGISTRATION",
+  "promotion_status": "NON_PROMOTABLE_PROVISIONAL_CLOCK",
+  "distinct_from": ["NY4H_REENTRY_RESEARCH_V1_02", "P1491_EXP_DEV_20261213T160433Z", "P1490_REPOSITORY_INVENTORY"],
+
+  "identity": {
+    "source_sha256": "626ef2259665c0cd3a5d8667cbb5880ff118085cf56397face3d7b84e50b59e7",
+    "binary_sha256": "8b49de27b9e2ab78e82723252f0fc09148a53fd814ccbb169cc638ab69087c5c",
+    "compiler_sha256": "197dc3a0bf13409832efc229530c9d834e8259c75ea31adbdf989901fb704b01",
+    "magic_number": 114498506,
+    "magic_collision_check": "PASS; in-use magics are 20261266, 20261207, 114498502, 114498504, 1144985, 1144986, 114498505, 20261292"
+  },
+
+  "execution_role": {
+    "order_path": "CTrade Buy/Sell present",
+    "double_gate": "InpDryRun=false AND InpExecAuthorized=true required; both default to the safe value",
+    "tester_only": true,
+    "chart_demo_live_route": "NONE",
+    "note": "The order path is unreachable in the default configuration and outside Strategy Tester."
+  },
+
+  "core_rules": {
+    "ny_range": "48 completed M5 bars covering 00:00-04:00 NY; lock once; incomplete/invalid/transition days rejected",
+    "clock": "Explicit dated server-minus-NY schedule; missing mapping rejects initialization; no guessed offset",
+    "breakout": "Closed M5 close strictly above rangeHigh arms short; strictly below rangeLow arms long",
+    "reentry": "RangeLow < close < RangeHigh; boundary equality does not enter but updates the excursion extreme",
+    "breakout_extreme": "Reset on side switch; re-entry bar extreme included",
+    "stop_buffer_points": 10,
+    "wide_stop": "Above 2.5*ATR(14) consider the eligible extreme from the last 12 completed M5 bars plus buffer; strictly tighter only; no arbitrary clamp",
+    "risk_percent": 0.25,
+    "risk_method": "OrderCalcProfit per 1.0 lot; step-floor; reject below SYMBOL_VOLUME_MIN; clamp down to SYMBOL_VOLUME_MAX only with an explicit SIZE_CLAMPED_TO_MAX_LOT audit event",
+    "spread_gate": "spread / SL distance <= 15%",
+    "target": "2.0R from the finalized stop, tick-grid normalized",
+    "daily_cap": "3 qualified plans per NY day",
+    "cutoff": "No new entry at/after 22:00 NY",
+    "failed_gates": "Consume the re-entry signal; no delayed retry",
+    "occupancy": "Same-symbol/magic position or pending order resets the arm",
+    "management": "Fixed SL/TP only in the baseline; no partial, breakeven, trail or forced daily close"
+  },
+
+  "telemetry": {
+    "audit_csv": "run-bound, flushed, refuses overwrite; columns include run_id, event, reason, server_time, signal_bar, signal_id, ny_day, side, range_low, range_high, entry, sl, tp, lots, planned_risk, margin, spread_pct, equity, retcode, order, deal",
+    "required_capture": [
+      "native report (HTM/XLSX) with Deals table",
+      "per-deal gross profit, swap, commission, net P/L",
+      "entry/exit timestamps and realized R",
+      "gate-rejection counts by reason",
+      "full tester/terminal/agent logs with prestart prefix hashes",
+      "source/binary/preset/INI/clock-schedule hashes in one run bundle"
+    ],
+    "explicitly_not_sufficient": "post-run UI screenshot alone"
+  },
+
+  "preregistered_gates_before_oos_or_demo": {
+    "execution_and_accounting_integrity": "0 unlogged order rejections; exact volume conservation across entries/exits; non-null net P/L and cost fields in catalog ingestion",
+    "minimum_sample_and_cost_realism": "Real ticks, compared against 1m OHLC, across EURUSD-VIP, GBPUSD-VIP, USDJPY-VIP, XAUUSD-VIP with realistic spread/commission/swap",
+    "expectancy_and_risk_floor": "Positive net expectancy and profit factor > 1.0 across the preregistered in-sample window, controlled drawdown, no single-trade or single-day outlier dominance, followed by an untouched out-of-sample check",
+    "note": "These are owner-preregistered gates for this candidate. They do not retroactively reject the 92-trade OR4H baseline and are not a substitute for the canonical production verification policy."
+  },
+
+  "budget": {
+    "performance_launches_authorized": 0,
+    "launches_consumed": 0,
+    "retries": 0,
+    "oos_launches": 0,
+    "note": "No launch is authorized by this preregistration. The owner must separately authorize the single performance launch."
+  },
+
+  "boundaries": {
+    "sealed_holdout_accessed": false,
+    "live_demo_order_action": false,
+    "p1490_quarantine": "UNCHANGED",
+    "ny4h_v102_dry_run_allowance": "UNCHANGED (1 remaining, 0 retries)",
+    "p1491_result": "REJECTED_FOR_PROMOTION; retained as PRELIMINARY_EXPLORATORY_NON_PROMOTABLE"
+  },
+
+  "next_gate": "Owner authorizes the single performance launch and a separate reviewer audits the frozen package; qualified historical clock records replace the provisional schedule before any promotion."
+}

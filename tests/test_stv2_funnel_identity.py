@@ -237,5 +237,6 @@ def test_no_scipy_dependency_introduced():
     import ag_edgelab.campaigns.session_trade_v2.funnel_analyzer as analyzer
 
     for source in (mod, analyzer):
-        text = open(source.__file__).read()
+        with open(source.__file__, encoding="utf-8") as source_file:
+            text = source_file.read()
         assert "scipy" not in text

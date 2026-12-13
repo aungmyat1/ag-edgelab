@@ -1,0 +1,24 @@
+{
+  "record_type": "REVIEW_CHECKPOINT_VALIDATION_V1",
+  "full_suite": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest -q -W error",
+    "exit_code": 0,
+    "collected": 1606,
+    "files": 94,
+    "warnings_as_errors": true,
+    "existing_skips_retained": true
+  },
+  "focused_tests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "reviewed_staging_manifest_sha256": "acddccadefe62e1976b73d893d7d3a40a78f83b9f6439fa1a373fd6aae46a41f",
+  "strategy_binaries_changed": false,
+  "demo_draft_status": "HELD_UNDEPLOYED_UNACTIVATED; compile only, not validated by full-suite tests",
+  "tester_launches_before_checkpoint": 0,
+  "oos_launches": 0,
+  "sealed_holdout_accessed": false,
+  "git_diff_check": "PASS",
+  "launch_authorization_path": "config/governance/ny4h_diag_single_run_owner_authorization_20261214.json",
+  "next_task": "Commit checkpoint, refresh agent/clock/log-prefix checks, consume single NY4H DIAG allowance immediately before Start."
+}

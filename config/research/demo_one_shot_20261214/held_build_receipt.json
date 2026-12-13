@@ -1,0 +1,18 @@
+{
+  "candidate_id": "PIVOT_A_DEMO_ONESHOT_DRAFT_V1_00",
+  "status": "HELD_UNACTIVATED_UNDEPLOYED_NOT_REVIEWED",
+  "latest_owner_scope": "Apply tester diagnostic review and checkpoint first",
+  "authorization_context": "Earlier owner requested one demo trade around USD10 margin / USD10 stop cash risk; no activation occurred",
+  "source_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\demo_one_shot_20261214\\Pivot_A_Demo_OneShot_v100.mq5",
+  "source_sha256": "68907e1ff00f5c200d37ba4d43d36ba920e082ffc9ba30c57eb261f2ee3cf30f",
+  "binary_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Demo_OneShot_build_20261214\\Pivot_A_Demo_OneShot_v100.ex5",
+  "binary_sha256": "c400118e357445a146e35a06fd116dcaf7f1ab369ffed3808eb044ace961761a",
+  "compile_log_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\Demo_OneShot_build_20261214\\compile.log",
+  "compile_log_sha256": "58b25ffdc2eb83391fb4ee5973362308455fa72ea7a5814cef298c5a2ddfc595",
+  "compile_result": "0 errors, 0 warnings, 3059 ms, X64 Regular",
+  "validation": "NOT_TESTED; compile proof only",
+  "demo_orders": 0,
+  "deployed": false,
+  "activated": false,
+  "next_action": "Do not attach or enable this draft under the tester-only review; separate explicit disposition and validation needed."
+}

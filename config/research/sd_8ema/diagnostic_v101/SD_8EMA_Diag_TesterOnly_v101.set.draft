@@ -1,0 +1,14 @@
+; Diagnostic defaults; no launch authorization
+InpDryRun=true
+InpMagicNumber=1144991
+InpTimeframe=5
+InpRiskPercent=0.25
+InpMaxSpreadPctOfSl=15.0
+InpRewardToRisk=2.0
+InpEmaPeriod=8
+InpLookbackBars=60
+InpBaseMaxBars=4
+InpImpulseMinMult=1.8
+InpRequireWickFilter=true
+InpMinWickRatio=0.35
+InpSlBufferPoints=5.0

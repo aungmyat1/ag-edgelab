@@ -1,0 +1,17 @@
+InpDryRun=true
+InpExecAuthorized=false
+InpRunId=NY4H_EXEC_V100_DEV
+InpMagicNumber=114498506
+InpRiskPercent=0.25
+InpMaxSpreadToSLPct=15.0
+InpMaxTradesPerNYDay=3
+InpCutoffNYHour=22
+InpRangeLookbackBars=12
+InpAtrPeriod=14
+InpMaxBreakoutATRMult=2.5
+InpSLBufferPoints=10
+InpMinRangePoints=20
+InpRewardToRisk=2.0
+InpClockSchedule=PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv
+InpClockAuthorityId=PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK
+InpAuditFile=NY4H_EXEC_V100_DEV.csv

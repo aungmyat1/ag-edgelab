@@ -1,0 +1,76 @@
+{
+  "batch_id": "MT5_DEV_PREP_20261214_R1",
+  "terminal_root": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research",
+  "package_root": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\MT5_DEV_PREP_20261214_R1",
+  "symbol": "BTCUSD",
+  "from_date": "2026.08.01",
+  "to_date": "2026.10.01",
+  "candidates": [
+    {
+      "label": "NY4H",
+      "candidate_id": "NY4H_REENTRY_EXEC_V1_00",
+      "build_manifest_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\build_manifest.json",
+      "build_manifest_sha256": "faa6caf64a386aafd36c618a06c8982e1962c723d9dfc685c06f51b147c3c661",
+      "source": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.mq5",
+        "sha256": "626ef2259665c0cd3a5d8667cbb5880ff118085cf56397face3d7b84e50b59e7"
+      },
+      "binary": {
+        "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_exec_v100_build_20261213\\NY4H_Reentry_Exec_v100.ex5",
+        "sha256": "8b49de27b9e2ab78e82723252f0fc09148a53fd814ccbb169cc638ab69087c5c"
+      },
+      "preset": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.set.draft",
+        "sha256": "6cc33b4a9d77256af70a0d704ff42e330f98e3f4d56232c6e34bb969be885def"
+      },
+      "clock": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv",
+        "sha256": "d61504845c555b8302ee417c4579ed48fefa6929a5bc3516fa32d05660e61434"
+      }
+    },
+    {
+      "label": "SD8EMA",
+      "candidate_id": "SD_8EMA_DIAG_TESTER_ONLY_V1_01",
+      "build_manifest_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\build_manifest.json",
+      "build_manifest_sha256": "5d66976b42a83b7f94415d8408b1d211dd3a3a341eb73595ad4ea8afc32341af",
+      "source": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\SD_8EMA_Diag_TesterOnly_v101.mq5",
+        "sha256": "8dcf9411637fcd2074ae220de6e8a59a0e0e5077c659c8f3e8d8cbad63e91c93"
+      },
+      "binary": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\SD_8EMA_Diag_TesterOnly_v101.ex5",
+        "sha256": "6022fffc5c8d8cd3b39406a5b6f376838a2325eb7ccbf3f46db84c7d01c291f7"
+      },
+      "preset": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\SD_8EMA_Diag_TesterOnly_v101.set.draft",
+        "sha256": "4ce77b2e829c066b8973f9c1604d3476a6353ad6532ff0c726cccca6dec20f6a"
+      }
+    },
+    {
+      "label": "PIVOTA",
+      "candidate_id": "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01",
+      "build_manifest_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\build_manifest.json",
+      "build_manifest_sha256": "1c83173914f65e9713ae37f0903605783bbfb3b7c623f980698cfb60d7c54f69",
+      "source": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5",
+        "sha256": "cfd8552cf92ada2e8525b79e4b17113fc48d80066aec99a16f7092603dd22b56"
+      },
+      "binary": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.ex5",
+        "sha256": "88297ff180999f9086a0f2eeb3d7b7a472b99ddaeadef1342b3905f67bd8b7b0"
+      },
+      "preset": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.set.draft",
+        "sha256": "37af0f2672792ea6321bb1ffe40ea989feaa1984f57cf18e3229619140afbf27"
+      }
+    }
+  ],
+  "assumptions": [
+    "Already-exposed August-September 2026 DEVELOPMENT comparison, not OOS",
+    "NY4H provisional server-minus-NY +7h mapping; historical clock evidence not available",
+    "Current BTCUSD contract snapshot is not historical contract/cost authority",
+    "Real ticks/deposit/leverage are requests until confirmed by native run log/report",
+    "Preparation grants zero launches; performance and diagnostic phase budgets separate",
+    "Defaults staged as diagnostic; no automated activation, EA chart attachment or MT5 process start"
+  ]
+}

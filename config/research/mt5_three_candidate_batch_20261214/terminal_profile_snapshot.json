@@ -1,0 +1,8 @@
+{
+  "profile": "SCALPING_RESEARCH_EMPTY",
+  "chart_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\MQL5\\Profiles\\Charts\\SCALPING_RESEARCH_EMPTY\\chart01.chr",
+  "chart_sha256": "2ba4d9b4370af56c02783c6fc8b5ec81351bfad522ff79d7d0cddb7bc1d0906f",
+  "expert_sections": 0,
+  "required_cli_context_after_approval": "/portable /profile:SCALPING_RESEARCH_EMPTY; prepared INI is used only after explicit owner launch clearance",
+  "scope": "Profile snapshot only; refresh before any authorized terminal start"
+}

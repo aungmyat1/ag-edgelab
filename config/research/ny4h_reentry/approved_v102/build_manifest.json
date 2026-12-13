@@ -1,0 +1,62 @@
+{
+  "record_type": "NY4H_APPROVED_DIAGNOSTIC_BUILD_V102",
+  "candidate_id": "NY4H_REENTRY_RESEARCH_V1_02",
+  "edge_status": "UNVERIFIED",
+  "status": "COMPILED_PRELAUNCH_BLOCKED",
+  "compiler_result": {
+    "errors": 0,
+    "warnings": 0,
+    "elapsed_ms": 2933,
+    "target": "X64 Regular"
+  },
+  "dependencies": "No include directives; built-in MQL5 APIs only",
+  "source_parent_sha256": "9f837a73c90d1290905b39723ea1edbc6bfb108ecab53686b0d21866ea952efe",
+  "dry_run": true,
+  "order_submission_calls_present": false,
+  "launch_allowance": 1,
+  "launches_consumed": 0,
+  "retries": 0,
+  "performance_launches": 0,
+  "consumption_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_v102_build_20261213\\launch_consumption.json",
+  "clock_authority_status": "not available",
+  "independent_review_status": "PENDING",
+  "native_test_status": "NOT_RUN",
+  "frozen_launch_package": false,
+  "artifacts": [
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\approved_v102\\NY4H_Reentry_Research_v102.mq5",
+      "sha256": "11725fc31498c86c314da13184db4b439b63f1bd639402fabf10934422ca3684",
+      "bytes": 12553
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_v102_build_20261213\\NY4H_Reentry_Research_v102.ex5",
+      "sha256": "a2215bf7fc82469da8c74cf1a37871357da53cd3ec1ca1e1006b312c35011152",
+      "bytes": 27662
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_v102_build_20261213\\compile.log",
+      "sha256": "6f233e53d48626c51619c3f252c48d81c278f7da1872ea4d1f32af7585810d87",
+      "bytes": 3174
+    },
+    {
+      "path": "C:\\Program Files\\VT Markets (Pty) MT5 Terminal\\MetaEditor64.exe",
+      "sha256": "197dc3a0bf13409832efc229530c9d834e8259c75ea31adbdf989901fb704b01",
+      "bytes": 70516152
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\approved_v102\\NY4H_Reentry_Research_v102.set.draft",
+      "sha256": "2ba86deb79fb6c0a0bd0ab97d018f20ffe59391e0aca272a2a0f214534e58fcb",
+      "bytes": 404
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\approved_v102\\NY4H_Reentry_Research_v102.ini.draft",
+      "sha256": "5fed2d3e0a647175ed16930d6cbab93033d3d6e06e181f0e66e7b9e6fd12360a",
+      "bytes": 368
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\governance\\ny4h_owner_disposition_20261213.json",
+      "sha256": "4155cfbdfef37c5286956b7261889e5d6f6a34bcf940cc539f6d127cfef75562",
+      "bytes": 1267
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "run_id": "NY4H_DEV_DIAGNOSTIC_20261213_V102",
+  "status": "STAGED_NOT_LAUNCHED",
+  "clock_status": "not available",
+  "clock_inputs": "UNSET_FAIL_CLOSED",
+  "launch_remaining": 1,
+  "retries": 0,
+  "performance_status": "NOT_MEASURED",
+  "candidate_id": "NY4H_REENTRY_RESEARCH_V1_02",
+  "report_requested_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\native\\NY4H_DEV_DIAGNOSTIC_20261213_V102.htm",
+  "native_xlsx_capture_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\native\\NY4H_DEV_DIAGNOSTIC_20261213_V102.xlsx",
+  "graph_capture_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\graph\\NY4H_DEV_DIAGNOSTIC_20261213_V102_sampled_equity_deposit_load.csv",
+  "audit_sandbox_expected_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Tester\\9BB124B7D418C7FB69DF2865535BA9BF\\Agent-127.0.0.1-3000\\MQL5\\Files\\NY4H_DEV_DIAGNOSTIC_20261213_V102.csv",
+  "audit_preserved_capture_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\audit\\NY4H_DEV_DIAGNOSTIC_20261213_V102.csv",
+  "logs": [
+    {
+      "source_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\Tester\\logs\\20261213.log",
+      "available": true,
+      "prestage_bytes": 31021500,
+      "prestage_sha256": "d28f800071c82d3afcdb9b14e47e911afdefad6d759171ecf5be1c7627c5c926",
+      "capture_destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\logs\\tester_20261213.log"
+    },
+    {
+      "source_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\logs\\20261213.log",
+      "available": true,
+      "prestage_bytes": 165370,
+      "prestage_sha256": "f6127af8655feb84025956176ac2f48295a424e733b269e4d1effcd5c666af20",
+      "capture_destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\logs\\terminal_20261213.log"
+    },
+    {
+      "source_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Tester\\9BB124B7D418C7FB69DF2865535BA9BF\\Agent-127.0.0.1-3000\\logs\\20261213.log",
+      "available": true,
+      "prestage_bytes": 35236982,
+      "prestage_sha256": "c8eaa399babef38f139caef573b621c15e80d78aa5b63afcc6794363bc6543f5",
+      "capture_destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\logs\\agent_20261213.log"
+    }
+  ],
+  "sampling_precision": "Native graph samples only; no per-tick claim. Exports currently NOT_PRODUCED.",
+  "prestart_requirements": [
+    "qualified historical clock schedule and source evidence",
+    "independent review of artifacts and source-derived validation limits",
+    "final launch binding after clock inputs populated",
+    "hash recheck plus current log prefix snapshot",
+    "exclusive-create launch consumption before Start"
+  ],
+  "artifacts": [
+    {
+      "role": "source",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\NY4H_Reentry_Research_v102.mq5",
+      "sha256": "11725fc31498c86c314da13184db4b439b63f1bd639402fabf10934422ca3684",
+      "bytes": 12553
+    },
+    {
+      "role": "source",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\EdgeLab_NY4H_v102\\NY4H_Reentry_Research_v102.mq5",
+      "sha256": "11725fc31498c86c314da13184db4b439b63f1bd639402fabf10934422ca3684",
+      "bytes": 12553
+    },
+    {
+      "role": "binary",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\NY4H_Reentry_Research_v102.ex5",
+      "sha256": "a2215bf7fc82469da8c74cf1a37871357da53cd3ec1ca1e1006b312c35011152",
+      "bytes": 27662
+    },
+    {
+      "role": "binary",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\EdgeLab_NY4H_v102\\NY4H_Reentry_Research_v102.ex5",
+      "sha256": "a2215bf7fc82469da8c74cf1a37871357da53cd3ec1ca1e1006b312c35011152",
+      "bytes": 27662
+    },
+    {
+      "role": "preset",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\NY4H_Reentry_Research_v102_PRE_DIAG_20261213.set",
+      "sha256": "ee9b1620dcd64ddc398910ecfab558b6153858900e7e01a983de692c839c3187",
+      "bytes": 810
+    },
+    {
+      "role": "preset",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\NY4H_Reentry_Research_v102_PRE_DIAG_20261213.set",
+      "sha256": "ee9b1620dcd64ddc398910ecfab558b6153858900e7e01a983de692c839c3187",
+      "bytes": 810
+    },
+    {
+      "role": "tester_configuration",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_NY4H_V102_PreDiagnostic_20261213\\NY4H_Reentry_Research_v102_PRE_DIAG_20261213.ini",
+      "sha256": "f3d4b787a116b1a7ec7abe70de103bb4b18beb66debe3931e0c95eedba1c7649",
+      "bytes": 1090
+    },
+    {
+      "role": "tester_configuration",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\NY4H_V102_PRE_DIAGNOSTIC_20261213\\NY4H_Reentry_Research_v102_PRE_DIAG_20261213.ini",
+      "sha256": "f3d4b787a116b1a7ec7abe70de103bb4b18beb66debe3931e0c95eedba1c7649",
+      "bytes": 1090
+    }
+  ]
+}

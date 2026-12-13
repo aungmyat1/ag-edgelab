@@ -1,0 +1,14 @@
+InpDryRun=true
+InpMagicNumber=114498504
+InpRiskPercent=0.25
+InpMaxSpreadToSLPct=15.0
+InpMaxTradesPerNYDay=3
+InpCutoffNYHour=22
+InpRejectBelowMinLot=true
+InpRequireExplicitNYClock=true
+InpServerOffsetHours=7
+InpRangeLookbackBars=12
+InpRewardToRisk=2.0
+InpAtrPeriod=14
+InpMaxBreakoutATRMult=2.0
+InpOrderDeviationPts=20

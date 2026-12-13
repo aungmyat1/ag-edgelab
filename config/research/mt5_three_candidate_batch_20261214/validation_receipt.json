@@ -1,0 +1,69 @@
+{
+  "record_type": "MT5_THREE_CANDIDATE_VALIDATION_V1",
+  "batch_id": "MT5_DEV_PREP_20261214_R1",
+  "full_suite": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m pytest -q -W error",
+    "exit_code": 0,
+    "collected": 1601,
+    "files": 94,
+    "existing_skips_retained": true,
+    "warnings_as_errors": true
+  },
+  "focused_pytest": {
+    "passed": 23,
+    "failed": 0
+  },
+  "source_derived_synthetic_cases": {
+    "NY4H_EXEC": 26,
+    "SD8EMA": 12,
+    "PIVOT_POLICY_A": 16,
+    "native_parity": "NOT_ESTABLISHED; translated MQL function bodies / mocked platform APIs"
+  },
+  "preflight": {
+    "technical_ready": true,
+    "technical_blockers": [],
+    "launch_authorized": false,
+    "authorization_gates": [
+      "OWNER_LAUNCH_BUDGET_REQUIRED",
+      "FROZEN_PACKAGE_REVIEW_OR_EXPLORATORY_DEFERRAL_REQUIRED"
+    ],
+    "tester_launches": 0,
+    "performance": "NOT_MEASURED",
+    "edge_status": "UNVERIFIED",
+    "runs_staged": 6
+  },
+  "strategy_binaries_recompiled": false,
+  "broker_mutations": 0,
+  "tester_launches": 0,
+  "performance": "NOT_MEASURED",
+  "edge_status": "UNVERIFIED",
+  "git_diff_check": "PASS",
+  "sealed_holdout_accessed": false,
+  "next_task": "Owner approves exact prepared batch budget and exploratory review/dry-run-first disposition; engineering refreshes profile/log prefixes, verifies dedicated demo context and executes only authorized runs.",
+  "preparation_artifacts": [
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\scripts\\prepare_mt5_batch.py",
+      "sha256": "0c1d777a8a028b126262c83df2b19dc85ceb3827078c737e5b8ab658750f4892"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\tests\\test_prepare_mt5_batch.py",
+      "sha256": "0a70baa7ea4e8181eb5a750e8bb85c1356b155470bb8b32fc147550f63df1a86"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\tests\\ny4h_exec_v100_source_harness.cjs",
+      "sha256": "1b621c13363dbcae4f1371e1e9f37cbbfacfe105aa9406f1a22f4d934bd731f0"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_three_candidate_batch_20261214\\spec.json",
+      "sha256": "63db9fea329383782ee0ed0a529b0b0abb8f331ca8923e5cca3169e92698e04d"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_three_candidate_batch_20261214\\owner_launch_proposal.json",
+      "sha256": "56af882ae1095f6a394a3546597142b204c50b0c0e8942e3e06d208a88d980df"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_three_candidate_batch_20261214\\terminal_profile_snapshot.json",
+      "sha256": "43da87e92836dc68022828a898e4608ad75b139775f68c2b62ca8b0f87e18a2e"
+    }
+  ]
+}

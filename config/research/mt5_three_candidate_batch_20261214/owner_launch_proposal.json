@@ -1,0 +1,65 @@
+{
+  "record_type": "MT5_BATCH_EXPLORATORY_LAUNCH_PROPOSAL",
+  "batch_id": "MT5_DEV_PREP_20261214_R1",
+  "status": "AWAITING_OWNER_DECISION",
+  "scope": "Three distinct existing compiled candidates; performance-only exploration on already exposed DEVELOPMENT data",
+  "proposed_performance_budget": {
+    "per_candidate": 1,
+    "candidate_count": 3,
+    "total_launches": 3,
+    "retries": 0
+  },
+  "diagnostic_launches_proposed": 0,
+  "currently_authorized_launches": 0,
+  "settings": {
+    "server_target": "VTMarkets-Demo",
+    "symbol": "BTCUSD",
+    "period": "M5",
+    "from": "2026.08.01",
+    "to_exclusive": "2026.10.01",
+    "requested_model": "real ticks (4)",
+    "deposit": 10000,
+    "currency": "USD",
+    "requested_leverage": "1:100"
+  },
+  "classification": "PRELIMINARY_EXPLORATORY_UNVERIFIED_NON_PROMOTABLE",
+  "assumptions": [
+    "Already-exposed August-September 2026 DEVELOPMENT comparison, not OOS",
+    "NY4H provisional server-minus-NY +7h mapping; historical clock evidence not available",
+    "Current BTCUSD contract snapshot is not historical contract/cost authority",
+    "Real ticks/deposit/leverage are requests until confirmed by native run log/report",
+    "Preparation grants zero launches; performance and diagnostic phase budgets separate",
+    "Defaults staged as diagnostic; no automated activation, EA chart attachment or MT5 process start"
+  ],
+  "review_disposition_required": "Separate reviewer acceptance OR owner explicitly defers review for exploratory use only",
+  "selected_performance_runs": [
+    {
+      "run_id": "MT5_DEV_PREP_20261214_R1_NY4H_PERF",
+      "candidate_id": "NY4H_REENTRY_EXEC_V1_00",
+      "ini_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\config\\EdgeLab_Prepared\\MT5_DEV_PREP_20261214_R1\\MT5_DEV_PREP_20261214_R1_NY4H_PERF.ini",
+      "preset_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\MQL5\\Profiles\\Tester\\MT5_DEV_PREP_20261214_R1_NY4H_PERF.set"
+    },
+    {
+      "run_id": "MT5_DEV_PREP_20261214_R1_SD8EMA_PERF",
+      "candidate_id": "SD_8EMA_DIAG_TESTER_ONLY_V1_01",
+      "ini_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\config\\EdgeLab_Prepared\\MT5_DEV_PREP_20261214_R1\\MT5_DEV_PREP_20261214_R1_SD8EMA_PERF.ini",
+      "preset_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\MQL5\\Profiles\\Tester\\MT5_DEV_PREP_20261214_R1_SD8EMA_PERF.set"
+    },
+    {
+      "run_id": "MT5_DEV_PREP_20261214_R1_PIVOTA_PERF",
+      "candidate_id": "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01",
+      "ini_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\config\\EdgeLab_Prepared\\MT5_DEV_PREP_20261214_R1\\MT5_DEV_PREP_20261214_R1_PIVOTA_PERF.ini",
+      "preset_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\MQL5\\Profiles\\Tester\\MT5_DEV_PREP_20261214_R1_PIVOTA_PERF.set"
+    }
+  ],
+  "approval_text": "Approve MT5_DEV_PREP_20261214_R1: one performance launch for each of NY4H Exec v1.00, SD8EMA v1.01 and Pivot Policy A v1.01 (3 launches total, 0 retries), using the staged BTCUSD M5 August-September 2026 real-tick/10000 USD/1:100 packages. Explicitly skip separate dry-run diagnostic passes for this exploratory batch. Accept explicit provisional clock/cost/history limitations and defer pending independent review for preliminary exploration only. No diagnostic, OOS, live/demo or promotion permission.",
+  "staging_manifest": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\MT5_DEV_PREP_20261214_R1\\staging_manifest.json",
+  "staging_manifest_sha256": "acddccadefe62e1976b73d893d7d3a40a78f83b9f6439fa1a373fd6aae46a41f",
+  "note": "Prepared files and this template do not grant authority or start the terminal.",
+  "diagnostic_first_condition": "The supplied reviews recommend an initial diagnostic. This direct-performance proposal requires owner acceptance of skipping separate dry-run passes for this exploratory batch.",
+  "required_terminal_context": {
+    "portable": true,
+    "profile": "SCALPING_RESEARCH_EMPTY",
+    "verify_before_start": true
+  }
+}

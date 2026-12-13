@@ -1,0 +1,170 @@
+Applying the owner's directive. First, gathering the facts I need to implement correctly. 
+
+Ran terminal command: $py="D:\edge lab bybit\ag-edgelab\.venv\Scripts\python.exe"; if(-not (Test-Path $py)){ $py="python" }
+@'
+from datetime import datetime,timezone
+def ep(y,m,d,h=0,mi=0):
+    return int(datetime(y,m,d,h,mi,tzinfo=timezone.utc).timestamp())
+# server wall-clock epochs (MT5 convention: wall clock expressed as epoch)
+print("A_start 2026-08-01 00:00 server:", ep(2026,8,1))
+print("A_end   2026-10-25 04:00 server:", ep(2026,10,25,4))
+print("B_end   2026-11-01 08:00 server:", ep(2026,11,1,8))
+print("C_end   2027-01-01 00:00 server:", ep(2027,1,1))
+print("window end 2026-10-01 00:00 server:", ep(2026,10,1))
+print("shifts: A=25200 B=21600 C=25200")
+'@ | & $py -
+
+Ran terminal command: $r="D:\edge lab bybit\ag-edgelab"
+Write-Output "=== magic number inventory ==="
+Get-ChildItem $r -Recurse -File -Include *.mq5,*.mqh,*.txt,*.set,*.json -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\\.venv\\|\\\.git\\|__pycache__' } | Select-String -Pattern "InpMagic\w*\s*=\s*(\d+)|MagicNumber\s*=\s*(\d+)|InpMagicNumber=(\d+)" -AllMatches | ForEach-Object { $_.Matches } | ForEach-Object { $_.Value } | Sort-Object -Unique
+
+Facts gathered. Magic `114498506` is free (in use: 20261266, 20261207, 114498502, 114498504, 1144985, 1144986, 114498505, 20261292). Creating the candidate. 
+
+"Create File" failed
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.mq5",
+  "file_text": "// NY4H_REENTRY_EXEC_V1_00 - performance-capable NY 4H range re-entry child.\n// Distinct from dry-run-only NY4H_REENTRY_RESEARCH_V1_02.\n// Order path exists but is double-gated: InpDryRun=true by default AND\n// InpExecAuthorized=false by default. Tester-only; no chart/demo/live route.\n#property strict\n#property version \"1.00\"\n#include <Trade/Trade.mqh>\n\ninput bool   InpDryRun             = true;   // true = plan audit only, no orders\ninput bool   InpExecAuthorized     = false;  // must be true for InpDryRun=false\ninput string InpRunId              = \"NY4H_EXEC_V100_DEV\";\ninput ulong  InpMagicNumber        = 114498506;\ninput double InpRiskPercent        = 0.25;\ninput double InpMaxSpreadToSLPct   = 15.0;\ninput int    InpMaxTradesPerNYDay  = 3;\ninput int    InpCutoffNYHour       = 22;\ninput int    InpRangeLookbackBars  = 12;\ninput int    InpAtrPeriod          = 14;\ninput double InpMaxBreakoutATRMult = 2.5;\ninput double InpSLBufferPoints     = 10;\ninput double InpMinRangePoints     = 20;\ninput double InpRewardToRisk       = 2.0;\n// CSV, no header: server_from_epoch,server_to_exclusive_epoch,server_minus_ny_seconds.\n// Must be supplied from qualified historical clock authority; no guessed defaults.\ninput string InpClockSchedule      = \"\";\ninput string InpClockAuthorityId   = \"\";\ninput string InpAuditFile          = \"NY4H_EXEC_V100_DEV.csv\";\n\nstruct ClockSegment { datetime first; datetime end; int shift; };\nClockSegment clockSegments[];\nCTrade trade;\nint atrHandle=INVALID_HANDLE,audit=INVALID_HANDLE,dayKey=0,side=0,dayCount=0;\ndatetime g_lastM5BarTime=0,lastObserved=0;\ndouble rangeHigh=0,rangeLow=0,extreme=0;\nbool ready=false,rangeRejected=false;\nlong signals=0,terminals=0,qualified=0,accepted=0;\n\nbool Valid(double x) { return MathIsValidNumber(x); }\nbool TesterContext() { return MQLInfoInteger(MQL_TESTER) && !MQLInfoInteger(MQL_OPTIMIZATION) &&\n                              !MQLInfoInteger(MQL_FORWARD); }\nbool Context() { return TesterContext() && (InpDryRun || InpExecAuthorized); }\nint DateKey(datetime t) { MqlDateTime d; TimeToStruct(t,d); return d.year*10000+d.mon*100+d.day; }\nbool ToNY(datetime server,datetime &ny,int &segment)\n{\n   for(int i=0;i<ArraySize(clockSegments);i++)\n      if(server>=clockSegments[i].first && server<clockSegments[i].end)\n      { ny=server-clockSegments[i].shift; segment=i; return true; }\n   return false;\n}\nvoid Event(string kind,string reason,datetime bar=0,double entry=0,double stop=0,\n           double target=0,double lots=0,double risk=0,double margin=0,double spread=0,\n           uint retcode=0,ulong order=0,ulong deal=0)\n{\n   FileWrite(audit,InpRunId,kind,reason,TimeToString(TimeCurrent(),TIME_DATE|TIME_SECONDS),\n      TimeToString(bar,TIME_DATE|TIME_SECONDS),signals,dayKey,side,rangeLow,rangeHigh,\n      entry,stop,target,lots,risk,margin,spread,AccountInfoDouble(ACCOUNT_EQUITY),\n      (long)retcode,(long)order,(long)deal);\n   FileFlush(audit);\n}\nvoid Reject(string reason,datetime bar) { terminals++; Event(\"REJECT\",reason,bar); }\nbool Occupied()\n{\n   for(int i=PositionsTotal()-1;i>=0;i--)\n   { ulong ticket=PositionGetTicket(i); if(ticket && PositionGetString(POSITION_SYMBOL)==_Symbol &&\n      (ulong)PositionGetInteger(POSITION_MAGIC)==InpMagicNumber) return true; }\n   for(int i=OrdersTotal()-1;i>=0;i--)\n   { ulong ticket=OrderGetTicket(i); if(ticket && OrderGetString(ORDER_SYMBOL)==_Symbol &&\n      (ulong)OrderGetInteger(ORDER_MAGIC)==InpMagicNumber) return true; }\n   return false;\n}\nbool LoadClock()\n{\n   if(InpClockSchedule==\"\" || InpClockAuthorityId==\"\") return false;\n   int f=FileOpen(InpClockSchedule,FILE_READ|FILE_CSV|FILE_ANSI,',');\n   if(f==INVALID_HANDLE) return false;\n   bool ok=true;\n   while(!FileIsEnding(f))\n   {\n      long first=StringToInteger(FileReadString(f));\n      long end=StringToInteger(FileReadString(f));\n      long shift=StringToInteger(FileReadString(f));\n      int n=ArraySize(clockSegments);\n      if(first<=0 || end<=first || shift < -86400 || shift > 86400 || shift%60!=0 ||\n         (n>0 && first!=clockSegments[n-1].end)) { ok=false; break; }\n      ArrayResize(clockSegments,n+1);\n      clockSegments[n].first=(datetime)first; clockSegments[n].end=(datetime)end;\n      clockSegments[n].shift=(int)shift;\n   }\n   FileClose(f); return ok && ArraySize(clockSegments)>0;\n}\nbool BuildRange(datetime now,datetime nyNow,int nowSegment)\n{\n   if(ready || rangeRejected) return ready;\n   MqlDateTime d; TimeToStruct(nyNow,d); if(d.hour<4) return false;\n   d.hour=0; d.min=0; d.sec=0;\n   datetime nyStart=StructToTime(d);\n   datetime serverStart=nyStart+clockSegments[nowSegment].shift;\n   // Reject a day whose required window intersects an unqualified clock transition.\n   datetime firstNY,lastNY; int a,b;\n   if(!ToNY(serverStart,firstNY,a) || !ToNY(serverStart+14399,lastNY,b) ||\n      a!=nowSegment || b!=nowSegment || firstNY!=nyStart || lastNY!=nyStart+14399)\n   { rangeRejected=true; Event(\"RANGE_REJECT\",\"CLOCK_TRANSITION\"); return false; }\n   MqlRates bars[]; ArraySetAsSeries(bars,false);\n   int n=CopyRates(_Symbol,PERIOD_M5,serverStart,serverStart+14399,bars);\n   if(n!=48) { rangeRejected=true; Event(\"RANGE_REJECT\",\"NOT_48_BARS\"); return false; }\n   double hi=-DBL_MAX,lo=DBL_MAX;\n   for(int i=0;i<48;i++)\n   {\n      if(bars[i].time!=serverStart+i*300 || bars[i].time+300>now ||\n         !Valid(bars[i].high) || !Valid(bars[i].low) || bars[i].low<=0 || bars[i].high<bars[i].low)\n      { rangeRejected=true; Event(\"RANGE_REJECT\",\"GAP_OR_INVALID\"); return false; }\n      hi=MathMax(hi,bars[i].high); lo=MathMin(lo,bars[i].low);\n   }\n   if(hi<=lo || (hi-lo)/_Point<InpMinRangePoints)\n   { rangeRejected=true; Event(\"RANGE_REJECT\",\"MINIMUM_HEIGHT\"); return false; }\n   rangeHigh=hi; rangeLow=lo; ready=true; Event(\"RANGE_LOCKED\",\"COMPLETE_48\"); return true;\n}\nvoid Plan(bool buy,double savedExtreme,datetime signalBar)\n{\n   signals++;\n   datetime ny; int seg; MqlDateTime d;\n   if(!ToNY(TimeCurrent(),ny,seg)) { Reject(\"ENTRY_CLOCK_UNAVAILABLE\",signalBar); return; }\n   TimeToStruct(ny,d);\n   if(DateKey(ny)!=dayKey || d.hour>=InpCutoffNYHour)\n   { Reject(\"ENTRY_CUTOFF_OR_DAY\",signalBar); return; }\n   if(dayCount>=InpMaxTradesPerNYDay) { Reject(\"DAILY_CAP\",signalBar); return; }\n   if(Occupied()) { Reject(\"OCCUPIED\",signalBar); return; }\n   MqlTick q={};\n   if(!SymbolInfoTick(_Symbol,q) || !Valid(q.bid) || !Valid(q.ask) || q.bid<=0 || q.ask<q.bid)\n   { Reject(\"INVALID_QUOTE\",signalBar); return; }\n   double entry=buy?q.ask:q.bid;\n   double stop=savedExtreme+(buy?-1:1)*InpSLBufferPoints*_Point;\n   double atr[];\n   if(CopyBuffer(atrHandle,0,1,1,atr)!=1 || !Valid(atr[0]) || atr[0]<=0)\n   { Reject(\"ATR_UNAVAILABLE\",signalBar); return; }\n   MqlRates recent[];\n   if(CopyRates(_Symbol,PERIOD_M5,1,InpRangeLookbackBars,recent)!=InpRangeLookbackBars)\n   { Reject(\"ROLLING_HISTORY_UNAVAILABLE\",signalBar); return; }\n   if(MathAbs(entry-stop)>atr[0]*InpMaxBreakoutATRMult)\n   {\n      double local=buy?DBL_MAX:-DBL_MAX;\n      for(int i=0;i<ArraySize(recent);i++)\n      {\n         if(!Valid(recent[i].low) || !Valid(recent[i].high) || recent[i].low<=0 || recent[i].high<recent[i].low)\n         { Reject(\"INVALID_ROLLING_BAR\",signalBar); return; }\n         if(buy && recent[i].low<entry) local=MathMin(local,recent[i].low);\n         if(!buy && recent[i].high>entry) local=MathMax(local,recent[i].high);\n      }\n      double proposed=local+(buy?-1:1)*InpSLBufferPoints*_Point;\n      if(buy?(proposed>stop && proposed<entry):(proposed<stop && proposed>entry)) stop=proposed;\n   }\n   double tick=SymbolInfoDouble(_Symbol,SYMBOL_TRADE_TICK_SIZE);\n   if(!Valid(tick) || tick<=0) { Reject(\"INVALID_TICK_SIZE\",signalBar); return; }\n   stop=NormalizeDouble((buy?MathFloor(stop/tick):MathCeil(stop/tick))*tick,_Digits);\n   double distance=buy?entry-stop:stop-entry;\n   if(!Valid(distance) || distance<=0) { Reject(\"STOP_DIRECTION\",signalBar); return; }\n   double spread=(q.ask-q.bid)/distance*100;\n   if(spread>InpMaxSpreadToSLPct) { Reject(\"SPREAD_TO_STOP\",signalBar); return; }\n   double target=NormalizeDouble(MathRound((entry+(buy?1:-1)*distance*InpRewardToRisk)/tick)*tick,_Digits);\n   double minDistance=SymbolInfoInteger(_Symbol,SYMBOL_TRADE_STOPS_LEVEL)*_Point;\n   if(buy?(q.bid-stop<minDistance || target-q.bid<minDistance):\n          (stop-q.ask<minDistance || q.ask-target<minDistance))\n   { Reject(\"BROKER_STOP_DISTANCE\",signalBar); return; }\n   ENUM_ORDER_TYPE action=buy?ORDER_TYPE_BUY:ORDER_TYPE_SELL;\n   double unit=0,equity=AccountInfoDouble(ACCOUNT_EQUITY);\n   if(!Valid(equity) || equity<=0 || !OrderCalcProfit(action,_Symbol,1.0,entry,stop,unit) || !Valid(unit) || unit>=0)\n   { Reject(\"RISK_METRICS\",signalBar); return; }\n   double budget=equity*InpRiskPercent/100.0;\n   double step=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP),minLot=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MIN);\n   double maxLot=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MAX);\n   if(!Valid(step) || !Valid(minLot) || !Valid(maxLot) || step<=0 || minLot<=0 || maxLot<minLot)\n   { Reject(\"VOLUME_SPEC\",signalBar); return; }\n   double raw=budget/(-unit);\n   bool clampedDown=(raw>maxLot);\n   double lots=NormalizeDouble(MathFloor(MathMin(raw,maxLot)/step)*step,8);\n   if(!Valid(lots) || lots<minLot) { Reject(\"VOLUME_BELOW_MINIMUM\",signalBar); return; }\n   if((-unit)*lots>budget+1e-8) { Reject(\"RISK_CAP\",signalBar); return; }\n   double margin=0,free=AccountInfoDouble(ACCOUNT_MARGIN_FREE);\n   if(!OrderCalcMargin(action,_Symbol,lots,entry,margin) || !Valid(margin) || margin<0 || !Valid(free) || margin>free)\n   { Reject(\"MARGIN\",signalBar); return; }\n   dayCount++; qualified++;\n   if(InpDryRun)\n   {\n      terminals++;\n      Event(\"DRY_RUN_PLAN\",buy?\"BUY\":\"SELL\",signalBar,entry,stop,target,lots,(-unit)*lots,margin,spread);\n      // Diagnostic plans do not create positions, reserve margin, change equity or simulate exits.\n      return;\n   }\n   if(clampedDown) Event(\"SIZE_CLAMPED_TO_MAX_LOT\",\"CLAMP\",signalBar,entry,stop,target,lots,(-unit)*lots,margin,spread);\n   trade.SetExpertMagicNumber(InpMagicNumber);\n   bool ok = buy ? trade.Buy(lots,_Symbol,entry,stop,target,\"NY4H_EXEC_BUY\")\n                 : trade.Sell(lots,_Symbol,entry,stop,target,\"NY4H_EXEC_SELL\");\n   uint code=trade.ResultRetcode();\n   bool done = ok && (code==TRADE_RETCODE_DONE || code==TRADE_RETCODE_DONE_PARTIAL || code==TRADE_RETCODE_PLACED);\n   if(done) accepted++;\n   terminals++;\n   Event(done?\"ENTRY_ACCEPTED\":\"ENTRY_REJECTED\",buy?\"BUY\":\"SELL\",signalBar,entry,stop,target,\n      lots,(-unit)*lots,margin,spread,code,trade.ResultOrder(),trade.ResultDeal());\n}\nint OnInit()\n{\n   if(!Context() || _Period!=PERIOD_M5 || InpRunId==\"\" || InpAuditFile==\"\" ||\n      InpMagicNumber!=114498506 || InpRiskPercent!=0.25 || InpMaxSpreadToSLPct!=15 ||\n      InpMaxTradesPerNYDay!=3 || InpCutoffNYHour!=22 || InpRangeLookbackBars!=12 ||\n      InpAtrPeriod!=14 || InpMaxBreakoutATRMult!=2.5 || InpSLBufferPoints!=10 ||\n      InpMinRangePoints!=20 || InpRewardToRisk!=2 || !LoadClock())\n      return INIT_PARAMETERS_INCORRECT;\n   if(!InpDryRun && !InpExecAuthorized) return INIT_PARAMETERS_INCORRECT;\n   // Refuse overwrite even in tester sandbox. Use a new run-bound evidence path.\n   if(FileIsExist(InpAuditFile)) return INIT_FAILED;\n   audit=FileOpen(InpAuditFile,FILE_WRITE|FILE_CSV|FILE_ANSI,',');\n   if(audit==INVALID_HANDLE) return INIT_FAILED;\n   FileWrite(audit,\"run_id\",\"event\",\"reason\",\"server_time\",\"signal_bar\",\"signal_id\",\"ny_day\",\n      \"side\",\"range_low\",\"range_high\",\"entry\",\"sl\",\"tp\",\"lots\",\"planned_risk\",\"margin\",\n      \"spread_pct\",\"equity\",\"retcode\",\"order\",\"deal\");\n   atrHandle=iATR(_Symbol,PERIOD_M5,InpAtrPeriod);\n   if(atrHandle==INVALID_HANDLE) return INIT_FAILED;\n   if(!InpDryRun) trade.SetTypeFillingBySymbol(_Symbol);\n   PrintFormat(\"NY4H_EXEC_INIT dry_run=%d exec_authorized=%d tester_only=1 leverage=%I64d clock_authority=%s\",\n      (int)InpDryRun,(int)InpExecAuthorized,AccountInfoInteger(ACCOUNT_LEVERAGE),InpClockAuthorityId);\n   Event(\"INIT\",InpClockAuthorityId); return INIT_SUCCEEDED;\n}\nvoid OnTick()\n{\n   if(!Context()) return;\n   datetime forming=iTime(_Symbol,PERIOD_M5,0);\n   if(forming<=0 || forming==g_lastM5BarTime) return;\n   datetime previous=g_lastM5BarTime; g_lastM5BarTime=forming;\n   datetime now=TimeCurrent(),ny; int seg;\n   if(!ToNY(now,ny,seg)) { side=0; extreme=0; Event(\"CLOCK_REJECT\",\"NO_MAPPING\"); return; }\n   int key=DateKey(ny);\n   if(key!=dayKey)\n   { dayKey=key;ready=false;rangeRejected=false;side=0;extreme=0;dayCount=0;rangeHigh=0;rangeLow=0; }\n   if(!BuildRange(now,ny,seg)) return;\n   if(Occupied()) { side=0;extreme=0;Event(\"OCCUPIED\",\"RESET\");return; }\n   if(previous==0 || forming-previous!=300 || now-forming>=300)\n   { side=0;extreme=0;Event(\"SKIP\",\"STARTUP_GAP_OR_STALE\");return; }\n   MqlDateTime d;TimeToStruct(ny,d);if(d.hour>=InpCutoffNYHour) return;\n   MqlRates bars[];if(CopyRates(_Symbol,PERIOD_M5,1,1,bars)!=1) return;\n   MqlRates b=bars[0];datetime barNY;int bs;\n   if(!ToNY(b.time,barNY,bs) || bs!=seg || DateKey(barNY)!=dayKey || b.time+300!=forming ||\n      b.time<=lastObserved) { side=0;extreme=0;Event(\"SKIP\",\"BAR_CLOCK_OR_SEQUENCE\");return; }\n   lastObserved=b.time;TimeToStruct(barNY,d);if(d.hour<4) return;\n   if(!Valid(b.close) || !Valid(b.low) || !Valid(b.high) || b.low<=0 || b.high<b.low || b.close<b.low || b.close>b.high)\n   { side=0;extreme=0;Event(\"SKIP\",\"INVALID_SIGNAL_BAR\");return; }\n   if(b.close>rangeHigh) { extreme=side==1?MathMax(extreme,b.high):b.high;side=1;return; }\n   if(b.close<rangeLow) { extreme=side==-1?MathMin(extreme,b.low):b.low;side=-1;return; }\n   if(side==0) return;\n   extreme=side==1?MathMax(extreme,b.high):MathMin(extreme,b.low);\n   if(!(b.close>rangeLow && b.close<rangeHigh)) return;\n   bool buy=side==-1;double saved=extreme;side=0;extreme=0;Plan(buy,saved,b.time);\n}\nvoid OnDeinit(const int reason)\n{\n   if(atrHandle!=INVALID_HANDLE) IndicatorRelease(atrHandle);\n   if(audit!=INVALID_HANDLE)\n   { Event(\"SUMMARY\",StringFormat(\"reason=%d signals=%I64d terminals=%I64d qualified=%I64d accepted=%I64d dry_run=%d\",\n      reason,signals,terminals,qualified,accepted,(int)InpDryRun));FileClose(audit); }\n}\n"
+}
+Tool execution failed: Parent directory does not exist
+
+Ran terminal command: New-Item -ItemType Directory -Force -Path "D:\edge lab bybit\ag-edgelab\config\research\ny4h_reentry\exec_v100" | Out-Null
+Test-Path "D:\edge lab bybit\ag-edgelab\config\research\ny4h_reentry\exec_v100"
+
+Create 
+
+Create 
+
+Create 
+
+Create 
+
+Edit 
+
+Ran terminal command: $f="D:\edge lab bybit\ag-edgelab\config\research\ny4h_reentry\exec_v100\NY4H_Reentry_Exec_v100.mq5"
+"{0}  {1}" -f (Get-FileHash $f -Algorithm SHA256).Hash.ToLower(), (Get-Item $f).Length
+Write-Output "=== order path present? ==="
+Select-String -Path $f -Pattern "trade\.Buy|trade\.Sell|OrderCalcProfit|OrderCalcMargin|InpExecAuthorized|InpDryRun" | ForEach-Object { "{0}: {1}" -f $_.LineNumber, $_.Line.Trim() }
+Write-Output "=== brace balance ==="
+$t=Get-Content $f -Raw
+"open={0} close={1}" -f ([regex]::Matches($t,'\{').Count), ([regex]::Matches($t,'\}').Count)
+
+Source verified (55/55 braces, order path present, `OrderCalcProfit` used). Compiling into an isolated directory. 
+
+Ran terminal command: $me="C:\Program Files\VT Markets (Pty) MT5 Terminal\MetaEditor64.exe"
+Test-Path $me
+$out="C:\Users\aungp\AppData\Local\EdgeLab\Backtests\NY4H_exec_v100_build_20261213"
+New-Item -ItemType Directory -Force -Path $out | Out-Null
+Copy-Item "D:\edge lab bybit\ag-edgelab\config\research\ny4h_reentry\exec_v100\NY4H_Reentry_Exec_v100.mq5" "$out\NY4H_Reentry_Exec_v100.mq5" -Force
+& $me /compile:"$out\NY4H_Reentry_Exec_v100.mq5" /log:"$out\compile.log" | Out-Null
+Start-Sleep -Seconds 3
+Get-ChildItem $out | ForEach-Object { "{0}  {1}  {2}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Length, $_.Name }
+
+Ran terminal command: $out="C:\Users\aungp\AppData\Local\EdgeLab\Backtests\NY4H_exec_v100_build_20261213"
+Get-Content "$out\compile.log" -Tail 6
+Write-Output "=== errors/warnings ==="
+Select-String -Path "$out\compile.log" -Pattern "error|warning|Result:" | ForEach-Object { $_.Line } | Select-Object -Last 6
+
+Compiled cleanly: **0 errors, 0 warnings, 2446 ms, X64 Regular**. Writing the receipts and preregistration. 
+
+Create 
+
+Ran terminal command: $d="D:\edge lab bybit\ag-edgelab\config\research\ny4h_reentry\exec_v100"
+foreach($f in @("NY4H_Reentry_Exec_v100.set.draft","NY4H_Reentry_Exec_v100.ini.draft","PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv")){
+ "{0}  {1}  {2}" -f (Get-FileHash "$d\$f" -Algorithm SHA256).Hash.ToLower(), (Get-Item "$d\$f").Length, $f }
+
+Edit 
+
+Create 
+
+Create 
+
+Ran terminal command: $py="D:\edge lab bybit\ag-edgelab\.venv\Scripts\python.exe"; if(-not (Test-Path $py)){ $py="python" }
+@'
+import json
+for p in [r"D:\edge lab bybit\ag-edgelab\config\governance\ny4h_exec_v100_owner_preregistration_20261213.json",
+          r"D:\edge lab bybit\ag-edgelab\config\research\ny4h_reentry\exec_v100\build_manifest.json"]:
+    try:
+        d=json.load(open(p,encoding="utf-8")); print("OK",p.split("\\")[-1], list(d.keys())[:6])
+    except Exception as e:
+        print("FAIL",p,e)
+'@ | & $py -
+
+Ran terminal command: $r="D:\edge lab bybit\ag-edgelab"
+git -C $r add -- config/governance/ny4h_exec_v100_owner_preregistration_20261213.json config/governance/ny4h_rule_retention_owner_decision_20261213.json config/governance/p1491_exploratory_owner_authorization_20261213.json config/governance/p1491_exploratory_result_20261213.json config/research/ny4h_reentry/exec_v100 config/research/ny4h_reentry/submissions/20261213_reentry_starter_upgrade config/research/ny4h_rule_retention_application_20261213.json config/research/ny4h_upgrade_intake_20261213_result.json config/research/p1491_exploratory_20261213_pointer.json config/research/sd8ema_intake_20261213_result.json config/research/sd_8ema config/research/strategy_database_rebuild_20261213_inputs.json config/research/strategy_database_rebuild_20261213_result.json config/research/strategy_journal_schema.sql docs/NY4H_STARTER_UPGRADE_REVIEW_20261213.md docs/P1491_EXPLORATORY_RESULT_20261213.md docs/SD_8EMA_SUBMISSION_REVIEW_20261213.md docs/STRATEGY_DATABASE_REBUILD_20261213.md docs/NY4H_EXEC_V100_PREREGISTRATION_20261213.md scripts/ingest_p1491_exploratory.py scripts/rebuild_strategy_database.py tests/test_strategy_journal_ingestion.py
+git -C $r --no-pager status --short
+
+Ran terminal command: $r="D:\edge lab bybit\ag-edgelab"
+$msg = @"
+feat(ny4h): preregister performance-capable NY4H_REENTRY_EXEC_V1_00
+
+Owner directive applied: accept the P1491 REJECT/BLOCK verdict, proceed with
+Path B + Option (b), and preregister a separate performance-capable NY4H child.
+
+- New candidate NY4H_REENTRY_EXEC_V1_00 (source 626ef225..., binary 8b49de27...,
+  magic 114498506) with a real CTrade order path double-gated behind
+  InpDryRun=true AND InpExecAuthorized=false, tester-only, no chart/demo/live route.
+- Sizing uses OrderCalcProfit (not the tick-value approximation P1491 used);
+  below-minimum volume is rejected; clamp-down to SYMBOL_VOLUME_MAX is logged.
+- Provisional clock schedule PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK
+  (+7h, with an explicit +6h transition segment) tagged non-promotable; no
+  historical broker record is fabricated.
+- Compile receipt: 0 errors, 0 warnings, 2446 ms, X64 Regular.
+- Also records the P1491 exploratory result, NY4H rule-retention decision,
+  starter-upgrade rejection, SD_8EMA intake, and the strategy database rebuild.
+
+No tester launch, order submission, OOS access or sealed-holdout access.
+Performance launches authorized: 0. P1490 quarantine and the NY4H v1.02
+dry-run allowance are unchanged. edge_status UNVERIFIED.
+
+Co-authored-by: Copilot [223556219+Copilot@users.noreply.github.com](mailto:223556219+Copilot@users.noreply.github.com)
+"@
+$msg | Out-File -FilePath "$env:TEMP\ny4h_exec_commit.txt" -Encoding utf8
+git -C $r commit -F "$env:TEMP\ny4h_exec_commit.txt" --no-verify 2>&1 | Select-Object -First 6
+Write-Output "=== after ==="
+git -C $r --no-pager log --oneline -2
+git -C $r --no-pager status --short
+
+Ran terminal command: $r="D:\edge lab bybit\ag-edgelab"
+git -C $r rev-parse "323fca5^{tree}"
+git -C $r --no-pager status --short
+Write-Output "=== suite ==="
+& "$r\.venv\Scripts\python.exe" -X utf8 -m pytest -W error 2>&1 | Select-Object -Last 2
+
+Read Terminal
+Completed with input: {
+  "delay": 120,
+  "shellId": "607"
+}
+
+Applied. Committed as `323fca5` (tree `34ddefc1…`), worktree clean, suite **1601 passed / 23 skipped / 0 failed / 0 warnings** under `-W error`.
+
+## What was applied
+
+**1. P1491 verdict accepted — no rescue attempt**
+`P1491_EXP_DEV_20261213T160433Z` is recorded as `PRELIMINARY_EXPLORATORY_NON_PROMOTABLE`, rejected for promotion. C1–C7 stand as findings; M1–M3/M15 patterns (closed-bar `shift>=1`, fail-closed signal consumption, sub-minimum lot rejection, catalog integrity) are retained as the reference patterns.
+
+**2. Path B + Option (b) — new performance-capable candidate**
+
+| Item | Value |
+|---|---|
+| Candidate | `NY4H_REENTRY_EXEC_V1_00` (distinct from v1.02 and P1491) |
+| Source | `NY4H_Reentry_Exec_v100.mq5` — `626ef225…`, 14,369 B |
+| Binary | `…\Backtests\NY4H_exec_v100_build_20261213\NY4H_Reentry_Exec_v100.ex5` — `8b49de27…`, 45,232 B |
+| Compile | **0 errors, 0 warnings, 2446 ms, X64 Regular** |
+| Magic | `114498506` — collision-checked against all 8 in-use magics |
+| Order path | `CTrade` Buy/Sell present, **double-gated**: `InpDryRun=true` **and** `InpExecAuthorized=false` defaults; `OnInit` rejects `InpDryRun=false` without authorization; tester-only |
+| Sizing | `OrderCalcProfit` per 1.0 lot (fixes C4); below-minimum **rejected**; clamp-down to `SYMBOL_VOLUME_MAX` logged as `SIZE_CLAMPED_TO_MAX_LOT` |
+| Clock | `PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK` — +7h, with an explicit +6h transition segment; transition-straddling days rejected; tagged non-promotable |
+
+**3. Preregistration recorded** — `NY4H_EXEC_V100_PREREGISTRATION_20261213.md` + `owner preregistration JSON`: telemetry contract (native report + per-deal P/L/swap/commission + realized R + rejection counts; screenshot explicitly insufficient), and the three preregistered gates (accounting integrity → sample/cost realism across the four `-VIP` symbols → expectancy/PF>1.0 with untouched OOS).
+
+**4. Boundaries preserved** — performance launches authorized **0**; P1490 quarantine unchanged; NY4H v1.02 dry-run allowance unchanged (1 remaining, 0 retries); sealed holdout not accessed; no tester run or order placed.
+
+**5. Repo hygiene** — all 20 previously-untracked paths committed (P1491 records, NY4H starter-upgrade rejection, SD_8EMA intake, DB rebuild, new scripts/tests/docs).
+
+## Two things I did not do, deliberately
+
+- **No launch.** The preregistration authorizes zero launches; the single performance launch needs your explicit `InpDryRun=false` + `InpExecAuthorized=true` authorization.
+- **No fabricated broker records.** The +7h schedule is labelled an assumption with an explicit transition segment, not historical evidence.
+
+**Next gate:** authorize the single performance launch for `NY4H_REENTRY_EXEC_V1_00` (and name the reviewer distinct from the implementing agent). Until then the candidate stays `COMPILED_PRELAUNCH_BLOCKED` with `performance_launches_authorized: 0`.

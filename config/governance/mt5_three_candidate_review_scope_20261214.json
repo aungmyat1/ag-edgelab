@@ -1,0 +1,58 @@
+{
+  "record_type": "OWNER_ADOPTED_MT5_PER_CANDIDATE_REVIEW_V1",
+  "batch_id": "MT5_DEV_PREP_20261214_R1",
+  "authority": "Owner explicitly instructed adopt the review verdicts and diagnostic/commit sequence",
+  "review_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_three_candidate_batch_20261214\\review_20261214\\owner_supplied_audit.txt",
+  "review_sha256": "c873bddd591796522405ad32941b77734ce3bf4c24626e1aa85cf7a62cfbc7e9",
+  "reviewer_claim": "Copilot SDK AI assistant, read-only review dated 2026-12-14; independent tooling lineage not certified",
+  "reviewed_staging_manifest_sha256": "acddccadefe62e1976b73d893d7d3a40a78f83b9f6439fa1a373fd6aae46a41f",
+  "candidate_modes": {
+    "NY4H_REENTRY_EXEC_V1_00": {
+      "verdict": "APPROVE_WITH_CONDITIONS",
+      "DIAG": true,
+      "PERF": false,
+      "conditions": [
+        "specific owner run-mode/budget authorization",
+        "provisional clock/non-promotable label",
+        "fresh pre-start sandbox/clock checks"
+      ],
+      "performance_note": "No current performance authorization; separate explicit owner clearance required"
+    },
+    "SD_8EMA_DIAG_TESTER_ONLY_V1_01": {
+      "verdict": "DIAGNOSTIC_ONLY_PERF_BLOCKED",
+      "DIAG": true,
+      "PERF": false,
+      "conditions": [
+        "InpDryRun=true",
+        "tester-only single-pass M5",
+        "specific diagnostic launch budget"
+      ],
+      "performance_note": "New versioned occupancy/per-attempt audit repairs and review required before PERF"
+    },
+    "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01": {
+      "verdict": "CONTROLLED_DIAGNOSTIC_ONLY",
+      "DIAG": true,
+      "PERF": false,
+      "conditions": [
+        "Policy A and single-position guard unchanged",
+        "InpDryRun=true",
+        "specific diagnostic launch budget"
+      ],
+      "performance_note": "Current adopted scope is diagnostic; native costs/trades and separate clearance required before any PERF claim"
+    }
+  },
+  "current_launch_budget": 0,
+  "launches_consumed": 0,
+  "oos_launches": 0,
+  "sealed_holdout_accessed": false,
+  "prior_three_PERF_proposal": "SUPERSEDED_NOT_APPROVED; preserved original as historical proposal, do not execute",
+  "separate_demo_one_shot": "HELD_UNACTIVATED_UNDEPLOYED; not part of the reviewed package; prior owner request remains pending a clear mode decision",
+  "frozen_strategy_source_binary_changes": false,
+  "outstanding_findings": [
+    "F1 explicit diagnostic budget still needed",
+    "F6 current agent/clock check immediately before Start",
+    "F7 native runtime unproven until diagnostic",
+    "F8/F9 checkpoint and mixed-tree provenance to record",
+    "F10-F15 clock/cost/history/liquidation/pips flags limitations retained"
+  ]
+}

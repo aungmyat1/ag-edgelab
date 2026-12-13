@@ -1,0 +1,60 @@
+# Independent Quantitative & Execution Review — `Pivot_Dual_Ema_Rsi_Child_A.mq5`
+
+**Scope reviewed:** `Pivot_Dual_Ema_Rsi_Child_A.mq5` (as generated in this session for `PIVOT_DUAL_EMA_RSI_SUPPLIED_V1_20261214`, Policy A). No file edits, compilations, or tester runs were performed during this audit.
+
+---
+
+## 1. Verdict
+
+**`APPROVE WITH CONDITIONS`** — for an initial **dry-run (`InpDryRun = true`), single-pass Strategy Tester diagnostic** only.
+
+**`REJECT / BLOCK`** — for live/demo chart deployment, un-ablated multi-filter claims, or promotion without real-tick cost/deal verification.
+
+---
+
+## 2. Critical & High-Severity Findings (Blockers)
+
+### C1 — No Runtime / Native Artifact Proof Yet (Uncompiled / Untested State)
+
+* **Evidence:** `Pivot_Dual_Ema_Rsi_Child_A.mq5` has not yet been compiled in MetaEditor or executed in the Strategy Tester in this audit pass; there are no `.ex5` compile logs, tester `.ini`/`.set` bindings, deal exports, or journal files attached yet.
+* **Why it blocks promotion or performance claims:** Zero runtime or cost/execution evidence exists yet. Any claim about fills, slippage, spread behavior, or P/L is unverified until tested.
+
+### C2 — Potential `OrderCalcProfit` / `OrderCalcMargin` Price-Basis Mismatch on Non-Standard Symbols or Crosses
+
+* **Evidence:** `ComputeValidLots()` passes `entry_price` as current `ask` (for `ORDER_TYPE_BUY`) or `bid` (for `ORDER_TYPE_SELL`) and `sl_price` to `OrderCalcProfit(order_type, _Symbol, 1.0, entry_price, sl_price, calc_profit)`. `PassesStopAndMarginChecks()` passes `entry_price` (`ask` or `bid`) to `OrderCalcMargin(order_type, _Symbol, lots, entry_price, margin_req)`.
+* **Why it can block or distort:** Depending on broker symbol configuration, margin currency, or pending/market simulation rules, passing `ask` vs. `bid` or un-normalized prices can behave subtly differently across symbols (for example, `XAUUSD-VIP`, `USDJPY-VIP`, or cross pairs) than an actual `CTrade::Buy` / `CTrade::Sell` fill price. Must be verified in tester logs against `g_trade.ResultPrice()` and `g_trade.ResultRetcode()`.
+
+---
+
+## 3. Medium / Low Findings & Edge Cases to Verify
+
+### M1 — Closed-Bar Anti-Lookahead Discipline (Pass)
+
+* `OnTick()` checks for a new bar (`bar0_time != g_last_bar_time`) and reads `CopyRates(_Symbol, InpTimeframe, 1, need_bars, bars)` plus `CopyBuffer(..., 1, 2, ...)` for `EMA8`, `EMA21`, and `RSI14`.
+* `ComputePrevDayPivots()` reads `CopyRates(_Symbol, PERIOD_D1, 1, 1, d1)` (the last completed `D1` bar).
+* No forming-bar (`shift 0`) lookahead was found in the signal or pivot logic.
+
+### M2 — Policy A Logic & `InpUseExtremeRebound` Alignment (Medium)
+
+* `pivot_long` (`bars[0].close > p`) and `pivot_short` (`bars[0].close < p`) strictly enforce Policy A without adding reclaim routes.
+* However, `rsi_long` and `rsi_short` always check both the midline (`InpRsiMidline = 50.0`) **and** the extreme rebound (`InpRsiOversold = 35.0` / `InpRsiOverbought = 65.0`), even though `InpRsiOversold` and `InpRsiOverbought` are exposed as inputs without an explicit enable/disable toggle. Document this clearly so nobody assumes extreme rebound is off by default.
+
+### M3 — `InpSinglePosGuard` Only Checks `PositionsTotal()`, Not Pending Orders or Hedging Split Nuances (Medium)
+
+* `HasOpenPositionForSymbolMagic()` iterates `PositionsTotal()` for matching `_Symbol` and `InpMagicNumber`. If a broker or future variant uses pending orders (`OrdersTotal()`) or hedging accounts with multiple positions, only open positions are checked here (which matches a single-position market-order baseline, but should be noted).
+
+### M4 — `InpMinPivotTpRR` Mode Falls Back Silently to `InpRewardToRisk` (Low)
+
+* When `InpTpMode == CHILD_TP_PIVOT_LEVEL`, if `r1` / `s1` does not satisfy `rr >= InpMinPivotTpRR` (or is on the wrong side of `entry_price`), `tp_raw` stays at `ask + sl_dist * InpRewardToRisk` (or `bid - sl_dist * InpRewardToRisk`). That fallback is sensible, but logging which TP rule (`PIVOT_R1/S1` vs `FIXED_RR`) was selected helps audit trades later.
+
+### M5 — Un-Ablated Confluence & Single-Symbol Overfitting Risk (Medium)
+
+* Requiring **all three** of `(Pivot P side + EMA8/EMA21 alignment + RSI14 cross)` on a single timeframe can produce sparse trade counts or regime sensitivity on one symbol/year. Keep any parameter/mode adjustments ablated and out-of-sample disciplined.
+
+---
+
+## 4. Required Verification Steps Before Any Promotion
+
+1. **Compile cleanly (`0 errors, 0 warnings`)** in MetaEditor and run a **dry-run (`InpDryRun = true`)** single-pass tester check first to verify `[CHILD_A][DRY_RUN]` logs, spread-to-SL rejections (`> 15%`), below-minimum-lot rejections (`< SYMBOL_VOLUME_MIN`), and `[CHILD_A_SUMMARY]` counters.
+2. **Run a controlled tester pass (`InpDryRun = false`)** on **Real ticks** (and compare against prior OHLC baselines) with full deal/order return-code logging and native/catalog export verification.
+3. **Avoid over-interpreting a single run:** Check trade count, per-deal P/L and cost attribution, and out-of-sample / multi-symbol behavior before drawing conclusions.

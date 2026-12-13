@@ -1,0 +1,106 @@
+{
+  "record_type": "MT5_BATCH_PREPARATION_RECEIPT",
+  "batch_id": "MT5_DEV_PREP_20261214_R1",
+  "branch": "research/mt5-three-candidate-readiness",
+  "main_base_sha": "85f50a64d2c2524a929a96656e13925fda9109b6",
+  "imported_candidate_ref": "feat/or4h-validation-contract",
+  "imported_candidate_commit": "64574c6af6e90440b2f539b64e2cf4158c8d8d6d",
+  "manifest_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\MT5_DEV_PREP_20261214_R1\\staging_manifest.json",
+  "manifest_sha256": "acddccadefe62e1976b73d893d7d3a40a78f83b9f6439fa1a373fd6aae46a41f",
+  "staged_artifact_count": 20,
+  "preflight": {
+    "technical_ready": true,
+    "technical_blockers": [],
+    "launch_authorized": false,
+    "authorization_gates": [
+      "OWNER_LAUNCH_BUDGET_REQUIRED",
+      "FROZEN_PACKAGE_REVIEW_OR_EXPLORATORY_DEFERRAL_REQUIRED"
+    ],
+    "tester_launches": 0,
+    "performance": "NOT_MEASURED",
+    "edge_status": "UNVERIFIED",
+    "runs_staged": 6
+  },
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "91e4603fd60df5ff93f23007e041c24ac886ea5cc8eb190126947c703d6fb1c5",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_three_candidate_preparation_20261213T180254Z.sqlite3",
+  "backup_sha256": "5b347df47391da48b73ccfad69c3e79c47ad04fb3851d5ae26b10169c691576e",
+  "counts": {
+    "strategy_versions": 12,
+    "backtest_runs": 2
+  },
+  "source_binary_changes": false,
+  "new_compilations": 0,
+  "tester_launches": 0,
+  "snapshot_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_three_candidate_batch_20261214\\current_demo_snapshot.json",
+  "snapshot_sha256": "cf655fd23d1cfb7c491a30e7593580a9e4f07400ada6315831faed0332945c90",
+  "history_metadata": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202608.tkc",
+      "exists": true,
+      "bytes": 28632688,
+      "scope": "file metadata only; tick completeness/modeling quality not verified"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202609.tkc",
+      "exists": true,
+      "bytes": 31262455,
+      "scope": "file metadata only; tick completeness/modeling quality not verified"
+    }
+  ],
+  "log_prefix_snapshots": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\logs\\metaeditor.log",
+      "bytes": 110594,
+      "sha256": "0bc0098ead347da633b26ee50e85b132cecfabbf9fa90680efef91f5a517fc26",
+      "scope": "preparation snapshot only; refresh immediately before approved Start"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\Tester\\logs\\20261213.log",
+      "bytes": 88964,
+      "sha256": "59d104c568aca2991987492410d4370623ee37a92160a6fc698e7678fc432369",
+      "scope": "preparation snapshot only; refresh immediately before approved Start"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\Tester\\Agent-127.0.0.1-3000\\logs\\20261213.log",
+      "bytes": 108720,
+      "sha256": "8910da7f4514a85b904efa2114e75fa55ea261526dd48c58ed068e8fd14aa026",
+      "scope": "preparation snapshot only; refresh immediately before approved Start"
+    }
+  ],
+  "input_bindings": [
+    {
+      "candidate_id": "NY4H_REENTRY_EXEC_V1_00",
+      "source": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.mq5",
+        "sha256": "626ef2259665c0cd3a5d8667cbb5880ff118085cf56397face3d7b84e50b59e7"
+      },
+      "binary": {
+        "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\NY4H_exec_v100_build_20261213\\NY4H_Reentry_Exec_v100.ex5",
+        "sha256": "8b49de27b9e2ab78e82723252f0fc09148a53fd814ccbb169cc638ab69087c5c"
+      }
+    },
+    {
+      "candidate_id": "SD_8EMA_DIAG_TESTER_ONLY_V1_01",
+      "source": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\SD_8EMA_Diag_TesterOnly_v101.mq5",
+        "sha256": "8dcf9411637fcd2074ae220de6e8a59a0e0e5077c659c8f3e8d8cbad63e91c93"
+      },
+      "binary": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\SD_8EMA_Diag_TesterOnly_v101.ex5",
+        "sha256": "6022fffc5c8d8cd3b39406a5b6f376838a2325eb7ccbf3f46db84c7d01c291f7"
+      }
+    },
+    {
+      "candidate_id": "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01",
+      "source": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5",
+        "sha256": "cfd8552cf92ada2e8525b79e4b17113fc48d80066aec99a16f7092603dd22b56"
+      },
+      "binary": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.ex5",
+        "sha256": "88297ff180999f9086a0f2eeb3d7b7a472b99ddaeadef1342b3905f67bd8b7b0"
+      }
+    }
+  ]
+}

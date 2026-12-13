@@ -1,0 +1,30 @@
+{
+  "record_type": "CURRENT_DEMO_SYMBOL_PREPARATION_SNAPSHOT",
+  "observed_client_date": "2026-12-14",
+  "observed_utc": "2026-12-13T18:01:33.934353+00:00",
+  "provider": "mcp__p1144985_demo read-only account_summary/get_symbol_info",
+  "server": "VTMarkets-Demo",
+  "account_mode": "demo",
+  "currency": "USD",
+  "account_balance": 95.22,
+  "account_equity": 95.22,
+  "account_margin": 0,
+  "account_leverage": 100,
+  "scope": "Current connected terminal only; dedicated portable terminal connection must be checked before authorized Start. Not historical evidence. Tester deposit independently requested at 10000 USD.",
+  "symbol": {
+    "name": "BTCUSD",
+    "digits": 2,
+    "point": 0.01,
+    "trade_contract_size": 1.0,
+    "volume_min": 0.01,
+    "volume_max": 100.0,
+    "volume_step": 0.01,
+    "trade_stops_level": 0,
+    "trade_freeze_level": 0,
+    "spread_points_observed": 1694,
+    "currency_profit": "USD",
+    "expiration_mode": 15,
+    "filling_mode": 2
+  },
+  "historical_clock_cost_authority": "not available"
+}

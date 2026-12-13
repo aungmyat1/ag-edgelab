@@ -1,0 +1,278 @@
+//+------------------------------------------------------------------+
+//|                                    NY_4H_Range_5M_ReEntry.mq5  |
+//|         First NY 4H Range Breakout + M5 Re-Entry Scalp (Closed)  |
+//+------------------------------------------------------------------+
+#property copyright "Local Research"
+#property version   "1.00"
+#property strict
+
+#include <Trade/Trade.mqh>
+
+input group "=== Execution & Risk ==="
+input bool   InpDryRun             = true;      // Dry-run mode (log only, no order send)
+input ulong  InpMagicNumber         = 1144985;   // EA Magic Number
+input double InpRiskPercent         = 0.25;      // Risk per trade (% of equity)
+input double InpMaxSpreadPctOfSl    = 15.0;      // Max spread as % of SL distance
+input double InpRewardToRisk        = 2.0;       // Take Profit R-multiple (e.g. 2.0 = 2R)
+input int    InpMaxTradesPerDay     = 4;         // Max trades per NY trading day (0 = unlimited)
+
+input group "=== 4H NY Range & Stop Cap ==="
+input int    InpBrokerUtcOffset     = 2;         // Broker server UTC offset (e.g. 2 or 3)
+input int    InpNyUtcOffset         = -5;        // New York UTC offset (-5 EST / -4 EDT)
+input double InpSlBufferPoints      = 5.0;       // Extra buffer points beyond breakout extreme
+input int    InpMaxSlPoints         = 400;       // Max allowed SL distance in points (0 = no cap)
+input bool   InpSkipIfExceedsMaxSl  = true;      // true = skip oversized breakout; false = clamp SL
+
+CTrade g_trade;
+
+// Daily state tracked in NY time
+int      g_currentNyDayKey    = -1;
+bool     g_rangeReady         = false;
+double   g_rangeHigh          = 0.0;
+double   g_rangeLow           = 0.0;
+int      g_breakoutDir        = 0;         // 0 = none, 1 = broke below low, -1 = broke above high
+double   g_breakoutExtreme    = 0.0;       // Low of bearish break or High of bullish break
+int      g_tradesToday        = 0;
+datetime g_lastProcessedM5    = 0;
+
+//+------------------------------------------------------------------+
+//| Convert broker server time to New York local time               |
+//+------------------------------------------------------------------+
+datetime ToNyTime(const datetime server_time)
+{
+   long utc_sec = (long)server_time - (long)InpBrokerUtcOffset * 3600;
+   return (datetime)(utc_sec + (long)InpNyUtcOffset * 3600);
+}
+
+int GetDayKey(const datetime t)
+{
+   MqlDateTime dt;
+   TimeToStruct(t, dt);
+   return dt.year * 10000 + dt.mon * 100 + dt.day;
+}
+
+//+------------------------------------------------------------------+
+//| Find first closed H4 candle of the current NY trading day        |
+//+------------------------------------------------------------------+
+bool UpdateNyFirst4HRange(const datetime ny_now)
+{
+   if(g_rangeReady)
+      return true;
+
+   MqlDateTime ny_dt;
+   TimeToStruct(ny_now, ny_dt);
+
+   // NY day starts at 00:00 NY; first H4 candle covers 00:00-04:00 NY
+   // and closes at or after 04:00 NY.
+   datetime ny_day_start = StringToTime(StringFormat("%04d.%02d.%02d 00:00:00", ny_dt.year, ny_dt.mon, ny_dt.day));
+   datetime ny_4h_close  = ny_day_start + 4 * 3600;
+
+   if(ny_now < ny_4h_close)
+      return false;
+
+   datetime server_4h_open  = ny_4h_close - 4 * 3600 - (long)InpNyUtcOffset * 3600 + (long)InpBrokerUtcOffset * 3600;
+   datetime server_4h_close = ny_4h_close - (long)InpNyUtcOffset * 3600 + (long)InpBrokerUtcOffset * 3600;
+
+   MqlRates h4_rates[];
+   int copied = CopyRates(_Symbol, PERIOD_H4, server_4h_open, server_4h_close, h4_rates);
+   if(copied <= 0)
+      return false;
+
+   // Ensure the candle has closed relative to current server time
+   if(h4_rates[0].time + PeriodSeconds(PERIOD_H4) > TimeCurrent())
+      return false;
+
+   g_rangeHigh  = h4_rates[0].high;
+   g_rangeLow   = h4_rates[0].low;
+   g_rangeReady = true;
+
+   PrintFormat("[NY_4H_RANGE] Ready for day %d | High=%.5f Low=%.5f", g_currentNyDayKey, g_rangeHigh, g_rangeLow);
+   return true;
+}
+
+//+------------------------------------------------------------------+
+//| Calculate position size from fractional equity risk              |
+//+------------------------------------------------------------------+
+double CalculateLotSize(const double sl_distance_price)
+{
+   if(sl_distance_price <= 0.0)
+      return 0.0;
+
+   double equity     = AccountInfoDouble(ACCOUNT_EQUITY);
+   double risk_money = equity * (InpRiskPercent / 100.0);
+
+   double tick_size  = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
+   double tick_value = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+   if(tick_size <= 0.0 || tick_value <= 0.0)
+      return 0.0;
+
+   double ticks = sl_distance_price / tick_size;
+   double risk_per_lot = ticks * tick_value;
+   if(risk_per_lot <= 0.0)
+      return 0.0;
+
+   double raw_lots = risk_money / risk_per_lot;
+
+   double min_lot  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+   double max_lot  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
+   double step_lot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);
+
+   double lots = MathFloor(raw_lots / step_lot) * step_lot;
+   lots = MathMax(min_lot, MathMin(max_lot, lots));
+   return NormalizeDouble(lots, 2);
+}
+
+//+------------------------------------------------------------------+
+//| Expert initialization                                            |
+//+------------------------------------------------------------------+
+int OnInit()
+{
+   g_trade.SetExpertMagicNumber(InpMagicNumber);
+   return INIT_SUCCEEDED;
+}
+
+//+------------------------------------------------------------------+
+//| Expert tick function (closed M5 bar evaluation)                 |
+//+------------------------------------------------------------------+
+void OnTick()
+{
+   datetime ny_now = ToNyTime(TimeCurrent());
+   int ny_day_key  = GetDayKey(ny_now);
+
+   if(ny_day_key != g_currentNyDayKey)
+   {
+      g_currentNyDayKey = ny_day_key;
+      g_rangeReady      = false;
+      g_rangeHigh       = 0.0;
+      g_rangeLow        = 0.0;
+      g_breakoutDir     = 0;
+      g_breakoutExtreme = 0.0;
+      g_tradesToday     = 0;
+   }
+
+   if(!UpdateNyFirst4HRange(ny_now))
+      return;
+
+   // Evaluate strictly on newly closed M5 bar (index 1)
+   datetime m5_bar0_time = iTime(_Symbol, PERIOD_M5, 0);
+   if(m5_bar0_time == 0 || m5_bar0_time == g_lastProcessedM5)
+      return;
+
+   g_lastProcessedM5 = m5_bar0_time;
+
+   MqlRates closed_bar;
+   MqlRates bars[];
+   if(CopyRates(_Symbol, PERIOD_M5, 1, 1, bars) != 1)
+      return;
+   closed_bar = bars[0];
+
+   // 1. Check for fresh breakout close outside the 4H range
+   if(closed_bar.close < g_rangeLow)
+   {
+      g_breakoutDir     = 1; // Armed for bullish re-entry long
+      g_breakoutExtreme = (g_breakoutExtreme == 0.0 || closed_bar.low < g_breakoutExtreme)
+                          ? closed_bar.low
+                          : g_breakoutExtreme;
+      return;
+   }
+   else if(closed_bar.close > g_rangeHigh)
+   {
+      g_breakoutDir     = -1; // Armed for bearish re-entry short
+      g_breakoutExtreme = (g_breakoutExtreme == 0.0 || closed_bar.high > g_breakoutExtreme)
+                          ? closed_bar.high
+                          : g_breakoutExtreme;
+      return;
+   }
+
+   // 2. Closed bar is inside [rangeLow, rangeHigh]: check re-entry trigger
+   if(g_breakoutDir == 0)
+      return;
+
+   if(InpMaxTradesPerDay > 0 && g_tradesToday >= InpMaxTradesPerDay)
+      return;
+
+   double point  = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double ask    = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double bid    = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double spread_pts = (ask - bid) / point;
+
+   if(g_breakoutDir == 1 && closed_bar.close >= g_rangeLow)
+   {
+      // Long re-entry signal
+      double sl_price = g_breakoutExtreme - InpSlBufferPoints * point;
+      double sl_dist  = ask - sl_price;
+      double sl_pts   = sl_dist / point;
+
+      if(InpMaxSlPoints > 0 && sl_pts > InpMaxSlPoints)
+      {
+         if(InpSkipIfExceedsMaxSl)
+         {
+            g_breakoutDir = 0;
+            g_breakoutExtreme = 0.0;
+            return;
+         }
+         sl_dist  = InpMaxSlPoints * point;
+         sl_price = ask - sl_dist;
+         sl_pts   = (double)InpMaxSlPoints;
+      }
+
+      if(sl_pts <= 0.0 || (spread_pts / sl_pts) * 100.0 > InpMaxSpreadPctOfSl)
+         return;
+
+      double tp_price = ask + sl_dist * InpRewardToRisk;
+      double lots     = CalculateLotSize(sl_dist);
+
+      if(InpDryRun)
+      {
+         PrintFormat("[DRY_RUN][BUY] %s lots=%.2f entry=%.5f sl=%.5f tp=%.5f spread=%.1f%% of SL",
+                     _Symbol, lots, ask, sl_price, tp_price, (spread_pts / sl_pts) * 100.0);
+      }
+      else if(lots > 0.0 && g_trade.Buy(lots, _Symbol, ask, sl_price, tp_price, "NY4H_5M_ReEntry_L"))
+      {
+         g_tradesToday++;
+      }
+
+      g_breakoutDir     = 0;
+      g_breakoutExtreme = 0.0;
+   }
+   else if(g_breakoutDir == -1 && closed_bar.close <= g_rangeHigh)
+   {
+      // Short re-entry signal
+      double sl_price = g_breakoutExtreme + InpSlBufferPoints * point;
+      double sl_dist  = sl_price - bid;
+      double sl_pts   = sl_dist / point;
+
+      if(InpMaxSlPoints > 0 && sl_pts > InpMaxSlPoints)
+      {
+         if(InpSkipIfExceedsMaxSl)
+         {
+            g_breakoutDir = 0;
+            g_breakoutExtreme = 0.0;
+            return;
+         }
+         sl_dist  = InpMaxSlPoints * point;
+         sl_price = bid + sl_dist;
+         sl_pts   = (double)InpMaxSlPoints;
+      }
+
+      if(sl_pts <= 0.0 || (spread_pts / sl_pts) * 100.0 > InpMaxSpreadPctOfSl)
+         return;
+
+      double tp_price = bid - sl_dist * InpRewardToRisk;
+      double lots     = CalculateLotSize(sl_dist);
+
+      if(InpDryRun)
+      {
+         PrintFormat("[DRY_RUN][SELL] %s lots=%.2f entry=%.5f sl=%.5f tp=%.5f spread=%.1f%% of SL",
+                     _Symbol, lots, bid, sl_price, tp_price, (spread_pts / sl_pts) * 100.0);
+      }
+      else if(lots > 0.0 && g_trade.Sell(lots, _Symbol, bid, sl_price, tp_price, "NY4H_5M_ReEntry_S"))
+      {
+         g_tradesToday++;
+      }
+
+      g_breakoutDir     = 0;
+      g_breakoutExtreme = 0.0;
+   }
+}
+

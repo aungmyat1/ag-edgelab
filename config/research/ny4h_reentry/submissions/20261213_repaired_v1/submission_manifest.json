@@ -1,0 +1,28 @@
+{
+  "candidate_id": "NY4H_REPAIRED_V1_SUPPLIED_20261213",
+  "status": "BLOCKED_SOURCE_CONFLICTS",
+  "source_attachment": "C:\\Users\\aungp\\.codex\\attachments\\42c6ff82-2d91-4b6b-aa15-1b1fcc45bf33\\Pasted text.txt",
+  "compiled": false,
+  "launched": false,
+  "clock_offset_7_status": "UNVERIFIED_OWNER_SUPPLIED",
+  "window_role": "UNASSIGNED_NOT_AUTHORIZED",
+  "performance_status": "NOT_MEASURED",
+  "artifacts": {
+    "owner_submission.txt": {
+      "sha256": "c854302f1d934e41fb6771fa29df136ef15bdfd96db36e0a5d7dbbda60b8d8ab",
+      "bytes": 28656
+    },
+    "NY4H_Repaired_v1.mq5.txt": {
+      "sha256": "9f837a73c90d1290905b39723ea1edbc6bfb108ecab53686b0d21866ea952efe",
+      "bytes": 25669
+    },
+    "NY4H_Repaired_v1_M5_RealTicks.ini.draft": {
+      "sha256": "6728f547fbe3fe18e62c9f61911f3e7e4e9b97a3cc4bebd2b3db3725196cffe0",
+      "bytes": 318
+    },
+    "NY4H_Repaired_v1.set.draft": {
+      "sha256": "416c9600248a53dfcbfb10653dd1b335cd1ce3a88c973081686bd7f89a9a877e",
+      "bytes": 317
+    }
+  }
+}

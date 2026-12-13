@@ -1,0 +1,33 @@
+{
+  "record_type": "OWNER_BACKTEST_DISPOSITION_20261213_V1",
+  "authority": "User supplied disposition as request, followed by explicit instruction to record and prepare",
+  "decision_sheet_sha256": "b6bd3aee936459437ff47ea8b890b2e3ed56f11fed94a556abef263b27702171",
+  "owner_attachment": "C:\\Users\\aungp\\.codex\\attachments\\5d1683aa-d4a2-44da-ae3a-3a863f95d656\\Pasted text.txt",
+  "owner_attachment_sha256": "edeccd16a69f67aaa5d1a716d93c3af472a520ee14c91b2e7605574180b904ff",
+  "A": "P1490_QUARANTINED_NON_PROMOTABLE_UNRESOLVED_HISTORICAL_AUTHORITY_CONFLICT",
+  "B": "NY4H_RULES_IMPLEMENTATION_AND_COMPILE_APPROVED",
+  "C": {
+    "development": [
+      "2026-08-01",
+      "2026-10-01"
+    ],
+    "role": "EXPOSED_DATA",
+    "prospective_oos_reservation": [
+      "2027-01-01",
+      "2027-04-01"
+    ],
+    "oos_launches": 0
+  },
+  "D": {
+    "candidate": "NY4H_REENTRY_RESEARCH_V1_02",
+    "dry_run_launches_max": 1,
+    "consumed": 0,
+    "retries": 0,
+    "prelaunch_conditions_still_required": true,
+    "performance_launches": 0
+  },
+  "E": "DRY_RUN_TRUE_ONLY",
+  "current_edge_status": "UNVERIFIED",
+  "launch_readiness": "INCOMPLETE_CLOCK_AUTHORITY_AND_INDEPENDENT_REVIEW",
+  "historical_delta_cause": "not available"
+}

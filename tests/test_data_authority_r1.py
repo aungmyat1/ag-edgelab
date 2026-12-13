@@ -15,6 +15,7 @@ store, and no dependency on the 5.8 GB raw corpus.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -616,10 +617,19 @@ class TestEvidenceVerifier:
     def _run(self, *args):
         return subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "verify_external_artifacts.py"),
-             *args], capture_output=True, text=True)
+             *args], capture_output=True, text=True, encoding="utf-8", errors="strict",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"})
 
     def test_verifier_passes_on_a_clean_checkout(self):
-        assert self._run().returncode == 0
+        result = self._run()
+        assert result.returncode == 0, result.stderr
+        assert "VERIFIED" in result.stdout
+
+    def test_verifier_unicode_output_is_decoded_without_loss(self):
+        result = self._run()
+        assert result.returncode == 0, result.stderr
+        assert "\ufffd" not in result.stdout
+        assert "\u2026" in result.stdout
 
     def test_registry_content_addressed_entries_are_self_consistent(self):
         registry = json.loads(

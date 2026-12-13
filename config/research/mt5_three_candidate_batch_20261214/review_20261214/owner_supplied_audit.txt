@@ -1,0 +1,626 @@
+Ran terminal command: git --no-pager branch --show-current; git --no-pager log --oneline -3; git --no-pager status --porcelain | Select-Object -First 20
+
+Read skill `mql5-quant-governance`
+Completed with input: {"skill":"mql5-quant-governance"}
+
+Ran terminal command: Get-ChildItem -Force | Select-Object Mode,Name; Write-Output "---"; Get-ChildItem config\research -Recurse | Select-Object FullName,Length
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\MT5_THREE_CANDIDATE_READY_20261214.md"
+}
+
+Ran terminal command: Get-ChildItem config\research -Recurse -File | ForEach-Object { $_.FullName + "  " + $_.Length }
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\AGENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_three_candidate_batch_20261214\\spec.json"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_three_candidate_batch_20261214\\preparation_receipt.json"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_three_candidate_batch_20261214\\validation_receipt.json"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\mt5_three_candidate_batch_20261214\\owner_launch_proposal.json"
+}
+
+Ran terminal command: $m='C:\Users\aungp\AppData\Local\EdgeLab\Backtests\MT5_DEV_PREP_20261214_R1\staging_manifest.json'; if (Test-Path $m) { (Get-FileHash $m -Algorithm SHA256).Hash.ToLower(); (Get-Item $m).Length } else { "MISSING" }
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\MT5_DEV_PREP_20261214_R1\\staging_manifest.json"
+}
+
+Ran terminal command: $m = Get-Content 'C:\Users\aungp\AppData\Local\EdgeLab\Backtests\MT5_DEV_PREP_20261214_R1\staging_manifest.json' -Raw | ConvertFrom-Json
+$rows = @()
+foreach ($a in $m.artifacts) {
+  if (Test-Path -LiteralPath $a.path) {
+    $h = (Get-FileHash -LiteralPath $a.path -Algorithm SHA256).Hash.ToLower()
+    $len = (Get-Item -LiteralPath $a.path).Length
+    $ok = if ($h -eq $a.sha256) { "MATCH" } else { "MISMATCH" }
+    $lok = if ($len -eq $a.bytes) { "len-ok" } else { "LEN-DIFF($len vs $($a.bytes))" }
+  } else { $h="MISSING"; $ok="MISSING"; $lok="" }
+  $rows += [pscustomobject]@{role=$a.role; ok=$ok; len=$lok; path=$a.path}
+}
+$rows | Format-Table -AutoSize -Wrap
+Write-Output "=== terminal exe ==="
+$te = $m.terminal_executable_sha256
+$tp = "$($m.terminal_root)\terminal64.exe"
+if (Test-Path -LiteralPath $tp) { $th=(Get-FileHash -LiteralPath $tp -Algorithm SHA256).Hash.ToLower(); if ($th -eq $te) {"terminal64.exe MATCH"} else {"terminal64.exe MISMATCH $th"} } else {"terminal64.exe MISSING"}
+
+Ran terminal command: $spec = Get-Content 'config\research\mt5_three_candidate_batch_20261214\spec.json' -Raw | ConvertFrom-Json
+foreach ($c in $spec.candidates) {
+  Write-Output "=== $($c.label) $($c.candidate_id) ==="
+  foreach ($k in @('build_manifest_path','source','binary','preset','clock')) {
+    $o = $c.$k
+    if ($null -eq $o) { continue }
+    if ($k -eq 'build_manifest_path') { $p=$o; $exp=$c.build_manifest_sha256 } else { $p=$o.path; $exp=$o.sha256 }
+    if (Test-Path -LiteralPath $p) { $h=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLower(); $s = if ($h -eq $exp) {"MATCH"} else {"MISMATCH actual=$h"} } else { $s="MISSING" }
+    Write-Output ("  {0,-20} {1}" -f $k, $s)
+  }
+}
+Write-Output "=== spec.json self hash ==="
+(Get-FileHash 'config\research\mt5_three_candidate_batch_20261214\spec.json' -Algorithm SHA256).Hash.ToLower()
+Write-Output "=== proposal self hash ==="
+(Get-FileHash 'config\research\mt5_three_candidate_batch_20261214\owner_launch_proposal.json' -Algorithm SHA256).Hash.ToLower()
+Write-Output "=== profile snapshot self hash ==="
+(Get-FileHash 'config\research\mt5_three_candidate_batch_20261214\terminal_profile_snapshot.json' -Algorithm SHA256).Hash.ToLower()
+Write-Output "=== prep tool + tests ==="
+foreach ($p in @('scripts\prepare_mt5_batch.py','tests\test_prepare_mt5_batch.py','tests\ny4h_exec_v100_source_harness.cjs')) { if (Test-Path $p) { "$p " + (Get-FileHash $p -Algorithm SHA256).Hash.ToLower() } else { "$p MISSING" } }
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\build_manifest.json"
+}
+
+Ran terminal command: $root='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research'
+foreach ($f in @('config\EdgeLab_Prepared\MT5_DEV_PREP_20261214_R1\MT5_DEV_PREP_20261214_R1_NY4H_PERF.ini','config\EdgeLab_Prepared\MT5_DEV_PREP_20261214_R1\MT5_DEV_PREP_20261214_R1_NY4H_DIAG.ini','config\EdgeLab_Prepared\MT5_DEV_PREP_20261214_R1\MT5_DEV_PREP_20261214_R1_SD8EMA_PERF.ini','config\EdgeLab_Prepared\MT5_DEV_PREP_20261214_R1\MT5_DEV_PREP_20261214_R1_SD8EMA_DIAG.ini','config\EdgeLab_Prepared\MT5_DEV_PREP_20261214_R1\MT5_DEV_PREP_20261214_R1_PIVOTA_PERF.ini','config\EdgeLab_Prepared\MT5_DEV_PREP_20261214_R1\MT5_DEV_PREP_20261214_R1_PIVOTA_DIAG.ini')) {
+  Write-Output "===== $f ====="
+  Get-Content -LiteralPath (Join-Path $root $f)
+}
+
+Ran terminal command: $root='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Profiles\Tester'
+foreach ($f in @('MT5_DEV_PREP_20261214_R1_NY4H_PERF.set','MT5_DEV_PREP_20261214_R1_NY4H_DIAG.set','MT5_DEV_PREP_20261214_R1_SD8EMA_PERF.set','MT5_DEV_PREP_20261214_R1_SD8EMA_DIAG.set','MT5_DEV_PREP_20261214_R1_PIVOTA_PERF.set','MT5_DEV_PREP_20261214_R1_PIVOTA_DIAG.set')) {
+  Write-Output "===== $f ====="
+  Get-Content -LiteralPath (Join-Path $root $f)
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\governance\\ny4h_exec_v100_owner_preregistration_20261213.json"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\governance\\ny4h_owner_disposition_20261213.json"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\governance\\ny4h_rule_retention_owner_decision_20261213.json"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\governance\\pivot_child_a_review_disposition_20261214.json"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\exec_v100\\NY4H_Reentry_Exec_v100.mq5"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\diagnostic_v101\\SD_8EMA_Diag_TesterOnly_v101.mq5"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5"
+}
+
+Ran terminal command: Get-Content 'config\research\ny4h_reentry\exec_v100\PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv'; Write-Output "--- profile snapshot ---"; Get-Content 'config\research\mt5_three_candidate_batch_20261214\terminal_profile_snapshot.json'; Write-Output "--- demo snapshot ---"; Get-Content 'config\research\mt5_three_candidate_batch_20261214\current_demo_snapshot.json'
+
+Read , lines 1 to 200
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5",
+  "view_range": [
+    1,
+    200
+  ]
+}
+
+Read , lines 200 to 420
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5",
+  "view_range": [
+    200,
+    420
+  ]
+}
+
+Read , lines 420 to 560
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\pivot_ema_rsi\\policy_a_v101\\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5",
+  "view_range": [
+    420,
+    560
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\PIVOT_DUAL_EMA_RSI_UPDATE_REVIEW_20261214.md"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\SD_8EMA_SUBMISSION_REVIEW_20261213.md"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\SD_8EMA_DIAGNOSTIC_V101_20261213.md"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\PIVOT_CHILD_A_V101_20261214.md"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\NY4H_EXEC_RECONCILIATION_AND_EXPLORATORY_PROPOSAL_20261214.md"
+}
+
+Ran terminal command: foreach ($p in @('config\research\sd_8ema\diagnostic_v101\build_manifest.json','config\research\pivot_ema_rsi\policy_a_v101\build_manifest.json')) {
+  Write-Output "===== $p ====="
+  $j = Get-Content $p -Raw | ConvertFrom-Json
+  $j.PSObject.Properties | Where-Object { $_.Name -notin @('artifacts','members','files') } | ForEach-Object { "$($_.Name) = $($_.Value)" }
+  Write-Output "--- artifact entries ---"
+  foreach ($k in @('artifacts','members','files')) { if ($j.$k) { $j.$k | ForEach-Object { "$($_.role) | $($_.path) | $($_.sha256) | $($_.bytes)" } } }
+}
+
+Ran terminal command: foreach ($p in @('config\research\ny4h_reentry\exec_v100\build_manifest.json','config\research\sd_8ema\diagnostic_v101\build_manifest.json','config\research\pivot_ema_rsi\policy_a_v101\build_manifest.json')) {
+  Write-Output "===== $p ====="
+  $j = Get-Content $p -Raw | ConvertFrom-Json
+  foreach ($a in $j.artifacts) {
+    if (Test-Path -LiteralPath $a.path) {
+      $h=(Get-FileHash -LiteralPath $a.path -Algorithm SHA256).Hash.ToLower()
+      $len=(Get-Item -LiteralPath $a.path).Length
+      $s = if ($h -eq $a.sha256) {"MATCH"} else {"MISMATCH actual=$h"}
+      $l = if ($len -eq $a.bytes) {"len-ok"} else {"LEN-DIFF $len vs $($a.bytes)"}
+    } else { $s="MISSING"; $l="" }
+    Write-Output ("  {0,-8} {1,-10} {2}  {3}" -f $s,$l,(Split-Path $a.path -Leaf),$a.path)
+  }
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\governance\\BRANCHING_POLICY_V1.md"
+}
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\scripts\\prepare_mt5_batch.py"
+}
+
+Ran terminal command: $epochs = @(1785542400,1792900800,1793520000,1798761600)
+foreach ($e in $epochs) { "$e -> " + ([DateTimeOffset]::FromUnixTimeSeconds($e).UtcDateTime.ToString('yyyy-MM-dd HH:mm:ss')) + " UTC" }
+Write-Output "--- window bounds ---"
+foreach ($d in @('2026-08-01','2026-10-01','2027-01-01','2027-04-01')) { $dt=[DateTime]::ParseExact($d,'yyyy-MM-dd',$null); $u=[DateTimeOffset]::new($dt,[TimeSpan]::Zero).ToUnixTimeSeconds(); "$d -> $u" }
+Write-Output "--- profile ---"
+$p='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Profiles\Charts\SCALPING_RESEARCH_EMPTY\chart01.chr'
+if (Test-Path -LiteralPath $p) { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLower() } else { "PROFILE CHART MISSING" }
+Write-Output "--- capture dirs ---"
+Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\Backtests\MT5_DEV_PREP_20261214_R1\captures' -Recurse -Directory | ForEach-Object { $_.FullName }
+Write-Output "--- report dirs ---"
+Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\reports\EdgeLab_Prepared' -Recurse | ForEach-Object { $_.FullName }
+Write-Output "--- local agents ---"
+Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\Tester' -Directory | ForEach-Object { $_.Name }
+
+Ran terminal command: Write-Output "=== README (head) ==="; Get-Content README.md -TotalCount 60
+Write-Output "=== docs listing ==="; Get-ChildItem docs -Recurse -File | Select-Object -ExpandProperty FullName
+Write-Output "=== governance listing ==="; Get-ChildItem config\governance -File | Select-Object -ExpandProperty Name
+
+Search for `to_exclusive|ToDate|inclusive`
+
+Ran terminal command: Write-Output "=== candidate_ledger (grep three candidates) ==="
+Select-String -Path config\governance\candidate_ledger.json -Pattern 'NY4H_REENTRY_EXEC_V1_00|SD_8EMA_DIAG_TESTER_ONLY_V1_01|PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01|MT5_DEV_PREP' -SimpleMatch | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+Write-Output "=== oos_access_log ==="
+Get-Content config\governance\oos_access_log.json -Raw
+Write-Output "=== edge_status_vocabulary ==="
+Get-Content config\governance\edge_status_vocabulary.json -Raw
+
+Ran terminal command: foreach ($p in @('C:\Users\aungp\AppData\Local\EdgeLab\Backtests\NY4H_exec_v100_build_20261213\compile.log','C:\Users\aungp\AppData\Local\EdgeLab\Backtests\SD8EMA_v101_build_20261213\compile.log','C:\Users\aungp\AppData\Local\EdgeLab\Backtests\Pivot_Child_A_v101_build_20261214\compile.log')) {
+  Write-Output "===== $p ====="
+  Get-Content -LiteralPath $p -TotalCount 25
+  Write-Output "... (tail)"
+  Get-Content -LiteralPath $p -Tail 8
+}
+
+Ran terminal command: $db='C:\Users\aungp\AppData\Local\EdgeLab\Backtests\backtest_catalog.sqlite3'
+Write-Output "=== db hash ==="; (Get-FileHash $db -Algorithm SHA256).Hash.ToLower()
+Write-Output "=== tables ==="
+& .\.venv\Scripts\python.exe -X utf8 -c "import sqlite3,sys; c=sqlite3.connect('file:$db?mode=ro',uri=True); print([r[0] for r in c.execute(\"select name from sqlite_master where type='table'\")])"
+Tool execution failed with exit code 1
+
+Ran terminal command: Get-Content config\governance\candidate_ledger.json -Raw | Select-Object -First 1 | ForEach-Object { $_.Substring(0, [Math]::Min(3000, $_.Length)) }
+
+Ran terminal command: @'
+import sqlite3
+db = r"C:\Users\aungp\AppData\Local\EdgeLab\Backtests\backtest_catalog.sqlite3"
+c = sqlite3.connect("file:" + db.replace("\\","/") + "?mode=ro", uri=True)
+tabs = [r[0] for r in c.execute("select name from sqlite_master where type='table'")]
+print("TABLES:", tabs)
+for t in tabs:
+    n = c.execute("select count(*) from " + t).fetchone()[0]
+    print(" ", t, n)
+print("--- strategy_versions ---")
+cols = [r[1] for r in c.execute("PRAGMA table_info(strategy_versions)")]
+print(cols)
+for r in c.execute("select * from strategy_versions"):
+    print(r)
+print("--- backtest_runs ---")
+cols = [r[1] for r in c.execute("PRAGMA table_info(backtest_runs)")]
+print(cols)
+for r in c.execute("select * from backtest_runs"):
+    print(r)
+'@ | .\.venv\Scripts\python.exe -X utf8 -
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\AGENT_IMPLEMENTATION_GUIDE.md"
+}
+
+Search for `NY4H|SD_8EMA|PIVOT|MT5_DEV_PREP`
+
+Ran terminal command: .\.venv\Scripts\python.exe -X utf8 scripts\prepare_mt5_batch.py --check 'C:\Users\aungp\AppData\Local\EdgeLab\Backtests\MT5_DEV_PREP_20261214_R1\staging_manifest.json'; Write-Output "EXIT=$LASTEXITCODE"
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\NY4H_EXEC_V100_PREREGISTRATION_20261213.md"
+}
+
+Ran terminal command: $a='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\Tester\Agent-127.0.0.1-3000\MQL5\Files'
+Write-Output "=== agent MQL5/Files ==="; if (Test-Path $a) { Get-ChildItem $a -Recurse | ForEach-Object { "$($_.Length)`t$($_.FullName)" } } else { "MISSING" }
+Write-Output "=== terminal MQL5/Files ==="; Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Files' -Recurse | ForEach-Object { "$($_.Length)`t$($_.FullName)" }
+Write-Output "=== agent MQL5/Experts ==="; Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\Tester\Agent-127.0.0.1-3000\MQL5' -Directory | ForEach-Object { $_.Name }
+Write-Output "=== terminal MQL5/Experts/EdgeLab_Prepared ==="; Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Experts\EdgeLab_Prepared' -Recurse | ForEach-Object { "$($_.Length)`t$($_.FullName)" }
+
+Ran terminal command: foreach ($p in @('config\research\ny4h_reentry\exec_v100\NY4H_Reentry_Exec_v100.set.draft','config\research\sd_8ema\diagnostic_v101\SD_8EMA_Diag_TesterOnly_v101.set.draft','config\research\pivot_ema_rsi\policy_a_v101\Pivot_Dual_Ema_Rsi_Child_A_v101.set.draft','config\research\ny4h_reentry\exec_v100\NY4H_Reentry_Exec_v100.ini.draft')) {
+  Write-Output "===== $p ====="
+  $b=[System.IO.File]::ReadAllBytes((Resolve-Path $p))
+  Write-Output ("first bytes: " + (($b[0..3] | ForEach-Object { $_.ToString('x2') }) -join ' '))
+  Get-Content $p
+}
+
+Ran terminal command: $r='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research'
+Write-Output "=== bases ==="; Get-ChildItem "$r\bases" -Recurse -Depth 2 | ForEach-Object { "$($_.Length)`t$($_.FullName)" } | Select-Object -First 40
+Write-Output "=== profiles ==="; Get-ChildItem "$r\MQL5\Profiles" -Recurse | ForEach-Object { "$($_.Length)`t$($_.FullName)" }
+Write-Output "=== terminal root files ==="; Get-ChildItem $r -File | ForEach-Object { "$($_.Length)`t$($_.Name)" }
+Write-Output "=== config dir ==="; Get-ChildItem "$r\config" -Recurse -Depth 1 | ForEach-Object { "$($_.Length)`t$($_.FullName)" } | Select-Object -First 30
+
+Ran terminal command: git --no-pager diff --stat; Write-Output "=== untracked count ==="; (git status --porcelain | Measure-Object).Count; Write-Output "=== is config/research tracked? ==="; git --no-pager ls-files config/research | Select-Object -First 5; Write-Output "=== branch list ==="; git --no-pager branch -a
+
+Ran terminal command: Write-Output "=== local vs origin ==="; git --no-pager rev-parse HEAD; git --no-pager rev-parse origin/research/mt5-three-candidate-readiness 2>$null
+Write-Output "=== 64574c6 exists? ==="; git --no-pager cat-file -t 64574c6af6e90440b2f539b64e2cf4158c8d8d6d 2>&1
+Write-Output "=== does 64574c6 contain config/research? ==="; git --no-pager ls-tree -r --name-only 64574c6af6e90440b2f539b64e2cf4158c8d8d6d 2>&1 | Select-String 'config/research|docs/MT5_THREE|scripts/prepare_mt5_batch|tests/test_prepare_mt5_batch' | Select-Object -First 20
+Write-Output "=== 85f50a6 ==="; git --no-pager log --oneline -1 85f50a64d2c2524a929a96656e13925fda9109b6 2>&1
+Write-Output "=== .gitignore relevant ==="; Select-String -Path .gitignore -Pattern 'research|config' | ForEach-Object { $_.Line }
+
+Ran terminal command: $files = @(
+ 'config/research/ny4h_reentry/exec_v100/NY4H_Reentry_Exec_v100.mq5',
+ 'config/research/sd_8ema/diagnostic_v101/SD_8EMA_Diag_TesterOnly_v101.mq5',
+ 'config/research/pivot_ema_rsi/policy_a_v101/Pivot_Dual_Ema_Rsi_Child_A_v101.mq5',
+ 'config/research/mt5_three_candidate_batch_20261214/spec.json',
+ 'scripts/prepare_mt5_batch.py',
+ 'tests/test_prepare_mt5_batch.py',
+ 'docs/MT5_THREE_CANDIDATE_READY_20261214.md')
+foreach ($f in $files) {
+  $wt = (git hash-object -- $f)
+  $in645 = (git rev-parse "64574c6:$f" 2>$null)
+  $inHead = (git rev-parse "HEAD:$f" 2>$null)
+  Write-Output ("{0}`n  worktree={1}`n  64574c6 ={2}`n  HEAD    ={3}" -f $f,$wt,$in645,$inHead)
+}
+Write-Output "=== modified tests vs 64574c6 ==="
+foreach ($f in @('tests/test_data_authority_r1.py','tests/test_stv2_funnel_identity.py','tests/test_target_policy_v0_6.py','tests/test_target_v0_5.py')) {
+  $wt=(git hash-object -- $f); $in645=(git rev-parse "64574c6:$f" 2>$null); $inHead=(git rev-parse "HEAD:$f" 2>$null)
+  Write-Output ("{0}`n  worktree={1}`n  64574c6 ={2}`n  HEAD    ={3}" -f $f,$wt,$in645,$inHead)
+}
+
+Ran terminal command: git --no-pager diff -- tests/test_data_authority_r1.py tests/test_stv2_funnel_identity.py tests/test_target_policy_v0_6.py tests/test_target_v0_5.py
+
+Search for `2027|OOS|holdout|MT5|Strategy Tester`
+
+Search for `MT5|Strategy Tester|broker|execution`
+
+Ran terminal command: $c='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Profiles\Charts\SCALPING_RESEARCH_EMPTY\chart01.chr'
+Write-Output "=== expert/EA references in chart ==="
+Select-String -Path $c -Pattern 'expert|Expert|\.ex5|EdgeLab' -AllMatches | ForEach-Object { "$($_.LineNumber): $($_.Line)" } | Select-Object -First 20
+Write-Output "=== chart size/hash ==="; (Get-Item $c).Length; (Get-FileHash $c -Algorithm SHA256).Hash.ToLower()
+Write-Output "=== order.wnd ==="; Get-Content 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Profiles\Charts\SCALPING_RESEARCH_EMPTY\order.wnd'
+
+Ran terminal command: @'
+import sqlite3, json
+db = r"C:\Users\aungp\AppData\Local\EdgeLab\Backtests\backtest_catalog.sqlite3"
+c = sqlite3.connect("file:" + db.replace("\\","/") + "?mode=ro", uri=True)
+c.row_factory = sqlite3.Row
+print("== strategy_versions ==")
+for r in c.execute("select * from strategy_versions"):
+    d = dict(r)
+    print({k: (str(v)[:120]) for k, v in d.items()})
+print("== backtest_runs ==")
+for r in c.execute("select * from backtest_runs"):
+    print({k: str(v)[:200] for k, v in dict(r).items()})
+print("== ingestion_receipts ==")
+for r in c.execute("select * from ingestion_receipts"):
+    print({k: str(v)[:200] for k, v in dict(r).items()})
+'@ | .\.venv\Scripts\python.exe -X utf8 - 2>&1 | Select-Object -First 60
+
+Ran terminal command: .\.venv\Scripts\python.exe -X utf8 -m pytest -q -W error tests/test_prepare_mt5_batch.py tests/test_sd8ema_v101_source_behavior.py tests/test_pivot_child_a_v101_source_behavior.py 2>&1 | Select-Object -Last 25
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\scripts\\ny4h_diagnostic_preflight.py"
+}
+
+Ran terminal command: .\.venv\Scripts\python.exe -X utf8 -m pytest -q -W error 2>&1 | Select-Object -Last 15
+
+Read 
+Completed with input: {
+  "path": "D:\\edge lab bybit\\ag-edgelab\\tests\\test_prepare_mt5_batch.py"
+}
+
+Ran terminal command: $r='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research'
+Write-Output "=== BTCUSD tick cache ==="; Get-ChildItem "$r\bases\VTMarkets-Demo\ticks\BTCUSD" -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Length)`t$($_.Name)" }
+Write-Output "=== BTCUSD history ==="; Get-ChildItem "$r\bases\VTMarkets-Demo\history\BTCUSD" -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Length)`t$($_.Name)" }
+Write-Output "=== any 202610 anywhere ==="; Get-ChildItem "$r\bases" -Recurse -Filter '*202610*' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }
+Write-Output "=== P1491 INI search ==="; Get-ChildItem 'C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\9BB124B7D418C7FB69DF2865535BA9BF\config' -Recurse -Filter '*.ini' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }
+Write-Output "=== EdgeLab_P1491 bundle ==="; Get-ChildItem 'C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\Common\Files\EdgeLab_P1491_Exploratory' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 30 | ForEach-Object { "$($_.Length)`t$($_.FullName)" }
+
+Ran terminal command: $b='C:\Users\aungp\AppData\Roaming\MetaQuotes\Terminal\Common\Files\EdgeLab_P1491_Exploratory\P1491_EXP_DEV_20261213T160433Z'
+Write-Output "=== applied_tester_section.ini ==="; Get-Content "$b\applied_tester_section.ini"
+Write-Output "=== P1491.ini ==="; Get-Content "$b\P1491.ini"
+Write-Output "=== result.json ==="; Get-Content "$b\result.json"
+Write-Output "=== launch_consumption.json ==="; Get-Content "$b\launch_consumption.json"
+
+Read Terminal
+Completed with input: {
+  "shellId": "fullsuite",
+  "delay": 120
+}
+
+Read Terminal
+Completed with input: {
+  "delay": 180,
+  "shellId": "fullsuite"
+}
+
+Ran terminal command: $r='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research'
+Write-Output "=== terminal.ini tester/agent keys ==="
+Select-String -Path "$r\config\terminal.ini" -Pattern 'Agent|Tester|Portable|Profile' | ForEach-Object { "$($_.LineNumber): $($_.Line)" } | Select-Object -First 30
+Write-Output "=== common.ini ==="; Get-Content "$r\config\common.ini"
+Write-Output "=== running MT5 processes ==="
+Get-Process -Name terminal64,metatester64,metaeditor64 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,StartTime
+Write-Output "=== agent dirs ==="; Get-ChildItem "$r\Tester" -Directory | ForEach-Object { $_.Name }
+
+Ran terminal command: .\.venv\Scripts\python.exe -X utf8 -m pytest -q -W error tests/test_prepare_mt5_batch.py tests/test_sd8ema_v101_source_behavior.py tests/test_pivot_child_a_v101_source_behavior.py --collect-only 2>&1 | Select-Object -Last 20
+
+Ran terminal command: $r='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research'
+Write-Output "=== process path ==="
+Get-Process -Id 20400 | Select-Object -ExpandProperty Path
+Write-Output "=== terminal.ini [Tester] section ==="
+$lines = Get-Content "$r\config\terminal.ini"
+$start = ($lines | Select-String -Pattern '^\[Tester\]$').LineNumber
+$lines[($start-1)..($start+40)]
+Write-Output "=== AllowLiveTrading / Experts keys ==="
+Select-String -Path "$r\config\terminal.ini" -Pattern 'AllowLiveTrading|AllowDllImport|Enabled|Account|Profile|Chart|Api' | ForEach-Object { "$($_.LineNumber): $($_.Line)" }
+
+Ran terminal command: Write-Output "=== v1.02 frozen artifacts ==="
+foreach ($p in @('config\research\ny4h_reentry\approved_v102\NY4H_Reentry_Research_v102.mq5','config\research\ny4h_reentry\approved_v102\NY4H_Reentry_Research_v102.ex5')) { if (Test-Path $p) { "$p " + (Get-FileHash $p -Algorithm SHA256).Hash.ToLower() } else { "$p MISSING" } }
+Write-Output "=== P1490 artifacts ==="
+Get-ChildItem 'config\research\p1490_indicator_market\generated' -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name) " + (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower() }
+Write-Output "=== audit CSV anywhere in research terminal ==="
+Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research' -Recurse -Filter 'MT5_DEV_PREP_20261214_R1_*.csv' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }
+Write-Output "=== agent sandbox MQL5 tree ==="
+Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\Tester\Agent-127.0.0.1-3000\MQL5' -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Length)`t$($_.FullName)" }
+Write-Output "=== reports dir exists ==="
+Test-Path 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\reports\EdgeLab_Prepared\MT5_DEV_PREP_20261214_R1_NY4H_PERF'
+
+Ran terminal command: .\.venv\Scripts\python.exe -X utf8 -m pytest -q -W error --collect-only 2>&1 | Select-Object -Last 3
+
+Ran terminal command: $o = .\.venv\Scripts\python.exe -X utf8 -m pytest -q -W error --collect-only 2>&1; ($o | Select-String -Pattern '^\d+ tests collected|tests collected|error' | Select-Object -Last 3); ($o | Select-String -Pattern '^tests/' | Measure-Object).Count
+
+Ran terminal command: $o = .\.venv\Scripts\python.exe -X utf8 -m pytest -q -W error --collect-only 2>&1; $sum=0; foreach ($l in $o) { if ($l -match '^tests/.*:\s*(\d+)$') { $sum += [int]$Matches[1] } }; "TOTAL=$sum"; $o | Select-Object -Last 2
+
+Ran terminal command: Write-Output "=== NY4H key lines ==="
+Select-String -Path 'config\research\ny4h_reentry\exec_v100\NY4H_Reentry_Exec_v100.mq5' -Pattern 'dayCount\+\+|FileIsExist|InpMinRangePoints|InpSLBufferPoints|SIZE_CLAMPED|InpMaxTradesPerNYDay|InpCutoffNYHour|TimeCurrent\(\)|InpMaxSpreadToSLPct|trade\.Buy|trade\.Sell|bool done' | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+Write-Output "=== SD8EMA key lines ==="
+Select-String -Path 'config\research\sd_8ema\diagnostic_v101\SD_8EMA_Diag_TesterOnly_v101.mq5' -Pattern 'g_trade\.Buy|g_trade\.Sell|g_cnt_orders_sent|PositionsTotal|InpSlBufferPoints|InpMinWickRatio|MQL_OPTIMIZATION|MQL_FORWARD|InpDryRun' | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+Write-Output "=== Pivot key lines ==="
+Select-String -Path 'config\research\pivot_ema_rsi\policy_a_v101\Pivot_Dual_Ema_Rsi_Child_A_v101.mq5' -Pattern 'HasOpenPositionForSymbolMagic|g_trade\.Buy|g_trade\.Sell|ORDER_FAIL|PLAN_BASIS|MQL_OPTIMIZATION|MQL_FORWARD|InpSinglePosGuard|CopyRates\(_Symbol, PERIOD_D1' | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" }
+Write-Output "=== P1490 path ==="
+Test-Path 'config\research\p1490_indicator_market'; Get-ChildItem 'config\research' -Directory | ForEach-Object { $_.Name }
+
+Ran terminal command: $r='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research'
+Write-Output "=== portable Include ==="
+Get-ChildItem "$r\MQL5\Include" -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Length)`t$($_.FullName)" }
+Write-Output "=== portable MQL5 top ==="
+Get-ChildItem "$r\MQL5" -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Mode)`t$($_.Name)" }
+Write-Output "=== p1490 generated ==="
+Test-Path 'D:\edge lab bybit\ag-edgelab\config\research\p1490_indicator_market\generated'
+Get-ChildItem 'D:\edge lab bybit\ag-edgelab\config\research\p1490_indicator_market' -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Length)`t$($_.FullName)" } | Select-Object -First 20
+Write-Output "=== portable Tester tree ==="
+Get-ChildItem "$r\Tester" -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Mode)`t$($_.Name)" }
+
+Search for `Trade\.mqh|Trade$|Include\\Trade|p1490|generated`
+
+Ran terminal command: $p='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Include\Trade\Trade.mqh'
+(Get-FileHash $p -Algorithm SHA256).Hash.ToLower()
+Write-Output "pinned=96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed"
+Write-Output "=== portable terminal has P1491 expert? ==="
+Test-Path 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Experts\Research_Releases'
+Write-Output "=== portable MQL5/Experts top ==="
+Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Experts' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }
+
+`Verify portable include hash` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "648",
+  "delay": 0
+}
+
+Ran terminal command: $b='C:\Users\aungp\AppData\Local\EdgeLab\Backtests\backups\before_three_candidate_preparation_20261213T180254Z.sqlite3'
+if (Test-Path $b) { "backup " + (Get-FileHash $b -Algorithm SHA256).Hash.ToLower() } else { "backup MISSING" }
+cd "D:\edge lab bybit\ag-edgelab"
+@'
+import sqlite3
+db = r"C:\Users\aungp\AppData\Local\EdgeLab\Backtests\backtest_catalog.sqlite3"
+c = sqlite3.connect("file:" + db.replace("\\","/") + "?mode=ro", uri=True)
+print("journal_meta:", [r for r in c.execute("select * from journal_meta")])
+print("dispositions:", [r for r in c.execute("select * from dispositions")])
+'@ | .\.venv\Scripts\python.exe -X utf8 -
+
+Ran terminal command: $t='C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\MQL5\Include\Trade\Trade.mqh'
+Select-String -Path $t -Pattern 'm_deviation|SetDeviationInPoints|deviation=' | ForEach-Object { "$($_.LineNumber): $($_.Line.Trim())" } | Select-Object -First 20
+Write-Output "=== CTrade ctor ==="
+Select-String -Path $t -Pattern 'CTrade::CTrade|void CTrade::CTrade' -Context 0,12 | ForEach-Object { $_.Line; $_.Context.PostContext }
+
+Ran terminal command: git --no-pager diff --check; Write-Output "diff-check-exit=$LASTEXITCODE"
+Write-Output "=== log files present ==="
+Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\logs' -Filter '*.log' | ForEach-Object { "$($_.Length)`t$($_.Name)" }
+Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\Tester\logs' -Filter '*.log' | ForEach-Object { "$($_.Length)`t$($_.Name)" }
+Get-ChildItem 'C:\Users\aungp\AppData\Local\EdgeLab\MT5Research\Tester\Agent-127.0.0.1-3000\logs' -Filter '*.log' | ForEach-Object { "$($_.Length)`t$($_.Name)" }
+
+## Review scope and disclosure
+
+Read-only review. I ran no compile, no MT5 launch, no order, consumed no budget, and opened no OOS/holdout data. I did execute two read-only checks: `scripts/prepare_mt5_batch.py --check <staging_manifest>` (exit 0) and the pytest suite (exit 0, 1601 collected / 94 files, matching `validation_receipt.json`). No file was modified.
+
+**Branch/authority check:** current branch is `research/mt5-three-candidate-readiness`, HEAD = `85f50a64d2c2524a929a96656e13925fda9109b6` = `origin/research/mt5-three-candidate-readiness` = `origin/main` tip. The branch has **no commits of its own**; all 31 changed/untracked paths are working-tree state. `preparation_receipt.json` records `FINAL_SHA=NOT_COMMITTED`, `TREE_SHA=NOT_COMMITTED`, `WORKTREE_CLEAN=NO`. Authority documents read: `README.md`, `AGENTS.md`, `ARCHITECTURE.md`, `AGENT_IMPLEMENTATION_GUIDE.md`, `BRANCHING_POLICY_V1.md`, `SKILL.md`.
+
+---
+
+## A. Per-candidate verdict
+
+| Candidate | Verdict | Basis |
+|---|---|---|
+| `NY4H_REENTRY_EXEC_V1_00` | **APPROVE_WITH_CONDITIONS** | Engineering is sound (double-gated order path, per-attempt retcode logging, run-bound flushed audit CSV, directional tick-grid stops, step-floored sizing with below-min rejection, separate margin check). Conditions are authorization, provisional-clock labelling, and pre-Start agent/clock re-check. |
+| `SD_8EMA_DIAG_TESTER_ONLY_V1_01` | **BLOCK** (for the proposed PERF launch) | Its own build manifest declares it is not a performance evidence build; no occupancy guard; rejected order requests are invisible. DIAG (dry-run) is the appropriate first step and is not blocked. |
+| `PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01` | **APPROVE_WITH_CONDITIONS** | Cleanest of the three: tester-gated, closed-bar, pinned single-position guard, full sizing/margin/stop/spread validation, per-attempt retcode logging. Conditions: the only existing review covers a *dry-run diagnostic*, and there is no run-bound audit file. |
+
+---
+
+## B. Findings
+
+| ID | Severity | Candidate | Exact evidence (path:line) | Impact | Required action | Responsible | Blocker / limitation |
+|---|---|---|---|---|---|---|---|
+| F1 | BLOCKER | All 3 | `owner_launch_proposal.json` `currently_authorized_launches: 0`, `status: AWAITING_OWNER_DECISION`; `ny4h_exec_v100_owner_preregistration_20261213.json` `performance_launches_authorized: 0`; `ny4h_owner_disposition_20261213.json` `E: DRY_RUN_TRUE_ONLY`; `pivot_child_a_review_disposition_20261214.json` `launches_authorized: 0`; catalog `journal_meta` `owner_decision:SD8EMA_DIAGNOSTIC_RULE_CONFIRMATION_20261213` `launches_authorized: 0` | No launch is permitted; the staged PERF presets are prepared artifacts, not authority | Owner records an explicit 3-launch / 0-retry allowance (or a DIAG-only allowance) | Owner | Pre-launch blocker |
+| F2 | BLOCKER | SD8EMA | `build_manifest.json` `known_limits`: "CTrade-false request failures are not individually logged; **do not use as a performance evidence build**"; `SD_8EMA_Diag_TesterOnly_v101.mq5:316` `else if(g_trade.Buy(...))` with no else-branch | Rejected requests leave no record; the trade population cannot be reconciled | Do not run PERF; run DIAG, or build a versioned child with per-attempt logging | Engineering / Owner | Pre-launch blocker |
+| F3 | BLOCKER | SD8EMA | `SD_8EMA_Diag_TesterOnly_v101.mq5:210-372` — `PositionsTotal()` is never called; no occupancy guard exists | One zone can produce stacked/concurrent entries; population is not "one signal → one trade"; on a netting account entries offset | Add a documented single-position guard in a new version, or obtain written owner acceptance as a labelled limitation | Engineering / Owner | Pre-launch blocker |
+| F4 | BLOCKER | SD8EMA, Pivot | Neither source has `InpRunId`/`InpAuditFile` inputs (`SD_8EMA…:13-27`, `Pivot…:20-38`); `staging_manifest.json` records `expected_audit_name: null` for both | No run-bound gate ledger; evidence is limited to shared tester logs + native report; log slices must be derived by prefix hashing | Accept as labelled limitation for exploratory use, or add run-bound telemetry in a new version | Engineering / Owner | Pre-launch blocker (SD8EMA) / limitation (Pivot) |
+| F5 | BLOCKER | Pivot | `pivot_child_a_review_disposition_20261214.json` `claimed_verdict: APPROVE_WITH_CONDITIONS_FOR_DRY_RUN_DIAGNOSTIC`, `authority_limit: … independent authorship/signature and frozen-child hash approval NOT_ESTABLISHED` | The only existing review covers a dry-run diagnostic, not a performance run | Run DIAG first, or owner explicitly accepts that PERF exceeds the reviewed scope | Owner | Pre-launch blocker |
+| F6 | HIGH | NY4H | `staging_manifest.json` `local_agents: [Agent-127.0.0.1-3000]`; `prepare_mt5_batch.py` `check()` validates only *currently discoverable* agents; `NY4H_Reentry_Exec_v100.mq5:210` `FileIsExist` → `INIT_FAILED`; `LoadClock()` false → `INIT_PARAMETERS_INCORRECT` | If MT5 spawns a new local agent sandbox at Start, the clock CSV is absent and the single 0-retry launch is consumed with zero trades | Re-check for new `Agent-127.0.0.1-*` dirs immediately before Start; pre-seed the clock if any appear | Engineering | Pre-launch blocker (conditional) |
+| F7 | HIGH | All 3 | `native_test_status: NOT_RUN` (`NY4H build_manifest.json`); `tester_launches: 0` in all three manifests and the staging manifest | The first native execution of each binary is the performance run; an OnInit failure consumes the launch with no retry | Owner accepts the risk, or authorizes the DIAG pass first | Owner | Pre-launch blocker (conditional) |
+| F8 | MEDIUM | All 3 | `git rev-parse HEAD` = `85f50a6` = `origin/main`; 31 uncommitted paths; `preparation_receipt.json` `FINAL_SHA=NOT_COMMITTED`, `TREE_SHA=NOT_COMMITTED`, `WORKTREE_CLEAN=NO` | The frozen package has no commit identity; it can be altered without a git-visible change | Commit the frozen package, or record a signed tree hash, before Start | Engineering | Condition |
+| F9 | MEDIUM | All 3 | `MT5_THREE_CANDIDATE_READY_20261214.md` claims files were "brought from `feat/or4h-validation-contract` (`64574c6`)". Verified: the 3 candidate sources and the 4 modified test files are byte-identical to `64574c6` blobs, but `spec.json`, `prepare_mt5_batch.py`, `test_prepare_mt5_batch.py` and the readiness doc are absent from `64574c6` and uncommitted | The working tree mixes two branches' content with no merge commit; `BRANCHING_POLICY_V1.md` hygiene is not satisfied | Commit or explicitly record the mixed-tree provenance | Engineering | Condition |
+| F10 | LIMITATION | NY4H | `PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv` = 3 segments (+7h / +6h / +7h); `build_manifest.json` `clock_authority_is_historical_evidence: false` | The "NY 00:00–04:00" window is an assumption; results cannot be attributed to the NY session | Label `NON_PROMOTABLE_PROVISIONAL_CLOCK`; never promote on this basis | Owner / Engineering | Labelled limitation |
+| F11 | LIMITATION | All 3 | `current_demo_snapshot.json` `historical_clock_cost_authority: not available`, `spread_points_observed: 1694` (current snapshot only) | Historical spread/commission/swap are not authority; net P/L is tester-modelled | Keep cost fields NULL/unqualified in ingestion | Engineering | Labelled limitation |
+| F12 | LIMITATION | All 3 | `staging_manifest.json` `history_metadata` scope: "file metadata only; tick completeness/modeling quality not verified" | Real-tick modelling quality is unverified until the native report shows it | Record the native history-quality % post-run | Engineering | Labelled limitation |
+| F13 | LIMITATION | Pivot | `Pivot…:76-95` positions-only guard; `build_manifest.json` `known_limits`: "no pending-order lock or protection from other magics on netting accounts" | Other magics on a netting account can alter the position | Accept as labelled limitation | Owner | Labelled limitation |
+| F14 | LIMITATION | All 3 | `staging_manifest.json` `liquidation_treatment: preserve native tester end-of-window closures separately from strategy exits` | Final trades may be forced closures, not strategy exits | Separate them in ingestion | Engineering | Labelled limitation |
+| F15 | LIMITATION | All 3 | `MT5Research/config/terminal.ini` `[Tester] PipsCalculation=1` vs staged INIs `PipsCalculation=0`; P1491 `result.json` records the same unresolved post-run observation | The applied flag may differ from the request | Verify post-run; do not assume | Engineering | Labelled limitation |
+| F16 | LOW | P1490 | `config/research/p1490_indicator_market/generated/` does not exist in this worktree (only `__pycache__`); catalog row `P1490_REPOSITORY_INVENTORY` references `…\generated\PivotEmaRsiScalper_v1490_IndicatorMarketRe…` | Quarantine record is intact but the quarantined artifacts are NOT_AVAILABLE here | Confirm the artifacts exist elsewhere or record NOT_AVAILABLE | Engineering | Labelled limitation |
+
+**Additional asymmetry (no ID):** NY4H requires a double gate (`InpDryRun=false` **and** `InpExecAuthorized=true`, `NY4H…:207`); SD8EMA and Pivot accept `InpDryRun=false` alone with no second authorization input. All three remain tester-gated (`MQL_TESTER && !MQL_OPTIMIZATION && !MQL_FORWARD`), so no chart/demo/live route exists.
+
+---
+
+## C. Separated assessments
+
+### Engineering readiness
+
+- **Artifact identity: PASS.** I independently recomputed all 20 staged artifact hashes + byte sizes, the terminal executable, the staging-manifest hash, the spec/proposal/profile-snapshot hashes, all three build-manifest member sets (7 + 25 + 27 entries), the repo-side candidate source/binary/preset/clock pins, the `Trade.mqh` include, the profile chart hash, the catalog DB hash and the backup hash. **Every one matched.** No source-to-binary equivalence was inferred from filenames; the `.ex5` files are bound by hash to their build manifests and to the deployed copies.
+- **Compilation evidence:** three preserved MetaEditor logs, each `0 errors, 0 warnings, X64 Regular` (2446 / 4630 / 1039 ms). This is compile evidence only.
+- **Translated-source tests:** `tests/ny4h_exec_v100_source_harness.cjs`, `tests/sd8ema_v101_source_harness.cjs`, `tests/pivot_child_a_v101_source_harness.cjs` + their pytest wrappers. Mocked platform APIs; **native parity NOT_ESTABLISHED**. I reproduced 12 focused tests passing (8 staging + 2 SD + 2 Pivot) and the full suite at 1601/94, exit 0.
+- **Native execution proof: NONE.** `tester_launches: 0` everywhere.
+- **Execution safety: PASS for all three.** Tester-only, optimization/forward rejected in both `OnInit` and `OnTick`; `UseLocal=1 / UseRemote=0 / UseCloud=0 / Optimization=0 / ForwardMode=0 / Visual=0` in all six INIs; `ReplaceReport=0`; unique report stems and capture roots; `immutable_write` refuses to replace different content; NY4H audit CSV refuses overwrite.
+- **Strategy behavior:** NY4H and Pivot are correct on closed-bar signals (M5 shift ≥1, D1 shift 1 for previous-day pivots, indicator shifts ≥1, shift-0 used only as a new-bar clock). SD8EMA is correct on closed bars but has no occupancy guard.
+- **Staged settings:** BTCUSD M5, `[2026.08.01, 2026.10.01)`, Model=4, USD 10,000, 1:100 — all present and consistent across the six INIs. `SCALPING_RESEARCH_EMPTY` verified empty (`expertmode=0`, no `.ex5` reference, hash matches). Clock CSV present in both the terminal and the single local agent sandbox with matching hash. Report/capture directories exist and are empty. No audit CSV exists anywhere yet.
+
+### Native evidence limitations
+
+- No native run exists for any candidate; all performance is `NOT_MEASURED`, all edge status `UNVERIFIED`.
+- NY4H clock mapping is a +7h/+6h/+7h assumption, not broker evidence.
+- Historical cost/financing authority is `not available`; the current symbol snapshot is not historical authority.
+- Tick-cache completeness and modelling quality are unverified (file metadata only).
+- SD8EMA and Pivot produce no run-bound audit file; their evidence is shared tester logs + native report only.
+- SD8EMA's funnel counters omit several rejection categories and do not log CTrade-false failures.
+- End-of-window liquidation will be mixed into the trade population unless separated.
+- **What must be checked immediately before Start:** refresh the three log-prefix hashes; re-run `--check`; confirm no new `Agent-127.0.0.1-*` sandbox appeared without the clock; confirm the portable terminal is not already running and the profile is still empty; confirm report/capture dirs and the audit CSV are still absent; record launch consumption before Start; confirm the portable terminal's demo connection/server.
+- **What can only be verified afterward:** applied modelling mode and history quality %, applied leverage/deposit/currency, actual account/server identity, applied spread/commission/swap, whether `OnInit` returned `INIT_SUCCEEDED`, whether the clock file was found by the agent, actual trade return codes and fills, end-of-window liquidation, and whether `PipsCalculation` was actually 0.
+- **Ingestion feasibility:** NY4H can support trustworthy preliminary metrics (run-bound flushed audit CSV + native report + logs). SD8EMA and Pivot can support run-level metrics only; missing values must remain NULL.
+
+### Owner authorization still required
+
+- Current authorized launch budget is **0**; consumed **0**. My review grants nothing.
+- The proposal's 3 launches / 0 retries, skipped diagnostics, and deferred review require an explicit owner record.
+- P1490 remains quarantined; P1491's exhausted budget (1/1 consumed, 0 remaining) is unchanged; NY4H v1.02 remains dry-run-only with its original conditional allowance.
+- `[2027.01.01, 2027.04.01)` OOS and live/demo deployment remain blocked. No candidate is `EDGE_VERIFIED`.
+
+---
+
+## D. Frozen manifest and artifact hashes covered by this verdict
+
+**Staging manifest:** `C:\Users\aungp\AppData\Local\EdgeLab\Backtests\MT5_DEV_PREP_20261214_R1\staging_manifest.json` = `acddccadefe62e1976b73d893d7d3a40a78f83b9f6439fa1a373fd6aae46a41f` (14,720 bytes) — **recomputed, MATCH**.
+
+**Terminal:** `terminal64.exe` = `b647454e42cdb56fb750738f2f1497577e71cf9dd9593ac37f500048b688e67f` — MATCH.
+
+**Sources / binaries / presets / clock (all recomputed, all MATCH):**
+
+| Role | SHA-256 |
+|---|---|
+| NY4H source | `626ef2259665c0cd3a5d8667cbb5880ff118085cf56397face3d7b84e50b59e7` |
+| NY4H binary | `8b49de27b9e2ab78e82723252f0fc09148a53fd814ccbb169cc638ab69087c5c` |
+| NY4H clock CSV | `d61504845c555b8302ee417c4579ed48fefa6929a5bc3516fa32d05660e61434` |
+| NY4H DIAG preset / INI | `8d10f0efbd9b3a0c71f1d99ec8ebb1cc5453a8049e1236106c7e50385dbcf7db` / `b18be5d4dc08f82e3c973b33cbbd7713d74b86be2f4b5cd96d13b649bf479699` |
+| NY4H PERF preset / INI | `fbec0ef9a47c5c909af7941775fabd1d0b6be4dc07651931fc8a3386923537ea` / `52bc471af40b14d5a81cbf3c81b485eeb28c915143a64721c8ff69a4cd449837` |
+| SD8EMA source | `8dcf9411637fcd2074ae220de6e8a59a0e0e5077c659c8f3e8d8cbad63e91c93` |
+| SD8EMA binary | `6022fffc5c8d8cd3b39406a5b6f376838a2325eb7ccbf3f46db84c7d01c291f7` |
+| SD8EMA DIAG preset / INI | `334eb4d31a0867315b8ef01b6c18669802020928f54c69ad6d55fad30e7b4e3d` / `cb1255fddea9d639c160fb5fad23710fdfbeb5355ad1e3dc7339c6f51cde3d6e` |
+| SD8EMA PERF preset / INI | `e8a39d10294bbdac2c38dda11d5ac120cff7051de18057831bd4e46f30b07f55` / `b97c03bfd6e9b6cfcc2169397ebda7e5ad8ee85d4e9d030f7b3a219800b2b879` |
+| Pivot source | `cfd8552cf92ada2e8525b79e4b17113fc48d80066aec99a16f7092603dd22b56` |
+| Pivot binary | `88297ff180999f9086a0f2eeb3d7b7a472b99ddaeadef1342b3905f67bd8b7b0` |
+| Pivot DIAG preset / INI | `58c6ded45e9d8165eb0fc131782e4876ff908211e34599e169cc5e0a14117a91` / `2b33b0d7eceafed1cd0fae78a52d1bf64b5e6289d1b78e31f2abf65fc5d9d881` |
+| Pivot PERF preset / INI | `0cdf27eb674648bf6efa3f03d39c83cbcb4cf8acb1232836a7f493d760905133` / `fdf359b25afb8863e6d0542c32c2d35fac2206f14f03b1ec5102db416729af3b` |
+
+**Supporting records (all recomputed, all MATCH):** `spec.json` `63db9fea…`, `owner_launch_proposal.json` `56af882a…`, `terminal_profile_snapshot.json` `43da87e9…`, `prepare_mt5_batch.py` `0c1d777a…`, `test_prepare_mt5_batch.py` `0a70baa7…`, `ny4h_exec_v100_source_harness.cjs` `1b621c13…`, profile chart `2ba4d9b4…`, catalog DB `91e4603f…`, backup `5b347df4…`, `Trade.mqh` `96e67816…`. Build manifests: NY4H `faa6caf6…`, SD8EMA `5d66976b…`, Pivot `1c831739…`.
+
+**Reviewer identity:** AI assistant using Copilot SDK in VS Code, acting as independent MQL5 execution and research reviewer. **Review date:** 2026-12-14. **Independence:** I performed no implementation, compilation, staging, or launch for any of these candidates in this session; all findings come from read-only inspection and independent hash recomputation. I cannot certify independence from the same tooling lineage that produced the readiness document, and I did not author the owner-supplied Pivot review.
+
+---
+
+## E. Smallest concrete next action per blocked candidate
+
+- **`SD_8EMA_DIAG_TESTER_ONLY_V1_01`** — Do not launch `MT5_DEV_PREP_20261214_R1_SD8EMA_PERF`. Instead, have the owner authorize the already-staged `MT5_DEV_PREP_20261214_R1_SD8EMA_DIAG` run (`InpDryRun=true`) as the single first native execution, then decide on a versioned child with an occupancy guard and per-attempt order logging before any performance run.
+- **`NY4H_REENTRY_EXEC_V1_00`** — Before Start, re-run `scripts/prepare_mt5_batch.py --check` and confirm no new `Tester\Agent-127.0.0.1-*` directory exists without the clock CSV; if one appeared, stage the clock into it. Then obtain the owner's explicit 1-launch / 0-retry allowance with the provisional-clock limitation accepted.
+- **`PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01`** — Either authorize the staged `MT5_DEV_PREP_20261214_R1_PIVOTA_DIAG` run first, or have the owner record that the PERF run exceeds the scope of the only existing review (`APPROVE_WITH_CONDITIONS_FOR_DRY_RUN_DIAGNOSTIC`) and accept the no-audit-file and positions-only-occupancy limitations.
+
+---
+
+This review does not prove profitability, historical NY alignment, realistic financing, or production readiness. All three candidates remain `UNVERIFIED` / `NOT_MEASURED` / `NON_PROMOTABLE`.
