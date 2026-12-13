@@ -1,0 +1,128 @@
+{
+  "schema": "LSR_BUILD_VALIDATION_V1",
+  "observed_at_utc": "2026-12-09T18:22:29.576634+00:00",
+  "candidate_version": "0.10.0-draft.2",
+  "strategy_id": "LiquiditySweepReclaim_v010_RegimeON",
+  "status": "COMPILE_PASS_RUNTIME_AND_EDGE_UNVERIFIED",
+  "compiler": {
+    "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MetaEditor64.exe",
+    "sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af"
+  },
+  "dependency_pins": [
+    {
+      "source": "D:\\edge lab bybit\\p148-isolated-tester\\stage-20261209-01\\terminal\\MetaEditor64.exe",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MetaEditor64.exe",
+      "sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af"
+    },
+    {
+      "source": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LiquiditySweepReclaim_v010_RegimeON.mq5",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.mq5",
+      "sha256": "ba1507bd7a6d30f909a3534698a07059695d20623ad7ac9c3463d579e6347258"
+    },
+    {
+      "source": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LiquiditySweepReclaim_v010_RegimeON.set",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Profiles\\Tester\\LiquiditySweepReclaim_v010_RegimeON.set",
+      "sha256": "600f3442bdf012c2a9d5de71f537834e3f3895cf3bbb502a4ba17b4dca630554"
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\Trade.mqh",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Include\\Trade\\Trade.mqh",
+      "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed"
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Object.mqh",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Include\\Object.mqh",
+      "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35"
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\StdLibErr.mqh",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Include\\StdLibErr.mqh",
+      "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b"
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+      "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999"
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+      "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8"
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+      "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897"
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Include\\Trade\\DealInfo.mqh",
+      "copy": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Include\\Trade\\DealInfo.mqh",
+      "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880"
+    }
+  ],
+  "prior_candidate_manifest": {
+    "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\candidate_manifest_before_version_label_fix.json",
+    "sha256": "104042c1b1df672d0b82202090806b4e709d91d18ce456f4db799a03f214bf6d"
+  },
+  "attempts": [
+    {
+      "source": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.mq5",
+        "sha256": "ba1507bd7a6d30f909a3534698a07059695d20623ad7ac9c3463d579e6347258"
+      },
+      "binary": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.ex5",
+        "sha256": "42537646a0faf6e1b0027ab1e66ff99bc5fcbafb280f0195aff9d298852ecf44"
+      },
+      "log": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.log",
+        "sha256": "239d8dcf6f2470f7461edfd97abbd97d1236ecbf76c9c4b7e3ca5ba3963f2a0a"
+      },
+      "summary": "Result: 0 errors, 1 warnings, 1231 ms elapsed, cpu='X64 Regular'"
+    },
+    {
+      "source": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\attempt02\\LiquiditySweepReclaim_v010_RegimeON.mq5",
+        "sha256": "c6e8069957ba5f82986b2e60d0fa20736bbcce997e23521fa82fa906dd3abbb9"
+      },
+      "binary": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\attempt02\\LiquiditySweepReclaim_v010_RegimeON.ex5",
+        "sha256": "1adf774df29c4d1829a58004b679992056c3e40d914d6769c519545a49cdaf49"
+      },
+      "log": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\attempt02\\LiquiditySweepReclaim_v010_RegimeON.log",
+        "sha256": "31305bde7a79b249ff8819507ca76f70fafcd1b2c42e61af3ade779ed17583c0"
+      },
+      "summary": "Result: 0 errors, 0 warnings, 1267 ms elapsed, cpu='X64 Regular'"
+    },
+    {
+      "source": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\attempt03\\LiquiditySweepReclaim_v010_RegimeON.mq5",
+        "sha256": "971bab7a7f3addc75667ddfea75b5aec6839c397174364753ae1a07ae4845c8a"
+      },
+      "binary": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\attempt03\\LiquiditySweepReclaim_v010_RegimeON.ex5",
+        "sha256": "81e4e7b7b55d14014c5a3b3e4c70f2909b594ffcf362cf29c0d8cc6bb39bc9ae"
+      },
+      "log": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\attempt03\\LiquiditySweepReclaim_v010_RegimeON.log",
+        "sha256": "2161098263fb7381dab571da869ab513c6db2ed186d48ef920904a53633ce45e"
+      },
+      "summary": "Result: 0 errors, 0 warnings, 1243 ms elapsed, cpu='X64 Regular'"
+    }
+  ],
+  "declared_metadata_change": "MQL5 property version 0.10 -> 1.010 solely to satisfy compiler version-label format; strategy identity remains v010",
+  "declared_behavior_change": "New no-reset run-level 3 completed net-loss halt; first two builds precede this change",
+  "runtime_tests": "NOT_RUN",
+  "tester_jobs": 0,
+  "market_data_reads": 0,
+  "holdout_accessed": false,
+  "account_chart_or_terminal_state_accessed": false,
+  "risk_gate_limitations": [
+    "Compiled code is not runtime-validated",
+    "Full-history position reconciliation and guard ordering require isolated fixtures before replay",
+    "Currency precision, near-zero net outcomes, delayed charges and unsupported fee events need explicit fixture coverage",
+    "Campaign handling across independent 2025/2026 tester jobs must be fixed before freeze"
+  ],
+  "original_parent_unchanged": true
+}

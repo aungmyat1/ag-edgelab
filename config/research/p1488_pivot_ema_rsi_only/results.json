@@ -1,0 +1,16 @@
+{
+  "status": "NOT_RUN",
+  "edge_status": "UNVERIFIED",
+  "profit_usd": null,
+  "profit_factor": null,
+  "closed_positions": null,
+  "deals": null,
+  "win_rate_pct": null,
+  "max_equity_drawdown_pct": null,
+  "expectancy_usd": null,
+  "expectancy_r": null,
+  "partial_close_audit": "NOT_MEASURED",
+  "breakeven_audit": "NOT_MEASURED",
+  "atr_runner_audit": "NOT_MEASURED",
+  "economic_verdict": "NOT_ESTIMABLE"
+}

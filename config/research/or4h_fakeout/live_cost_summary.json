@@ -1,0 +1,57 @@
+{
+  "recorded_utc": "2026-12-11T07:40:47.930620+00:00",
+  "server": "VTMarkets-Live 5",
+  "observed_company": "VT Markets (Pty) Ltd",
+  "account_currency": "USD",
+  "real_account_native_confirmed": true,
+  "account_tier": "Standard STP owner-declared; not an API-derived tier",
+  "exact_symbol": "BTCUSD",
+  "specification_status": "NATIVE_LIVE_SNAPSHOT_CAPTURED",
+  "cost_history": {
+    "deals": 1546,
+    "entry_deals": 773,
+    "exit_deals": 773,
+    "volume_closed_positions": 773,
+    "commission_observed_all_deals_usd": 0,
+    "fee_observed_all_deals_usd": 0,
+    "swap_observed_all_deals_usd": 0,
+    "observed_charge_scope": "Observed BTCUSD charges on the queried live account only; not a guarantee of future charges or a published commission schedule.",
+    "no_overnight_inference": "All-zero historical swap does not prove swap-free treatment or waive specified financing.",
+    "first_returned_raw_label": "2026.10.23 07:18:32",
+    "last_returned_raw_label": "2026.12.07 10:50:42",
+    "timestamp_note": "Raw SDK label rendering, not independent broker/UTC clock attestation. These records postdate the August-September baseline."
+  },
+  "spread_sample": {
+    "status": "VALID_RANGE_RESPONSE",
+    "request_raw_epoch": [
+      1796980150,
+      1796981950
+    ],
+    "count": 8900,
+    "valid_quotes": 8900,
+    "price_units": {
+      "median": 17.029999999998836,
+      "p75": 17.07999999999447,
+      "p95": 17.110000000000582,
+      "max": 17.12000000000262
+    },
+    "weighting": "Quote-update weighted; one 30-minute window only, not full session/rollover/weekend coverage",
+    "raw_file": "live5_recent_ticks.npz",
+    "raw_sha256": "39aee917760912c44d8ca0663995b23d9452614f9076c8ca3aada8f6edf42b36"
+  },
+  "illustrative_median_spread_usd_at_0p1_lot": 1.703,
+  "incremental_cost_note": "This is total quoted spread at illustrative volume, not extra cost above baseline. Do not subtract it again from baseline net.",
+  "remaining": [
+    "Representative quiet/active/rollover/weekend live spread coverage and historical transfer policy",
+    "Measured or justified conservative slippage/latency bound",
+    "Historical data-authority/M1 issues and candidate population preregistration"
+  ],
+  "readiness": "INSUFFICIENT_EVIDENCE",
+  "edge_status": "UNVERIFIED",
+  "decision": "HOLD_SPRINT2_AND_SPRINT3",
+  "new_backtests": 0,
+  "OOS_opened": false,
+  "settings_changed": false,
+  "broker_order_calls": 0,
+  "evidence": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Live5_Costs\\R_20261211_READONLY_V1"
+}

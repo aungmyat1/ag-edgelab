@@ -1,0 +1,52 @@
+{
+  "schema": "ACCEPTED_P1488_MANAGEMENT_WORKFLOW_V1",
+  "owner_acceptance": "I accept your recommendations",
+  "accepted_on_client_date": "2026-12-11",
+  "client_timezone": "Asia/Rangoon",
+  "baseline_strategy_id": "P1488_M5_PIVOT_EMA_RSI_DIV_50_ATR_V1",
+  "baseline_commit": "74fe55604178f42b785dc09bccddaf42ebf83815",
+  "baseline_artifacts": [
+    {
+      "path": "config\\research\\p1488_pivot_ema_rsi_only\\PivotEmaRsiScalper_v1488_PivotOnlyResearch.mq5",
+      "sha256": "1a19b5e6913fb778411697e11132b80757383ddf1fb6b76a554134f97fb664a4"
+    },
+    {
+      "path": "config\\research\\p1488_pivot_ema_rsi_only\\FIRST_M5_ALL_HOURS.set",
+      "sha256": "3ba18020f762540cb2e5cc35f039a4d3aa2a05cf4f81fe84d57f761f262a5ea7"
+    },
+    {
+      "path": "config\\research\\p1488_pivot_ema_rsi_only\\run_contract.json",
+      "sha256": "593c084dc80e4e0282e40c3e81f370b1bca5960c8ba343f5bfa6696fe0dda93b"
+    },
+    {
+      "path": "config\\research\\p1488_pivot_ema_rsi_only\\artifact_manifest.json",
+      "sha256": "7421b29b8a7fa0d082efe445cf2af444cc7ecc5825fb00e8c38a960dd179a58b"
+    }
+  ],
+  "baseline_changes": false,
+  "first_action": "Run the immutable existing upgraded-EA baseline; retain native evidence",
+  "follow_up_experiments": [
+    {
+      "id": "DAILY_LOSS_CONTROL_PROPOSAL",
+      "status": "DEFERRED_UNTIL_BASELINE",
+      "proposed_limit_r": -3,
+      "optimality_established": false,
+      "measurement_definition_preregistered": false,
+      "implemented": false
+    },
+    {
+      "id": "STALLED_TRADE_EXIT_PROPOSAL",
+      "status": "DEFERRED_UNTIL_BASELINE",
+      "minutes": null,
+      "measurement_definition_preregistered": false,
+      "implemented": false
+    }
+  ],
+  "other_future_changes": [
+    "Pending-order expiry/setup invalidation only as a separate declared child"
+  ],
+  "new_market_runs": 0,
+  "edge_status": "UNVERIFIED",
+  "live_execution_authorized": false,
+  "note": "Acceptance fixes workflow and order of research, not a profitability or live-readiness claim"
+}

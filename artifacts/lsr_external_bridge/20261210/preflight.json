@@ -1,0 +1,42 @@
+{
+  "schema": "LSR_EXTERNAL_RESEARCH_PREFLIGHT_V1",
+  "status": "BLOCKED",
+  "candidate_id": "LiquiditySweepReclaim_v010_RegimeON",
+  "candidate_version": "0.10.0-draft.4",
+  "candidate_manifest_sha256": "55a56dcbad9ba64524631b20a0fc7e12ecd2528447c3819da50d21be4197b7a0",
+  "verified_artifact_pins": [
+    "source_mq5",
+    "settings_set",
+    "declared_changes_diff",
+    "binary_ex5",
+    "build_validation",
+    "pivot_guard_header",
+    "pivot_guard_fixture",
+    "pivot_guard_validation",
+    "combined_guards",
+    "environment_pins_header",
+    "environment_pin_template",
+    "startup_guard_validation"
+  ],
+  "blockers": [
+    "ARTIFACT_UNPINNED:smoke_ini",
+    "ARTIFACT_UNPINNED:replay_ini",
+    "EVIDENCE_UNPINNED:m1_or_tick_history",
+    "EVIDENCE_UNPINNED:broker_clock_dst_session_spec",
+    "EVIDENCE_UNPINNED:symbol_commission_swap_spec",
+    "CONTRACT_UNRESOLVED:Equity DD percentage denominator and tick-equity observation policy",
+    "CONTRACT_UNRESOLVED:Initial monetary risk plus entry friction definition, avoiding double-counted spread; cost stress and slippage authority",
+    "CONTRACT_UNRESOLVED:Handling no-loss/infinite PF and zero-trade blocks",
+    "CONTRACT_UNRESOLVED:Scope and limit of smoke tests versus single full-replay experiment; no rescue reruns",
+    "CONTRACT_UNRESOLVED:Bootstrap/statistical confidence and temporal/regime robustness requirements for any later verification claim",
+    "CONTRACT_UNRESOLVED:Recovery criterion, net monetary precision and delayed-charge reconciliation fixtures",
+    "CONTRACT_UNRESOLVED:Campaign stop behavior across independently reset tester windows after a run-level loss halt",
+    "EVIDENCE_ADMISSION_AND_ENGINE_PARITY_NOT_ESTABLISHED",
+    "RUNTIME_FIXTURES_AND_SMOKE_NOT_PROVEN"
+  ],
+  "backtestloop_runtime": "PYTHON_BACKTRADER_NOT_NATIVE_MQL5",
+  "mt5_pin_generation_allowed": false,
+  "external_job_run_allowed": false,
+  "official_edge_verdict": null,
+  "promotion_allowed": false
+}

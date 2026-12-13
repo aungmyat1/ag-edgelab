@@ -1,0 +1,42 @@
+{
+  "schema": "LSR_BOUNDED_EXPORT_PREPARATION_V1",
+  "created_at_utc": "2026-12-09T19:29:23.637172+00:00",
+  "status": "COMPILED_NOT_EXECUTED",
+  "compile_result": "0 errors, 0 warnings",
+  "files": {
+    "export_source": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LSR_BoundedHistoryExport.mq5",
+      "sha256": "cfca3c40ca0c9a7bf2e6edda2d1aaba13e2c8d14719093e6f9b3d15f52f727c9"
+    },
+    "compiled_source": {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\history-export-20261210-01\\MQL5\\Scripts\\LSR_BoundedHistoryExport.mq5",
+      "sha256": "cfca3c40ca0c9a7bf2e6edda2d1aaba13e2c8d14719093e6f9b3d15f52f727c9"
+    },
+    "export_binary": {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\history-export-20261210-01\\MQL5\\Scripts\\LSR_BoundedHistoryExport.ex5",
+      "sha256": "e029c870fc1969d6868fcc210724c70c9e56a8c96b349168181ce911b919e495"
+    },
+    "compile_log": {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\history-export-20261210-01\\MQL5\\Scripts\\LSR_BoundedHistoryExport.log",
+      "sha256": "f89a265dfdf4e2db865c4f8a7e5e40e036eb643b69f12cdff14e3492b57e0752"
+    }
+  },
+  "candidate_manifest_sha256": "55a56dcbad9ba64524631b20a0fc7e12ecd2528447c3819da50d21be4197b7a0",
+  "candidate_changed": false,
+  "owner_authorized_warmup_broker_time": [
+    {
+      "start": "2024-11-01",
+      "end_exclusive": "2025-01-01"
+    },
+    {
+      "start": "2025-11-01",
+      "end_exclusive": "2026-01-01"
+    }
+  ],
+  "warmup_role": "INITIALIZATION_ONLY_NO_TRADES_OR_ECONOMIC_EVALUATION",
+  "clock_mapping_verified": false,
+  "convergence_verified": false,
+  "export_executed": false,
+  "tester_launched": false,
+  "blocker": "A bounded native extraction route is needed; full annual M1 caches contain out-of-scope dates and active-terminal scripts/chart attachment remain prohibited."
+}

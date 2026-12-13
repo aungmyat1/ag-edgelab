@@ -1,0 +1,91 @@
+{
+  "schema": "LSR_STARTUP_GUARD_VALIDATION_V1",
+  "created_at_utc": "2026-12-09T18:51:43.432513+00:00",
+  "candidate_version": "0.10.0-draft.4",
+  "status": "COMPILE_PASS_INTENTIONALLY_PIN_BLOCKED",
+  "compiler": {
+    "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MetaEditor64.exe",
+    "sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af"
+  },
+  "source": {
+    "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LiquiditySweepReclaim_v010_RegimeON.mq5",
+    "sha256": "b9978a3ac4fcb9d702022b02e549d66ce1dcb3c0211754e1febb306a8a1aecea"
+  },
+  "binary": {
+    "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.ex5",
+    "sha256": "69e1d16ff7ff3d20acdf27cdb718e75d99857b662b3dae6ae73124ecc5740fbf"
+  },
+  "log": {
+    "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.log",
+    "sha256": "cf5a34a5f28c2275101dfc8c6b2208886c421f6d1e8970030b5a5739a098f3a0"
+  },
+  "summary": "Result: 0 errors, 0 warnings, 976 ms elapsed, cpu='X64 Regular'",
+  "guard_headers": [
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LSR_V010_Guards.mqh",
+      "sha256": "765de4f1273c9ac93ffb2b7da2bae8b66fe3750d45ae684a7bc80e16404e33f3"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LSR_V010_Pins.mqh",
+      "sha256": "444fe355031245c37e6735403becb795f580d9c927566c8c5a6cb6d179ea4b90"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\D1PivotGuard.mqh",
+      "sha256": "179b52e0d34edc7cb76ff752774528f41064430b57e7809ab9749ff57f404495"
+    }
+  ],
+  "standard_include_pins": [
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Include\\Object.mqh",
+      "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Include\\StdLibErr.mqh",
+      "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Include\\Trade\\DealInfo.mqh",
+      "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+      "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+      "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+      "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Include\\Trade\\Trade.mqh",
+      "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed"
+    }
+  ],
+  "previous_manifest": {
+    "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\previous_manifest.json",
+    "sha256": "5c3e1d952a639522a98e5166908912efd1d7f5092bfb7317ef341b72d2d0d40b"
+  },
+  "input_lock_count": 65,
+  "pin_flags_all_false": true,
+  "expected_initialization": "INIT_FAILED until actual evidence is admitted and pin header regenerated/recompiled",
+  "pasted_request_refs": [
+    {
+      "path": "C:\\Users\\aungp\\.codex\\attachments\\8dd15e1a-bfe5-4b66-ba65-84cc76f8cc19\\Pasted text.txt",
+      "sha256": "a26b2f2c95b526e4172c2859abd7787f3ac47cf7c3098a608686c538376db4f4"
+    },
+    {
+      "path": "C:\\Users\\aungp\\.codex\\attachments\\fd031bc8-6e6c-43fa-8552-ff7de5183653\\Pasted text.txt",
+      "sha256": "35cd0744bcd10b9e0f6291a42b0660c8ec91043501df5775c7331cdb6ba3a64c"
+    }
+  ],
+  "runtime_tests_executed": 0,
+  "tester_jobs": 0,
+  "account_or_chart_state_accessed": false,
+  "holdout_accessed": false,
+  "parameters_changed": false,
+  "ancestor_unchanged": true,
+  "statistical_edge_verified": false
+}

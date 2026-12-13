@@ -1,0 +1,440 @@
+{
+  "record_version": "BYBIT_BTCUSDT_LEGACY_M5_BINDING_V1",
+  "status": "WP1_IDENTITY_BOUND_REPLAY_NOT_AUTHORIZED",
+  "strategy_id": "BYBIT_BTCUSDT_PIVOT_EMA_RSI_LEGACY_M5_V1",
+  "strategy_version": "1.0.0-research",
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "ADAPTER_CONTRACT_PREPARATION",
+  "edge_verified": false,
+  "authority_note": "This record binds identity only. It is NOT a candidate-ledger entry, NOT a preregistration, and NOT an edge claim. It does not modify any append-only governance record.",
+  "instrument": {
+    "symbol": "BTCUSDT",
+    "venue": "BYBIT",
+    "instrument_type": "USDT_LINEAR_PERPETUAL",
+    "exchange_tick_size": "0.10",
+    "exchange_price_scale": "2",
+    "exchange_qty_step": "0.001",
+    "exchange_min_order_qty": "0.001",
+    "exchange_min_notional_value": "5",
+    "exchange_funding_interval_minutes": 480,
+    "exchange_spec_source": "reference/bybit_btcusdt_instrument.json (preparation workspace, api.bybit.com /v5/market/instruments-info, retCode 0)",
+    "exchange_spec_sha256": "58decba762f12c474fe7a2745c8ee82b905ddbaa45839db45b58ff1dcdae5956",
+    "edge_lab_contract": "src/ag_edgelab/contracts/instrument.py::BYBIT_BTCUSDT_LINEAR_PERP (tick_size 0.1, price_precision 1)"
+  },
+  "source_binding": {
+    "reference_file": "PivotEmaRsiScalper_v143.mq5",
+    "reference_sha256": "85efb173b7889d672df1c4c40beae38dc28a1672a89e552a5ed7932176e81ce9",
+    "reference_bytes": 59908,
+    "version_label": "1.43",
+    "header_version_markers": ["1.41", "1.42", "1.43", "1.43b"],
+    "version_label_discrepancy": "DECLARED_NOT_RESOLVED",
+    "identity_rule": "The exact source bytes define identity, not the version label. The header documents v1.43b behaviour while #property version says 1.43.",
+    "preparation_pin_agrees": true,
+    "preparation_pin_sha256": "85efb173b7889d672df1c4c40beae38dc28a1672a89e552a5ed7932176e81ce9"
+  },
+  "settings_binding": {
+    "reference_file": "PivotEmaRsiScalper_v143.BTCUSD.M5.20260606_20261206.400.ini",
+    "reference_sha256": "8caf5c6ea82848c584f707014de2c11852efef8f2de0ccdad5b2508be4967952",
+    "reference_bytes": 6166,
+    "reference_encoding": "UTF-16LE with BOM",
+    "captured_input_count": 55,
+    "settings_canonical_sha256": "561a795b0c72e80b733bd9125ea431aaeb45c85e6a7820a045a92d2eb9406417",
+    "canonicalization": "sha256_json (sorted keys, compact separators, ASCII) over the 55 string-valued inputs",
+    "preparation_recorded_inputs_sha256": "f56a55a52852c6ee2cab1d61009403d41416ed8afadb41bb1e0468d3620b1316",
+    "preparation_recorded_inputs_sha256_kind": "FILE_BYTES_OF_config/mt5_reference_inputs.json",
+    "preparation_recorded_inputs_sha256_status": "MISMATCH_DECLARED_NOT_RESOLVED",
+    "mismatch_explanation": "The preparation workspace's inputs_sha256 is the sha256 of the file config/mt5_reference_inputs.json, not of the settings object. It therefore cannot be reproduced from the settings alone. The value is recorded verbatim and was NOT rewritten to match.",
+    "ini_vs_baseline_consistency": "IDENTICAL_55_OF_55 (same key set, same values)"
+  },
+  "owner_selected": {
+    "signal_path": "LEGACY_M5",
+    "unified_gate_enabled": false,
+    "signal_timeframe": "M5",
+    "trend_timeframe": "H1",
+    "pivot_timeframe": "D1",
+    "parameter_search_enabled": false,
+    "live_execution_enabled": false
+  },
+  "closed_bar_semantics": {
+    "signal_bar_shift": "1",
+    "trend_bars_read": "2",
+    "trend_bar_shift": "1",
+    "forming_bar_used": false
+  },
+  "warmup": {
+    "declared_minimum_signal_bars": 100,
+    "declared_minimum_trend_bars": 50,
+    "warmup_excluded_from_candidates": true
+  },
+  "semantic_phase_mapping": {
+    "risk_phase_code_stage": "GEOMETRY",
+    "outcome_is_separate_record": true,
+    "enum_renamed": false,
+    "bindings": [
+      {"sequence": 0, "semantic_phase": "CONTEXT", "code_stage": "CONTEXT", "node_id": "H1_TREND", "source_function": "Passes1HTrend", "evaluation_path": "SHARED"},
+      {"sequence": 1, "semantic_phase": "LOCATION", "code_stage": "LOCATION", "node_id": "DAILY_PIVOT", "source_function": "GetInteractedPivot", "evaluation_path": "CONFLUENCE_PATH"},
+      {"sequence": 2, "semantic_phase": "TRIGGER", "code_stage": "TRIGGER", "node_id": "EMA_ALIGNMENT", "source_function": "PassesEmaAlignment", "evaluation_path": "SHARED"},
+      {"sequence": 3, "semantic_phase": "TRIGGER", "code_stage": "TRIGGER", "node_id": "RSI_RANGE", "source_function": "PassesRsiRange", "evaluation_path": "SHARED"},
+      {"sequence": 4, "semantic_phase": "TRIGGER", "code_stage": "TRIGGER", "node_id": "SWEEP_REJECTION", "source_function": "CheckSweepConfirmationSignal", "evaluation_path": "SWEEP_PATH"},
+      {"sequence": 5, "semantic_phase": "TRIGGER", "code_stage": "TRIGGER", "node_id": "CONFLUENCE_CONFIRMATION", "source_function": "CheckConfluenceSignal", "evaluation_path": "CONFLUENCE_PATH"},
+      {"sequence": 6, "semantic_phase": "RISK", "code_stage": "GEOMETRY", "node_id": "STOP_SPREAD_SIZE", "source_function": "EvaluateRiskAndSize", "evaluation_path": "SHARED"},
+      {"sequence": 7, "semantic_phase": "EXECUTION", "code_stage": "EXECUTION", "node_id": "LIMIT_PLACEMENT", "source_function": "ExecuteScalpOrder", "evaluation_path": "SHARED"},
+      {"sequence": 8, "semantic_phase": "EXECUTION", "code_stage": "EXECUTION", "node_id": "FILL_OR_CANCEL", "source_function": "ManagePendingLimits", "evaluation_path": "SHARED"},
+      {"sequence": 9, "semantic_phase": "OUTCOME", "code_stage": null, "node_id": "PARTIAL_BE_TRAIL", "source_function": "ManageOpenPositions", "evaluation_path": "SHARED"}
+    ]
+  },
+  "blocked_decisions": [
+    {"decision_id": "DAILY_PIVOT_BOUNDARY", "status": "BLOCKED_UNRESOLVED", "blocks": ["LOCATION", "strategy_identity_finalization", "replay"], "proposal": "docs/governance/rulings/PROPOSED_C7_DAILY_PIVOT_BOUNDARY.md"},
+    {"decision_id": "MT5_POINT_CONTRACT", "status": "BLOCKED_UNPROVEN", "blocks": ["RISK", "stop_geometry", "point_to_price_conversion"], "proposal": "docs/governance/rulings/PROPOSED_C8_MT5_POINT_CONTRACT.md"},
+    {"decision_id": "OPPORTUNITY_UNIT", "status": "BLOCKED_UNRESOLVED", "blocks": ["candidate_generation", "funnel_denominator", "replay"], "proposal": "docs/governance/rulings/PROPOSED_C3_FUNNEL_EVENT_IDENTITY.md"},
+    {"decision_id": "CRYPTO_PRICE_DECIMALS", "status": "BLOCKED_UNRESOLVED", "blocks": ["data_acquisition", "canonical_dataset_hash"], "proposal": "docs/governance/rulings/PROPOSED_C4_CRYPTO_PRICE_DECIMALS.md"},
+    {"decision_id": "CRYPTO_SESSION_CONTRACT", "status": "BLOCKED_UNRESOLVED", "blocks": ["gap_inventory", "coverage_pct", "data_quality_verdict"], "proposal": "docs/governance/rulings/PROPOSED_C13_CRYPTO_SESSION_CONTRACT.md"},
+    {"decision_id": "FUNNEL_DEFINITION_AUTHORITY", "status": "BLOCKED_UNRESOLVED", "blocks": ["WP3_funnel_instrumentation"], "proposal": "docs/governance/rulings/PROPOSED_C2_FUNNEL_DEFINITION_AUTHORITY.md"},
+    {"decision_id": "FUNNEL_EVENT_IDENTITY", "status": "BLOCKED_UNRESOLVED", "blocks": ["WP3_candidate_accounting"], "proposal": "docs/governance/rulings/PROPOSED_C3_FUNNEL_EVENT_IDENTITY.md"},
+    {"decision_id": "CRYPTO_FRICTION_AUTHORITY", "status": "BLOCKED_MISSING", "blocks": ["WP4_economics", "WP5_economic_diagnostics"], "proposal": "report ECONOMIC_METRICS=NOT_ESTIMABLE; never substitute zero"},
+    {"decision_id": "SETTINGS_PIN_CANONICALIZATION", "status": "BLOCKED_UNRESOLVED", "blocks": ["settings_provenance_closure"], "proposal": "docs/governance/rulings/PROPOSED_C12_SETTINGS_HASH_CANONICALIZATION.md"},
+    {"decision_id": "WORKING_TREE_EOL", "status": "BLOCKED_UNRESOLVED", "blocks": ["reproducible_verification_on_windows"], "proposal": "docs/governance/rulings/PROPOSED_C11_GITATTRIBUTES_EOL.md"}
+  ],
+  "partitions": {
+    "status": "NOT_DEFINED",
+    "reason": "DEVELOPMENT/OOS/SEALED_HOLDOUT windows must be committed BEFORE any strategy evaluation. No crypto dataset is registered in config/governance/oos_access_log.json, and no partition may be selected inside this work package.",
+    "known_exposure": "NONE for this strategy identity. The strategy has never been evaluated on any data. No period may be described as unseen until a partition is registered.",
+    "sealed_holdout_accessed": false,
+    "oos_accessed": false
+  },
+  "authorization": {
+    "replay_authorized": false,
+    "optimization_enabled": false,
+    "oos_access_authorized": false,
+    "holdout_access_authorized": false,
+    "execution_capability_added": false,
+    "broker_credentials_required": false
+  },
+  "binding_sha256": "29fc3461396454c4d6062ce9312673019f2b8e234add7d021799fc36edc4d3a2",
+  "wp1_corrections_r2": {
+    "supersession_scope": "Instrumentation/readiness terminology only; historical record fields retained verbatim. No trading rules or evidence pins changed.",
+    "historical_binding_sha256": "29fc3461396454c4d6062ce9312673019f2b8e234add7d021799fc36edc4d3a2",
+    "binding_sha256": "6c8eb1a5c83b1aac9385d5c945d9ac70ecfb9d88e33fc078eb72a790d1512d2e",
+    "settings_identity_status": "DISTINCT_OBJECT_IDENTITIES",
+    "identity_explanation": "inputs_sha256 identifies mt5_reference_inputs.json raw bytes; canonical-settings hash identifies the parsed 55-setting object. Difference is expected, not a pin mismatch.",
+    "semantic_display_bindings": [
+      {
+        "sequence": 0,
+        "semantic_phase": "CONTEXT",
+        "code_stage": "CONTEXT",
+        "node_id": "H1_TREND",
+        "source_function": "Passes1HTrend",
+        "evaluation_path": "SHARED",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 1,
+        "semantic_phase": "LOCATION",
+        "code_stage": "LOCATION",
+        "node_id": "DAILY_PIVOT",
+        "source_function": "GetInteractedPivot",
+        "evaluation_path": "CONFLUENCE_PATH",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 2,
+        "semantic_phase": "TRIGGER",
+        "code_stage": "TRIGGER",
+        "node_id": "EMA_ALIGNMENT",
+        "source_function": "PassesEmaAlignment",
+        "evaluation_path": "SHARED",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 3,
+        "semantic_phase": "TRIGGER",
+        "code_stage": "TRIGGER",
+        "node_id": "RSI_RANGE",
+        "source_function": "PassesRsiRange",
+        "evaluation_path": "SHARED",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 4,
+        "semantic_phase": "TRIGGER",
+        "code_stage": "TRIGGER",
+        "node_id": "SWEEP_REJECTION",
+        "source_function": "CheckSweepConfirmationSignal",
+        "evaluation_path": "SWEEP_PATH",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 5,
+        "semantic_phase": "TRIGGER",
+        "code_stage": "TRIGGER",
+        "node_id": "CONFLUENCE_CONFIRMATION",
+        "source_function": "CheckConfluenceSignal",
+        "evaluation_path": "CONFLUENCE_PATH",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 6,
+        "semantic_phase": "RISK",
+        "code_stage": "GEOMETRY",
+        "node_id": "STOP_GEOMETRY",
+        "source_function": "EvaluateRiskAndSize:791-807",
+        "evaluation_path": "SHARED",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 7,
+        "semantic_phase": "RISK",
+        "code_stage": "EXECUTION",
+        "node_id": "SPREAD_GATE",
+        "source_function": "EvaluateRiskAndSize:810-821",
+        "evaluation_path": "SHARED",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 8,
+        "semantic_phase": "RISK",
+        "code_stage": "EXECUTION",
+        "node_id": "QUANTITY_SIZING",
+        "source_function": "EvaluateRiskAndSize:824-845",
+        "evaluation_path": "SHARED",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 9,
+        "semantic_phase": "RISK",
+        "code_stage": "EXECUTION",
+        "node_id": "MARGIN_CHECK",
+        "source_function": "EvaluateRiskAndSize:847-862",
+        "evaluation_path": "SHARED",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 10,
+        "semantic_phase": "EXECUTION",
+        "code_stage": "EXECUTION",
+        "node_id": "LIMIT_PLACEMENT",
+        "source_function": "ExecuteScalpOrder",
+        "evaluation_path": "SHARED",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 11,
+        "semantic_phase": "EXECUTION",
+        "code_stage": "EXECUTION",
+        "node_id": "FILL_OR_CANCEL",
+        "source_function": "ManagePendingLimits",
+        "evaluation_path": "SHARED",
+        "measurement_type": "DECISION_OR_EXECUTION_EVENT"
+      },
+      {
+        "sequence": 12,
+        "semantic_phase": "OUTCOME",
+        "code_stage": null,
+        "node_id": "PARTIAL_BE_TRAIL",
+        "source_function": "ManageOpenPositions",
+        "evaluation_path": "SHARED",
+        "measurement_type": "TRADE_OUTCOME"
+      }
+    ],
+    "chronology": {
+      "OnTick": [
+        "ManagePendingLimits",
+        "ManageOpenPositions",
+        "auto/new-bar/no-position gate",
+        "CheckSweepConfirmationSignal",
+        "if sig == 0: CheckConfluenceSignal",
+        "if sig != 0: ExecuteScalpOrder"
+      ],
+      "SWEEP_PATH": [
+        "data availability",
+        "g_lastDivTime guard",
+        "ComputeDailyPivots",
+        "LONG: enabled && H1 && EMA && RSI",
+        "pivot loop / rejection",
+        "SHORT: enabled && H1 && EMA && RSI",
+        "pivot loop / rejection"
+      ],
+      "CONFLUENCE_PATH": [
+        "rates availability",
+        "g_lastDivTime guard",
+        "indicator availability",
+        "ComputeDailyPivots",
+        "LONG checklist: H1 -> pivot -> EMA -> RSI",
+        "confirmation",
+        "SHORT checklist: H1 -> pivot -> EMA -> RSI",
+        "confirmation"
+      ],
+      "signal_success": "set g_lastDivTime before execution; return immediately",
+      "risk": [
+        "STOP_GEOMETRY",
+        "SPREAD_GATE",
+        "QUANTITY_SIZING",
+        "MARGIN_CHECK"
+      ],
+      "risk_entry_dependency": "ExecuteScalpOrder position/order guard, entry derivation, ApplySlAtrFloor (disabled at 0), limit stop-side check",
+      "margin_failure_behavior": "OrderCalcMargin failure does not reject in the legacy source"
+    },
+    "unresolved_dependencies": [
+      {
+        "decision_id": "DAILY_PIVOT_BOUNDARY",
+        "status": "BLOCKED_UNRESOLVED",
+        "question": "Does the daily pivot use the MT5 broker D1 bar, or a UTC-day D1 bar derived from Bybit data?",
+        "blocks": [
+          "LOCATION",
+          "strategy_identity_finalization",
+          "replay"
+        ],
+        "proposal": "docs/governance/rulings/PROPOSED_C7_DAILY_PIVOT_BOUNDARY.md \u00e2\u20ac\u201d declare a UTC-day Bybit adaptation as a NEW versioned identity, never as MT5 parity."
+      },
+      {
+        "decision_id": "MT5_POINT_CONTRACT",
+        "status": "BLOCKED_UNPROVEN",
+        "question": "What is the original tester symbol's ``_Point`` for BTCUSD? The captured ini records Symbol=BTCUSD but no Digits/Point.",
+        "blocks": [
+          "RISK",
+          "stop_geometry",
+          "point_to_price_conversion"
+        ],
+        "proposal": "docs/governance/rulings/PROPOSED_C8_MT5_POINT_CONTRACT.md \u00e2\u20ac\u201d supply the tester symbol specification, or accept UNPROVEN status and preserve source monetary distances without tick substitution."
+      },
+      {
+        "decision_id": "OPPORTUNITY_UNIT",
+        "status": "BLOCKED_UNRESOLVED",
+        "question": "Is one opportunity one closed M5 bar, or one emitted signal? The choice sets every funnel denominator.",
+        "blocks": [
+          "candidate_generation",
+          "funnel_denominator",
+          "replay"
+        ],
+        "proposal": "docs/governance/rulings/PROPOSED_C3_FUNNEL_EVENT_IDENTITY.md \u00e2\u20ac\u201d one opportunity per closed M5 bar with explicit suppression records, so suppressed candidates cannot disappear."
+      },
+      {
+        "decision_id": "CRYPTO_PRICE_DECIMALS",
+        "status": "BLOCKED_UNRESOLVED",
+        "question": "``data/authority/schema.py`` declares no BTCUSDT price precision, so ``CanonicalBar`` refuses the symbol.",
+        "blocks": [
+          "data_acquisition",
+          "canonical_dataset_hash"
+        ],
+        "proposal": "docs/governance/rulings/PROPOSED_C4_CRYPTO_PRICE_DECIMALS.md \u00e2\u20ac\u201d extend PRICE_DECIMALS with BTCUSDT=1 (tick 0.1) or add a separate crypto schema module."
+      },
+      {
+        "decision_id": "CRYPTO_SESSION_CONTRACT",
+        "status": "BLOCKED_UNRESOLVED",
+        "question": "Crypto trades 24/7, but every declared session contract in ``data/authority/session.py`` is a 24x5 FX/metals week.",
+        "blocks": [
+          "gap_inventory",
+          "coverage_pct",
+          "data_quality_verdict"
+        ],
+        "proposal": "docs/governance/rulings/PROPOSED_C13_CRYPTO_SESSION_CONTRACT.md \u00e2\u20ac\u201d declare a 24/7 contract so gaps are measured against the right grid."
+      },
+      {
+        "decision_id": "FUNNEL_DEFINITION_AUTHORITY",
+        "status": "BLOCKED_UNRESOLVED",
+        "question": "Two different classes are both named ``FunnelDefinition`` (contracts/definition.py stages vs contracts/branching.py nodes).",
+        "blocks": [
+          "WP3_funnel_instrumentation"
+        ],
+        "proposal": "docs/governance/rulings/PROPOSED_C2_FUNNEL_DEFINITION_AUTHORITY.md \u00e2\u20ac\u201d select the strategy-graph authority; leave the other frozen."
+      },
+      {
+        "decision_id": "FUNNEL_EVENT_IDENTITY",
+        "status": "BLOCKED_UNRESOLVED",
+        "question": "``FunnelEvent`` carries no ``run_id``/``candidate_id``/``sequence_no``, so per-candidate funnel accounting is impossible.",
+        "blocks": [
+          "WP3_candidate_accounting"
+        ],
+        "proposal": "docs/governance/rulings/PROPOSED_C3_FUNNEL_EVENT_IDENTITY.md \u00e2\u20ac\u201d add a new event contract or reuse ``optimization.EventRow``."
+      },
+      {
+        "decision_id": "CRYPTO_FRICTION_AUTHORITY",
+        "status": "BLOCKED_MISSING",
+        "question": "No repository-level crypto fee/spread/slippage authority exists, so no net economic claim is derivable.",
+        "blocks": [
+          "WP4_economics",
+          "WP5_economic_diagnostics"
+        ],
+        "proposal": "Report ECONOMIC_METRICS=NOT_ESTIMABLE. Never substitute zero. Requires its own preregistered authority per config/governance/friction_authority_gap.json."
+      }
+    ],
+    "operation_readiness": {
+      "contract_instrumentation": {
+        "status": "AVAILABLE",
+        "blockers": []
+      },
+      "dependent_replay": {
+        "status": "NOT_AUTHORIZED",
+        "blockers": [
+          "MT5_POINT_CONTRACT",
+          "DAILY_PIVOT_BOUNDARY",
+          "CRYPTO_SESSION_CONTRACT",
+          "candidate_population_contract",
+          "data_admission_and_separate_run_authorization"
+        ]
+      },
+      "qualified_economic_claims": {
+        "status": "NOT_ESTIMABLE",
+        "blockers": [
+          "CRYPTO_FRICTION_AUTHORITY"
+        ]
+      },
+      "historical_parity_claims": {
+        "status": "NOT_ESTABLISHED",
+        "blockers": [
+          "explicit_historical_references_required",
+          "historical_Point_Digits_and_session_evidence",
+          "signal_evaluator_not_implemented"
+        ]
+      },
+      "reproducibility": {
+        "status": "CHECK_REQUIRED",
+        "concerns": [
+          "raw_reference_EOL_bytes",
+          "platform_sensitive_frozen_evidence_EOL"
+        ]
+      },
+      "implementation_choices": [
+        "reuse_existing_funnel_interfaces",
+        "price_precision_schema_extension",
+        "portable_reference_paths"
+      ],
+      "proposed_owner_adaptation": "UTC_daily_pivots_require_new_versioned_identity"
+    },
+    "historical_proposals_classification": {
+      "C2": "WP3 integration choice/review; no graph authority selected by WP1",
+      "C3": "future candidate population contract; caller supplies identity to WP1 routing",
+      "C4": "routine schema extension subject to existing data authority requirements",
+      "C7": "genuine versioned adaptation decision: broker D1 versus UTC D1",
+      "C8": "missing historical tester evidence, not permission to invent Point/Digits",
+      "C11": "reproducibility concern; no normalization or owner strategy ruling needed for instrumentation",
+      "C12": "terminology correction implemented; no owner decision needed to distinguish different hashed objects",
+      "C13": "data/session admission contract required before dependent replay"
+    },
+    "implemented": "actual reference byte validation; strict tester parsing; four risk observation decisions; function-level routing of supplied callbacks",
+    "not_implemented": "MQL5 signal evaluation, market replay, order simulation, economics, WP2 integration or parity proof"
+  },
+  "wp1_reference_validation_observation": {
+    "source_reference_sha256": "85efb173b7889d672df1c4c40beae38dc28a1672a89e552a5ed7932176e81ce9",
+    "source_reference_bytes": 59908,
+    "source_version_label": "1.43",
+    "source_header_version_markers": [
+      "1.41",
+      "1.42",
+      "1.43",
+      "1.43b"
+    ],
+    "version_label_discrepancy": "DECLARED_NOT_RESOLVED",
+    "settings_reference_sha256": "8caf5c6ea82848c584f707014de2c11852efef8f2de0ccdad5b2508be4967952",
+    "preparation_settings_pin_sha256": "f56a55a52852c6ee2cab1d61009403d41416ed8afadb41bb1e0468d3620b1316",
+    "preparation_settings_pin_kind": "FILE_BYTES_OF_config/mt5_reference_inputs.json",
+    "preparation_settings_pin_status": "DISTINCT_OBJECT_IDENTITIES",
+    "references_validated": true,
+    "source_file_sha256": "85efb173b7889d672df1c4c40beae38dc28a1672a89e552a5ed7932176e81ce9",
+    "tester_file_sha256": "8caf5c6ea82848c584f707014de2c11852efef8f2de0ccdad5b2508be4967952",
+    "canonical_settings_sha256": "561a795b0c72e80b733bd9125ea431aaeb45c85e6a7820a045a92d2eb9406417",
+    "settings_compared": 55,
+    "preparation_inputs_file_sha256": "f56a55a52852c6ee2cab1d61009403d41416ed8afadb41bb1e0468d3620b1316",
+    "portable_reference_identity": "19aef063f76c98a107f849f519392df780b71d7f7631ca51d06a79cb7c2ca0a0"
+  }
+}

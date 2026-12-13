@@ -1,0 +1,112 @@
+{
+  "schema": "LSR_EXECUTION_CHILD_MANIFEST_V1",
+  "strategy_id": "LiquiditySweepReclaim_v011_ExecutionChecked",
+  "version": "0.11.0-draft.1",
+  "created_at_utc": "2026-12-09T21:28:37.973736+00:00",
+  "status": "CANDIDATE_UNVERIFIED",
+  "edge_status": "UNVERIFIED",
+  "parent_manifest": {
+    "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\manifest.json",
+    "sha256": "55a56dcbad9ba64524631b20a0fc7e12ecd2528447c3819da50d21be4197b7a0"
+  },
+  "artifacts": {
+    "D1PivotGuard.mqh": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v011\\D1PivotGuard.mqh",
+      "sha256": "bc076901e1408833a240b72a0fff42dc0b360508edbdef66c0854d7a8e9fb539"
+    },
+    "declared_source_changes.diff": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v011\\declared_source_changes.diff",
+      "sha256": "c0e57a8c204c5e251eb75d16e662165907a7eae8550263f4c2e8e600230f9923"
+    },
+    "LiquiditySweepReclaim_v011_ExecutionChecked.mq5": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v011\\LiquiditySweepReclaim_v011_ExecutionChecked.mq5",
+      "sha256": "65d44d3018e912b0651f71403a65befa9fafbcbca6c50e015212514ecc50fbe5"
+    },
+    "LiquiditySweepReclaim_v011_ExecutionChecked.set": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v011\\LiquiditySweepReclaim_v011_ExecutionChecked.set",
+      "sha256": "600f3442bdf012c2a9d5de71f537834e3f3895cf3bbb502a4ba17b4dca630554"
+    },
+    "LSR_V011_Execution.mqh": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v011\\LSR_V011_Execution.mqh",
+      "sha256": "97e70872581cf290075f79919d235acbf5934de76885cff989c176f83a605152"
+    },
+    "LSR_V011_Guards.mqh": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v011\\LSR_V011_Guards.mqh",
+      "sha256": "4df1645f4736cd17701a3509efc47a661d14dcf8ba5a8e05d3ba599921cb2b91"
+    },
+    "LSR_V011_Pins.mqh": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v011\\LSR_V011_Pins.mqh",
+      "sha256": "bb6fe71cb137c85be39efcceae74f8dcc674c72683fe4029d2456e93fde23e20"
+    },
+    "binary_ex5": {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MQL5\\Experts\\LiquiditySweepReclaim_v011_ExecutionChecked.ex5",
+      "sha256": "83ad802e4e449b1afa5e81b3cbceec629036f0d74356ec6e8dad630beaf356c9"
+    },
+    "compile_log": {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MQL5\\Experts\\LiquiditySweepReclaim_v011_ExecutionChecked.log",
+      "sha256": "580d3c13d7d496856ff5af98d9962aadcc2af813ec58f2534e95857ebe02b61e"
+    },
+    "compiler": {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MetaEditor64.exe",
+      "sha256": "0f1f2386d27b3996dbad4d2cbf2b060ac1f3d536fcd38d4885d92b7a4e46c9af"
+    },
+    "implementation_note": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\LSR_V011_EXECUTION_CHECKED.md",
+      "sha256": "db8c39195072d8dc272fe68f7a78fb0a9f6c878ff8229b0e98d687c205e7ca42"
+    },
+    "offline_checks": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\tests\\test_lsr_v011_contract.py",
+      "sha256": "19413306cb154cff8d3c34101424d9b6c42f07d52c4d86ca27011c9bcad77b8c"
+    }
+  },
+  "build_include_dependencies": [
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MQL5\\Include\\Object.mqh",
+      "sha256": "dfad4fdb6d1bf47cf43fcbc2882e52979459f17a776f75f250a7c32d0623ab35"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MQL5\\Include\\StdLibErr.mqh",
+      "sha256": "04bb2c47b1b04dceb052e6dba1f85e0330c53abc602f341e2ea95ea1498ab28b"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MQL5\\Include\\Trade\\DealInfo.mqh",
+      "sha256": "9d6fb4e7d8754eaee761e43943dc49cdc3a32793ee8438119d939ea7bad71880"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MQL5\\Include\\Trade\\HistoryOrderInfo.mqh",
+      "sha256": "e88f6be450462a045470315887ef751a4510da65a5115325dc88542743fc52f8"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MQL5\\Include\\Trade\\OrderInfo.mqh",
+      "sha256": "d0e479578ef91d2ef1b07ae63d28ae54e15cebb914dd10e5d4510c269a9ca999"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MQL5\\Include\\Trade\\PositionInfo.mqh",
+      "sha256": "dd720b755c7f23dcc109fc81bcf0772b907411d545e4a1117421737bb9ff6897"
+    },
+    {
+      "path": "D:\\edge lab bybit\\lsr-v011-build\\build-20261210-01\\MQL5\\Include\\Trade\\Trade.mqh",
+      "sha256": "96e6781624534377fe7971cba52cca3d62d1b030bc10d5e4ebf3ed8c541399ed"
+    }
+  ],
+  "validation": {
+    "compile": "0 errors, 0 warnings",
+    "offline_integration_checks_passed": 6,
+    "native_runtime_fixtures": "NOT_RUN",
+    "smoke": "NOT_RUN",
+    "economic_replay": "NOT_RUN"
+  },
+  "execution_state": {
+    "evidence_pinning_complete": false,
+    "initialization_eligible": false,
+    "tester_launched": false,
+    "promotion_allowed": false
+  },
+  "remaining_blockers": [
+    "Data, clock, dated contract and costs not admitted",
+    "Native runtime fixtures including submission-ambiguity recovery not executed",
+    "Tester/agent isolation not demonstrated",
+    "Economic campaign definitions and preregistration incomplete"
+  ],
+  "parent_modified": false
+}

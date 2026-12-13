@@ -1,0 +1,157 @@
+{
+  "status": "ISOLATED_PREPARED_BROKER_SYNC_REQUIRED",
+  "owner_override": "Use isolated terminal that can run in parallel; reuse existing retained terminal",
+  "portable_terminal": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal",
+  "evidence_root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Isolated_Execution\\R_20261211T054051Z",
+  "agent_port": 3301,
+  "configurations": {
+    "control": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Isolated_Execution\\R_20261211T054051Z\\control.ini",
+    "p1490": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Isolated_Execution\\R_20261211T054051Z\\p1490.ini",
+    "p1491": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Isolated_Execution\\R_20261211T054051Z\\p1491.ini",
+    "or4h": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Isolated_Execution\\R_20261211T054051Z\\or4h.ini"
+  },
+  "copied_files": [
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202607.tkc",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202607.tkc",
+      "sha256": "6c1d1962b18770a23540da4593ddaa4906d3ed9f39af979cfcaa610728352aa8",
+      "bytes": 28807297
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202608.tkc",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202608.tkc",
+      "sha256": "06acd9209b996b972d00dfc1578d62d8e37b4f2502ff9fad437e5a97ddaccae0",
+      "bytes": 28632688
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202609.tkc",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202609.tkc",
+      "sha256": "0e9ff02bbdca6262654a624ab1b5862e948a63a8b0bae7c6df4c4af299e82ad9",
+      "bytes": 31262455
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\symbols\\symbols-1144985.dat",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\bases\\VTMarkets-Demo\\symbols\\symbols-1144985.dat",
+      "sha256": "8b20fa5573b49e1ed498a2cf21dfaf63a1857f565e8e32169c03ee821ea7445a",
+      "bytes": 667648
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\symbols\\selected-1144985.dat",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\bases\\VTMarkets-Demo\\symbols\\selected-1144985.dat",
+      "sha256": "b4ad4792bd023edefb3f553f174049c123ebf9010719c52ea1bfa437826e4b67",
+      "bytes": 1470058
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\config\\servers.dat",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\config\\servers.dat",
+      "sha256": "f3ef0f0014def2641db3f31543341f112f4000fba4d6902f0d636da167155c70",
+      "bytes": 87992,
+      "purpose": "broker server directory; previous portable copy backed up"
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_489\\PivotEmaRsiScalper_v1489_AttemptTraceResearch.mq5",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\control\\PivotEmaRsiScalper_v1489_AttemptTraceResearch.mq5",
+      "sha256": "c31a4907a4fa91d72ca6e46abe9afcca5a791f81f0a8a141602bc41d78e5b22d",
+      "bytes": 81570
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_489\\PivotEmaRsiScalper_v1489_AttemptTraceResearch.ex5",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\control\\PivotEmaRsiScalper_v1489_AttemptTraceResearch.ex5",
+      "sha256": "aba464ee9baa4c261cbc9a79e56a0543bac3bfc2d6ff56c1e973638898371c05",
+      "bytes": 92270
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_489\\P1489_AttemptTrace.mqh",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\control\\P1489_AttemptTrace.mqh",
+      "sha256": "55d495963f36fed51d76d9961fefcf6703bd871a1f57470ce5d8dfbb44480d8d",
+      "bytes": 7618
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\p1489_TRACE_M5_ALL_HOURS.set",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Profiles\\Tester\\p1489_TRACE_M5_ALL_HOURS.set",
+      "sha256": "3ba18020f762540cb2e5cc35f039a4d3aa2a05cf4f81fe84d57f761f262a5ea7",
+      "bytes": 3028
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_490_r2\\PivotEmaRsiScalper_v1490_IndicatorMarketResearch.mq5",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1490\\PivotEmaRsiScalper_v1490_IndicatorMarketResearch.mq5",
+      "sha256": "428e65f855e053e4353a38ae362ae6c7f68559ace7c584a2752245cfdcea9fe0",
+      "bytes": 83304
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_490_r2\\PivotEmaRsiScalper_v1490_IndicatorMarketResearch.ex5",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1490\\PivotEmaRsiScalper_v1490_IndicatorMarketResearch.ex5",
+      "sha256": "b84c8caae84412128ce9da3751c6d96c17d38056c146e9d392830da62e31a489",
+      "bytes": 92222
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_490_r2\\P1489_AttemptTrace.mqh",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1490\\P1489_AttemptTrace.mqh",
+      "sha256": "55d495963f36fed51d76d9961fefcf6703bd871a1f57470ce5d8dfbb44480d8d",
+      "bytes": 7618
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\p1490_M5_MARKET_r2.set",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Profiles\\Tester\\p1490_M5_MARKET_r2.set",
+      "sha256": "55304852fb2043687aa65e21ad960ed77f64f88f1fb016094cc15b9cbe5af474",
+      "bytes": 3030
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_491_r2\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.mq5",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1491\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.mq5",
+      "sha256": "1f784e5164e58e7f4b2f4ddecde30e58aed82469096ebeb66befdda5ff22ea28",
+      "bytes": 79557
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_491_r2\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.ex5",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1491\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.ex5",
+      "sha256": "3d1d4a40687aaa2d72404ccdf23812f7e4d8778c6b871dcd91932606653f9f77",
+      "bytes": 87676
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_491_r2\\P1489_AttemptTrace.mqh",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\p1491\\P1489_AttemptTrace.mqh",
+      "sha256": "55d495963f36fed51d76d9961fefcf6703bd871a1f57470ce5d8dfbb44480d8d",
+      "bytes": 7618
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\p1491_M5_MARKET_r2.set",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Profiles\\Tester\\p1491_M5_MARKET_r2.set",
+      "sha256": "301c7e0b1667659f9c72807b16b004f4b25edc6032a2bb30ce88c246e390525f",
+      "bytes": 3034
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\OR4H_Fakeout\\v1_00\\OR4H_Fakeout_Research_v100.mq5",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\or4h\\OR4H_Fakeout_Research_v100.mq5",
+      "sha256": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+      "bytes": 11083
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\OR4H_Fakeout\\v1_00\\OR4H_Fakeout_Research_v100.ex5",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Experts\\EdgeLab_Parallel\\or4h\\OR4H_Fakeout_Research_v100.ex5",
+      "sha256": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
+      "bytes": 37906
+    },
+    {
+      "source": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\or4h_FIXED0700_COMPARISON_R1.set",
+      "destination": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal\\MQL5\\Profiles\\Tester\\or4h_FIXED0700_COMPARISON_R1.set",
+      "sha256": "ab166e72f84509f52b7ad83ce11e80a1507555b67299ce4c3911351bf1824d5d",
+      "bytes": 536
+    }
+  ],
+  "locked_source_files": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\history\\BTCUSD\\2026.hcc",
+      "reason": "ACTIVE_TERMINAL_EXCLUSIVE_FILE_LOCK",
+      "action": "Research terminal must synchronize independently; do not stop the active terminal"
+    }
+  ],
+  "credentials_or_account_database_copied": false,
+  "live_profiles_copied": false,
+  "live_terminal_modified": false,
+  "new_terminal_installations_created": 0,
+  "strategy_rules_changed": false,
+  "copied_history_scope": "July-September2026 tick files,2026 HCC minute history for warm-up and broker symbol/server metadata",
+  "native_control_parity_before_children": "REQUIRED_IN_ISOLATED_ENGINE",
+  "edge_status": "UNVERIFIED"
+}

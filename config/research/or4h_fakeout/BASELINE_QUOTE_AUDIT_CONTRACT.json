@@ -1,0 +1,21 @@
+{
+  "campaign": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "purpose": "Recover logged entry spread and inspect bounded archival quotes around original baseline exits",
+  "dataset_role": "KNOWN_DEVELOPMENT_BASELINE_ONLY",
+  "window_broker": "[2026.08.01,2026.10.01)",
+  "population": "All 92 sealed baseline positions, no selection or new strategy replay",
+  "terminal": "Already-running guarded MT5Research; VTMarkets-Demo; USD; BTCUSD",
+  "queries": "At most one one-second exit quote window per original position; preserve all responses and timestamp validation",
+  "entry_method": "Invert rounded logged spread_pct using stop distance; accept an exact spread only if its rounding interval contains exactly one legal 0.01 price grid value",
+  "exit_method": "Retain same-second quotes, find exit-executable-side prices equal to the native fill, report all possible spread values. Multiple matches are not ordered into a fabricated fill timestamp.",
+  "mid_price_cost_convention": "Half entry spread plus half exit spread, multiplied by actual volume and 1 BTC contract size",
+  "latency_scope": "Baseline requested versus filled entry only; never a live slippage bound",
+  "failure_policy": "Missing or ambiguous quote evidence remains unavailable/interval-valued; no zero substitution, history synthesis or favorable sample removal",
+  "cache_provenance": "Check July/August/September tick-cache hashes before/after against original staging pins; disclose any change",
+  "native_query_budget": 92,
+  "new_backtests": 0,
+  "OOS_access": false,
+  "EA_mutation": false,
+  "broker_order_calls": 0,
+  "readiness_effect": "Diagnostic decomposition only; cannot alone satisfy full friction or data authority"
+}

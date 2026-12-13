@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED_AUTOMATIC_APPROVAL_REVIEW",
+  "reason_returned": "blocked by policy",
+  "duplicate_files_verified": 29,
+  "redundant_terminal_copies": 7,
+  "candidate_bytes_to_reclaim": 2116480208,
+  "remaining_duplicate_files": 29,
+  "actual_files_removed": 0,
+  "actual_bytes_reclaimed": 0,
+  "keep_installations": [
+    "C:\\Program Files\\VT Markets MT5 Live",
+    "C:\\Program Files\\VT Markets (Pty) MT5 Terminal",
+    "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal"
+  ],
+  "manual_cleanup_script_created": false,
+  "plan_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Cleanup\\DELETE_DUPLICATES_20261211T052558Z\\deletion_plan.json"
+}

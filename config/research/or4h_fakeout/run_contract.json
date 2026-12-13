@@ -1,0 +1,53 @@
+{
+  "schema": "OR4H_FAMILY_COMPARISON_V1",
+  "candidate_id": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "status": "PREPARED_NOT_RUN",
+  "edge_status": "UNVERIFIED",
+  "source_sha256": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+  "supplier_code_sha256": "3e83713857177b3c5e34d891325a70d3ce1dc05da4a7099e9e2e2859098540e5",
+  "source_equivalent_to_supplier": false,
+  "inputs": {
+    "InpSessionStartHour": 7,
+    "InpSessionStartMin": 0,
+    "InpAllowMultipleTrades": "true",
+    "InpRiskPercent": 0.5,
+    "InpFixedLot": 0.0,
+    "InpRewardRatio": 2.0,
+    "InpSLBufferPoints": 10,
+    "InpMaxSpreadPct": 12.0,
+    "InpMagicNumber": 20261292,
+    "InpCapOversizedSL": "true",
+    "InpMaxBreakoutATR": 2.5,
+    "InpSwingLookback": 6
+  },
+  "window": {
+    "from_server": "2026.08.01 00:00",
+    "to_server_exclusive": "2026.10.01 00:00",
+    "symbol": "BTCUSD",
+    "period": "M5",
+    "model": 4,
+    "deposit_usd": 10000,
+    "leverage": "1:500"
+  },
+  "anchor": "FIXED_07:00_BROKER_SERVER_NOT_NY_VERIFIED",
+  "range": "EXACT_48_CONTIGUOUS_M5_BARS",
+  "comparison_arms": [
+    "P1489_M5_OBSERVATION_CHILD_OF_P1488_V1",
+    "P1490_M5_DIV_MARKET_V1",
+    "P1491_M5_RSI_RECOVERY_MARKET_V1",
+    "OR4H_M5_FIXED0700_FAKEOUT_R1"
+  ],
+  "search_budget": {
+    "new_launches_max": 4,
+    "identical_operational_repeat_max": 1,
+    "reuse_matching_sealed_runs": true,
+    "parameter_tuning": false,
+    "new_windows": false
+  },
+  "attribution": "CROSS_FAMILY_SETUP_TIME_STOP_AND_EXIT_BUNDLE_NOT_SINGLE_FILTER",
+  "prior_three_arm_contract_modified": false,
+  "current_terminal_tester": true,
+  "live_demo_authority": false,
+  "OOS_or_holdout_access": false,
+  "native_backtests": "NOT_RUN"
+}

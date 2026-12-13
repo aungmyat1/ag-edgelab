@@ -1,0 +1,102 @@
+{
+  "schema": "LSR_VERIFICATION_CHECKLIST_V1",
+  "created_at_utc": "2026-12-09T18:31:51.183191+00:00",
+  "strategy_id": "LiquiditySweepReclaim_v010_RegimeON",
+  "candidate_version": "0.10.0-draft.4",
+  "candidate_manifest_sha256": "55a56dcbad9ba64524631b20a0fc7e12ecd2528447c3819da50d21be4197b7a0",
+  "source_sha256": "b9978a3ac4fcb9d702022b02e549d66ce1dcb3c0211754e1febb306a8a1aecea",
+  "checklist_document": {
+    "path": "D:\\edge lab bybit\\ag-edgelab\\docs\\LSR_V010_VERIFICATION_CHECKLIST.md",
+    "sha256": "7c23d3978b2e52ac7a42a15c4ce4557e43352321a2e47d5919a60c8a7916983b"
+  },
+  "status": "PREPARATION_ONLY_BLOCKED",
+  "compiled_cleanly": true,
+  "runtime_cases": [
+    {
+      "id": "E01",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E02",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E03",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E04",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E05",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E06",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E07",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E08",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E09",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E10",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E11",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E12",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E13",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E14",
+      "status": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "id": "E15",
+      "status": "NOT_RUN",
+      "evidence": null
+    }
+  ],
+  "known_source_gap": "Pivot zero-default path replaced by explicit guard in draft.3; E13 runtime fault injection remains NOT_RUN and universal fail-closed behavior is unproven",
+  "real_tick_acceptance": "100% observed real ticks and no unclassified fallback for a fully-real-tick claim; otherwise mixed/generated or claim stopped",
+  "existing_windows_role": "DEVELOPMENT_ALREADY_INSPECTED",
+  "unseen_for_engineering_debug_allowed": false,
+  "new_tester_execution_allowed": false,
+  "source_changed": false,
+  "parameters_changed": false,
+  "runtime_tests_executed": 0,
+  "promotion_allowed": false,
+  "official_edge_verdict": null,
+  "startup_guard": "Static all-input locks and unresolved-pin refusal compiled; runtime not tested"
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "LSR_AUTHORIZED_ACQUISITION_WINDOWS_V1",
+  "created_at_utc": "2026-12-09T20:55:00.000000+00:00",
+  "candidate": "LiquiditySweepReclaim_v010_RegimeON",
+  "candidate_manifest_sha256": "55a56dcbad9ba64524631b20a0fc7e12ecd2528447c3819da50d21be4197b7a0",
+  "symbol": "BTCUSD",
+  "interval": "M1",
+  "clock_basis": "RAW_BROKER_TIME_UNMAPPED",
+  "clock_mapping_verified": false,
+  "note": "These bounds are broker-time wall-clock values exactly as the owner authorized them. They are NOT UTC. No offset has been applied or inferred. Any UTC interpretation requires a separately admitted clock contract.",
+  "end_semantics": "END_EXCLUSIVE",
+  "segments": [
+    {
+      "segment_id": "Y2025",
+      "role": "WARMUP_THEN_DEVELOPMENT",
+      "warmup": {
+        "start_inclusive": "2024-11-01T00:00:00",
+        "end_exclusive": "2025-01-01T00:00:00"
+      },
+      "development": {
+        "start_inclusive": "2025-01-01T00:00:00",
+        "end_exclusive": "2025-08-13T00:00:00",
+        "data_role": "DEVELOPMENT_ALREADY_INSPECTED"
+      },
+      "acquisition_bounds": {
+        "start_inclusive": "2024-11-01T00:00:00",
+        "end_exclusive": "2025-08-13T00:00:00"
+      },
+      "warmup_use": "INITIALIZATION_ONLY_NO_TRADES_OR_ECONOMIC_EVALUATION",
+      "permitted_outside_bounds": false
+    },
+    {
+      "segment_id": "Y2026",
+      "role": "WARMUP_THEN_DEVELOPMENT",
+      "warmup": {
+        "start_inclusive": "2025-11-01T00:00:00",
+        "end_exclusive": "2026-01-01T00:00:00"
+      },
+      "development": {
+        "start_inclusive": "2026-01-01T00:00:00",
+        "end_exclusive": "2026-12-03T00:00:00",
+        "data_role": "DEVELOPMENT_ALREADY_INSPECTED"
+      },
+      "acquisition_bounds": {
+        "start_inclusive": "2025-11-01T00:00:00",
+        "end_exclusive": "2026-12-03T00:00:00"
+      },
+      "warmup_use": "INITIALIZATION_ONLY_NO_TRADES_OR_ECONOMIC_EVALUATION",
+      "permitted_outside_bounds": false
+    }
+  ],
+  "forbidden": {
+    "any_record_at_or_after_end_exclusive": true,
+    "any_record_before_start_inclusive": true,
+    "other_dates": true,
+    "sealed_holdout": true,
+    "unseen_windows": true
+  },
+  "explicitly_not_authorized": [
+    "2024-11-01 and earlier",
+    "2025-08-13 and later, up to 2025-10-31",
+    "2026-12-03 and later"
+  ],
+  "total_authorized_minutes_upper_bound": 982080,
+  "upper_bound_note": "Computed from calendar minutes over the two closed segments assuming 24/7 quoting. Real reachable minutes depend on the broker's BTCUSD quote sessions, which remain unpinned; this number is a diagnostic budget ceiling, never a completeness claim."
+}

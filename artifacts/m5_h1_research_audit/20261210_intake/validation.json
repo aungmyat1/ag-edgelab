@@ -1,0 +1,30 @@
+{
+  "STATUS": "BLOCKED",
+  "BASE_PARENT_SHA": "9ac689cf990ec98b48a06dec1ce86b41ff0e8997",
+  "FINAL_SHA": "UNCHANGED_NO_COMMIT_CREATED",
+  "WORKTREE_CLEAN": false,
+  "targeted_tests": {"passed": 7, "failed": 0},
+  "full_suite": {
+    "interpreter": ".venv/Scripts/python.exe",
+    "passed": 1922,
+    "skipped": 23,
+    "failed": 1,
+    "duration_seconds": 298.73,
+    "failure": "tests/test_governance_consolidation_r2.py::test_r1_ledger_records_retain_semantic_identity_to_062265c",
+    "cause": "Unchanged candidate ledger contains replacement characters where historical pinned record has em dash and ellipses. Governance record not repaired or reinterpreted."
+  },
+  "system_python_attempt": "Collection failed due to missing dependencies; rerun completed with repository virtual environment",
+  "new_files": [
+    "scripts/audit_m5_spec_a.py",
+    "tests/test_m5_spec_a_audit.py",
+    "artifacts/m5_h1_research_audit/20261210_intake/results.json",
+    "artifacts/m5_h1_research_audit/20261210_intake/results.sha256",
+    "artifacts/m5_h1_research_audit/20261210_intake/validation.json"
+  ],
+  "SEALED_HOLDOUT_ACCESSED": false,
+  "EXECUTION_CAPABILITY_ADDED": false,
+  "NEW_BACKTESTS_EXECUTED": 0,
+  "NEW_EXPERIMENT_BUILDS_IMPLEMENTED": false,
+  "live_presets_or_terminal_modified": false,
+  "m15_tested_or_modified": false
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "P1487_SERVER_WEEKDAY_DEVELOPMENT_V1",
+  "strategy_id": "P1487_M5_SERVER_WEEKDAY_SESSION_2X2_V1",
+  "parent_source_sha256": "2189aca7c7422c69b637444ebd25d59165c91988e66c2549f3cf7856e5cc8265",
+  "purpose": "Owner correction: 24-hour day and weekday boundaries follow the broker server calendar; preserve separate existing UTC session comparison",
+  "status": "PREPARED_NOT_LAUNCHED",
+  "data_role": "PREVIOUSLY_INSPECTED_DEVELOPMENT",
+  "edge_status": "UNVERIFIED",
+  "window": {
+    "from_broker_date": "2026.08.01",
+    "to_broker_date_exclusive": "2026.10.01"
+  },
+  "tester": {
+    "symbol": "BTCUSD",
+    "timeframe": "M5",
+    "model": 4,
+    "deposit_usd": 10000,
+    "leverage": "1:500",
+    "risk_pct": 0.5,
+    "magic": 20261266,
+    "delay_ms_assumption": 0,
+    "optimization": false,
+    "forward": false,
+    "remote_agents": false,
+    "cloud_agents": false,
+    "shutdown_terminal": false
+  },
+  "arms": {
+    "ALL_DAYS": {
+      "InpWeekdaysOnlyServer": false,
+      "InpUtcGateEnable": true
+    },
+    "WEEKDAYS": {
+      "InpWeekdaysOnlyServer": true,
+      "InpUtcGateEnable": true
+    },
+    "ALL_DAYS_24H": {
+      "InpWeekdaysOnlyServer": false,
+      "InpUtcGateEnable": false
+    },
+    "WEEKDAYS_24H": {
+      "InpWeekdaysOnlyServer": true,
+      "InpUtcGateEnable": false
+    }
+  },
+  "constant_inputs": {
+    "InpUseVolSpreadFilter": false,
+    "InpMaxSpreadToSL": 12.0
+  },
+  "weekend_policy": {
+    "clock": "Broker server TimeCurrent calendar; no UTC conversion or assumed DST offset",
+    "blocked_submission_interval": "Saturday 00:00 server inclusive through Monday 00:00 server exclusive",
+    "existing_positions": "Continue management",
+    "existing_pending_orders": "Continue management and allow fills; no added cancellation",
+    "friday_forced_close": false
+  },
+  "prelaunch": [
+    "Commit exact artifacts and pin commit receipt",
+    "Record owner current-terminal authorization for these four arms",
+    "Verify artifact hashes and loadability",
+    "Check tester idle; preserve existing configuration",
+    "Freeze exact native data/settings"
+  ],
+  "postrun": [
+    "Export native tables immediately per run",
+    "ALL_DAYS baseline trade identity before WEEKDAYS launch",
+    "Verify exact inputs/model/window/completion",
+    "No generated-tick fallback",
+    "Reconcile submission weekday and allowed weekend fills",
+    "Reconcile native monetary and equity metrics"
+  ],
+  "additional_authority": "Does not silently amend historical run contracts",
+  "new_market_runs": 0,
+  "oos_accessed": false,
+  "sealed_holdout_accessed": false,
+  "comparisons": [
+    [
+      "ALL_DAYS",
+      "WEEKDAYS"
+    ],
+    [
+      "ALL_DAYS_24H",
+      "WEEKDAYS_24H"
+    ],
+    [
+      "ALL_DAYS",
+      "ALL_DAYS_24H"
+    ],
+    [
+      "WEEKDAYS",
+      "WEEKDAYS_24H"
+    ]
+  ],
+  "weekday_submission_policy_unchanged": true,
+  "restricted_session_policy": "Existing 13:00-17:00 UTC closed-bar-stamp session gate unchanged; independent of server weekday calendar",
+  "session_observation": {
+    "source": "Owner screenshot in chat",
+    "quotes_all_seven_days": "00:00-24:00",
+    "trade_all_seven_days": "00:00-24:00",
+    "symbol_name_visible": false,
+    "broker_server_identity_visible": false,
+    "historical_session_authority": false,
+    "runner_must_bind_native_export_to_BTCUSD": true
+  },
+  "supersedes_preparation_only": "p1486_weekday broker-to-UTC weekday interpretation; prior files retained unchanged"
+}

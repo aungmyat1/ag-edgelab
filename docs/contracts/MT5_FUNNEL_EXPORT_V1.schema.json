@@ -1,0 +1,943 @@
+{
+  "$defs": {
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "symbol": {
+          "minLength": 1,
+          "title": "Symbol",
+          "type": "string"
+        },
+        "registration_sequence_no": {
+          "minimum": 1,
+          "title": "Registration Sequence No",
+          "type": "integer"
+        },
+        "terminal_sequence_no": {
+          "minimum": 1,
+          "title": "Terminal Sequence No",
+          "type": "integer"
+        },
+        "decision_time": {
+          "$ref": "#/$defs/Stamp"
+        },
+        "signal_bar_open": {
+          "$ref": "#/$defs/Stamp"
+        },
+        "terminal_time": {
+          "$ref": "#/$defs/Stamp"
+        },
+        "entry_gate_passed": {
+          "title": "Entry Gate Passed",
+          "type": "boolean"
+        },
+        "duplicate_signal_suppressed": {
+          "title": "Duplicate Signal Suppressed",
+          "type": "boolean"
+        },
+        "selected_branch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvaluationPath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Side"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "terminal_status": {
+          "enum": [
+            "REJECTED",
+            "SUPPRESSED",
+            "NO_FILL",
+            "OPEN_AT_END",
+            "CLOSED"
+          ],
+          "title": "Terminal Status",
+          "type": "string"
+        },
+        "terminal_reason": {
+          "minLength": 1,
+          "title": "Terminal Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "candidate_id",
+        "symbol",
+        "registration_sequence_no",
+        "terminal_sequence_no",
+        "decision_time",
+        "signal_bar_open",
+        "terminal_time",
+        "entry_gate_passed",
+        "duplicate_signal_suppressed",
+        "selected_branch",
+        "direction",
+        "terminal_status",
+        "terminal_reason"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "ClockProof": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_id": {
+          "minLength": 1,
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "proof_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Proof Sha256",
+          "type": "string"
+        },
+        "proof_kind": {
+          "enum": [
+            "SYNTHETIC_FIXTURE",
+            "BROKER_HISTORICAL_EVIDENCE"
+          ],
+          "title": "Proof Kind",
+          "type": "string"
+        },
+        "source_encoding": {
+          "const": "MT5_BROKER_CIVIL_EPOCH_MILLISECONDS",
+          "title": "Source Encoding",
+          "type": "string"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/ClockSegment"
+          },
+          "minItems": 1,
+          "title": "Segments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "policy_id",
+        "proof_sha256",
+        "proof_kind",
+        "source_encoding",
+        "segments"
+      ],
+      "title": "ClockProof",
+      "type": "object"
+    },
+    "ClockSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "source_start_ms": {
+          "minimum": 0,
+          "title": "Source Start Ms",
+          "type": "integer"
+        },
+        "source_end_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Source End Ms",
+          "type": "integer"
+        },
+        "utc_offset_seconds": {
+          "maximum": 86400,
+          "minimum": -86400,
+          "title": "Utc Offset Seconds",
+          "type": "integer"
+        },
+        "evidence_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Evidence Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "segment_id",
+        "source_start_ms",
+        "source_end_ms",
+        "utc_offset_seconds",
+        "evidence_sha256"
+      ],
+      "title": "ClockSegment",
+      "type": "object"
+    },
+    "EvaluationPath": {
+      "description": "Which legacy signal path reaches this node.",
+      "enum": [
+        "SHARED",
+        "SWEEP_PATH",
+        "CONFLUENCE_PATH"
+      ],
+      "title": "EvaluationPath",
+      "type": "string"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "event_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "sequence_no": {
+          "minimum": 1,
+          "title": "Sequence No",
+          "type": "integer"
+        },
+        "time": {
+          "$ref": "#/$defs/Stamp"
+        },
+        "kind": {
+          "enum": [
+            "RULE_DECISION",
+            "BRANCH_RESULT",
+            "CONTROL_GATE",
+            "MANAGEMENT"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "branch_id": {
+          "$ref": "#/$defs/EvaluationPath"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Side"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "const": "WP1_MT5_OBSERVATION_V1",
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "rule_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Rule Sha256",
+          "type": "string"
+        },
+        "semantic_phase": {
+          "$ref": "#/$defs/SemanticPhase"
+        },
+        "state": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_EVALUABLE",
+            "DISABLED",
+            "SUPPRESSED",
+            "UNREACHED"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reason_code": {
+          "minLength": 1,
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "features": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "feature_asof_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feature Asof Utc"
+        },
+        "signal": {
+          "anyOf": [
+            {
+              "enum": [
+                -1,
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signal"
+        },
+        "trade_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trade Id"
+        },
+        "order_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Order Id"
+        },
+        "related_deal_ids": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Related Deal Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "candidate_id",
+        "event_id",
+        "sequence_no",
+        "time",
+        "kind",
+        "branch_id",
+        "direction",
+        "rule_id",
+        "rule_version",
+        "rule_sha256",
+        "semantic_phase",
+        "state",
+        "reason_code",
+        "features"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Fill": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "sequence_no": {
+          "minimum": 1,
+          "title": "Sequence No",
+          "type": "integer"
+        },
+        "time": {
+          "$ref": "#/$defs/Stamp"
+        },
+        "trade_id": {
+          "minLength": 1,
+          "title": "Trade Id",
+          "type": "string"
+        },
+        "position_id": {
+          "minLength": 1,
+          "title": "Position Id",
+          "type": "string"
+        },
+        "order_id": {
+          "minLength": 1,
+          "title": "Order Id",
+          "type": "string"
+        },
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "ENTRY",
+            "EXIT"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "side": {
+          "$ref": "#/$defs/Side"
+        },
+        "quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity",
+          "type": "number"
+        },
+        "price": {
+          "exclusiveMinimum": 0,
+          "title": "Price",
+          "type": "number"
+        },
+        "commission": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Commission"
+        },
+        "financing": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Financing"
+        },
+        "currency": {
+          "minLength": 1,
+          "title": "Currency",
+          "type": "string"
+        },
+        "cost_missing_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cost Missing Reason"
+        },
+        "initial_cash_risk": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Initial Cash Risk"
+        },
+        "risk_missing_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Risk Missing Reason"
+        }
+      },
+      "required": [
+        "run_id",
+        "candidate_id",
+        "sequence_no",
+        "time",
+        "trade_id",
+        "position_id",
+        "order_id",
+        "deal_id",
+        "action",
+        "side",
+        "quantity",
+        "price",
+        "commission",
+        "financing",
+        "currency",
+        "cost_missing_reason",
+        "initial_cash_risk",
+        "risk_missing_reason"
+      ],
+      "title": "Fill",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_id": {
+          "const": "MT5_FUNNEL_EXPORT_V1",
+          "title": "Schema Id",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "enum": [
+            "SYNTHETIC",
+            "MT5_TESTER_EXPORT"
+          ],
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "strategy_id": {
+          "const": "BYBIT_BTCUSDT_PIVOT_EMA_RSI_LEGACY_M5_V1",
+          "title": "Strategy Id",
+          "type": "string"
+        },
+        "strategy_version": {
+          "const": "1.0.0-research",
+          "title": "Strategy Version",
+          "type": "string"
+        },
+        "strategy_binding_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Strategy Binding Sha256",
+          "type": "string"
+        },
+        "funnel_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Funnel Sha256",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "instrumented_source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Instrumented Source Sha256",
+          "type": "string"
+        },
+        "compiled_ea_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Compiled Ea Sha256",
+          "type": "string"
+        },
+        "compiler_build": {
+          "exclusiveMinimum": 0,
+          "title": "Compiler Build",
+          "type": "integer"
+        },
+        "tester_build": {
+          "exclusiveMinimum": 0,
+          "title": "Tester Build",
+          "type": "integer"
+        },
+        "tester_mode_code": {
+          "minimum": 0,
+          "title": "Tester Mode Code",
+          "type": "integer"
+        },
+        "tester_mode_label": {
+          "minLength": 1,
+          "title": "Tester Mode Label",
+          "type": "string"
+        },
+        "tester_configuration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Tester Configuration Sha256",
+          "type": "string"
+        },
+        "settings_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Settings Sha256",
+          "type": "string"
+        },
+        "history_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "History Sha256",
+          "type": "string"
+        },
+        "symbol_spec_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Symbol Spec Sha256",
+          "type": "string"
+        },
+        "initial_state_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Initial State Sha256",
+          "type": "string"
+        },
+        "initial_positions_and_orders_empty": {
+          "const": true,
+          "title": "Initial Positions And Orders Empty",
+          "type": "boolean"
+        },
+        "quantity_unit": {
+          "const": "MT5_LOTS",
+          "title": "Quantity Unit",
+          "type": "string"
+        },
+        "cost_convention": {
+          "const": "MT5_SIGNED_CASHFLOW",
+          "title": "Cost Convention",
+          "type": "string"
+        },
+        "venue": {
+          "const": "MT5_TESTER_BROKER_SPECIFIC",
+          "title": "Venue",
+          "type": "string"
+        },
+        "broker_server_label": {
+          "minLength": 1,
+          "title": "Broker Server Label",
+          "type": "string"
+        },
+        "symbol": {
+          "const": "BTCUSD",
+          "title": "Symbol",
+          "type": "string"
+        },
+        "tester_period": {
+          "const": "M5",
+          "title": "Tester Period",
+          "type": "string"
+        },
+        "trend_timeframe": {
+          "const": "H1",
+          "title": "Trend Timeframe",
+          "type": "string"
+        },
+        "signal_bar_shift": {
+          "const": 1,
+          "title": "Signal Bar Shift",
+          "type": "integer"
+        },
+        "unified_gate_enabled": {
+          "const": false,
+          "title": "Unified Gate Enabled",
+          "type": "boolean"
+        },
+        "dataset_role": {
+          "const": "DEVELOPMENT",
+          "title": "Dataset Role",
+          "type": "string"
+        },
+        "partition_reference": {
+          "minLength": 1,
+          "title": "Partition Reference",
+          "type": "string"
+        },
+        "population_policy_id": {
+          "minLength": 1,
+          "title": "Population Policy Id",
+          "type": "string"
+        },
+        "population_contract_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Population Contract Sha256",
+          "type": "string"
+        },
+        "registered_candidate_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Registered Candidate Ids",
+          "type": "array"
+        },
+        "registered_candidate_ids_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Registered Candidate Ids Sha256",
+          "type": "string"
+        },
+        "observation_catalog_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Observation Catalog Sha256",
+          "type": "string"
+        },
+        "clock": {
+          "$ref": "#/$defs/ClockProof"
+        }
+      },
+      "required": [
+        "schema_id",
+        "evidence_kind",
+        "run_id",
+        "strategy_id",
+        "strategy_version",
+        "strategy_binding_sha256",
+        "funnel_sha256",
+        "source_sha256",
+        "instrumented_source_sha256",
+        "compiled_ea_sha256",
+        "compiler_build",
+        "tester_build",
+        "tester_mode_code",
+        "tester_mode_label",
+        "tester_configuration_sha256",
+        "settings_sha256",
+        "history_sha256",
+        "symbol_spec_sha256",
+        "initial_state_sha256",
+        "initial_positions_and_orders_empty",
+        "quantity_unit",
+        "cost_convention",
+        "venue",
+        "broker_server_label",
+        "symbol",
+        "tester_period",
+        "trend_timeframe",
+        "signal_bar_shift",
+        "unified_gate_enabled",
+        "dataset_role",
+        "partition_reference",
+        "population_policy_id",
+        "population_contract_sha256",
+        "registered_candidate_ids",
+        "registered_candidate_ids_sha256",
+        "observation_catalog_sha256",
+        "clock"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "Outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "sequence_no": {
+          "minimum": 1,
+          "title": "Sequence No",
+          "type": "integer"
+        },
+        "time": {
+          "$ref": "#/$defs/Stamp"
+        },
+        "trade_id": {
+          "minLength": 1,
+          "title": "Trade Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "CLOSED",
+            "OPEN_AT_END"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "remaining_quantity": {
+          "minimum": 0,
+          "title": "Remaining Quantity",
+          "type": "number"
+        },
+        "gross_r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gross R"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unavailable Reason"
+        },
+        "source_exit_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Exit Reason"
+        }
+      },
+      "required": [
+        "run_id",
+        "candidate_id",
+        "sequence_no",
+        "time",
+        "trade_id",
+        "status",
+        "remaining_quantity",
+        "gross_r",
+        "unavailable_reason",
+        "source_exit_reason"
+      ],
+      "title": "Outcome",
+      "type": "object"
+    },
+    "SemanticPhase": {
+      "description": "The documented canonical phases (ARCHITECTURE.md section 4).",
+      "enum": [
+        "CONTEXT",
+        "LOCATION",
+        "TRIGGER",
+        "RISK",
+        "EXECUTION",
+        "OUTCOME"
+      ],
+      "title": "SemanticPhase",
+      "type": "string"
+    },
+    "Side": {
+      "enum": [
+        "LONG",
+        "SHORT"
+      ],
+      "title": "Side",
+      "type": "string"
+    },
+    "Stamp": {
+      "additionalProperties": false,
+      "properties": {
+        "source_time_ms": {
+          "minimum": 0,
+          "title": "Source Time Ms",
+          "type": "integer"
+        },
+        "clock_segment_id": {
+          "minLength": 1,
+          "title": "Clock Segment Id",
+          "type": "string"
+        },
+        "utc": {
+          "format": "date-time",
+          "title": "Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_time_ms",
+        "clock_segment_id",
+        "utc"
+      ],
+      "title": "Stamp",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "manifest": {
+      "$ref": "#/$defs/Manifest"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/Candidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "fills": {
+      "items": {
+        "$ref": "#/$defs/Fill"
+      },
+      "title": "Fills",
+      "type": "array"
+    },
+    "outcomes": {
+      "items": {
+        "$ref": "#/$defs/Outcome"
+      },
+      "title": "Outcomes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "manifest",
+    "candidates",
+    "events",
+    "fills",
+    "outcomes"
+  ],
+  "title": "ExportBundle",
+  "type": "object"
+}

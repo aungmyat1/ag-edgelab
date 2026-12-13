@@ -1,0 +1,30 @@
+{
+  "status": "PASS_IMPLEMENTATION_RUNTIME_PARITY_BLOCKED",
+  "full_suite": {
+    "passed": 1990,
+    "skipped": 23,
+    "seconds": 161.41
+  },
+  "targeted_tests_passed": 16,
+  "compile_errors": 0,
+  "compile_warnings": 0,
+  "source_recovery": "EXACT_NORMALIZED_PARENT_RECOVERED",
+  "preset_byte_identity": true,
+  "protected_records_verified_after": 24,
+  "installed_files_verified": 7,
+  "historical_signal_index": {
+    "signals": 37,
+    "silent_signals": 12,
+    "silent_attempt_gap": 38,
+    "new_reason_attribution": false
+  },
+  "native_loadability_verified": false,
+  "runtime_parity_proven": false,
+  "market_runs_launched": 0,
+  "live_charts_orders_positions_settings_changed": false,
+  "edge_status": "UNVERIFIED",
+  "control_blocker": "Native codex app-server not found (os error 3); browser access host unavailable",
+  "sealed_holdout_accessed": false,
+  "oos_accessed": false,
+  "worktree_clean": false
+}

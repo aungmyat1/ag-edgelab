@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETED_BACKGROUND_DEVELOPMENT",
+  "edge_status": "UNVERIFIED",
+  "runtime": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research",
+  "evidence": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Isolated_Execution\\R_20261211T054051Z",
+  "control_parity": {
+    "status": "PASS_NATIVE_CASH_AND_VOLUME_CLOSURE",
+    "positions": 5,
+    "net": "-41.22",
+    "native_trading_deals": 12,
+    "commission": "0.00",
+    "swap": "0.00",
+    "edge_status": "UNVERIFIED",
+    "native_api_run_id": "NOT_EXPOSED_BY_STARTUP_INI_ROUTE",
+    "parity": {
+      "status": "PASS_OBSERVED_NATIVE_PARITY",
+      "mismatches": [],
+      "reference_positions": 5,
+      "candidate_positions": 5,
+      "reference_deals": 12,
+      "candidate_deals": 12,
+      "reference_net": "-41.22",
+      "candidate_net": "-41.22",
+      "ticket_ids_compared": false,
+      "scope": "Entry plans, full trading-deal sequence and named displayed report metrics only; not universal behavior or independent tick certification"
+    },
+    "profit_factor_comparison": "Computed from native GP/GL; its 4dp agrees with baseline, native HTML 2dp also agrees"
+  },
+  "or4h": {
+    "status": "PASS_NATIVE_CASH_AND_VOLUME_CLOSURE",
+    "positions": 92,
+    "net": "319.66",
+    "native_trading_deals": 184,
+    "commission": "0.00",
+    "swap": "-42.95",
+    "edge_status": "UNVERIFIED",
+    "native_api_run_id": "NOT_EXPOSED_BY_STARTUP_INI_ROUTE"
+  },
+  "audit": {
+    "status": "PASS_ACCEPTED_ORDER_BINDING_AND_RECORDED_RISK",
+    "accepted_orders_bound": 92,
+    "range_high_low_crosschecks": 60,
+    "excluded_session_bars_available_at_later_read": {
+      "2026.08.15": 0,
+      "2026.08.29": 12
+    },
+    "excluded_session_note": "Later availability does not establish availability during tester CopyRates calls; cause remains undetermined.",
+    "net_R_sum_from_logged_planned_risk": "6.805100582671569058651616279",
+    "weekend_entries": 10,
+    "edge_status": "UNVERIFIED"
+  },
+  "scope": "Owner-authorized isolated research terminal; no broker-order API calls; no main-terminal configuration changes."
+}

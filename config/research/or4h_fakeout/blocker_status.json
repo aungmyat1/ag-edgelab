@@ -1,0 +1,56 @@
+{
+  "recorded_at_utc": "2026-12-11T06:55:58.876741+00:00",
+  "candidate_id": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "readiness_assessment": "INSUFFICIENT_EVIDENCE",
+  "readiness_is_not_production_verdict": true,
+  "edge_status": "UNVERIFIED",
+  "decision": "HOLD_SPRINT2_AND_SPRINT3",
+  "new_backtests": 0,
+  "oos_accessed": false,
+  "strategy_changed": false,
+  "tick_API": "RECOVERED_BOUNDED_QUERIES; earlier failure root cause not established",
+  "request_comparison": "Known minute integer/datetime controls return byte-identical underlying tick arrays",
+  "coverage_scope": "SDK numeric labels match baseline M5 labels; no permanent server-retention or independent UTC-epoch claim",
+  "aug15_range": {
+    "status": "EMPTY_RESPONSE_NOT_RETENTION_PROOF",
+    "count": 0
+  },
+  "aug29_range": {
+    "status": "VALID_RANGE_RESPONSE",
+    "count": 2455,
+    "first": 1787986800,
+    "last": 1787990399,
+    "valid_bid_ask_quotes": 2455,
+    "spread_price_units": {
+      "median": 17.029999999998836,
+      "p75": 17.070000000006985,
+      "p95": 17.110000000000582,
+      "max": 17.120000000009895
+    },
+    "scope": "Quote-update-weighted distribution for this exact short probe, not time-weighted or live-account cost authority."
+  },
+  "aug29_nonempty_M5_bins": 12,
+  "M1_status": "OUT_OF_REQUEST_RANGE for both integer and datetime control; rejected",
+  "intended_account": "VT Markets Standard STP live",
+  "observed_account": {
+    "server": "VTMarkets-Demo",
+    "company": "VT Markets (Pty) Ltd",
+    "currency": "USD",
+    "trade_mode": 0
+  },
+  "standard_stp_live_cost_authority": "MISSING; connected research account is demo, not proof of live Standard STP terms",
+  "execution_guard": {
+    "status": "NOT_CONFIRMED_DISABLED",
+    "native_trade_allowed": true,
+    "native_tradeapi_disabled": false,
+    "correction": "Prior blanket claims of research live trading disabled are not supported by this capture. No order calls occurred. No execution action may proceed on that assumption."
+  },
+  "evidence": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Blocker_Diagnostics\\R_20261211_READONLY_V1",
+  "missing": [
+    "Account-specific live BTCUSD commission terms and swap schedule",
+    "Representative Standard STP live bid/ask observations with account-tier provenance",
+    "Measured or justified conservative latency/slippage evidence",
+    "Resolution of M1 out-of-request-range behavior",
+    "Confirmed research terminal execution guard before any future execution step"
+  ]
+}

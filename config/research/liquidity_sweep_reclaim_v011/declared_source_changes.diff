@@ -1,0 +1,80 @@
+--- v010_parent.mq5
++++ LiquiditySweepReclaim_v011_ExecutionChecked.mq5
+@@ -1,4 +1,4 @@
+-// LiquiditySweepReclaim_v010_RegimeON -- TESTER-ONLY UNCOMPILED RESEARCH DRAFT
++// LiquiditySweepReclaim_v011_ExecutionChecked -- TESTER-ONLY UNVERIFIED CHILD
+ // Ancestor comments retained below; see manifest.json for exact active contract.
+ //+------------------------------------------------------------------+
+ //|                                          PivotEmaRsiScalper.mq5  |
+@@ -59,7 +59,7 @@
+ //+------------------------------------------------------------------+
+ #property copyright "Professional Scalping Workflow"
+ #property link      "https://www.mql5.com"
+-#property version   "1.010"
++#property version   "1.011"
+ 
+ #include <Trade\Trade.mqh>
+ 
+@@ -207,7 +207,8 @@
+ int      g_pendTries     = 0;
+ ulong    g_pendLastTryMs = 0;
+ 
+-#include "LSR_V010_Guards.mqh"
++#include "LSR_V011_Guards.mqh"
++#include "LSR_V011_Execution.mqh"
+ 
+ struct TTradeMeta
+ {
+@@ -892,7 +893,7 @@
+ //+------------------------------------------------------------------+
+ bool ExecuteScalpOrder(bool isLong, double slPrice, double tpPrice, double keyLevel, const string commentTag, ulong magicNumber)
+ {
+-   if(!LSR_CanOpenNewTrade()) return false;
++   if(!LSR_CanOpenNewTrade() || !LSR11_ExecutionUnlocked()) return false;
+    if(HasOpenPositionOrOrder(magicNumber)) return false;
+ 
+    double atrFill = 0.0;
+@@ -918,6 +919,7 @@
+    //--- Mode A: Instant Market Execution
+    if(InpExecutionMode == EXEC_MARKET_ORDERS)
+    {
++      Print("LSR11|BLOCKED|MARKET_MODE_UNREGISTERED"); return false;
+       double entryPrice = isLong ? ask : bid;
+ 
+       //--- Phase 2: optional ATR minimum-SL floor widens SL before sizing/TP
+@@ -986,7 +988,7 @@
+          slPrice = NormalizeDouble(slPrice, _Digits);
+          calcTP  = NormalizeDouble(calcTP, _Digits);
+ 
+-         if(trade.BuyLimit(lots, limitPrice, _Symbol, slPrice, calcTP, ORDER_TIME_GTC, 0, commentTag))
++         if(LSR11_SendLimit(true, lots, limitPrice, slPrice, calcTP, commentTag, magicNumber, g_pendBarTime))
+          {
+             PrintFormat("SUCCESS: Systematic Buy Limit placed @ %.2f | Lots: %.2f | SL: %.2f | TP: %.2f",
+                         limitPrice, lots, slPrice, calcTP);
+@@ -994,7 +996,7 @@
+          }
+          else
+          {
+-            PrintFormat("FAILED: Buy Limit placement rejected. Retcode=%d", trade.ResultRetcode());
++            PrintFormat("FAILED: Buy Limit placement rejected. Retcode=%d", LSR11_LastRetcode());
+             return false;
+          }
+       }
+@@ -1016,7 +1018,7 @@
+          slPrice = NormalizeDouble(slPrice, _Digits);
+          calcTP  = NormalizeDouble(calcTP, _Digits);
+ 
+-         if(trade.SellLimit(lots, limitPrice, _Symbol, slPrice, calcTP, ORDER_TIME_GTC, 0, commentTag))
++         if(LSR11_SendLimit(false, lots, limitPrice, slPrice, calcTP, commentTag, magicNumber, g_pendBarTime))
+          {
+             PrintFormat("SUCCESS: Systematic Sell Limit placed @ %.2f | Lots: %.2f | SL: %.2f | TP: %.2f",
+                         limitPrice, lots, slPrice, calcTP);
+@@ -1024,7 +1026,7 @@
+          }
+          else
+          {
+-            PrintFormat("FAILED: Sell Limit placement rejected. Retcode=%d", trade.ResultRetcode());
++            PrintFormat("FAILED: Sell Limit placement rejected. Retcode=%d", LSR11_LastRetcode());
+             return false;
+          }
+       }

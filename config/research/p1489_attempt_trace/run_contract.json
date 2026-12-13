@@ -1,0 +1,81 @@
+{
+  "schema": "P1489_OBSERVATION_PARITY_V1",
+  "child_id": "P1489_M5_OBSERVATION_CHILD_OF_P1488_V1",
+  "behavioral_parent_id": "P1488_M5_PIVOT_EMA_RSI_DIV_50_ATR_V1",
+  "intent": "Observation only; no trading-rule or input changes",
+  "edge_status": "UNVERIFIED",
+  "status": "COMPILED_PREPARED_RUNTIME_PARITY_NOT_RUN",
+  "parent_source_sha256": "1a19b5e6913fb778411697e11132b80757383ddf1fb6b76a554134f97fb664a4",
+  "reference_observed_exe_sha256": "4750226c5a501c99f206bf0e78773d11a1b3e68288d28495d64d9de2d0a9f69c",
+  "reference_observed_exe_scope": "Post-first-run observation; fresh reference replay required, no retroactive tested-byte identity claim",
+  "sealed_manifest_sha256": "04ea9ff0d8f9d25bad87c152af1e39fe9802f4b418911feac37ef6ff1d57db3a",
+  "window": {
+    "from_broker_date": "2026.08.01",
+    "to_broker_date_exclusive": "2026.10.01"
+  },
+  "tester": {
+    "symbol": "BTCUSD",
+    "timeframe": "M5",
+    "model": 4,
+    "deposit_usd": 10000,
+    "leverage": "1:500",
+    "risk_target_pct": 0.5,
+    "magic": 20261266,
+    "delay_ms_assumption": 0,
+    "optimization": false,
+    "forward": false,
+    "remote_agents": false,
+    "cloud_agents": false,
+    "shutdown_terminal": false,
+    "hedging_required": true
+  },
+  "inputs_byte_identical": true,
+  "schedule": "Existing all broker-server hours/days",
+  "run_order": [
+    "PARENT_V1488_REFERENCE",
+    "CHILD_V1489_TRACE"
+  ],
+  "expected_reference": {
+    "closed_positions": 5,
+    "trading_deals": 12,
+    "exit_deals": 7,
+    "profit_usd": -41.22,
+    "signals": 37,
+    "attempts": 101,
+    "trail_modifications": 117,
+    "breakeven_modifications": 2,
+    "sltp_requests": 119,
+    "generated_ticks": 8081506,
+    "generated_bars": 17225
+  },
+  "prelaunch": [
+    "Commit artifacts and record exact commit",
+    "Verify loadability and exact loaded inputs",
+    "Record current-terminal owner-directed scope; no old-contract rewrite",
+    "Verify tester idle and preserve current settings",
+    "Freeze native data/settings"
+  ],
+  "acceptance": [
+    "Fresh v1488 matches sealed entry plans/deals/report before child launch",
+    "Child native entry plans/deals/report and management summary match both references",
+    "All 37 signal fingerprints match reference_gap_index",
+    "37 signal ends and 101 outcomes match inherited counters with no unknown reason",
+    "Explain all 12 silent signals and all 38 formerly unlogged attempts without conflating them",
+    "Native quality label and complete journal fallback audit",
+    "Preserve actual loaded executables with hashes before launch",
+    "Verify protected parents and sealed evidence afterward"
+  ],
+  "request_field_semantics": "request_called = CTrade method invocation, not proven network submission; raw results may be stale after local failure",
+  "not_authorized": [
+    "Strategy fix or threshold change",
+    "New retry/sizing/management behavior",
+    "Daily cap or stalled exit",
+    "Hard TP cap",
+    "Schedule change",
+    "Longer window or optimization",
+    "OOS/holdout access",
+    "Promotion/live orders"
+  ],
+  "new_market_runs": 0,
+  "runtime_blocker": "Native control host failed: codex app-server path not found (os error 3)"
+}

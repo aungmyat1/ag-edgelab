@@ -1,0 +1,41 @@
+{
+  "date_local": "2026-12-11",
+  "source_version": "1.10",
+  "status": "COMPILED_NOT_INSTALLED_NOT_ATTACHED_NOT_RUNTIME_VALIDATED",
+  "compiler": "Retained MT5Research MetaEditor64.exe",
+  "cpu_target": "X64 Regular",
+  "compile_errors": 0,
+  "compile_warnings": 0,
+  "output_root": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\TelemetryBuild\\R_20261211_V1",
+  "artifacts": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\TelemetryBuild\\R_20261211_V1\\BTCUSD_Spread_Session_Logger.ex5",
+      "bytes": 15912,
+      "sha256": "55ef9f5f7a97b94c5a16e3547c9c69b1ad01eba567678a29864de91db444041b"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\TelemetryBuild\\R_20261211_V1\\BTCUSD_Spread_Session_Logger.mq5",
+      "bytes": 5044,
+      "sha256": "f0b7615fa9365a706c48e349973935966ddf6456e90f619ab9a2af41e40c30cd"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\TelemetryBuild\\R_20261211_V1\\compile.log",
+      "bytes": 3156,
+      "sha256": "50f9f6e36da55e27473621cf3b7af358ec1bf3068c82f0188adbea71568b122b"
+    }
+  ],
+  "native_trading_tests": 0,
+  "live_chart_changes": false,
+  "EA_source_changes": false,
+  "targeted_checks_passed": 76,
+  "supplier_attachments": [
+    {
+      "path": "C:\\Users\\aungp\\.codex\\attachments\\12f2cc02-c0c4-4a63-b6e4-ba700eaa4c94\\Pasted text.txt",
+      "sha256": "1f523a8a015eff391a36029cae642f1176a6622f0c7b7636277e4e8ea0142aef"
+    },
+    {
+      "path": "C:\\Users\\aungp\\.codex\\attachments\\aa0830aa-7148-4510-a392-d8ea603767ed\\Pasted text.txt",
+      "sha256": "0f12373ae6fdab220f1f9635e9c0d8b5b391ed1d4202da8d1ef316365a63e37d"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema": "P1488_PIVOT_ONLY_HANDOFF_V1",
+  "root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1488_PivotOnly_20261211",
+  "paths_relative_to": "root",
+  "nominated_binary": "MQL5/Experts/Research_Releases/P148_SpecA/v1_488/PivotEmaRsiScalper_v1488_PivotOnlyResearch.ex5",
+  "files": [
+    {
+      "path": "authority_snapshot/AGENTS.md",
+      "sha256": "7d8f8445dfe5743c97b1cca408374b596b7eae0c22e66c19fdd73376bb69c7b0",
+      "bytes": 407
+    },
+    {
+      "path": "authority_snapshot/config/governance/candidate_ledger.json",
+      "sha256": "7f0ba87bf906a451a7fab41fb0c3ea692b33427df467e76431c2bad0a74924f0",
+      "bytes": 22493
+    },
+    {
+      "path": "authority_snapshot/config/governance/oos_access_log.json",
+      "sha256": "316ec2b0839d4ffa077ee16ce463519642a9bfe42b6cb69ef52af69d03e44f01",
+      "bytes": 6520
+    },
+    {
+      "path": "authority_snapshot/docs/AGENT_IMPLEMENTATION_GUIDE.md",
+      "sha256": "d076b46b4afcbaff4971c2449f3c20a7cfaf2790b7fc9ed6f00e44458fb843e5",
+      "bytes": 6327
+    },
+    {
+      "path": "authority_snapshot/docs/ARCHITECTURE.md",
+      "sha256": "617e0e3d341155fd1ff030e3f70c768a12762507e41d408212a4bd4425c2814a",
+      "bytes": 7484
+    },
+    {
+      "path": "authority_snapshot/docs/FUNNEL_DEVELOPMENT_AND_EDGE_VERIFICATION_ROADMAP.md",
+      "sha256": "5ebf6411a97034ab3649ad91ebdf4dc0b8e2ce68be12590e4d82b6cd30cc94e1",
+      "bytes": 12716
+    },
+    {
+      "path": "authority_snapshot/docs/FUNNEL_MODEL.md",
+      "sha256": "08beae99a4cb288164b036d961a12ef23254afa6540f262ca0bc4edb3b9a07f0",
+      "bytes": 5229
+    },
+    {
+      "path": "authority_snapshot/docs/governance/BRANCHING_POLICY_V1.md",
+      "sha256": "203f20a369fef927cbd9486cad6bab837204e5e53508a261620bbcec876b2a46",
+      "bytes": 871
+    },
+    {
+      "path": "authority_snapshot/README.md",
+      "sha256": "7a4744575c8c19ba669e9a37d7f0cfaafde09610ef510d2f9339a143c7089c93",
+      "bytes": 11639
+    },
+    {
+      "path": "build_receipt.json",
+      "sha256": "4e47c237ff93cda38819a57747e844954ca00b1d262759bde306a6f5128db6d7",
+      "bytes": 2770
+    },
+    {
+      "path": "compile.log",
+      "sha256": "84961d69c047b1eb24f7f5f9d99bb71f7b1d6d61278c6802efc36e9c35a09cd1",
+      "bytes": 6954
+    },
+    {
+      "path": "FIRST_M5_ALL_HOURS.ini.template",
+      "sha256": "75027ccd4dfcdc2a5490c247535755146efe69dbe5a890911c7693c4e3fd8e2b",
+      "bytes": 802
+    },
+    {
+      "path": "FIRST_M5_ALL_HOURS.set",
+      "sha256": "3ba18020f762540cb2e5cc35f039a4d3aa2a05cf4f81fe84d57f761f262a5ea7",
+      "bytes": 3028
+    },
+    {
+      "path": "MQL5/Experts/Research_Releases/P148_SpecA/v1_488/PivotEmaRsiScalper_v1488_PivotOnlyResearch.ex5",
+      "sha256": "f78045840706dd91882e8994587e1b1cfc6db53931fbc9b28f25c7c50e972c4a",
+      "bytes": 81174
+    },
+    {
+      "path": "MQL5/Experts/Research_Releases/P148_SpecA/v1_488/PivotEmaRsiScalper_v1488_PivotOnlyResearch.mq5",
+      "sha256": "1a19b5e6913fb778411697e11132b80757383ddf1fb6b76a554134f97fb664a4",
+      "bytes": 79921
+    },
+    {
+      "path": "p1488_FIRST_M5_ALL_HOURS.set",
+      "sha256": "3ba18020f762540cb2e5cc35f039a4d3aa2a05cf4f81fe84d57f761f262a5ea7",
+      "bytes": 3028
+    },
+    {
+      "path": "PivotEmaRsiScalper_v1488_PivotOnlyResearch.ex5",
+      "sha256": "f78045840706dd91882e8994587e1b1cfc6db53931fbc9b28f25c7c50e972c4a",
+      "bytes": 81174
+    },
+    {
+      "path": "PivotEmaRsiScalper_v1488_PivotOnlyResearch.mq5",
+      "sha256": "1a19b5e6913fb778411697e11132b80757383ddf1fb6b76a554134f97fb664a4",
+      "bytes": 79921
+    },
+    {
+      "path": "prepare.py",
+      "sha256": "37f22aaf0e541c0a031b8d15119773277d1491aaa24da52c177bf283c1f7b0dd",
+      "bytes": 8795
+    },
+    {
+      "path": "preset_changes.json",
+      "sha256": "5cdcaef2b4770e5bf9ff2a8c40da8988ff9df3218bc99e06e0272933a0160fd1",
+      "bytes": 810
+    },
+    {
+      "path": "protected_parents.json",
+      "sha256": "aa62b897f36c1254c462f8fe7ac18888913fb6ef6501131e15e722d43dcfb6f0",
+      "bytes": 5081
+    },
+    {
+      "path": "README.md",
+      "sha256": "9b71ca698c598f875b9b5aa07d312e5c83a8996507bfce0cc7aab15a15f6d7a3",
+      "bytes": 5927
+    },
+    {
+      "path": "results.json",
+      "sha256": "248ba637911d4ff2d4647a80b46875d11f1fbc547a5f2c319c5d7cfcce10dbcd",
+      "bytes": 429
+    },
+    {
+      "path": "RUN_AGENT_PROMPT.md",
+      "sha256": "5efbd54659af54d81d4c297074ac77e1b6272180c3ece5ba0749059ad52d560c",
+      "bytes": 4021
+    },
+    {
+      "path": "run_contract.json",
+      "sha256": "593c084dc80e4e0282e40c3e81f370b1bca5960c8ba343f5bfa6696fe0dda93b",
+      "bytes": 2681
+    },
+    {
+      "path": "validation.json",
+      "sha256": "60afc1c3a9aa396766210aace908b650c22752b4b0114ce07a6c2991a0c19e59",
+      "bytes": 719
+    }
+  ]
+}

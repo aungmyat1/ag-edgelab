@@ -1,0 +1,48 @@
+{
+  "schema_version": "TRADE_HISTORY_RESEARCH_PREPARATION_V1",
+  "status": "DRAFT_PREPARATION_ONLY",
+  "candidate_id": null,
+  "candidate_evaluation_allowed": false,
+  "scope": "One strategy family per campaign; simulated and actual history remain separate",
+  "data_role": "DEVELOPMENT_ALREADY_INSPECTED",
+  "source_types_kept_separate": ["MT5_GENERATED_TICKS", "MT5_OHLC", "MT5_REAL_TICKS", "MT5_ACTUAL_ACCOUNT"],
+  "required_before_normalization": [
+    "raw export hashes and source identity",
+    "broker server timezone and historical DST mapping",
+    "symbol contract, account currency, volume step and point/tick values",
+    "entry/exit direction semantics, charges and deposit/withdrawal handling",
+    "position identity or approved reconstruction with overlap/reversal rejection"
+  ],
+  "position_record_required_fields": [
+    "dataset_id", "run_id", "strategy_identity", "position_key", "identity_method",
+    "symbol", "venue", "side", "entry_time_utc", "exit_time_utc",
+    "entry_price", "initial_volume", "initial_stop_price", "initial_risk_money",
+    "profit_money", "commission_money", "swap_money", "other_cost_money", "net_money",
+    "account_currency", "source_row_refs", "data_quality_flags"
+  ],
+  "fill_record_required_fields": [
+    "dataset_id", "run_id", "position_key", "deal_id", "order_id",
+    "time_utc", "sequence_no", "entry_or_exit", "side", "volume", "price",
+    "profit_money", "commission_money", "swap_money", "other_cost_money", "source_row_ref"
+  ],
+  "feature_record_required_fields": [
+    "dataset_id", "run_id", "position_key", "feature_id", "feature_version",
+    "decision_time_utc", "available_at_utc", "source_market_hash", "value", "quality_status"
+  ],
+  "accounting": {
+    "net_money": "profit + signed commission + signed swap + signed other costs; never subtract a negative charge twice",
+    "net_r": "net_money / documented original initial_risk_money; unavailable if initial risk is missing",
+    "partial_exits": "one outcome per completed position, all entry and exit fill charges included once",
+    "cashflows": "deposits and withdrawals are not trading P/L",
+    "open_positions": "separate inventory; never silently omit or fabricate final outcomes",
+    "drawdown": "closed-position drawdown is not mark-to-market equity drawdown"
+  },
+  "research_gates": {
+    "feature_join": "available_at <= decision_time, backward join, explicit maximum staleness",
+    "counterfactual_outcomes": "unavailable without a declared comparable full-replay policy",
+    "thresholds": "preregister numerical sample floors, economic improvement and stability gates before search",
+    "search_budget": null,
+    "promotion_thresholds": null,
+    "fresh_validation": "external authoritative exposure ledger plus committed freeze and preregistration required"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "PROPOSED_ACQUISITION_REGISTRY_V1",
+  "authority_status": "PROPOSED_NOT_ACTIVE",
+  "identity_paths": {
+    "2dd326678e7577e402a4a20287ecf3aa504dc11e1159d8c000cbdae714b44473": {
+      "identity_path_id": "BYBIT_PIPELINE_CAPTURE_IDENTITY_V1",
+      "status": "PROPOSED",
+      "review_ref": null,
+      "implementation_sha256": "2dd326678e7577e402a4a20287ecf3aa504dc11e1159d8c000cbdae714b44473"
+    }
+  },
+  "acquisitions": {
+    "922929702a1f8ec1ee2cd1add894955192489868c2b33ef027becd1f77ca4d80": {
+      "acquisition_contract_sha256": "922929702a1f8ec1ee2cd1add894955192489868c2b33ef027becd1f77ca4d80",
+      "identity_path_id": "BYBIT_PIPELINE_CAPTURE_IDENTITY_V1",
+      "status": "PROPOSED",
+      "owner_ruling_ref": null,
+      "exposure_classification": "PIPELINE_VALIDATION_EXPOSED_NOT_UNSEEN"
+    }
+  },
+  "acquisition_contracts": {
+    "922929702a1f8ec1ee2cd1add894955192489868c2b33ef027becd1f77ca4d80": {
+      "dataset_role": null,
+      "endpoints": {
+        "candles": "/v5/market/kline",
+        "funding": "/v5/market/funding/history",
+        "mark": "/v5/market/mark-price-kline"
+      },
+      "exposure_classification": "PIPELINE_VALIDATION_EXPOSED_NOT_UNSEEN",
+      "fixture": {
+        "asof": "2026-12-02T00:00:00+00:00",
+        "attempts_per_page": 2,
+        "authorization_status": "PLANNED_NOT_AUTHORIZATION",
+        "category": "linear",
+        "crypto_authority_promotion_authorized": false,
+        "end": "2026-12-01T02:00:00+00:00",
+        "evaluation_start": "2026-12-01T01:00:00+00:00",
+        "exposure_classification": "PIPELINE_VALIDATION_EXPOSED_NOT_UNSEEN",
+        "fixture_id": "BYBIT_PUBLIC_PIPELINE_WP21_20261201_2H",
+        "funding_schedule": null,
+        "funding_schedule_authority": null,
+        "instrument": "BTCUSDT",
+        "max_pages_per_stream": 5,
+        "max_retry_delay_seconds": 5,
+        "page_limit": 40,
+        "purpose": "Public response schema, provenance, cache replay and resampling validation only",
+        "research_evidence_admitted": false,
+        "socket_timeout_seconds": 5,
+        "start": "2026-12-01T00:00:00+00:00",
+        "strategy_evaluation_authorized": false,
+        "streams": [
+          "candles",
+          "mark",
+          "funding"
+        ],
+        "timeframe": "M1",
+        "unseen_strategy_evidence": false
+      },
+      "method": "GET",
+      "normalization": "EXISTING_CANONICAL_BAR_V1_BTC8_AND_FUNDING18",
+      "pacing_seconds": 0.25,
+      "public_base_url": "https://api.bybit.com",
+      "purpose": "PIPELINE_VALIDATION",
+      "schema": "ACQUISITION_CONTRACT_V1",
+      "timestamp_unit": "milliseconds"
+    }
+  },
+  "captured_artifacts": [],
+  "revocations": {
+    "acquisitions": [],
+    "identity_paths": []
+  }
+}

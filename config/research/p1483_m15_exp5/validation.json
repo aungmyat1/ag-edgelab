@@ -1,0 +1,64 @@
+{
+  "status": "PASS_SOURCE_AND_PRESET_SPEC_CHECKS_ONLY",
+  "strategy_yaml": "config/research/p1483_m15_exp5/strategy.yaml",
+  "sha256": "54237d245b4365f0037e5d500c393333c46e8daadd4f3164ae6f78025fe79418",
+  "checks": [
+    {
+      "check": "YAML parse and duplicate-key rejection",
+      "status": "PASS"
+    },
+    {
+      "check": "All eight referenced file hashes and lengths match",
+      "status": "PASS"
+    },
+    {
+      "check": "All 66 source inputs represented exactly once",
+      "status": "PASS"
+    },
+    {
+      "check": "development_preset 62 explicit values match",
+      "status": "PASS"
+    },
+    {
+      "check": "later_window_preset 62 explicit values match",
+      "status": "PASS"
+    },
+    {
+      "check": "Exactly four inherited EXP5 defaults recorded",
+      "status": "PASS"
+    },
+    {
+      "check": "EXP5 confluence-only call boundary",
+      "status": "PASS"
+    },
+    {
+      "check": "Dead-zone and directional slope source anchors",
+      "status": "PASS"
+    },
+    {
+      "check": "development saved summary matches",
+      "status": "PASS"
+    },
+    {
+      "check": "later_window saved summary matches",
+      "status": "PASS"
+    },
+    {
+      "check": "No execution or fresh-OOS authority asserted",
+      "status": "PASS"
+    },
+    {
+      "check": "Detached YAML SHA-256 matches",
+      "status": "PASS"
+    }
+  ],
+  "effective_input_count": 66,
+  "explicit_preset_values": 62,
+  "inherited_defaults": 4,
+  "runtime_validation": "NOT_RUN",
+  "new_backtest": "NOT_RUN",
+  "edge_status": "UNVERIFIED",
+  "verification_stage": "SOURCE_SPECIFICATION_ONLY",
+  "sealed_holdout_accessed": false,
+  "execution_capability_added": false
+}

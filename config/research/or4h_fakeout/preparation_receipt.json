@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "handoff": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Fakeout_R1_20261211T043248Z",
+  "installed": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\OR4H_Fakeout\\v1_00\\OR4H_Fakeout_Research_v100.mq5",
+      "sha256": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+      "bytes": 11083
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\OR4H_Fakeout\\v1_00\\OR4H_Fakeout_Research_v100.ex5",
+      "sha256": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
+      "bytes": 37906
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\or4h_FIXED0700_COMPARISON_R1.set",
+      "sha256": "ab166e72f84509f52b7ad83ce11e80a1507555b67299ce4c3911351bf1824d5d",
+      "bytes": 536
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\OR4H_COMPARE_20261211T043248Z\\OR4H_COMPARISON_R1.ini",
+      "sha256": "484f65e95e71db86a8f6f10cce7eaa771b7a3882b73d13cbc417d776c9dfcda5",
+      "bytes": 780
+    }
+  ],
+  "previous_comparison_handoff": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1490_P1491_IndicatorMarket_20261211T035717Z",
+  "previous_package_copy": "previous_comparison",
+  "protected_files_unchanged": 203,
+  "tester_runs_launched": 0,
+  "live_state_touched": false
+}

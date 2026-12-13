@@ -1,0 +1,18 @@
+{
+  "purpose": "Read-only current-venue spread coverage, no strategy signals or outcomes",
+  "server": "VTMarkets-Live 5",
+  "account_mode": "REAL",
+  "symbol": "BTCUSD",
+  "date_selection": "Seven completed native quote date labels ending at 00:00 of latest returned quote date; pin exact epochs before first history request",
+  "daily_windows": ["00:00-00:20", "04:00-04:20", "07:00-07:20", "10:40-11:00", "11:00-11:20", "14:00-14:20", "18:00-18:20", "23:40-24:00"],
+  "budget": "56 nominal 20-minute windows; each is queried once, failures retained, no replacement dates",
+  "weighting": "Quote-update weighted quantiles; do not describe as time-weighted or a complete-week tick archive",
+  "clock_scope": "Raw SDK numeric labels, cross-referenced to broker-clock sessions only under existing explicit clock binding; do not silently infer UTC conversion",
+  "provenance": "Persist raw compressed arrays, hashes and per-window status; verify exact running installation/server/real mode",
+  "limitations": "Current week sample is not August-September historical live-cost authority or a measured slippage bound",
+  "settings_changes": false,
+  "broker_order_calls": 0,
+  "new_backtests": 0,
+  "OOS_evaluation": false,
+  "result_use": "Cost diagnostics only; no automatic unpause of Sprint 2"
+}

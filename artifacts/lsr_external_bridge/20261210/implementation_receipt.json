@@ -1,0 +1,73 @@
+{
+  "schema": "LSR_EXTERNAL_BRIDGE_IMPLEMENTATION_V1",
+  "observed_at_utc": "2026-12-09T19:04:17.331868+00:00",
+  "status": "IMPLEMENTATION_TESTED_STRATEGY_REPLAY_BLOCKED",
+  "base_parent_sha": "772b38c93a50c52617a72ed4ff3cd905ac41a31d",
+  "final_sha": "772b38c93a50c52617a72ed4ff3cd905ac41a31d",
+  "commit_created": false,
+  "worktree_clean": false,
+  "files": {
+    "src/ag_edgelab/diagnostics/backtestloop.py": "40f075622191ebda06be7142e370b8d1e32cf466bef63edf90bc795746f0c9d3",
+    "scripts/backtestloop_bridge.py": "5e3d932e189ff667a2d3c9e83edca297e6e6fa64baf39936493f0753c952ef3c",
+    "tests/test_backtestloop_bridge.py": "eead15ba1ddee8e4463da72439821b1020834094d658f0c3c756728e835b4c15",
+    "docs/LSR_EXTERNAL_RESEARCH_BRIDGE.md": "01fdfbbd23239263b823de1e360a4945f939476b32e40399e144bf8911dd94bc",
+    "docs/BACKTESTLOOP_INTEGRATION.md": "5439249ece045b1c2b042a8e6de32245f2638bdcdd225096deb4dbfc2cd025fb"
+  },
+  "candidate_manifest_sha256_unchanged": "55a56dcbad9ba64524631b20a0fc7e12ecd2528447c3819da50d21be4197b7a0",
+  "candidate_version": "0.10.0-draft.4",
+  "references": [
+    {
+      "repository": "aungmyat1/AG-profit-trading-assit",
+      "path": "README.md",
+      "blob_sha": "afd98e04d073d89a822645e9bc34a17ca680f0b0",
+      "read_lines": [
+        1,
+        110
+      ]
+    },
+    {
+      "repository": "aungmyat1/Bybit-Scalping",
+      "path": "README.md",
+      "blob_sha": "ade2d3ddcc85a7ee0ebedac8849f83231a56990d",
+      "read_lines": [
+        1,
+        100
+      ]
+    },
+    {
+      "repository": "kernc/backtesting.py",
+      "path": "backtesting/backtesting.py",
+      "blob_sha": "d356b21140e55b649104c01e0fe9afaa71dd2e1b",
+      "read_lines": [
+        1095,
+        1170
+      ]
+    },
+    {
+      "url": "https://backtestloop.com/docs"
+    },
+    {
+      "url": "https://backtestloop.com/api-reference"
+    }
+  ],
+  "test_count": 80,
+  "test_command": "pytest tests/test_backtestloop_bridge.py tests/test_p148_export_audit.py tests/test_p148_isolated_staging.py tests/test_governance_consolidation_r1.py tests/test_governance_consolidation_r2.py -o addopts= -q",
+  "tests": "PASS",
+  "public_health": {
+    "path": "D:\\edge lab bybit\\ag-edgelab\\artifacts\\lsr_external_bridge\\20261210\\public_health.json",
+    "sha256": "e05f148174c41c4269e9dc9ff2e93ea0fab3c0b5447b9db556594e0b631d55fb"
+  },
+  "preflight": {
+    "path": "D:\\edge lab bybit\\ag-edgelab\\artifacts\\lsr_external_bridge\\20261210\\preflight.json",
+    "sha256": "21230afafd47e02ba98fe589c985128eefcdbd6837f0e420667e8b13b09a8a3e",
+    "status": "BLOCKED"
+  },
+  "authenticated_api_tested": false,
+  "new_strategy_backtests": 0,
+  "remote_job_mutations": 0,
+  "market_history_requests": 0,
+  "broker_account_access": false,
+  "holdout_accessed": false,
+  "execution_capability_added": false,
+  "official_edge_verdict": null
+}

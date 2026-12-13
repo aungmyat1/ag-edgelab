@@ -1,0 +1,73 @@
+{
+  "record_version": "OR4H_SPRINT1_GATE_V2",
+  "candidate": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "readiness": "INSUFFICIENT_EVIDENCE",
+  "recorded_at_utc": "2026-12-11T12:06:51.368728+00:00",
+  "generator_sha256": "aa20fa45cc8d92b90bd814affe78f6762433e7fc2479243c90bfcd4c6f11d9db",
+  "verdict": "INSUFFICIENT_EVIDENCE",
+  "verdict_is_not_a_production_verdict": true,
+  "edge_status": "UNVERIFIED",
+  "decision": "HOLD_SPRINT2_AND_SPRINT3",
+  "assessment_complete": true,
+  "all_evidence_gaps_closed": false,
+  "closed_recorded_checks": [
+    "Spread arithmetic and sampled live coverage",
+    "Recorded post-correction research controls",
+    "Cost-transfer policy documented"
+  ],
+  "blocked": [
+    "Justified account execution-cost authority",
+    "Historical financing/transfer evidence",
+    "Full data qualification and broader partition lock"
+  ],
+  "statistics": "Known-sample 95% interval crosses zero; not a production NO_EDGE finding.",
+  "new_backtests": 0,
+  "oos_opened": false,
+  "broker_order_calls": 0,
+  "strategy_mutations": 0,
+  "pins": {
+    "artifacts": {
+      "source": "c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549",
+      "binary": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
+      "installed_research_binary": "5b393b60e176ef3a421e25502179f8d1acd2854609f932228e6589661f1d3141",
+      "preset": "ab166e72f84509f52b7ad83ce11e80a1507555b67299ce4c3911351bf1824d5d",
+      "canonical_trades": "892bed028e7bda3713dca37e9a7def8083319421afca811725b887f8147688a5"
+    },
+    "manifests": {
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_BaselineQuoteAudit\\R_20261211_V1\\MANIFEST.json": {
+        "root_sha256": "8d5c23e02a471b39955eea7d8fb4d1d617d681b5e6b7aea79f6cfac459093788",
+        "verified_files": 95
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Live5_SpreadWeek\\R_20261211_V1\\MANIFEST.json": {
+        "root_sha256": "6d1201ede7c29041bcb3ec87829684f948bfaa442a3ab95c10da2c9cee4f8806",
+        "verified_files": 60
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Live5_ExecutionReference\\R_20261211_V1\\MANIFEST.json": {
+        "root_sha256": "8ccfe1c80ed62a5b4ef9bf9ead5d9bb28a8c305659aafa43956b4c508793517f",
+        "verified_files": 3
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Live5_Costs\\R_20261211_READONLY_V1\\MANIFEST.json": {
+        "root_sha256": "ea98a01d1df818eea29d2393b928fdfb140ea14891239d94e8fed63212310085",
+        "verified_files": 4
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Isolated_Execution\\R_20261211T054051Z\\FINAL_MANIFEST.json": {
+        "root_sha256": "efaf4bc56856c68186c7de3b3b16d35bfd38cb5b0b22e23f3445a58104fe2dd6",
+        "verified_files": 52
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Sprint1\\R_20261211_COST_DATA_V1\\MANIFEST.json": {
+        "root_sha256": "557d62d1456a47db546c96036d09b97e180431e0029d374bc633bfee4443f323",
+        "verified_files": 18
+      },
+      "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_GapClosure\\R_20261211_GUARDS_COST_V1\\MANIFEST.json": {
+        "root_sha256": "28c76ce9bee7476d0b300db3bcc158445c5230248be1e21dc58eeebc9da0bb38",
+        "verified_files": 6
+      }
+    }
+  },
+  "correction": "V1 outputs preserved in external pre_rework backup. No financing proxy or uniform-tail unit error is carried into V2.",
+  "artifact_hashes": {
+    "execution_cost_model.json": "854a37c3982493d73fcb4b754e6a0320248c01d2d94e2fff91c76d67bebe7d29",
+    "data_qualification_audit.json": "363bce335acf486fac202c1d124545fd60679a1c3cceef3ceb8586f5816833f1",
+    "historical_cost_transfer_policy.md": "38d81f8a6b69deb2ef44178f814f14ae0f44b23d5a986f825147a0dbf914f3b4"
+  }
+}

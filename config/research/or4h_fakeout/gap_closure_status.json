@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-12-11T07:22:29.947884+00:00",
+  "candidate_id": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "readiness": "INSUFFICIENT_EVIDENCE",
+  "edge_status": "UNVERIFIED",
+  "decision": "HOLD_SPRINT2_AND_SPRINT3",
+  "research_execution_controls": {
+    "status": "CONFIRMED_CURRENT_SESSION",
+    "trade_allowed": false,
+    "tradeapi_disabled": true,
+    "dlls_allowed": false,
+    "method": "Observed research Options > Experts; applied global Algo Trading off and external Python trading block; DLL permission already off. Independent SDK snapshot confirms.",
+    "scope": "Retained research terminal only; no change to active trading terminal, EA logic, presets, chart attachments or broker orders.",
+    "persistence_limit": "Point-in-time proof. Historical startup INIs can override settings; reverify controls before future starts and execution."
+  },
+  "source_binary_preset_pins": "ALL_THREE_MATCH",
+  "tick_gaps": "Prior successful bounded query evidence preserved: August 15 empty; August 29 2455 ticks in first hour. No history repaired.",
+  "M1": "INVALID_RESPONSES_REMAIN_EXCLUDED",
+  "standard_stp_live_cost_authority": "MISSING_ACCOUNT_SPECIFIC_BINDING",
+  "public_cost_evidence": "Captured official general STP and cost guides; no automatic BTCUSD/entity-specific commission authority inferred.",
+  "env_metadata_status": "PATH_REQUIRED; no .env found under D:/edge lab bybit including ignored files, research runtime root or known MT5 integration root. Credentials never printed.",
+  "pending": [
+    "Owner-provided .env path, then inspect only whitelisted server/entity/account-tier metadata",
+    "Account-bound BTCUSD commission/swap/contract evidence and representative spread/execution evidence",
+    "Data authority and preregistered population review before broader development"
+  ],
+  "new_backtests": 0,
+  "OOS_opened": false,
+  "strategy_rule_changes": false,
+  "broker_order_calls": 0,
+  "evidence": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_GapClosure\\R_20261211_GUARDS_COST_V1"
+}

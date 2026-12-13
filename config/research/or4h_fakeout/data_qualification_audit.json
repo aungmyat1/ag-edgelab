@@ -1,0 +1,39 @@
+{
+  "record_version": "OR4H_DATA_QUALIFICATION_V2",
+  "candidate": "OR4H_M5_FIXED0700_FAKEOUT_R1",
+  "edge_status": "UNVERIFIED",
+  "gates": [
+    {
+      "id": "DQ-1",
+      "outcome": "BLOCKED",
+      "basis": "Original hashes stable and known gaps retained; full minute/tick authority and broader coverage not established."
+    },
+    {
+      "id": "DQ-2",
+      "outcome": "PARTIAL",
+      "basis": "60 native 48-bar ranges agree with later M5 crosscheck; two fail-closed incomplete sessions remain; broader dates unassigned."
+    },
+    {
+      "id": "DQ-3",
+      "outcome": "BLOCKED",
+      "basis": "Published scoped clock schedule only; full-span independent binding remains incomplete."
+    },
+    {
+      "id": "DQ-4",
+      "outcome": "BLOCKED",
+      "basis": "Known DEVELOPMENT only; broader dates not registered, OOS/WF unassigned and unopened."
+    },
+    {
+      "id": "DQ-5",
+      "outcome": "PARTIAL",
+      "recorded_log_and_guard_checks": "PASS",
+      "basis": "Use pinned post-correction safe controls and decoded closure logs. Fresh controls must be checked before any future launch; the superseded unsafe snapshot is not the latest evidence."
+    }
+  ],
+  "known_sessions_including_warmup": 62,
+  "full_ranges": 60,
+  "disclosed_incomplete_sessions": 2,
+  "history_patched": false,
+  "new_dates_assigned": false,
+  "OOS_opened": false
+}

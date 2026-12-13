@@ -1,0 +1,464 @@
+{
+  "schema": "CANDIDATE_VALIDATION_MANIFEST_V1",
+  "strategy_id": "LiquiditySweepReclaim_v010_RegimeON",
+  "candidate_version": "0.10.0-draft.4",
+  "campaign_id": "LSR_V010_DRAFT_20261209T175853Z",
+  "created_at_utc": "2026-12-09T17:58:53.047353+00:00",
+  "disposition": "CANDIDATE_UNVERIFIED",
+  "edge_status": "UNVERIFIED",
+  "lifecycle": "RESEARCH_CANDIDATE",
+  "verification_stage": "CONTRACT_AND_EVIDENCE_PREPARATION",
+  "preregistration_status": "DRAFT_NOT_FROZEN_NOT_COMMITTED",
+  "preregistered_at_utc": null,
+  "lineage": {
+    "ancestor_source": {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\H1_RegimeGate\\PivotEmaRsiScalper_v148_H1.mq5",
+      "sha256": "d82aeec23c78e3c7b1bf04ccf20305e05785bba802d3b04eda0d38aa5595d668"
+    },
+    "parent_strategy_status": "RETIRED_NOT_PROMOTED",
+    "operational_namespace_separate": true,
+    "statistically_independent_evidence": false,
+    "prior_exploration": {
+      "positions": 9,
+      "net_usd": 249.25,
+      "net_pf_rounded": 2.01,
+      "role": "DEVELOPMENT_ALREADY_INSPECTED_POST_HOC_SUBSET",
+      "full_replay_equivalence_established": false
+    },
+    "owner_selected_semantics": "Preserve exact sweep semantics with declared logging/fail-closed changes"
+  },
+  "data_governance": {
+    "holdout_access_allowed": false,
+    "oos_open_allowed": false,
+    "curve_fitting_to_b4_allowed": false,
+    "require_explicit_regime_logging": true,
+    "require_1to1_position_reconciliation": true,
+    "known_2025_2026_windows_role": "DEVELOPMENT_ALREADY_INSPECTED",
+    "new_namespace_does_not_reset_exposure": true
+  },
+  "declared_changes": [
+    "Remove automated confluence fallback and its signal function; preserve original sweep branch",
+    "Reject non-tester initialization and wrong core symbol/input configuration",
+    "Fail closed and log missing daily/regime history or ATR; cache only successfully evaluated states",
+    "Log daily and regime PASS/FAIL states per evaluated D1 identity, initial risk references, trail changes and native trade/deal events",
+    "MQL5 version metadata reformatted to 1.010 without changing strategy inputs",
+    "Run-level halt after third consecutive completed net loss; no daily/session reset; existing exposure management retained; history/state errors halt entries",
+    "Replace zero-default pivots with validated completed-D1 classic pivot snapshot and explicit refusal at all four consumers; formula and parameter values unchanged",
+    "Combined guard facade locks 65 inputs, forbids optimization/forward mode, requires admitted symbol/cost/history pins, validates properties and startup pivots, and protects non-tester cleanup; existing exact-net history streak semantics retained"
+  ],
+  "rule_contract": {
+    "instrument": "BTCUSD_PINNED derived from the pinned VT Markets BTCUSD contract",
+    "timeframe": "M5",
+    "clock": "Pinned broker clock/session, not assumed UTC",
+    "regime": "Allow only if prev D1 range < 1.00 * D1 ATR14 AND abs(D1 close[1]-D1 close[5]) < 1.50 * D1 ATR14. Missing required data => FAIL. ON means suppression gate enabled, not a high-volatility entry condition.",
+    "daily_gate": "prev D1 range >= 0.60 * D1 ATR14, otherwise FAIL; missing required data => FAIL",
+    "trend": "Previous closed H1 close above EMA50 for long, below for short; H1 three-EMA confirmation OFF",
+    "m5_filters": "Strict 21>55>100 long or 21<55<100 short; RSI14 inclusive [30,70]",
+    "levels": "Prior completed broker D1 classic pivots S2,S1,PP,R1,R2; same scan order and first matching level as ancestor",
+    "trigger": "Closed M5 bar sweeps below/reclaims above level for long or above/reclaims below for short; exact IsSweepRejectionCandle geometry retained, including minimum one-point body and additional candle-close/tail condition",
+    "entry": "Limit at qualifying pivot when on valid side of quote, otherwise original 0.5 * quote-to-SL distance fallback; preserve 20-point adjustment. No market-on-reclaim replacement.",
+    "sl": "Signal-bar extreme plus/minus 30 points; no ATR stop floor",
+    "sizing": "Original 0.5% equity sizing and margin checks retained, before separate fee-adjusted research R reporting",
+    "spread_gate": "Current spread / intended initial stop distance <= 0.15",
+    "cancel": "Unfilled buy ask >= entry + 1R or sell bid <= entry - 1R; original order lifetime retained",
+    "exits": "Advanced management; partial disabled; BE and trail cost-adjusted 1R activation; BE buffer 500 points plus entry-spread buffer; ATR14 trail x2 with 30-point step; nearest eligible pivot TP with minimum RR1.5, 3.5R fallback NOT hard cap; no added time exit",
+    "concurrency": "Original one automated position or pending order per symbol/magic; no new overlap model",
+    "missing_data_change": "Daily/regime fail-open paths replaced; other inherited indicator-unavailable returns still block detection",
+    "native_event_logging": "Native IDs and deal charges logged; event arrival order not assumed; full history reconciliation required to prove completeness",
+    "run_loss_gate": "Reconcile native position IDs and complete volumes before entry; sum signed profit+commission+swap+fee. Completed net<0 increments streak, net>=0 resets it before halt. Third loss permanently blocks new submissions for that tester run. Rejections do not count. Completion timestamp order with closing-deal ID tie-break. Unsupported/missing state or unallocated charge fails closed. No in-run reset.",
+    "pivot_data_guard": "Always shift1 with current D1 timestamp anchor; validate CopyRates counts/errors, timestamps, OHLC containment, digits and every classic pivot level; invalid snapshot logs context/status and blocks signal or submission. No midpoint/session-level replacement.",
+    "startup": "INIT_FAILED outside tester, optimization/forward mode, wrong symbol/M5, any locked-input mismatch, missing pins or failed property/pivot validation. Startup-ready only after indicator initialization. Non-tester deinit/chart callbacks do not touch charts."
+  },
+  "inputs_exact_set_values": {
+    "InpTimeframe": "0",
+    "InpAutoEntry": "true",
+    "InpTrendTf": "16385",
+    "InpTrendEmaLen": "50",
+    "InpTrendUse3Ema": "false",
+    "InpRequire1HTrend": "true",
+    "InpRequirePivot": "true",
+    "InpRequireEmaAlign": "true",
+    "InpRequireRsiRange": "true",
+    "InpRsiMinLong": "30.0",
+    "InpRsiMaxLong": "70.0",
+    "InpRsiMinShort": "30.0",
+    "InpRsiMaxShort": "70.0",
+    "InpRequireRsiDiv": "false",
+    "InpEmaFast": "21",
+    "InpEmaMid": "55",
+    "InpEmaSlow": "100",
+    "InpRsiPeriod": "14",
+    "InpSwingLookback": "14",
+    "InpMinSwingBars": "3",
+    "InpMinSwingAtrMult": "0.5",
+    "InpPivotTolPoints": "150.0",
+    "InpPivotTolAtrMult": "0.5",
+    "InpSlBufferPoints": "30.0",
+    "InpMinRR": "1.5",
+    "InpMinWickToBodyRatio": "2.0",
+    "InpExecutionMode": "1",
+    "InpCancelLimitAtRR": "1.0",
+    "InpLimitRetracePct": "0.5",
+    "InpRiskPct": "0.5",
+    "InpMaxSpreadToSL": "15.0",
+    "InpCheckMargin": "true",
+    "InpMagicAuto": "20261206",
+    "InpMagicManual": "20261207",
+    "InpManageManualTrades": "true",
+    "InpSlippagePoints": "10",
+    "InpPartialTriggerRR": "1.0",
+    "InpPartialClosePct": "0.0",
+    "InpEnsureNetProfit": "true",
+    "InpBeBufferPoints": "500.0",
+    "InpAtrPeriod": "14",
+    "InpTrailAtrMult": "2.0",
+    "InpTrailStepPoints": "30.0",
+    "InpMaxTpRR": "3.5",
+    "InpUsePartial": "false",
+    "InpUseBreakeven": "true",
+    "InpUseTrail": "true",
+    "InpBeTriggerRR": "1.0",
+    "InpBeBufferAtrMult": "0.0",
+    "InpMinSlAtrMult": "0.0",
+    "InpManageMode": "0",
+    "InpTradeLongs": "true",
+    "InpTradeShorts": "true",
+    "InpRetryFailedSignals": "false",
+    "InpMaxSignalTries": "3",
+    "InpSignalRetryDelayMs": "2000",
+    "InpTrailStartRR": "1.0",
+    "InpMaxSpreadPointsCost": "0.0",
+    "InpGateManualTrades": "false",
+    "InpMinDailyRangeAtrMult": "0.60",
+    "InpLogDailyGate": "true",
+    "InpRegimeGateMode": "1",
+    "InpRegimePrevRangeMult": "1.00",
+    "InpRegimeTrendMult": "1.50",
+    "InpLogRegimeGate": "true"
+  },
+  "artifacts": {
+    "source_mq5": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LiquiditySweepReclaim_v010_RegimeON.mq5",
+      "sha256": "b9978a3ac4fcb9d702022b02e549d66ce1dcb3c0211754e1febb306a8a1aecea"
+    },
+    "settings_set": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LiquiditySweepReclaim_v010_RegimeON.set",
+      "sha256": "600f3442bdf012c2a9d5de71f537834e3f3895cf3bbb502a4ba17b4dca630554"
+    },
+    "declared_changes_diff": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\declared_source_changes.diff",
+      "sha256": "5d07fc020beef38d735d23b2c7b8d033fd2518cac5d7e99822457348ef84e740"
+    },
+    "binary_ex5": {
+      "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\MQL5\\Experts\\LiquiditySweepReclaim_v010_RegimeON.ex5",
+      "sha256": "69e1d16ff7ff3d20acdf27cdb718e75d99857b662b3dae6ae73124ecc5740fbf"
+    },
+    "smoke_ini": {
+      "path": null,
+      "sha256": null
+    },
+    "replay_ini": {
+      "path": null,
+      "sha256": null
+    },
+    "build_validation": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\build_validation.json",
+      "sha256": "494c270ca510ecd0497e9e9862ce86b4bbfcb8852c748111be000c3303bd739b"
+    },
+    "pivot_guard_header": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\D1PivotGuard.mqh",
+      "sha256": "179b52e0d34edc7cb76ff752774528f41064430b57e7809ab9749ff57f404495"
+    },
+    "pivot_guard_fixture": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\D1PivotGuard_Fixtures.mq5",
+      "sha256": "25bc433d1fc1ec2277ba09ae9cff2c17749bf8cf2de61f99c2230493cdce62d2"
+    },
+    "pivot_guard_validation": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\pivot_guard_validation.json",
+      "sha256": "22354005eadeede53db9964422d79599834a06a4c081a4ce64c209f25a5d52f8"
+    },
+    "combined_guards": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LSR_V010_Guards.mqh",
+      "sha256": "765de4f1273c9ac93ffb2b7da2bae8b66fe3750d45ae684a7bc80e16404e33f3"
+    },
+    "environment_pins_header": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\LSR_V010_Pins.mqh",
+      "sha256": "444fe355031245c37e6735403becb795f580d9c927566c8c5a6cb6d179ea4b90"
+    },
+    "environment_pin_template": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\environment_pin_template.json",
+      "sha256": "de8fa98cb06b71c77140e82194998c97f4e569b6451c45f39b2336d11b9ca9de"
+    },
+    "startup_guard_validation": {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\startup_guard_validation.json",
+      "sha256": "605bf84e1bc1cde3624088aef333c966234683aa1ef29bfbe28ebeb28911bf42"
+    }
+  },
+  "pinned_evidence": {
+    "symbol": "BTCUSD_PINNED",
+    "timeframe": "M5",
+    "deposit_usd": 10000,
+    "leverage": 100,
+    "remote_agents": false,
+    "cloud_agents": false,
+    "m1_or_tick_history": {
+      "path": null,
+      "sha256": null,
+      "covers_full_lookback_and_windows": false
+    },
+    "broker_clock_dst_session_spec": {
+      "path": null,
+      "sha256": null,
+      "verified": false
+    },
+    "symbol_commission_swap_spec": {
+      "path": null,
+      "sha256": null,
+      "verified": false
+    }
+  },
+  "proposed_development_windows": [
+    {
+      "from_date": "2025.01.01",
+      "tester_to_date": "2025.08.13"
+    },
+    {
+      "from_date": "2026.01.01",
+      "tester_to_date": "2026.12.03"
+    }
+  ],
+  "pre_registered_gates": {
+    "status": "USER_PROPOSED_DRAFT_NOT_YET_PREREGISTERED",
+    "min_completed_positions": 100,
+    "kill_if_positions_below": 50,
+    "net_profit_usd_comparator": "> 0",
+    "mean_net_r_comparator": "> 0.05",
+    "min_net_profit_factor": 1.2,
+    "kill_if_net_profit_factor_below": 1.0,
+    "kill_if_net_profit_usd": "<= 0",
+    "kill_if_sum_net_r": "<= 0",
+    "max_single_block_profit_share": 0.5,
+    "remove_best_block_requirements": {
+      "net_usd": "> 0",
+      "net_pf": ">= 1.0"
+    },
+    "max_equity_drawdown_pct": 12.0,
+    "consecutive_loss_ceiling": 3,
+    "require_zero_unreconciled_fills_or_fees": true,
+    "require_no_unlogged_regime_states": true,
+    "holdout_contamination_stop": true,
+    "gray_zone_policy": "50-99 positions or economics below acceptance but above kill thresholds => NO_PASS / INSUFFICIENT_EVIDENCE, never promote or tune against this replay",
+    "kill_policy": "Stop candidate identity; any rework needs a new version, new trial-ledger entry and disclosed data reuse",
+    "loss_streak_reset": "NONE_WITHIN_RUN",
+    "loss_gate_implementation_status": "COMPILED_NOT_RUNTIME_VERIFIED"
+  },
+  "unresolved_before_freeze": [
+    "Equity DD percentage denominator and tick-equity observation policy",
+    "Initial monetary risk plus entry friction definition, avoiding double-counted spread; cost stress and slippage authority",
+    "Handling no-loss/infinite PF and zero-trade blocks",
+    "Scope and limit of smoke tests versus single full-replay experiment; no rescue reruns",
+    "Bootstrap/statistical confidence and temporal/regime robustness requirements for any later verification claim",
+    "Recovery criterion, net monetary precision and delayed-charge reconciliation fixtures",
+    "Campaign stop behavior across independently reset tester windows after a run-level loss halt"
+  ],
+  "search_budget": {
+    "proposed_child_variants": 1,
+    "parameter_optimization": false,
+    "trial_ledger": null
+  },
+  "static_validation": {
+    "unchanged_ancestor_functions": [
+      "Passes1HTrend",
+      "PassesEmaAlignment",
+      "PassesRsiRange",
+      "IsSweepRejectionCandle",
+      "ComputeTakeProfit",
+      "ResolveEntryReference",
+      "ApplySlAtrFloor",
+      "EvaluateRiskAndSize",
+      "ManagePendingLimits"
+    ],
+    "all_65_settings_present": true,
+    "compile_status": "PASS_0_ERRORS_0_WARNINGS",
+    "tests": "COMPILATION_AND_STATIC_PIN_CHECKS_ONLY",
+    "runtime_parity_proven": false,
+    "logging_completeness_proven": false,
+    "pivot_guard_consumer_checks": 4,
+    "pivot_calculation_fixtures": "10 prepared and compiled; 0 executed",
+    "input_lock_count": 65,
+    "expected_startup_outcome": "BLOCKED_UNPINNED"
+  },
+  "checklist": [
+    {
+      "id": "contract",
+      "status": "PENDING",
+      "requirement": "Resolve numerical gate and accounting definitions, then freeze exact contract before replay",
+      "evidence": null
+    },
+    {
+      "id": "compile",
+      "status": "COMPILE_PASS_RUNTIME_PENDING",
+      "requirement": "Compile in a separate credential-free environment, inspect errors/warnings and pin build provenance",
+      "evidence": {
+        "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\liquidity_sweep_reclaim_v010\\startup_guard_validation.json",
+        "sha256": "605bf84e1bc1cde3624088aef333c966234683aa1ef29bfbe28ebeb28911bf42"
+      }
+    },
+    {
+      "id": "history",
+      "status": "PENDING",
+      "requirement": "Pin authorized M1/tick history plus indicator warm-up and audited quality",
+      "evidence": null
+    },
+    {
+      "id": "clock",
+      "status": "PENDING",
+      "requirement": "Pin historical broker timezone, DST, daily boundaries and sessions",
+      "evidence": null
+    },
+    {
+      "id": "costs",
+      "status": "PENDING",
+      "requirement": "Pin historical symbol specification, commissions, swap and measured/bounded execution costs",
+      "evidence": null
+    },
+    {
+      "id": "custom_symbol",
+      "status": "PENDING",
+      "requirement": "Create/import/select/reopen BTCUSD_PINNED and reconcile re-export",
+      "evidence": null
+    },
+    {
+      "id": "runtime",
+      "status": "PENDING",
+      "requirement": "Verify portable data path, empty account/chart state, offline boundary and isolated local agent",
+      "evidence": null
+    },
+    {
+      "id": "smoke",
+      "status": "PENDING",
+      "requirement": "Run an authorized smoke test only after evidence and contract gates pass",
+      "evidence": null
+    },
+    {
+      "id": "replay",
+      "status": "PENDING",
+      "requirement": "Run one declared full development replay; retain all rejected signals, fills and charges",
+      "evidence": null
+    },
+    {
+      "id": "dev_gates",
+      "status": "PENDING",
+      "requirement": "Apply frozen gates without threshold changes or retries to rescue failure",
+      "evidence": null
+    },
+    {
+      "id": "unseen",
+      "status": "PENDING",
+      "requirement": "Only a development survivor may later seek a separately registered unseen verification campaign",
+      "evidence": null
+    }
+  ],
+  "execution_state": {
+    "evidence_pinning_complete": false,
+    "contract_frozen": false,
+    "compile_passed": true,
+    "smoke_test_passed": false,
+    "full_replay_status": "NOT_STARTED",
+    "official_verdict": null,
+    "promotion_allowed": false,
+    "live_or_demo_execution_allowed": false,
+    "initialization_eligible": false,
+    "engineering_readiness": "PIN_BLOCKED_COMPILED_NOT_SMOKE_TESTED"
+  },
+  "reference": "https://www.mql5.com/en/docs/event_handlers/ontradetransaction",
+  "mql5_compiler_version_label": "1.010",
+  "concentration_blocks": {
+    "owner_confirmed": true,
+    "clock": "BROKER_TIME_REQUIRES_PINNED_HISTORICAL_MAPPING",
+    "attribution": "Completed position assigned by entry timestamp; half-open [start,end)",
+    "outside_or_ambiguous_timestamp": "FAIL_CLOSED_QUARANTINE",
+    "scope": "Keep nominal historical block boundaries; actual evaluation is their intersection with the exact tester window, never an extension of test dates",
+    "boundaries": [
+      {
+        "block": "Y1",
+        "start": "2025.01.01",
+        "end_exclusive": "2025.02.26"
+      },
+      {
+        "block": "Y2",
+        "start": "2025.02.26",
+        "end_exclusive": "2025.04.23"
+      },
+      {
+        "block": "Y3",
+        "start": "2025.04.23",
+        "end_exclusive": "2025.06.18"
+      },
+      {
+        "block": "Y4",
+        "start": "2025.06.18",
+        "end_exclusive": "2025.08.14"
+      },
+      {
+        "block": "B1",
+        "start": "2026.01.01",
+        "end_exclusive": "2026.02.26"
+      },
+      {
+        "block": "B2",
+        "start": "2026.02.26",
+        "end_exclusive": "2026.04.23"
+      },
+      {
+        "block": "B3",
+        "start": "2026.04.23",
+        "end_exclusive": "2026.06.18"
+      },
+      {
+        "block": "B4",
+        "start": "2026.06.18",
+        "end_exclusive": "2026.08.13"
+      },
+      {
+        "block": "B5",
+        "start": "2026.08.13",
+        "end_exclusive": "2026.10.08"
+      },
+      {
+        "block": "B6",
+        "start": "2026.10.08",
+        "end_exclusive": "2026.12.04"
+      }
+    ]
+  },
+  "revision_history": [
+    {
+      "previous_manifest": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-01\\candidate_manifest_before_version_label_fix.json",
+        "sha256": "104042c1b1df672d0b82202090806b4e709d91d18ce456f4db799a03f214bf6d"
+      },
+      "previous_source_sha256": "ba1507bd7a6d30f909a3534698a07059695d20623ad7ac9c3463d579e6347258",
+      "new_revision": "0.10.0-draft.2",
+      "reason": "Version-label correction and owner-specified no-reset 3-loss run halt; no replay used to choose changes"
+    },
+    {
+      "previous_manifest": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-02\\previous_manifest.json",
+        "sha256": "63b49b17d1c6b7da300d3b3aedea0cc572afa5b10a2f6b2e4dfeff86d54a4d56"
+      },
+      "previous_source_sha256": "971bab7a7f3addc75667ddfea75b5aec6839c397174364753ae1a07ae4845c8a",
+      "new_revision": "0.10.0-draft.3",
+      "reason": "User-requested pivot fail-closed guard, adapted to exact classic formulas; no economic results inspected"
+    },
+    {
+      "previous_manifest": {
+        "path": "D:\\edge lab bybit\\lsr-v010-build\\build-20261210-03\\previous_manifest.json",
+        "sha256": "5c3e1d952a639522a98e5166908912efd1d7f5092bfb7317ef341b72d2d0d40b"
+      },
+      "previous_source_sha256": "5da3270b1b24f1fc15e86575df3bc38024f69fdc65655f1a320fef17598b6050",
+      "new_revision": "0.10.0-draft.4",
+      "reason": "Adapt both user-supplied startup/combined guard examples, without invented pins, epsilon-loss classification or resettable callback streaks"
+    }
+  ]
+}

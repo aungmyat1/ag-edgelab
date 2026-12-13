@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "edge_status": "UNVERIFIED",
+  "descriptive_capture_sha256": "d6313d19dba36ba8a236b579feba895f71101118abe498ba5927552dfd371ea4",
+  "arms": {
+    "ALL_DAYS": {
+      "status": "NOT_RUN",
+      "profit_usd": null,
+      "trades": null,
+      "equity_drawdown_pct": null
+    },
+    "WEEKDAYS": {
+      "status": "NOT_RUN",
+      "profit_usd": null,
+      "trades": null,
+      "equity_drawdown_pct": null
+    },
+    "ALL_DAYS_24H": {
+      "status": "NOT_RUN",
+      "profit_usd": null,
+      "trades": null,
+      "equity_drawdown_pct": null
+    },
+    "WEEKDAYS_24H": {
+      "status": "NOT_RUN",
+      "profit_usd": null,
+      "trades": null,
+      "equity_drawdown_pct": null
+    }
+  },
+  "promotion": null,
+  "note": "Historical weekday partition is not a weekday-only rerun result"
+}

@@ -1,0 +1,228 @@
+{
+  "status": "SPRINT1_ANALYSIS_COMPLETE_WITH_AUTHORITY_GAPS",
+  "decision": "HOLD_BROADER_BATCH_PENDING_COST_AUTHORITY_AND_QUALIFICATION",
+  "evidence": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_OR4H_Sprint1\\R_20261211_COST_DATA_V1",
+  "economics": {
+    "trades": 92,
+    "net_usd": "319.66",
+    "price_pnl_usd": "362.61",
+    "commission_usd": "0.00",
+    "swap_usd": "-42.95",
+    "cash_profit_factor": "1.110509194118806199245663951",
+    "canonical_R_metrics": {
+      "trades": 92,
+      "wins": 33,
+      "losses": 59,
+      "win_rate": 0.358695652173913,
+      "expectancy_r": 0.07396848459425619,
+      "profit_factor": 1.1146056014610608,
+      "total_r": 6.805100582671569,
+      "max_drawdown_r": 15.00879897494668,
+      "max_consecutive_losses": 12
+    },
+    "drawdown_scope": "Closed-position cumulative R only; not mark-to-market equity DD or intratrade MAE.",
+    "canonical_trade_bootstrap_95": {
+      "estimate": 0.07396848459425619,
+      "low": -0.21764670490201146,
+      "high": 0.3682931116129923,
+      "samples": 5000,
+      "seed": 0
+    },
+    "total_entry_lots": "16.39",
+    "total_fill_lots": "32.78",
+    "break_even_incremental_flat_USD_per_position_cash": "3.474565217391304347826086957",
+    "break_even_incremental_flat_USD_per_position_R": "3.593282605533164706358136754",
+    "break_even_incremental_USD_per_lot_round_turn_cash": "19.50335570469798657718120805",
+    "break_even_incremental_USD_per_lot_round_turn_R": "20.37744482321605461917020462",
+    "break_even_note": "Fixed fills only. Cash and R thresholds differ. Round-turn fee applies once per entry lot, not twice to both fill legs.",
+    "hypothetical_flat_extra_costs": [
+      {
+        "USD_per_position": "0",
+        "net_usd": "319.66",
+        "expectancy_R": "0.07396848459425618542012626390"
+      },
+      {
+        "USD_per_position": "1",
+        "net_usd": "227.66",
+        "expectancy_R": "0.05338327248754495254398803771"
+      },
+      {
+        "USD_per_position": "2",
+        "net_usd": "135.66",
+        "expectancy_R": "0.03279806038083371966784981151"
+      },
+      {
+        "USD_per_position": "3",
+        "net_usd": "43.66",
+        "expectancy_R": "0.01221284827412248679171158532"
+      },
+      {
+        "USD_per_position": "4",
+        "net_usd": "-48.34",
+        "expectancy_R": "-0.008372363832588746084426640880"
+      },
+      {
+        "USD_per_position": "5",
+        "net_usd": "-140.34",
+        "expectancy_R": "-0.02895757593929997896056486708"
+      }
+    ],
+    "hypothetical_cost_scope": "Sensitivity only; these values are not measured account fees or execution costs.",
+    "canonical_trade_list_sha256": "0a3bc7eceb975de469c8fc87cc892179de330de2319b4a7f89c156b516cec0f4",
+    "session_block_bootstrap_95": {
+      "scope": "DEVELOPMENT diagnostic; entry-session clusters, including zero-trade sessions, not production verifier evidence",
+      "blocks": 62,
+      "samples": 5000,
+      "seed": 0,
+      "low": -0.22805537961811184,
+      "high": 0.3627243017166416,
+      "session_assignment": "Broker entry time minus 7 hours, calendar date; boundary session July 31 included."
+    },
+    "status": "OBSERVED_DEVELOPMENT_RECONCILED_NOT_COST_QUALIFIED",
+    "edge_status": "UNVERIFIED"
+  },
+  "coverage": {
+    "scope": "Known DEVELOPMENT window only; later cache observations cannot recreate tester-time API availability",
+    "sessions": [
+      {
+        "broker_date": "2026.08.15",
+        "weekday": "Saturday",
+        "skip_messages": 168,
+        "exact_recorded_reasons": [
+          {
+            "reason": "NOT_48_BARS",
+            "observed": -1,
+            "messages": 168
+          }
+        ],
+        "CopyRates_note": "observed=-1 is an API failure/unavailable-series result, not a measured count of zero bars.",
+        "baseline_later_M5_count": 0,
+        "first_missing_M5": "2026.08.15 07:00",
+        "missing_M5_timestamps": [
+          "2026.08.15 07:00",
+          "2026.08.15 07:05",
+          "2026.08.15 07:10",
+          "2026.08.15 07:15",
+          "2026.08.15 07:20",
+          "2026.08.15 07:25",
+          "2026.08.15 07:30",
+          "2026.08.15 07:35",
+          "2026.08.15 07:40",
+          "2026.08.15 07:45",
+          "2026.08.15 07:50",
+          "2026.08.15 07:55",
+          "2026.08.15 08:00",
+          "2026.08.15 08:05",
+          "2026.08.15 08:10",
+          "2026.08.15 08:15",
+          "2026.08.15 08:20",
+          "2026.08.15 08:25",
+          "2026.08.15 08:30",
+          "2026.08.15 08:35",
+          "2026.08.15 08:40",
+          "2026.08.15 08:45",
+          "2026.08.15 08:50",
+          "2026.08.15 08:55",
+          "2026.08.15 09:00",
+          "2026.08.15 09:05",
+          "2026.08.15 09:10",
+          "2026.08.15 09:15",
+          "2026.08.15 09:20",
+          "2026.08.15 09:25",
+          "2026.08.15 09:30",
+          "2026.08.15 09:35",
+          "2026.08.15 09:40",
+          "2026.08.15 09:45",
+          "2026.08.15 09:50",
+          "2026.08.15 09:55",
+          "2026.08.15 10:00",
+          "2026.08.15 10:05",
+          "2026.08.15 10:10",
+          "2026.08.15 10:15",
+          "2026.08.15 10:20",
+          "2026.08.15 10:25",
+          "2026.08.15 10:30",
+          "2026.08.15 10:35",
+          "2026.08.15 10:40",
+          "2026.08.15 10:45",
+          "2026.08.15 10:50",
+          "2026.08.15 10:55"
+        ],
+        "new_read_M5_count": 0,
+        "new_read_M1_count": null,
+        "native_M1_status": "UNUSABLE_OUT_OF_REQUEST_RANGE_OR_UNAVAILABLE",
+        "new_read_ticks_in_raw_label_window": null,
+        "native_tick_read_status": "UNAVAILABLE",
+        "raw_epoch_note": "Counts match original exported bar numeric labels; they do not independently certify a timezone convention.",
+        "cause": "NOT_DETERMINED; maintenance notices are corroborating context, not account/server-specific proof."
+      },
+      {
+        "broker_date": "2026.08.29",
+        "weekday": "Saturday",
+        "skip_messages": 144,
+        "exact_recorded_reasons": [
+          {
+            "reason": "NOT_48_BARS",
+            "observed": 12,
+            "messages": 144
+          }
+        ],
+        "CopyRates_note": "observed=-1 is an API failure/unavailable-series result, not a measured count of zero bars.",
+        "baseline_later_M5_count": 12,
+        "first_missing_M5": "2026.08.29 08:00",
+        "missing_M5_timestamps": [
+          "2026.08.29 08:00",
+          "2026.08.29 08:05",
+          "2026.08.29 08:10",
+          "2026.08.29 08:15",
+          "2026.08.29 08:20",
+          "2026.08.29 08:25",
+          "2026.08.29 08:30",
+          "2026.08.29 08:35",
+          "2026.08.29 08:40",
+          "2026.08.29 08:45",
+          "2026.08.29 08:50",
+          "2026.08.29 08:55",
+          "2026.08.29 09:00",
+          "2026.08.29 09:05",
+          "2026.08.29 09:10",
+          "2026.08.29 09:15",
+          "2026.08.29 09:20",
+          "2026.08.29 09:25",
+          "2026.08.29 09:30",
+          "2026.08.29 09:35",
+          "2026.08.29 09:40",
+          "2026.08.29 09:45",
+          "2026.08.29 09:50",
+          "2026.08.29 09:55",
+          "2026.08.29 10:00",
+          "2026.08.29 10:05",
+          "2026.08.29 10:10",
+          "2026.08.29 10:15",
+          "2026.08.29 10:20",
+          "2026.08.29 10:25",
+          "2026.08.29 10:30",
+          "2026.08.29 10:35",
+          "2026.08.29 10:40",
+          "2026.08.29 10:45",
+          "2026.08.29 10:50",
+          "2026.08.29 10:55"
+        ],
+        "new_read_M5_count": 12,
+        "new_read_M1_count": null,
+        "native_M1_status": "UNUSABLE_OUT_OF_REQUEST_RANGE_OR_UNAVAILABLE",
+        "new_read_ticks_in_raw_label_window": null,
+        "native_tick_read_status": "UNAVAILABLE",
+        "raw_epoch_note": "Counts match original exported bar numeric labels; they do not independently certify a timezone convention.",
+        "cause": "NOT_DETERMINED; maintenance notices are corroborating context, not account/server-specific proof."
+      }
+    ],
+    "no_history_patched": true,
+    "no_days_removed": true
+  },
+  "intended_account": "VT Markets Standard STP live (owner selected)",
+  "canonical_production_eligible": false,
+  "new_backtests": 0,
+  "oos_opened": false,
+  "edge_status": "UNVERIFIED"
+}

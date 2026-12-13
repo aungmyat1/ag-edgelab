@@ -1,0 +1,156 @@
+{
+  "schema": "LSR_NATIVE_EXPORT_ROUTE_INSPECTION_V1",
+  "created_at_utc": "2026-12-09T20:37:00.000000+00:00",
+  "candidate": "LiquiditySweepReclaim_v010_RegimeON",
+  "candidate_version": "0.10.0-draft.4",
+  "candidate_manifest_sha256": "55a56dcbad9ba64524631b20a0fc7e12ecd2528447c3819da50d21be4197b7a0",
+  "status": "ROUTE_SEMANTICS_VERIFIED_EXPORT_NOT_EXECUTED",
+  "purpose": "Establish whether a bounded native M1/tick export exists that satisfies the authorized ranges without copying out-of-scope container dates, and without touching trading/account/chart configuration.",
+
+  "runtime_environment_observed": {
+    "active_terminal_process": "terminal64 (PID 26188)",
+    "install_path": "C:\\Program Files (VT Markets (Pty) MT5 Terminal\\terminal64.exe",
+    "install_exe_sha256": "b647454e42cdb56fb750738f2f1497577e71cf9dd9593ac37f500048b688e67f",
+    "install_exe_version": "5.0.0.6380",
+    "data_directory": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF",
+    "portable_flag_present": false,
+    "logged_in_account": "1144985 (VTMarkets-Demo, Hedge)",
+    "second_account_visible": "1424366 (same terminal, separate login)",
+    "live_server_group_present": "VTMarkets-Live 5",
+    "server_groups_with_btcusd_ticks": {
+      "VTMarkets-Demo": "202402..202612 monthly .tkc plus ticks.dat",
+      "VTMarkets-Live 5": "ticks.dat only"
+    },
+    "observation_note": "The active terminal is connected and trade-enabled; it is exclusively the domain of a different, concurrently running agent/owner session. It was inspected read-only only."
+  },
+
+  "authorized_ranges_under_review": [
+    {
+      "window": "2025",
+      "warmup_broker": ["2024-11-01", "2025-01-01"],
+      "inspected_development_broker": ["2025-01-01", "2025-08-13"],
+      "end_semantics": "start inclusive, end exclusive"
+    },
+    {
+      "window": "2026",
+      "warmup_broker": ["2025-11-01", "2026-01-01"],
+      "inspected_development_broker": ["2026-01-01", "2026-12-03"],
+      "end_semantics": "start inclusive, end exclusive"
+    }
+  ],
+
+  "native_routes_inspected": [
+    {
+      "id": "NATIVE_SYMBOLS_DIALOG",
+      "entry": "Market Watch context menu > Symbols (verified in the running terminal)",
+      "tabs_observed": ["Specification", "Bars", "Ticks"],
+      "findings": [
+        "The Symbols dialog exposes Specification, Bars and Ticks tabs.",
+        "The Ticks tab in this build shows only the symbol availability/parameter summary panel; no Request or Export control was present in the observed layout.",
+        "Per primary documentation, the Bars/Ticks download/Export controls belong to this same symbol-management dialog (Market Watch > Symbols).",
+        "The date-bounding of Request/Export is not exposed as start/end fields in the observed layout; the documented behaviour is 'request all available data from the server' with the CSV export covering the downloaded set.",
+        "Consequence: a native Export from this terminal produces an unbounded monthly container set, not a bounded start/end export."
+      ],
+      "supports_bounded_export": false,
+      "bounding_mechanism": null
+    },
+    {
+      "id": "NATIVE_MARKET_WATCH_EXPORT",
+      "entry": "Market Watch context menu > Export",
+      "finding": "Exports only the currently displayed Market Watch columns (quote snapshot), not historical bars or ticks.",
+      "supports_bounded_export": false
+    },
+    {
+      "id": "CHART_SAVE_AS",
+      "entry": "File > Save As on an open chart",
+      "finding": "Requires attaching/opening a chart. Prohibited by the mission constraints and by the export script's own active-terminal refusal.",
+      "supports_bounded_export": false
+    },
+    {
+      "id": "CUSTOM_SYMBOL_IMPORT_ONLY",
+      "entry": "Custom symbol Bars/Ticks tabs",
+      "finding": "Import is documented as available only for custom financial instruments; export is not offered for arbitrarily bounded ranges.",
+      "supports_bounded_export": false
+    },
+    {
+      "id": "LSR_BOUNDED_HISTORY_EXPORT_SCRIPT",
+      "entry": "config/research/liquidity_sweep_reclaim_v010/LSR_BoundedHistoryExport.mq5",
+      "finding": "Provides per-day CopyRates/CopyTicksRange bounding with exclusive-end endpoints and raw broker timestamps, but requires: an isolated data directory equal to its declared path, no terminal connection, trade disabled, non-tester context, and a fresh output folder. It also refuses the active data directory explicitly.",
+      "supports_bounded_export": true,
+      "executes_in_current_context": false,
+      "blocking_conditions_unmet": [
+        "No isolated/portable terminal instance exists (all discovered terminal folders are non-portable roaming profiles)",
+        "The script refuses the active 9BB124B7... data directory by design",
+        "Attachment/execution inside the active terminal is prohibited by the mission"
+      ]
+    }
+  ],
+
+  "tick_export_semantics_from_primary_docs": {
+    "reference": "https://www.metatrader5.com/en/terminal/help/trading/market_watch",
+    "quoted_behaviour": [
+      "Request downloads all available data from the server, or displays already-downloaded data.",
+      "Export saves the requested price data as a CSV file.",
+      "Tick data contain price fields plus flags (2 Bid, 4 Ask, 8 Last, 16 Volume, 32 buy, 64 sell).",
+      "The history is stored once as minute bars; timeframe selection does not change what is downloaded."
+    ],
+    "date_bound_control_documented": "No start/end date pickers are documented for Request/Export; bounding is by downloaded availability, not by explicit range.",
+    "custom_symbol_import_reference": "https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments",
+    "import_constraints_recorded": [
+      "Bars import with duplicate bar timestamps is treated as an error; only one bar per minute is allowed.",
+      "Tick import allows multiple ticks with fully identical parameters.",
+      "Values <= 0 are not imported.",
+      "Tick order in the file must be earliest to latest.",
+      "The imported interval is completely replaced, even by a smaller dataset.",
+      "Tick flags must NOT be supplied in the native import view; the terminal computes them.",
+      "Custom-symbol minute/tick history is auto-deleted if tick size/value, chart mode, point value or digits are changed.",
+      "Cloud agent use with custom symbols is not allowed; local/remote network agents are allowed."
+    ],
+    "semantic_conflict_to_flag": "Preserving original tick flags in the raw export while importing into a custom symbol is a two-artifact operation: raw export keeps flags as provenance, and a separately hashed import view omits flags. This is consistent with docs/LSR_PINNING_INPUT_AUDIT.md and must not be collapsed into one file."
+  },
+
+  "broker_clock_evidence_observed": {
+    "method": "Read-only comparison of the running terminal's Market Watch clock field against the local machine UTC clock, captured within the same minute.",
+    "server_clock_label": "Market Watch header clock (broker server time as displayed)",
+    "local_utc_at_capture": "2026-12-09T20:36:33Z",
+    "local_timezone": "Myanmar Standard Time (+06:30)",
+    "observations": [
+          {"broker_display": "2026-12-09 22:13:42", "local_utc_approx": "2026-12-09 20:14Z", "delta_hours": 2.0},
+          {"broker_display": "2026-12-09 22:35:11", "local_utc_approx": "2026-12-09 20:35Z", "delta_hours": 2.0}
+        ],
+        "observed_offset_hours_broker_minus_utc": 2.0,
+        "verdict": "SERVER_CLOCK_IS_NOT_UTC; IT READS TWO HOURS AHEAD OF UTC AT THIS INSTANT, WHICH IS NOT ESTABLISHED AS EITHER A FIXED OR A DST-AWARE HISTORICAL RULE",
+    "limitations": [
+      "One observation only; it does not establish a historical DST/offset rule for 2024-11 through 2026-12.",
+      "The displayed clock cannot distinguish a fixed server offset from a DST-aware offset.",
+      "No broker-published timezone/session contract has been obtained.",
+      "docs/LSR_PINNING_INPUT_AUDIT.md and docs/LSR_V010_VERIFICATION_CHECKLIST.md explicitly forbid inferring the UTC mapping from a current server offset; that restriction is honoured here."
+    ],
+    "clock_mapping_verified": false,
+    "utc_label_permitted": false
+  },
+
+  "active_terminal_read_only_observation_of_prior_reports": {
+    "observed": "The concurrently running agent session had produced a post-hoc audit of two 2024 Model=4 real-tick runs (XAUUSD-VIP and BTCUSD) with net results -781.58 and -403.36 respectively.",
+    "relevance": "This is DEVELOPMENT_ALREADY_INSPECTED evidence for a retired/other candidate line. It is NOT evidence about LiquiditySweepReclaim_v010_RegimeON and was not used as such.",
+    "used_as_candidate_evidence": false
+  },
+
+  "conclusions": [
+    "A bounded native M1/tick export exists ONLY as the LSR_BoundedHistoryExport.mq5 script, which cannot legally run in the current environment.",
+    "The GUI-only route does not offer an explicit start/end bound and therefore cannot satisfy the exclusive-end boundary requirement without post-hoc truncation of an out-of-scope container.",
+    "Post-hoc truncation of a monthly/annual container is not acceptable because the raw container necessarily includes out-of-scope dates, which the mission forbids copying or holding.",
+    "Therefore no export was performed in this session."
+  ],
+
+  "export_executed": false,
+  "tester_launched": false,
+  "terminal_settings_changed": false,
+  "chart_attached": false,
+  "account_switched": false,
+  "orders_placed_or_cancelled": false,
+  "active_terminal_stopped": false,
+  "file_written_into_active_terminal_data_directory": false,
+  "holdout_accessed": false,
+  "candidate_modified": false
+}

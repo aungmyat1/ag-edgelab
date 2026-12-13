@@ -1,0 +1,45 @@
+{
+  "status": "PASS_REVERSIBLE_CLEANUP",
+  "verified_at_utc": "2026-12-11T05:19:11.065764+00:00",
+  "keep_active_terminal": "C:\\Program Files\\VT Markets (Pty) MT5 Terminal",
+  "keep_parallel_tester_compiler": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\repair_v2_20261210T143716Z\\portable-terminal",
+  "archived": [
+    {
+      "original_path": "D:\\edge lab bybit\\btcusd-acquisition-portable-01\\terminal",
+      "archive_path": "D:\\edge lab bybit\\_mt5_terminal_archive\\20261211T051759Z\\acquisition-portable-01",
+      "old_path_access": "JUNCTION_VERIFIED",
+      "files_verified": 6,
+      "bytes_preserved": 221051852
+    },
+    {
+      "original_path": "D:\\edge lab bybit\\btcusd-pinned-offline-01\\terminal",
+      "archive_path": "D:\\edge lab bybit\\_mt5_terminal_archive\\20261211T051759Z\\pinned-offline-01",
+      "old_path_access": "JUNCTION_VERIFIED",
+      "files_verified": 12,
+      "bytes_preserved": 221203364
+    },
+    {
+      "original_path": "D:\\edge lab bybit\\p148-isolated-tester\\stage-20261209-01\\terminal",
+      "archive_path": "D:\\edge lab bybit\\_mt5_terminal_archive\\20261211T051759Z\\p148-stage-20261209-01",
+      "old_path_access": "JUNCTION_VERIFIED",
+      "files_verified": 6,
+      "bytes_preserved": 221192567
+    },
+    {
+      "original_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Scalping_Requirements_20261210T135954Z\\portable-terminal",
+      "archive_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Runtime_Archive\\20261211T051759Z\\scalping-original-portable",
+      "old_path_access": "JUNCTION_VERIFIED",
+      "files_verified": 496,
+      "bytes_preserved": 244466357
+    }
+  ],
+  "files_verified": 520,
+  "kept_engine_hashes": "ALL_MATCH",
+  "deleted_files": 0,
+  "terminal_processes_stopped": 0,
+  "backtests_launched": 0,
+  "original_reference_paths_preserved": true,
+  "bytes_freed": 0,
+  "note": "Consolidation only; no data deletion or compression. Archive content remains available for evidence verification.",
+  "full_evidence_root": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_MT5_Cleanup\\20261211T051759Z"
+}

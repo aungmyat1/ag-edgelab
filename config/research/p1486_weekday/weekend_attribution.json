@@ -1,0 +1,164 @@
+﻿{
+  "status": "DESCRIPTIVE_ONLY",
+  "clock_basis": "INHERITED_DECLARED_OFFSET_NOT_VERIFIED_BROKER_HISTORY",
+  "standard_offset_hours": 2,
+  "eu_dst_auto": true,
+  "grouping": "ENTRY_FILL_TIME_NOT_ORDER_SUBMISSION_TIME",
+  "all": {
+    "trades": 13,
+    "reported_pnl_usd": -144.98,
+    "winners": 5,
+    "losers": 8,
+    "win_rate_pct": 38.46153846153846,
+    "profit_factor": 0.624948261589404,
+    "reported_pnl_per_trade_usd": -11.152307692307692,
+    "spread_to_stop": "NOT_RECORDED_AT_SUBMISSION",
+    "equity_drawdown_contribution": "NOT_ESTIMABLE_FROM_CLOSED_TRADE_PARTITION"
+  },
+  "weekday": {
+    "trades": 12,
+    "reported_pnl_usd": -95.37,
+    "winners": 5,
+    "losers": 7,
+    "win_rate_pct": 41.666666666666664,
+    "profit_factor": 0.7169609734381955,
+    "reported_pnl_per_trade_usd": -7.9475,
+    "spread_to_stop": "NOT_RECORDED_AT_SUBMISSION",
+    "equity_drawdown_contribution": "NOT_ESTIMABLE_FROM_CLOSED_TRADE_PARTITION"
+  },
+  "weekend": {
+    "trades": 1,
+    "reported_pnl_usd": -49.61,
+    "winners": 0,
+    "losers": 1,
+    "win_rate_pct": 0.0,
+    "profit_factor": 0.0,
+    "reported_pnl_per_trade_usd": -49.61,
+    "spread_to_stop": "NOT_RECORDED_AT_SUBMISSION",
+    "equity_drawdown_contribution": "NOT_ESTIMABLE_FROM_CLOSED_TRADE_PARTITION"
+  },
+  "rows": [
+    {
+      "sequence": 1,
+      "entry_server": "2026.08.03 18:41:27",
+      "entry_utc_model": "2026-08-03T15:41:27Z",
+      "entry_day": "Monday",
+      "exit_utc_model": "2026-08-03T15:55:28Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -50.29
+    },
+    {
+      "sequence": 2,
+      "entry_server": "2026.08.03 19:06:05",
+      "entry_utc_model": "2026-08-03T16:06:05Z",
+      "entry_day": "Monday",
+      "exit_utc_model": "2026-08-03T19:35:11Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 44.57
+    },
+    {
+      "sequence": 3,
+      "entry_server": "2026.08.05 18:10:53",
+      "entry_utc_model": "2026-08-05T15:10:53Z",
+      "entry_day": "Wednesday",
+      "exit_utc_model": "2026-08-05T15:16:07Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -50.16
+    },
+    {
+      "sequence": 4,
+      "entry_server": "2026.08.19 16:48:50",
+      "entry_utc_model": "2026-08-19T13:48:50Z",
+      "entry_day": "Wednesday",
+      "exit_utc_model": "2026-08-19T14:06:35Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 42.07
+    },
+    {
+      "sequence": 5,
+      "entry_server": "2026.08.23 16:41:13",
+      "entry_utc_model": "2026-08-23T13:41:13Z",
+      "entry_day": "Sunday",
+      "exit_utc_model": "2026-08-23T14:07:39Z",
+      "group": "weekend",
+      "reported_profit_plus_commission_swap_usd": -49.61
+    },
+    {
+      "sequence": 6,
+      "entry_server": "2026.08.24 16:50:06",
+      "entry_utc_model": "2026-08-24T13:50:06Z",
+      "entry_day": "Monday",
+      "exit_utc_model": "2026-08-24T14:00:44Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 44.95
+    },
+    {
+      "sequence": 7,
+      "entry_server": "2026.08.24 17:10:58",
+      "entry_utc_model": "2026-08-24T14:10:58Z",
+      "entry_day": "Monday",
+      "exit_utc_model": "2026-08-24T14:23:11Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 58.31
+    },
+    {
+      "sequence": 8,
+      "entry_server": "2026.08.27 17:35:55",
+      "entry_utc_model": "2026-08-27T14:35:55Z",
+      "entry_day": "Thursday",
+      "exit_utc_model": "2026-08-27T14:42:10Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": 51.68
+    },
+    {
+      "sequence": 9,
+      "entry_server": "2026.09.09 19:10:43",
+      "entry_utc_model": "2026-09-09T16:10:43Z",
+      "entry_day": "Wednesday",
+      "exit_utc_model": "2026-09-09T16:31:59Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -48.85
+    },
+    {
+      "sequence": 10,
+      "entry_server": "2026.09.17 17:12:07",
+      "entry_utc_model": "2026-09-17T14:12:07Z",
+      "entry_day": "Thursday",
+      "exit_utc_model": "2026-09-17T15:01:19Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -46.11
+    },
+    {
+      "sequence": 11,
+      "entry_server": "2026.09.17 19:01:42",
+      "entry_utc_model": "2026-09-17T16:01:42Z",
+      "entry_day": "Thursday",
+      "exit_utc_model": "2026-09-17T16:33:00Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -49.06
+    },
+    {
+      "sequence": 12,
+      "entry_server": "2026.09.17 20:01:34",
+      "entry_utc_model": "2026-09-17T17:01:34Z",
+      "entry_day": "Thursday",
+      "exit_utc_model": "2026-09-17T17:49:00Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -47.3
+    },
+    {
+      "sequence": 13,
+      "entry_server": "2026.09.30 16:45:01",
+      "entry_utc_model": "2026-09-30T13:45:01Z",
+      "entry_day": "Wednesday",
+      "exit_utc_model": "2026-09-30T14:18:17Z",
+      "group": "weekday",
+      "reported_profit_plus_commission_swap_usd": -45.18
+    }
+  ],
+  "new_backtest_run": false,
+  "weekday_counterfactual_established": false,
+  "edge_status": "UNVERIFIED",
+  "capture_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1485_VolSpread_20261210\\evidence\\R_P1485CAPTURE_20261210T1717Z\\A_deals.json",
+  "capture_sha256": "d6313d19dba36ba8a236b579feba895f71101118abe498ba5927552dfd371ea4"
+}

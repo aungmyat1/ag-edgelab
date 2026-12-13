@@ -1,0 +1,104 @@
+schema: MT5_SCALPING_BACKTEST_REQUIREMENTS_V1
+prepared_date_local: '2026-12-10'
+timezone: Asia/Rangoon
+status: PREPARED_NOT_RUNNABLE_UNTIL_EVIDENCE_BOUND
+edge_status: UNVERIFIED
+verification_stage: TESTER_REQUIREMENTS_PREPARATION
+scope:
+  venue: VT_MARKETS_MT5_BROKER_SPECIFIC_CFD
+  original_symbol: BTCUSD
+  bybit_backtest: false
+  optimization: false
+  forward_test: false
+  live_or_demo_execution_authorized: false
+  sealed_holdout_access_allowed: false
+  fresh_oos_access_allowed: false
+  ea_source_code_changed: false
+  optional_timeframe_experiment_requires_new_identity: true
+tester:
+  model_id: 4
+  model_name: EVERY_TICK_BASED_ON_REAL_TICKS
+  deposit_usd: 10000
+  leverage: '1:500'
+  deposit_leverage_origin: SAVED_MT5_TESTER_CONFIGURATIONS_NOT_BYBIT_SPECIFICATION
+  use_local_agents: true
+  remote_agents: false
+  mql5_cloud: false
+  execution_delay_policy: UNRESOLVED_DO_NOT_ASSUME_ZERO_LATENCY
+  imported_history_only: true
+  zero_latency_results_are_engineering_only: true
+window_proposals:
+  smoke:
+    from_broker_date: '2026.01.05'
+    to_broker_date: '2026.01.07'
+    purpose: ENGINEERING_INSIDE_ALREADY_INSPECTED_DEVELOPMENT
+  development:
+    from_broker_date: '2026.01.01'
+    to_broker_date: '2026.09.30'
+    purpose: ALREADY_INSPECTED_DEVELOPMENT_REPRODUCTION
+  date_semantics: MT5_NATIVE_DATE_SETTINGS_REQUIRE_CLOCK_AND_BOUNDARY_REVIEW
+  numeric_dates_are_not_a_dataset_admission: true
+  fresh_unseen_window: null
+history_requirements:
+  source_and_dataset_id: null
+  raw_tick_manifest_path: null
+  raw_tick_manifest_sha256: null
+  bid_ask_tick_coverage_verified: false
+  source_clock_to_utc_mapping_path: null
+  gaps_duplicates_ordering_and_import_roundtrip_report: null
+  evaluation_and_warmup_bytes_hashes: null
+  real_ticks_no_synthetic_fallback_report: null
+  prehistory:
+    h1: Closed H1 history sufficient for EMA100 and EXP5 slope where used; seed/convergence must be reconciled
+    d1: Previous completed D1 pivots and ATR14 initialization; seed/convergence must be reconciled
+    signal_tf: EMA100, RSI14, ATR14 and swing-lookback history on each signal timeframe
+    exact_lookback_policy_and_start: null
+symbol_requirements:
+  dated_contract_snapshot_path: null
+  snapshot_sha256: null
+  isolated_custom_symbol_name: null
+  point: null
+  digits: null
+  trade_tick_size: null
+  trade_tick_value_profit_and_loss: null
+  contract_size_and_calculation_mode: null
+  volume_min_max_step_limit: null
+  stop_and_freeze_levels: null
+  quote_trade_sessions_and_dst: null
+  base_profit_margin_and_account_currencies: null
+  order_filling_expiration_and_margin_rules: null
+  custom_symbol_roundtrip_and_ea_compatibility_verified: false
+cost_requirements:
+  dated_spread_and_bid_ask_evidence: null
+  dated_commission_and_fee_schedule: null
+  swap_schedule_and_rollover_calendar: null
+  execution_delay_slippage_and_gap_policy: null
+  native_tester_cost_configuration_and_reconciliation: null
+  net_economics_when_missing: NOT_ESTIMABLE
+  breakeven_buffer_is_not_a_fee_model: true
+build_and_isolation_requirements:
+  source_to_binary_build_provenance: null
+  compiler_log_with_zero_errors_and_reviewed_warnings: null
+  terminal_metaeditor_metatester_identity_manifest: null
+  portable_terminal_root: null
+  tester_agent_storage_root: null
+  unique_agent_port: null
+  blank_chart_profile_verified: false
+  no_saved_accounts_or_credentials_verified: false
+  no_shared_terminal_or_agent_state_verified: false
+  no_broker_mutation_path_during_research_verified: false
+run_requirements:
+  immutable_run_id_and_contract_commit: null
+  strategy_preset_engine_history_symbol_and_cost_hashes: null
+  engineering_fixture_report: null
+  control_candidate_common_population_and_warmup_verified: false
+  expected_outputs:
+  - native_tester_report
+  - actual_effective_inputs
+  - terminal_and_tester_logs
+  - orders_deals_positions_and_partial_volume_reconciliation
+  - sl_tp_be_trail_changes_and_rejections
+  - per_fill_commission_fee_swap_and_initial_risk
+  - end_of_data_open_and_pending_exposure
+  - quality_gap_fallback_and_history_identity_report
+  - run_manifest_with_all_evidence_hashes

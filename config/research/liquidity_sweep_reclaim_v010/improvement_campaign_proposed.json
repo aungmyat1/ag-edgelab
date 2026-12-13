@@ -1,0 +1,100 @@
+{
+  "schema": "LSR_IMPROVEMENT_CAMPAIGN_PROPOSAL_V1",
+  "created_date_local": "2026-12-10",
+  "status": "PROPOSED_NOT_PREREGISTERED_NOT_EXECUTABLE",
+  "edge_status": "UNVERIFIED",
+  "objective": "Develop an economically promising child, then separately attempt unseen edge verification; no guaranteed profitable outcome",
+  "baseline": "LiquiditySweepReclaim_v010_RegimeON@0.10.0-draft.4",
+  "retired_parent_status": "RETIRED_NOT_PROMOTED",
+  "evidence_limits": [
+    "2024 partial-exit audit concerns a different configuration, not this no-partial candidate",
+    "BTCUSD 2024 and the historical 2025/2026 blocks are inspected development evidence",
+    "Invalid-price code 10015 does not establish stale quotes as its cause",
+    "A losing baseline does not establish that any proposed modification improves expectancy"
+  ],
+  "engineering_child": {
+    "proposed_id": "LiquiditySweepReclaim_v011_ExecutionChecked",
+    "implementation_status": "NOT_IMPLEMENTED",
+    "retain": [
+      "Exact v010 sweep trigger and regime thresholds",
+      "Risk 0.5 percent and existing cost gates",
+      "Partial exits disabled",
+      "Existing breakeven/trailing/target semantics",
+      "Non-resetting halt on third completed net loss",
+      "No additional retries, repricing or market-order fallback"
+    ],
+    "requirements": [
+      "Use a single error-checked MqlTick snapshot for pre-submission quote checks and log time_msc",
+      "Validate intended entry, SL and TP against independently pinned tick size, not digits alone; fail closed rather than silently snap prices",
+      "Validate order-side, permitted order/filling modes, broker distances and volume grid without moving the intended prices",
+      "Construct and OrderCheck the exact request to be submitted; record return fields; a successful check is not a fill guarantee",
+      "Classify placement using trade server return codes and order/deal identifiers rather than only the CTrade boolean",
+      "Treat uncertain submission outcomes as blocked pending history reconciliation; never send a duplicate rescue order",
+      "Log signal ID, branch, quote, intended prices, risk, checks, server outcome, fills and modifications",
+      "Keep rejected requests separate from completed positions and loss streaks",
+      "Reconcile full position profit plus signed commissions, swap and fees including delayed charges"
+    ]
+  },
+  "development_comparison": {
+    "execution_status": "BLOCKED_BY_EXISTING_DATA_COST_ISOLATION_AND_CONTRACT_GATES",
+    "maximum_economic_variants": 3,
+    "variants": [
+      {
+        "id": "CONTROL",
+        "rule": "Execution-checked child with unchanged two-sided entries and original management"
+      },
+      {
+        "id": "SHORT_ONLY_HYPOTHESIS",
+        "rule": "Identical control, disable new long entries only",
+        "reason": "Prior BTC directional asymmetry is a hypothesis generator, not unseen evidence"
+      },
+      {
+        "id": "FIXED_EXIT_HYPOTHESIS",
+        "rule": "Identical two-sided control; retain initial SL and original placement TP, disable subsequent BE and ATR trailing; partials remain off",
+        "reason": "Measure protective-management contribution without inventing a new TP or tuning trigger thresholds"
+      }
+    ],
+    "constraints": [
+      "Each economic variant must receive a distinct immutable strategy identity before execution",
+      "Use identical admitted history, clock, costs, account setup and predetermined evaluation scope",
+      "Retain every result and count all tested variants; no combined short-only plus changed-exit rescue variant in this campaign",
+      "Apply fixed historical entry-time blocks; do not select or move blocks after seeing results",
+      "A run halted after three losses remains halted; do not restart it to collect more favorable trades",
+      "Insufficient sample after the halt is insufficiency, not permission to relax the gate",
+      "No gold experiment inferred from the BTC candidate and no unseen or holdout access"
+    ]
+  },
+  "development_screen_gates_not_edge_proof": {
+    "min_completed_positions": 100,
+    "min_net_profit_usd_exclusive": 0,
+    "min_mean_net_r_exclusive": 0.05,
+    "min_net_profit_factor": 1.2,
+    "max_equity_drawdown_pct": 12,
+    "max_single_block_positive_net_share": 0.5,
+    "require_positive_net_and_pf_at_least_one_after_removing_best_block": true,
+    "require_complete_position_cost_reconciliation": true,
+    "note": "Inherited proposed gates require final definitions and authority before preregistration; they do not establish statistical confidence"
+  },
+  "unresolved_before_any_economic_run": [
+    "Admitted bounded data, historical clock, contract/costs, exact INI and isolated runtime",
+    "Exact smoke and economic experiment budget and any independently reset job scope",
+    "Equity drawdown denominator and tick-equity observation policy",
+    "Initial monetary risk and friction convention without double-counting spread",
+    "No-loss PF, zero-trade blocks, net monetary precision and delayed fees",
+    "Predetermined cost/slippage stress values and evidence sources",
+    "Runtime engineering fixtures and comparison-selection procedure"
+  ],
+  "later_unseen_verification": {
+    "authorized_now": false,
+    "requirements": [
+      "Only a development survivor can be frozen for a separate verification campaign",
+      "Predeclare claim, sample/power policy, time partitions, cost stresses and pass/fail rules before accessing evidence",
+      "Account for all development selection and temporal dependence when defining statistical uncertainty",
+      "Use a preregistered confidence procedure for net expectancy; assess block/regime stability and independent reproduction",
+      "Use repository verification authority for EDGE_VERIFIED; never infer it from PF or one favorable report"
+    ]
+  },
+  "candidate_sources_modified": false,
+  "tester_launched": false,
+  "promotion_allowed": false
+}

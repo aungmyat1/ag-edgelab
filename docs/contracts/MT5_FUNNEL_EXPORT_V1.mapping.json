@@ -1,0 +1,167 @@
+{
+  "status": "M0_SYNTHETIC_CONTRACT_ONLY",
+  "observations": {
+    "H1_TREND": {
+      "semantic_phase": "CONTEXT",
+      "code_stage": "CONTEXT",
+      "source_function": "Passes1HTrend",
+      "wp1_node_id": "H1_TREND",
+      "display_sequence": 0,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "f105bda7e417786b06b22bf3c24b976df6b91d8fc1292368ec6110bd9e41fe11"
+    },
+    "DAILY_PIVOT": {
+      "semantic_phase": "LOCATION",
+      "code_stage": "LOCATION",
+      "source_function": "GetInteractedPivot",
+      "wp1_node_id": "DAILY_PIVOT",
+      "display_sequence": 1,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "78f26c55ea38bc84ab5926db5a9ef491fd21a18b77c1cfed8cef6fa0a365777d"
+    },
+    "EMA_ALIGNMENT": {
+      "semantic_phase": "TRIGGER",
+      "code_stage": "TRIGGER",
+      "source_function": "PassesEmaAlignment",
+      "wp1_node_id": "EMA_ALIGNMENT",
+      "display_sequence": 2,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "80913629ca900183407d3d2519ae258f9d3119bd55ced6ec5971d844599a88a2"
+    },
+    "RSI_RANGE": {
+      "semantic_phase": "TRIGGER",
+      "code_stage": "TRIGGER",
+      "source_function": "PassesRsiRange",
+      "wp1_node_id": "RSI_RANGE",
+      "display_sequence": 3,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "0978ce880ad204643f3231dc3839eda10dc867da9a3260b120e3fd5a78a5c167"
+    },
+    "SWEEP_REJECTION": {
+      "semantic_phase": "TRIGGER",
+      "code_stage": "TRIGGER",
+      "source_function": "CheckSweepConfirmationSignal",
+      "wp1_node_id": "SWEEP_REJECTION",
+      "display_sequence": 4,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "b38cf8b0331c2d552f823b0b3affa69e842723b80c357a4ef99c2967ee63251a"
+    },
+    "CONFLUENCE_CONFIRMATION": {
+      "semantic_phase": "TRIGGER",
+      "code_stage": "TRIGGER",
+      "source_function": "CheckConfluenceSignal",
+      "wp1_node_id": "CONFLUENCE_CONFIRMATION",
+      "display_sequence": 5,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "788c3262d15be80d230d411afbe578c6251ac3a4383012afab36cca709f3e288"
+    },
+    "STOP_GEOMETRY": {
+      "semantic_phase": "RISK",
+      "code_stage": "GEOMETRY",
+      "source_function": "EvaluateRiskAndSize:791-807",
+      "wp1_node_id": "STOP_GEOMETRY",
+      "display_sequence": 6,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "300329696da5014e821dfc39f5bbdf36f0ebe9e93e9d605d9d73a29acebb304e"
+    },
+    "SPREAD_GATE": {
+      "semantic_phase": "RISK",
+      "code_stage": "EXECUTION",
+      "source_function": "EvaluateRiskAndSize:810-821",
+      "wp1_node_id": "SPREAD_GATE",
+      "display_sequence": 7,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "125bebbaee4eedb6455e8655867df8c98e0b89dd989b6098d72b25aa3308386d"
+    },
+    "QUANTITY_SIZING": {
+      "semantic_phase": "RISK",
+      "code_stage": "EXECUTION",
+      "source_function": "EvaluateRiskAndSize:824-845",
+      "wp1_node_id": "QUANTITY_SIZING",
+      "display_sequence": 8,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "62e29bb6af7efd6ec0ccbc7862314ba4abcb4bc69e7917f35a28d1894d9889d5"
+    },
+    "MARGIN_CHECK": {
+      "semantic_phase": "RISK",
+      "code_stage": "EXECUTION",
+      "source_function": "EvaluateRiskAndSize:847-862",
+      "wp1_node_id": "MARGIN_CHECK",
+      "display_sequence": 9,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "8b08d9e94ecc8f84e10483a7395faccf7eaeb3409648eda92e519a203595abb3"
+    },
+    "LIMIT_PLACEMENT": {
+      "semantic_phase": "EXECUTION",
+      "code_stage": "EXECUTION",
+      "source_function": "ExecuteScalpOrder",
+      "wp1_node_id": "LIMIT_PLACEMENT",
+      "display_sequence": 10,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "eafa1af5cca77a165c74c9c34a2e192e9a67f8b9ea85e1a0b9150ff2b6cf7623"
+    },
+    "FILL_OR_CANCEL": {
+      "semantic_phase": "EXECUTION",
+      "code_stage": "EXECUTION",
+      "source_function": "ManagePendingLimits",
+      "wp1_node_id": "FILL_OR_CANCEL",
+      "display_sequence": 11,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "19e06234228bfbef087294ce6dc6f14c29f86d7945e4f3527a00551b7d20c4a9"
+    },
+    "PARTIAL_BE_TRAIL": {
+      "semantic_phase": "OUTCOME",
+      "code_stage": null,
+      "source_function": "ManageOpenPositions",
+      "wp1_node_id": "PARTIAL_BE_TRAIL",
+      "display_sequence": 12,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "b30b1f05a27eb6303da1dccc442a0a02ae77d7f632be784ccc7b21a89acb96d6"
+    },
+    "ENTRY_GATE": {
+      "semantic_phase": "CONTEXT",
+      "code_stage": "CONTEXT",
+      "source_function": "OnTick:1464 auto/new-bar/open-position short circuit",
+      "wp1_node_id": "H1_TREND",
+      "display_sequence": 0,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "74a0b650216e18560bba0392b5e27f86cba950ce10a5c3c90a47b0e71b0a19eb"
+    },
+    "PIVOT_CLOSE_GATE": {
+      "semantic_phase": "LOCATION",
+      "code_stage": "LOCATION",
+      "source_function": "PassesVideoRuleChecklist:364 PassesPivotGate",
+      "wp1_node_id": "DAILY_PIVOT",
+      "display_sequence": 1,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "669f3bb6fe1e80d1278b1033240a129dba3ae3c7241dd88d6c8ffe704b0e5940"
+    },
+    "SWEEP_CANDLE": {
+      "semantic_phase": "TRIGGER",
+      "code_stage": "TRIGGER",
+      "source_function": "IsSweepRejectionCandle:508/529 pivot loop",
+      "wp1_node_id": "SWEEP_REJECTION",
+      "display_sequence": 4,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "f2e9d3ff15bc188b584393af71c2a4ac00cfb8744ca3c275243bf5103ccfa71c"
+    },
+    "CONFLUENCE_CANDLE": {
+      "semantic_phase": "TRIGGER",
+      "code_stage": "TRIGGER",
+      "source_function": "CheckConfluenceSignal:587-623/643-679 confirmed",
+      "wp1_node_id": "CONFLUENCE_CONFIRMATION",
+      "display_sequence": 5,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "656ddf09d80f2439af4e486c86839c1f458a3b903803b1ca7b4f3c67fbf84b04"
+    },
+    "SL_ATR_FLOOR": {
+      "semantic_phase": "RISK",
+      "code_stage": "GEOMETRY",
+      "source_function": "ApplySlAtrFloor:457-473; disabled when InpMinSlAtrMult<=0",
+      "wp1_node_id": "STOP_GEOMETRY",
+      "display_sequence": 6,
+      "rule_version": "WP1_MT5_OBSERVATION_V1",
+      "rule_sha256": "8580e0a5279f7c93a0fee0b64030e9fc4730ec3695de07c8ed42017d4ade81a8"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "revision": 2,
+  "supersedes_unlaunched_handoff": "EdgeLab_P1490_P1491_IndicatorMarket_20261211T035626Z",
+  "reason": "First-tick clock advanced before occupied-position gate to prevent mid-bar detection after exit",
+  "use_only_installed_paths_from_current_preparation_receipt": true,
+  "old_sources_binaries_handoff_preserved": true
+}

@@ -1,0 +1,393 @@
+{
+  "schema": "LSR_PREVIOUS_HISTORY_REUSE_AUDIT_V1",
+  "created_at_utc": "2026-12-09T19:26:43.653394+00:00",
+  "status": "REUSE_SOURCE_LOCATED_NOT_ADMITTED",
+  "candidate": "LiquiditySweepReclaim_v010_RegimeON",
+  "source_manifest": "D:\\edge lab bybit\\ag-edgelab\\artifacts\\p148_revalidation\\20261209T164606Z\\strategy.json",
+  "source_manifest_sha256": "e31245c796fb6c84c71d6be535b320fb99fb473d2273ec4819ba75ee0de0018f",
+  "previous_model": {
+    "model": 1,
+    "model_name": "M1_OHLC",
+    "symbol": "BTCUSD",
+    "period": "M5",
+    "deposit_per_run_usd": 10000,
+    "leverage": 100
+  },
+  "data_role": "DEVELOPMENT_ALREADY_INSPECTED",
+  "historical_report_checks": [
+    {
+      "year": "2025",
+      "report_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0U_2025.json",
+      "expected_sha256": "cc6e5abf12ead7b0fe8760b4b4fb820f8664f495904431e3bfbe784a3bbf0e93",
+      "actual_sha256": "cc6e5abf12ead7b0fe8760b4b4fb820f8664f495904431e3bfbe784a3bbf0e93",
+      "matches": true
+    },
+    {
+      "year": "2026",
+      "report_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Files\\Temp\\H1offP0U_2026.json",
+      "expected_sha256": "4e0341d28cf184fc2b27678f627c4c53850dae48bdf6c6fb9d3d92e074dd69e0",
+      "actual_sha256": "4e0341d28cf184fc2b27678f627c4c53850dae48bdf6c6fb9d3d92e074dd69e0",
+      "matches": true
+    }
+  ],
+  "cache_metadata_only": [
+    {
+      "kind": "bars",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\history\\BTCUSD\\2024.hcc",
+      "bytes": 26284041,
+      "modified_utc": "2026-10-24T14:52:42.805644+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "bars",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\history\\BTCUSD\\2025.hcc",
+      "bytes": 30716124,
+      "modified_utc": "2026-10-24T14:52:26.130858+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "bars",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\history\\BTCUSD\\2026.hcc",
+      "bytes": 32558283,
+      "modified_utc": "2026-12-09T11:49:17.862075+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202402.tkc",
+      "bytes": 3619804,
+      "modified_utc": "2026-12-07T19:41:31.375688+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202403.tkc",
+      "bytes": 33286443,
+      "modified_utc": "2026-12-07T19:41:28.831996+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202404.tkc",
+      "bytes": 26356779,
+      "modified_utc": "2026-12-07T19:40:16.304007+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202405.tkc",
+      "bytes": 18653017,
+      "modified_utc": "2026-12-07T19:39:21.787095+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202406.tkc",
+      "bytes": 10670533,
+      "modified_utc": "2026-12-07T19:38:38.902361+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202407.tkc",
+      "bytes": 18463010,
+      "modified_utc": "2026-12-07T19:38:14.239105+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202408.tkc",
+      "bytes": 22973152,
+      "modified_utc": "2026-12-07T19:37:34.969655+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202409.tkc",
+      "bytes": 13876786,
+      "modified_utc": "2026-12-07T19:36:45.673845+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202410.tkc",
+      "bytes": 17201270,
+      "modified_utc": "2026-12-07T19:36:15.563145+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202411.tkc",
+      "bytes": 43064453,
+      "modified_utc": "2026-12-07T19:35:38.463735+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202412.tkc",
+      "bytes": 42305006,
+      "modified_utc": "2026-12-07T19:34:08.480724+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202501.tkc",
+      "bytes": 36820218,
+      "modified_utc": "2026-11-01T19:22:31.999644+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202502.tkc",
+      "bytes": 32238648,
+      "modified_utc": "2026-10-31T01:07:44.336601+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202503.tkc",
+      "bytes": 36241505,
+      "modified_utc": "2026-10-31T01:06:25.708133+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202504.tkc",
+      "bytes": 28715689,
+      "modified_utc": "2026-10-31T01:05:01.260737+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202505.tkc",
+      "bytes": 34384694,
+      "modified_utc": "2026-10-31T01:03:55.369265+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202506.tkc",
+      "bytes": 43280668,
+      "modified_utc": "2026-10-31T01:02:54.149042+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202507.tkc",
+      "bytes": 33775818,
+      "modified_utc": "2026-10-31T01:01:31.328100+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202508.tkc",
+      "bytes": 37523853,
+      "modified_utc": "2026-10-31T01:00:17.208474+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202509.tkc",
+      "bytes": 26623999,
+      "modified_utc": "2026-10-31T00:58:41.420246+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202510.tkc",
+      "bytes": 43025739,
+      "modified_utc": "2026-10-31T00:57:38.303458+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202511.tkc",
+      "bytes": 50865112,
+      "modified_utc": "2026-10-25T08:26:18.102566+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202512.tkc",
+      "bytes": 42697162,
+      "modified_utc": "2026-10-25T08:26:05.641205+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202601.tkc",
+      "bytes": 33824712,
+      "modified_utc": "2026-10-25T08:25:55.335067+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202602.tkc",
+      "bytes": 53331965,
+      "modified_utc": "2026-10-25T08:25:46.053033+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202603.tkc",
+      "bytes": 47047903,
+      "modified_utc": "2026-10-25T08:25:33.396161+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202604.tkc",
+      "bytes": 33462704,
+      "modified_utc": "2026-10-25T08:25:22.855323+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202605.tkc",
+      "bytes": 27132832,
+      "modified_utc": "2026-10-25T08:25:12.825059+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202606.tkc",
+      "bytes": 45151531,
+      "modified_utc": "2026-10-25T08:25:04.898614+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202607.tkc",
+      "bytes": 28807297,
+      "modified_utc": "2026-10-25T08:24:53.609578+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202608.tkc",
+      "bytes": 28632688,
+      "modified_utc": "2026-10-25T08:24:47.300923+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202609.tkc",
+      "bytes": 31262455,
+      "modified_utc": "2026-10-25T08:24:40.023359+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202610.tkc",
+      "bytes": 37774640,
+      "modified_utc": "2026-12-06T16:46:49.935733+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202611.tkc",
+      "bytes": 91191494,
+      "modified_utc": "2026-12-06T15:52:53.190989+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    },
+    {
+      "kind": "ticks",
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\bases\\VTMarkets-Demo\\ticks\\BTCUSD\\202612.tkc",
+      "bytes": 52467427,
+      "modified_utc": "2026-12-08T19:55:07.363732+00:00",
+      "content_read": false,
+      "coverage_verified": false,
+      "sha256": null
+    }
+  ],
+  "findings": [
+    "Existing BTCUSD caches can be a source for bounded exports; no new download is established as necessary.",
+    "Previous manifest records M1 OHLC, not real-tick modeling.",
+    "Current cache filenames do not prove exact bytes used by previous runs, coverage, or broker clock alignment.",
+    "Annual and monthly caches cross authorized test boundaries; no cache payloads opened, copied, or hashed."
+  ],
+  "required_next_steps": [
+    "Obtain native bounded M1/tick exports for inspected windows plus explicitly authorized warm-up; preserve raw broker timestamps.",
+    "Establish dated broker clock/DST/session and account-specific contract/commission/swap evidence.",
+    "Audit export coverage and gaps, pin admitted files, import into isolated BTCUSD_PINNED, verify round trip.",
+    "Generate evidence-backed pins, rebuild, verify isolated runtime, then run gated smoke."
+  ],
+  "tester_launched": false,
+  "active_terminal_modified": false,
+  "holdout_payload_accessed": false,
+  "candidate_modified": false
+}
