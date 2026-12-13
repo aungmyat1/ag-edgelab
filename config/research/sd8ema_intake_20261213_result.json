@@ -1,0 +1,53 @@
+{
+  "manifest": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\submissions\\20261213\\submission_manifest.json",
+  "manifest_sha256": "41636b19d383ff58b16fc91567527842f2fac08981c1870cfd3489662c737473",
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "2f1ad5b59fbdfcf05e837a9583db8ffd7562f82d92ab4ab754f51e47a0e344bc",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_sd8ema_intake_20261213T171412Z.sqlite3",
+  "backup_sha256": "b3cfc418e00e3ac2a1106de7cd08097ba5361050121d1cfa4643c30ba1548550",
+  "counts": {
+    "strategy_versions": 8,
+    "backtest_runs": 2
+  },
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "candidate": {
+    "record_type": "OWNER_SD8EMA_SUBMISSION_INTAKE_V1",
+    "candidate_id": "SD_8EMA_SCALP_SUPPLIED_V1_20261213",
+    "family": "SUPPLY_DEMAND_8EMA_SCALP",
+    "related_concepts": "Supply/demand concepts only; distinct from ST_MTF_CONTROL_SHIFT_V1, NY4H and P1491",
+    "status": "DRAFT_RULE_RESOLUTION_REQUIRED",
+    "edge_status": "UNVERIFIED",
+    "performance": "NOT_MEASURED",
+    "attachment": "C:\\Users\\aungp\\.codex\\attachments\\335693ac-fd34-487d-b59e-70a910be420c\\Pasted text.txt",
+    "attachment_sha256": "0a53107074fe4a3c08527a18d274ed47f91246c5b1212b1020ea4a40572be95c",
+    "source_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\sd_8ema\\submissions\\20261213\\SD_8EMA_Scalp.mq5.txt",
+    "source_sha256": "aad7a9f7ff3a4bc3ed12abbee3268644b3def95e9c37f4bae2c21526ee6f99d0",
+    "binary_path": null,
+    "binary_sha256": null,
+    "rules_observed_in_submission": {
+      "timeframe": "M5",
+      "ema_period": 8,
+      "lookback_bars": 60,
+      "base_bars": "1 through 4; numerical tightness test not implemented",
+      "impulse_body_multiple": 1.8,
+      "entry": "Closed-bar EMA cross plus current/prior-bar zone overlap",
+      "wick_filter_enabled": true,
+      "wick_ratio_min": 0.35,
+      "stop_buffer_points": 5,
+      "risk_percent": 0.25,
+      "spread_max_percent_of_sl": 15,
+      "reward_to_risk": 2,
+      "zone_policy": "Most recent zone across both sides; freshness/invalidation not tracked",
+      "execution": "Submitted source has CTrade order calls; NOT_APPROVED_FOR_EXECUTION"
+    },
+    "blockers": [
+      "Prose tight consolidation has no numerical tightness predicate in code",
+      "Prose inside-zone alternative versus strict EMA cross in code",
+      "Submitted CTrade chart execution lacks tester-only protection; below-minimum volume is raised and lots rounded to 2 decimals"
+    ],
+    "compile_performed": false,
+    "tester_launches": 0,
+    "review_path": "docs/SD_8EMA_SUBMISSION_REVIEW_20261213.md"
+  }
+}

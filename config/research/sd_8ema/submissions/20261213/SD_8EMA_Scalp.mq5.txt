@@ -1,0 +1,241 @@
+//+------------------------------------------------------------------+
+//|                                                SD_8EMA_Scalp.mq5 |
+//|     Supply/Demand Zone Retrace + 8 EMA Cross (Closed-Bar MQL5)   |
+//+------------------------------------------------------------------+
+#property copyright "Local Research"
+#property version   "1.00"
+#property strict
+
+#include <Trade/Trade.mqh>
+
+input group "=== Execution & Risk ==="
+input bool            InpDryRun              = true;      // Dry-run mode (log only, no order send)
+input ulong           InpMagicNumber          = 1144986;   // EA Magic Number
+input ENUM_TIMEFRAMES InpTimeframe          = PERIOD_M5; // Execution timeframe
+input double          InpRiskPercent          = 0.25;      // Risk per trade (% of equity)
+input double          InpMaxSpreadPctOfSl     = 15.0;      // Max spread as % of SL distance
+input double          InpRewardToRisk         = 2.0;       // Take Profit R-multiple
+
+input group "=== Supply/Demand & 8 EMA ==="
+input int             InpEmaPeriod          = 8;         // Fast EMA period (video uses 8 EMA)
+input int             InpLookbackBars       = 60;        // Historical closed bars to scan for zones
+input int             InpBaseMaxBars        = 4;         // Max bars in consolidation base
+input double          InpImpulseMinMult     = 1.8;       // Impulse body size vs base bar avg body
+input bool            InpRequireWickFilter  = true;      // Require rejection wick on signal bar
+input double          InpMinWickRatio       = 0.35;      // Min rejection wick / total bar range
+input double          InpSlBufferPoints     = 5.0;       // Extra buffer points beyond zone boundary
+
+CTrade g_trade;
+int      g_ema_handle       = INVALID_HANDLE;
+datetime g_last_bar_time    = 0;
+
+//+------------------------------------------------------------------+
+//| Detect most recent valid Demand or Supply zone from closed bars  |
+//| Returns: 1 = Demand zone, -1 = Supply zone, 0 = None           |
+//+------------------------------------------------------------------+
+int FindLatestZone(double &zone_low, double &zone_high)
+{
+   int total = MathMin(InpLookbackBars, Bars(_Symbol, InpTimeframe) - 3);
+   if(total < 10)
+      return 0;
+
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int copied = CopyRates(_Symbol, InpTimeframe, 1, total, rates);
+   if(copied < 10)
+      return 0;
+
+   // Index 0 in `rates` corresponds to bar shift 1 (latest closed bar).
+   // Look for an impulse move starting at index `i` (shift i+1) away from a base at `i+1..i+base_len`.
+   for(int i = 1; i < copied - InpBaseMaxBars - 2; i++)
+   {
+      double imp_body = MathAbs(rates[i].close - rates[i].open);
+      if(imp_body <= 0.0)
+         continue;
+
+      for(int b = 1; b <= InpBaseMaxBars; b++)
+      {
+         double base_high = rates[i + 1].high;
+         double base_low  = rates[i + 1].low;
+         double avg_body  = 0.0;
+
+         for(int k = 1; k <= b; k++)
+         {
+            base_high = MathMax(base_high, rates[i + k].high);
+            base_low  = MathMin(base_low, rates[i + k].low);
+            avg_body += MathAbs(rates[i + k].close - rates[i + k].open);
+         }
+         avg_body /= (double)b;
+         if(avg_body <= 0.0)
+            continue;
+
+         // Bullish impulse breaking above base -> Demand zone
+         if(rates[i].close > rates[i].open &&
+            rates[i].close > base_high &&
+            imp_body >= avg_body * InpImpulseMinMult)
+         {
+            zone_low  = base_low;
+            zone_high = base_high;
+            return 1;
+         }
+
+         // Bearish impulse breaking below base -> Supply zone
+         if(rates[i].close < rates[i].open &&
+            rates[i].close < base_low &&
+            imp_body >= avg_body * InpImpulseMinMult)
+         {
+            zone_low  = base_low;
+            zone_high = base_high;
+            return -1;
+         }
+      }
+   }
+
+   return 0;
+}
+
+//+------------------------------------------------------------------+
+//| Calculate position size from fractional equity risk              |
+//+------------------------------------------------------------------+
+double CalculateLotSize(const double sl_distance_price)
+{
+   if(sl_distance_price <= 0.0)
+      return 0.0;
+
+   double equity     = AccountInfoDouble(ACCOUNT_EQUITY);
+   double risk_money = equity * (InpRiskPercent / 100.0);
+
+   double tick_size  = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
+   double tick_value = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+   if(tick_size <= 0.0 || tick_value <= 0.0)
+      return 0.0;
+
+   double risk_per_lot = (sl_distance_price / tick_size) * tick_value;
+   if(risk_per_lot <= 0.0)
+      return 0.0;
+
+   double raw_lots = risk_money / risk_per_lot;
+   double min_lot  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+   double max_lot  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
+   double step_lot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);
+
+   double lots = MathFloor(raw_lots / step_lot) * step_lot;
+   lots = MathMax(min_lot, MathMin(max_lot, lots));
+   return NormalizeDouble(lots, 2);
+}
+
+//+------------------------------------------------------------------+
+//| Expert initialization                                            |
+//+------------------------------------------------------------------+
+int OnInit()
+{
+   g_trade.SetExpertMagicNumber(InpMagicNumber);
+   g_ema_handle = iMA(_Symbol, InpTimeframe, InpEmaPeriod, 0, MODE_EMA, PRICE_CLOSE);
+   if(g_ema_handle == INVALID_HANDLE)
+      return INIT_FAILED;
+   return INIT_SUCCEEDED;
+}
+
+void OnDeinit(const int reason)
+{
+   if(g_ema_handle != INVALID_HANDLE)
+      IndicatorRelease(g_ema_handle);
+}
+
+//+------------------------------------------------------------------+
+//| Closed-bar signal evaluation                                     |
+//+------------------------------------------------------------------+
+void OnTick()
+{
+   datetime bar0_time = iTime(_Symbol, InpTimeframe, 0);
+   if(bar0_time == 0 || bar0_time == g_last_bar_time)
+      return;
+   g_last_bar_time = bar0_time;
+
+   MqlRates bars[];
+   ArraySetAsSeries(bars, true);
+   if(CopyRates(_Symbol, InpTimeframe, 1, 2, bars) < 2)
+      return;
+
+   double ema_vals[];
+   ArraySetAsSeries(ema_vals, true);
+   if(CopyBuffer(g_ema_handle, 0, 1, 2, ema_vals) < 2)
+      return;
+
+   double zone_low = 0.0, zone_high = 0.0;
+   int zone_dir = FindLatestZone(zone_low, zone_high);
+   if(zone_dir == 0)
+      return;
+
+   double point      = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double ask        = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double bid        = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double spread_pts = (ask - bid) / point;
+
+   // bars[0] = latest closed bar (shift 1); bars[1] = prior closed bar (shift 2)
+   double c1_range = bars[0].high - bars[0].low;
+   if(c1_range <= 0.0)
+      return;
+
+   // Long setup: Demand zone touched/near + 8 EMA cross upward on closed bar
+   bool touched_demand = (bars[0].low <= zone_high && bars[0].high >= zone_low) ||
+                         (bars[1].low <= zone_high && bars[1].high >= zone_low);
+   bool ema_cross_up   = (bars[1].close <= ema_vals[1] && bars[0].close > ema_vals[0]);
+   double lower_wick   = MathMin(bars[0].open, bars[0].close) - bars[0].low;
+   bool wick_ok_long   = (!InpRequireWickFilter) || ((lower_wick / c1_range) >= InpMinWickRatio);
+
+   if(zone_dir == 1 && touched_demand && ema_cross_up && wick_ok_long)
+   {
+      double sl_price = zone_low - InpSlBufferPoints * point;
+      double sl_dist  = ask - sl_price;
+      double sl_pts   = sl_dist / point;
+
+      if(sl_pts <= 0.0 || (spread_pts / sl_pts) * 100.0 > InpMaxSpreadPctOfSl)
+         return;
+
+      double tp_price = ask + sl_dist * InpRewardToRisk;
+      double lots     = CalculateLotSize(sl_dist);
+
+      if(InpDryRun)
+      {
+         PrintFormat("[DRY_RUN][BUY][SD+8EMA] %s lots=%.2f entry=%.5f sl=%.5f tp=%.5f spread=%.1f%% of SL",
+                     _Symbol, lots, ask, sl_price, tp_price, (spread_pts / sl_pts) * 100.0);
+      }
+      else if(lots > 0.0)
+      {
+         g_trade.Buy(lots, _Symbol, ask, sl_price, tp_price, "SD_8EMA_L");
+      }
+      return;
+   }
+
+   // Short setup: Supply zone touched/near + 8 EMA cross downward on closed bar
+   bool touched_supply = (bars[0].high >= zone_low && bars[0].low <= zone_high) ||
+                         (bars[1].high >= zone_low && bars[1].low <= zone_high);
+   bool ema_cross_dn   = (bars[1].close >= ema_vals[1] && bars[0].close < ema_vals[0]);
+   double upper_wick   = bars[0].high - MathMax(bars[0].open, bars[0].close);
+   bool wick_ok_short  = (!InpRequireWickFilter) || ((upper_wick / c1_range) >= InpMinWickRatio);
+
+   if(zone_dir == -1 && touched_supply && ema_cross_dn && wick_ok_short)
+   {
+      double sl_price = zone_high + InpSlBufferPoints * point;
+      double sl_dist  = sl_price - bid;
+      double sl_pts   = sl_dist / point;
+
+      if(sl_pts <= 0.0 || (spread_pts / sl_pts) * 100.0 > InpMaxSpreadPctOfSl)
+         return;
+
+      double tp_price = bid - sl_dist * InpRewardToRisk;
+      double lots     = CalculateLotSize(sl_dist);
+
+      if(InpDryRun)
+      {
+         PrintFormat("[DRY_RUN][SELL][SD+8EMA] %s lots=%.2f entry=%.5f sl=%.5f tp=%.5f spread=%.1f%% of SL",
+                     _Symbol, lots, bid, sl_price, tp_price, (spread_pts / sl_pts) * 100.0);
+      }
+      else if(lots > 0.0)
+      {
+         g_trade.Sell(lots, _Symbol, bid, sl_price, tp_price, "SD_8EMA_S");
+      }
+   }
+}
+

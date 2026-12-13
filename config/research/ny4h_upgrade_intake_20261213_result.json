@@ -1,0 +1,20 @@
+{
+  "candidate_id": "NY4H_REENTRY_STARTER_UPGRADE_PROPOSAL_20261213",
+  "related_candidate": "NY4H_REENTRY_RESEARCH_V1_02",
+  "status": "DRAFT_RULE_CONFLICTS_IMPLEMENTATION_BLOCKED",
+  "edge_status": "UNVERIFIED",
+  "source_attachment": "C:\\Users\\aungp\\.codex\\attachments\\95d69073-ca76-4e5c-a2b4-badfeda3561d\\Pasted text.txt",
+  "attachment_sha256": "636edd9ad6cebf30c147f42a56de48411f0e772f9a35bf83eb6e59501fd1d0be",
+  "source_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\submissions\\20261213_reentry_starter_upgrade\\NY_4H_Range_5M_ReEntry.mq5.txt",
+  "source_sha256": "ee5cbbb63aeb1ac2f1cd848b9eb9f010914c2bceed8fe961b239ee92d1e8bcaf",
+  "binary_path": null,
+  "binary_sha256": null,
+  "launches": 0,
+  "compile_authorized_after_rule_resolution_only": true,
+  "conflict_report": "docs/NY4H_STARTER_UPGRADE_REVIEW_20261213.md",
+  "strategy_version_count": 7,
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256_after_intake": "b067e597c16463d8dac69a74120c535e7b308e2fa72f53fd8c922a61f72d5c9d",
+  "pre_intake_backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\ny4h_upgrade_intake_20261213.sqlite3",
+  "pre_intake_backup_sha256": "f597c282b165774e36f1bd6d929291698132d023188cb0148e896c30c58f7cbb"
+}

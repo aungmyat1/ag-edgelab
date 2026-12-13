@@ -1,0 +1,84 @@
+{
+  "record_type": "P1491_EXPLORATORY_OWNER_CLEARANCE_20261213",
+  "authority": "Explicit owner execution directive in current conversation",
+  "run_id": "P1491_EXP_DEV_20261213T160433Z",
+  "bundle": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z",
+  "candidate": "EXISTING_P1491_R2",
+  "edge_status": "UNVERIFIED",
+  "classification": "PRELIMINARY_EXPLORATORY_NON_PROMOTABLE",
+  "window": [
+    "2026-08-01",
+    "2026-10-01"
+  ],
+  "role": "EXPOSED_DEVELOPMENT",
+  "symbol": "BTCUSD",
+  "period": "M5",
+  "model_requested": 4,
+  "deposit_requested_usd": 10000,
+  "leverage_requested": "1:500 (existing INI unchanged)",
+  "max_launches": 1,
+  "consumed": 0,
+  "retries": 0,
+  "status": "PREPARED_NOT_LAUNCHED",
+  "inputs": [
+    {
+      "source_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_491_r2\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.mq5",
+      "snapshot_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.mq5",
+      "sha256": "1f784e5164e58e7f4b2f4ddecde30e58aed82469096ebeb66befdda5ff22ea28",
+      "bytes": 79557
+    },
+    {
+      "source_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_491_r2\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.ex5",
+      "snapshot_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z\\PivotEmaRsiScalper_v1491_IndicatorMarketResearch.ex5",
+      "sha256": "3d1d4a40687aaa2d72404ccdf23812f7e4d8778c6b871dcd91932606653f9f77",
+      "bytes": 87676
+    },
+    {
+      "source_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Experts\\Research_Releases\\P148_SpecA\\v1_491_r2\\P1489_AttemptTrace.mqh",
+      "snapshot_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z\\P1489_AttemptTrace.mqh",
+      "sha256": "55d495963f36fed51d76d9961fefcf6703bd871a1f57470ce5d8dfbb44480d8d",
+      "bytes": 7618
+    },
+    {
+      "source_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\MQL5\\Profiles\\Tester\\p1491_M5_MARKET_r2.set",
+      "snapshot_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z\\p1491_M5_MARKET_r2.set",
+      "sha256": "301c7e0b1667659f9c72807b16b004f4b25edc6032a2bb30ce88c246e390525f",
+      "bytes": 3034
+    },
+    {
+      "source_path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\p1490_indicator_market\\generated\\P1491.ini",
+      "snapshot_path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z\\P1491.ini",
+      "sha256": "b5667aca27beea0d211c847e8dcfb68b437527ddc52bc6459305fe7f8ed34c0c",
+      "bytes": 808
+    }
+  ],
+  "logs_before": [
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\Tester\\logs\\20261213.log",
+      "snapshot": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z\\prestart_tester.log",
+      "bytes": 31021500,
+      "sha256": "d28f800071c82d3afcdb9b14e47e911afdefad6d759171ecf5be1c7627c5c926"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\9BB124B7D418C7FB69DF2865535BA9BF\\logs\\20261213.log",
+      "snapshot": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z\\prestart_terminal.log",
+      "bytes": 165370,
+      "sha256": "f6127af8655feb84025956176ac2f48295a424e733b269e4d1effcd5c666af20"
+    },
+    {
+      "path": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Tester\\9BB124B7D418C7FB69DF2865535BA9BF\\Agent-127.0.0.1-3000\\logs\\20261213.log",
+      "snapshot": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z\\prestart_agent.log",
+      "bytes": 35236982,
+      "sha256": "c8eaa399babef38f139caef573b621c15e80d78aa5b63afcc6794363bc6543f5"
+    }
+  ],
+  "historical_clock": "UNVERIFIED_ASSUMPTION / not available",
+  "historical_cost_and_effective_leverage_authority": "UNVERIFIED_ASSUMPTION / not available",
+  "preserved_blocks": [
+    "P1490 quarantine",
+    "NY4H no launch",
+    "2027 OOS no launch",
+    "no live/demo orders",
+    "no promotion"
+  ]
+}

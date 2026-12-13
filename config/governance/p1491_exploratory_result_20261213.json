@@ -1,0 +1,87 @@
+{
+  "record_type": "P1491_EXPLORATORY_RESULT_20261213_V1",
+  "run_id": "P1491_EXP_DEV_20261213T160433Z",
+  "candidate": "P1491_R2_EXISTING_UNCHANGED",
+  "classification": "PRELIMINARY_EXPLORATORY",
+  "edge_status": "UNVERIFIED",
+  "promotion_status": "NON_PROMOTABLE",
+  "verification_stage": "EXPOSED_DEVELOPMENT_EXPLORATION",
+  "run_status": "COMPLETED_NORMALLY",
+  "report_capture_status": "NATIVE_CACHE_LOGS_AND_UI_CAPTURE_XLSX_HTML_EXPORT_UNAVAILABLE_UI_UNRESPONSIVE",
+  "bundle": "C:\\Users\\aungp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\EdgeLab_P1491_Exploratory\\P1491_EXP_DEV_20261213T160433Z",
+  "terminal_executable": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\MT5Research\\terminal64.exe",
+  "window_server": [
+    "2026.08.01 00:00",
+    "2026.10.01 00:00 exclusive"
+  ],
+  "symbol": "BTCUSD",
+  "period": "M5",
+  "model_applied": "Every tick based on real ticks",
+  "leverage_applied": "1:500",
+  "deposit_reported_usd": "10000.00",
+  "final_balance_reported_usd": "9835.64",
+  "net_profit_reported_usd": "-164.36",
+  "net_change_percent": "-1.6436",
+  "profit_factor_native_rounded": "0.34",
+  "gross_profit_native_ui": "85.97",
+  "gross_loss_native_ui": "-250.33",
+  "max_balance_drawdown_native_ui": {
+    "amount": "225.37",
+    "percent": "2.24"
+  },
+  "max_equity_drawdown_native_ui": {
+    "amount": "252.00",
+    "percent": "2.50"
+  },
+  "history_quality_native_ui": "100%",
+  "ticks": 8081506,
+  "bars": 17225,
+  "accepted_entry_count_agent_log": 8,
+  "native_trading_deal_lines": 19,
+  "closing_deal_lines": 11,
+  "native_report_total_trades_field": "not available (not directly exported/read)",
+  "signals": 16,
+  "attempts": 16,
+  "partial_requests_done": 3,
+  "test_runtime_seconds": "11.740",
+  "log_reported_total_seconds": "25.642",
+  "performance_source": "Native tester final-balance log + observed native statistics image; entry/deal counts extracted from full native agent log",
+  "assumptions": [
+    {
+      "tag": "UNVERIFIED_ASSUMPTION",
+      "item": "historical broker UTC/NY clock alignment",
+      "value": "not available; broker-server dates only; no NY alignment claim"
+    },
+    {
+      "tag": "UNVERIFIED_ASSUMPTION",
+      "item": "historical effective leverage tiers / crypto margin policy",
+      "value": "not available; applied tester 1:500 is observed, not historical effective-margin authority"
+    },
+    {
+      "tag": "UNVERIFIED_ASSUMPTION",
+      "item": "historical spread/commission/swap applicability",
+      "value": "not available; no independent cost qualification; no fabricated fee values"
+    },
+    {
+      "tag": "UNRESOLVED_POST_RUN_SETTING_OBSERVATION",
+      "item": "profit-in-pips state",
+      "value": "Persisted post-run [Tester] PipsCalculation=0; one post-run UI snapshot appeared checked. Historical applied cache flag not independently decoded; no rerun. USD figures are native-reported, not authoritative broker economics."
+    }
+  ],
+  "launches_consumed": 1,
+  "launches_remaining": 0,
+  "retries": 0,
+  "source_binary_preset_ini_unchanged": true,
+  "native_xlsx_html_export": "not available: export UI intermittently froze; native .tst cache and full logs preserved",
+  "sampled_equity_deposit_load_csv": "not available: not successfully exported; no reconstructed series",
+  "sealed_holdout_accessed": false,
+  "oos_launches": 0,
+  "live_demo_order_action_by_agent": false,
+  "preserved_blocks": [
+    "P1490 quarantined",
+    "NY4H unlaunched and dry-run only",
+    "prospective OOS blocked",
+    "promotion blocked"
+  ],
+  "next_task": "Offline review of preserved native evidence and exposed-window economics; no rerun authorized"
+}

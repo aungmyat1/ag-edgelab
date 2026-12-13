@@ -1,0 +1,30 @@
+{
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "backup_path": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\strategy_rebuild_20261213T164150Z\\backtest_catalog.before.sqlite3",
+  "backup_sha256": "3935afb3d7b6a33cf81dd7dc76821d4f7b6b7b8fbccb9f8c992aa8945e7e0ff7",
+  "legacy_counts": {
+    "candidates": 6,
+    "artifacts": 19,
+    "runs": 2,
+    "performance": 2,
+    "dispositions": 3,
+    "run_metrics": 8
+  },
+  "user_inputs": [
+    {
+      "original": "C:\\Users\\aungp\\.codex\\attachments\\df1f6cc3-4660-48c0-98e4-6f7eb9e9cae3\\Pasted text.txt",
+      "preserved": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\strategy_rebuild_20261213T164150Z\\df1f6cc3-4660-48c0-98e4-6f7eb9e9cae3.txt",
+      "sha256": "9a711b07f75fcc84b9d65ffabb1e93d63430aee53af89399b3c568a221bbeda7"
+    },
+    {
+      "original": "C:\\Users\\aungp\\.codex\\attachments\\5929ea1e-7b25-4c07-bfa1-d55a3c488b57\\Pasted text.txt",
+      "preserved": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\strategy_rebuild_20261213T164150Z\\5929ea1e-7b25-4c07-bfa1-d55a3c488b57.txt",
+      "sha256": "cd85668f9d727f6cf06cbefb45e9819dfdb462361a5760dcda2a6e3bf88332fd"
+    },
+    {
+      "original": "C:\\Users\\aungp\\.codex\\attachments\\700843d9-bdf3-433d-a3ce-eba03c29ea4a\\Pasted text.txt",
+      "preserved": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\strategy_rebuild_20261213T164150Z\\700843d9-bdf3-433d-a3ce-eba03c29ea4a.txt",
+      "sha256": "a3410ff3f5e5332990a7d2442d50c8b7c38ab9767e8bcb6c2c7b606971111d87"
+    }
+  ]
+}

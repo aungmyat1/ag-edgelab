@@ -1,0 +1,12 @@
+{
+  "decision_path": "D:\\edge lab bybit\\ag-edgelab\\config\\governance\\ny4h_rule_retention_owner_decision_20261213.json",
+  "decision_sha256": "36a38b61548d1bf27310751b5102f598cd4bea843b0688de7cd819edef52ae10",
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "e601357adfdeb3211b26958c3c1ec41f4c04416c8a44299a0a8b0549fa55d5a5",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_ny4h_rule_confirmation_20261213T170808Z.sqlite3",
+  "backup_sha256": "943e1c9378c4cebd4dd9b67068ccb20fc94dd2c1a64ffe4b9c0ce0c983a05a24",
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "legacy_and_frozen_strategy_rows": "unchanged; appended journal_meta owner disposition",
+  "source_binary_verified": true
+}

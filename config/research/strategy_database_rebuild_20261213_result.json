@@ -1,0 +1,105 @@
+{
+  "database": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backtest_catalog.sqlite3",
+  "database_sha256": "687d324c7606edd9e71e16b60d6bdb4abb6ebc1aab829ab5c9a53430f92bcd08",
+  "backup": "C:\\Users\\aungp\\AppData\\Local\\EdgeLab\\Backtests\\backups\\before_normalized_20261213T165513Z_39785843.sqlite3",
+  "backup_sha256": "3935afb3d7b6a33cf81dd7dc76821d4f7b6b7b8fbccb9f8c992aa8945e7e0ff7",
+  "legacy_row_fingerprint": "a0faddddd2b23004174216511fc2670c2f6c564e6b1c930cc3e59d17ca071a52",
+  "legacy_counts": {
+    "candidates": 6,
+    "artifacts": 19,
+    "runs": 2,
+    "performance": 2,
+    "dispositions": 3,
+    "run_metrics": 8
+  },
+  "normalized_counts": {
+    "strategy_versions": 6,
+    "backtest_runs": 2,
+    "signal_events": 16,
+    "entry_attempts": 16,
+    "trades": 8,
+    "deal_events": 19,
+    "trade_management_events": 33,
+    "opportunity_windows": 0
+  },
+  "import": {
+    "run_id": "P1491_EXP_DEV_20261213T160433Z",
+    "counts": {
+      "strategy_versions": 1,
+      "backtest_runs": 1,
+      "evidence_artifacts": 27,
+      "signal_events": 16,
+      "entry_attempts": 16,
+      "trades": 8,
+      "deal_events": 19,
+      "trade_management_events": 33,
+      "import_issues": 4
+    },
+    "idempotent": false
+  },
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "mt5_launches": 0,
+  "repeat_import": {
+    "run_id": "P1491_EXP_DEV_20261213T160433Z",
+    "counts": {
+      "strategy_versions": 1,
+      "backtest_runs": 1,
+      "evidence_artifacts": 27,
+      "signal_events": 16,
+      "entry_attempts": 16,
+      "trades": 8,
+      "deal_events": 19,
+      "trade_management_events": 33,
+      "import_issues": 4
+    },
+    "idempotent": true
+  },
+  "funnel": [
+    {
+      "run_id": "P1491_EXP_DEV_20261213T160433Z",
+      "strategy_version_id": "P1491_M5_RSI_RECOVERY_MARKET_R2",
+      "run_class": "EXPLORATORY_DEV",
+      "edge_verdict": "UNVERIFIED",
+      "reported_run_net_profit": -164.36,
+      "total_signals": 16,
+      "accepted_signals": 8,
+      "rejected_signals": 8,
+      "unresolved_signals": 0,
+      "executed_trades": 8,
+      "trades_with_net_pnl": 0,
+      "sum_trade_net_pnl": null,
+      "avg_realized_r": null
+    },
+    {
+      "run_id": "R_DEV_20261213T083207Z",
+      "strategy_version_id": "OR4H_FAKEOUT_V1_00",
+      "run_class": "DEVELOPMENT_BASELINE",
+      "edge_verdict": "UNVERIFIED",
+      "reported_run_net_profit": 319.66,
+      "total_signals": null,
+      "accepted_signals": null,
+      "rejected_signals": null,
+      "unresolved_signals": null,
+      "executed_trades": null,
+      "trades_with_net_pnl": null,
+      "sum_trade_net_pnl": null,
+      "avg_realized_r": null
+    }
+  ],
+  "partial_closes": [
+    {
+      "run_id": "P1491_EXP_DEV_20261213T160433Z",
+      "partial_events": 3,
+      "linked_partial_events": 3,
+      "closed_lots": 0.3,
+      "events_with_pnl": 0,
+      "known_pnl_delta": null
+    }
+  ],
+  "implementation_artifacts": {
+    "scripts\\ingest_p1491_exploratory.py": "f4d99905d1e082350beed8da6b6b923a3c4ad95ce6ab55f1554c47f1d82acc02",
+    "scripts\\rebuild_strategy_database.py": "c5c555c096a3a8973cdd946d784c60f586b484409cb2ebecee3ab04763e96802",
+    "config\\research\\strategy_journal_schema.sql": "bbb7a340335c5f94ae51acc097d768b8fbe73a61863997d3bdad544036e37c84"
+  }
+}

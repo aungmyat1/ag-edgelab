@@ -1,0 +1,50 @@
+{
+  "record_type": "OWNER_NY4H_RULE_RETENTION_DECISION_V1",
+  "decision_id": "NY4H_KEEP_V102_RULES_20261213",
+  "authority": "Owner explicitly said apply this and supplied the keep-v1.02 recommendation table",
+  "selected_candidate_id": "NY4H_REENTRY_RESEARCH_V1_02",
+  "superseded_proposal_id": "NY4H_REENTRY_STARTER_UPGRADE_PROPOSAL_20261213",
+  "proposal_disposition": "NOT_SELECTED_RETAIN_EXISTING_V102",
+  "status": "APPLIED_EXISTING_IMPLEMENTATION_MATCHES",
+  "rules": {
+    "ny_range": "48 contiguous completed M5 bars covering 00:00-04:00 NY; lock once",
+    "clock": "Explicit dated mapping; missing evidence labelled not available; no guessed offsets",
+    "reentry": "RangeLow < close < RangeHigh",
+    "breakout_extreme": "Reset on side switch; include re-entry candle",
+    "stop_buffer_points": 10,
+    "wide_stop": "Above 2.5 ATR(14), consider 12 completed-bar structural extreme; strictly tighter only; no arbitrary clamp; retain original if no eligible tightening",
+    "risk_percent": 0.25,
+    "risk_method": "OrderCalcProfit; step-floor; reject below-minimum; OrderCalcMargin separately",
+    "spread_max_percent_of_sl": 15,
+    "reward_to_risk": 2,
+    "daily_limit": "3 qualified diagnostic plans, not simulated/confirmed entries",
+    "entry_cutoff_ny_hour": 22,
+    "failed_gates": "Consume re-entry signal",
+    "execution": "Tester-only, dry-run-only; no order submission code"
+  },
+  "rationale_scope": "Owner engineering rationale; no empirical performance or historical broker verification implied",
+  "clarifications": [
+    "OrderCalcProfit estimates profit/loss in account currency; margin validation uses OrderCalcMargin separately.",
+    "Ten points is the chosen parameter, not evidence of superior performance or equivalent instrument scale.",
+    "22:00 cutoff and 15 percent spread gate are design choices; no claimed measured edge or total-cost bound.",
+    "Dry-run qualified plans and confirmed entries remain distinct populations; no live counting behavior authorized.",
+    "2.5 ATR is a tightening trigger, not a hard maximum; no open-position trailing manager is implemented."
+  ],
+  "frozen_artifacts": [
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\approved_v102\\NY4H_Reentry_Research_v102.mq5",
+      "sha256": "11725fc31498c86c314da13184db4b439b63f1bd639402fabf10934422ca3684"
+    },
+    {
+      "path": "D:\\edge lab bybit\\ag-edgelab\\config\\research\\ny4h_reentry\\approved_v102\\NY4H_Reentry_Research_v102.ex5",
+      "sha256": "a2215bf7fc82469da8c74cf1a37871357da53cd3ec1ca1e1006b312c35011152"
+    }
+  ],
+  "new_compilation": false,
+  "tester_launches": 0,
+  "performance_launches_authorized": 0,
+  "oos_launches_authorized": 0,
+  "edge_status": "UNVERIFIED",
+  "performance": "NOT_MEASURED",
+  "next_action": "Engineering verify source-derived tests and preflight; broker/owner supplies qualified historical clock records and separate reviewer audits package before existing diagnostic launch."
+}
