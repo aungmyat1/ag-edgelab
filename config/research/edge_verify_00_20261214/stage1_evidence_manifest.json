@@ -1,0 +1,83 @@
+{
+  "record_version": "EDGE_VERIFY_00_STAGE1_EVIDENCE_V1",
+  "date": "2026-12-14",
+  "timezone": "Asia/Rangoon",
+  "status": "COMPLETE_FOR_REVIEW",
+  "authority_resolution": "UNRESOLVED",
+  "edge_status": "INSUFFICIENT_EVIDENCE",
+  "verification_stage": "LOCAL_AUTHORITY_REVIEW",
+  "parent_sha": "7151d2054962ed7b9b0baae85867c492379bef94",
+  "parent_tree_sha": "00487bd0955879d1967d2cf4747a5b8b551bf5b9",
+  "initial_worktree_clean": true,
+  "evidence": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "7d8f8445dfe5743c97b1cca408374b596b7eae0c22e66c19fdd73376bb69c7b0"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a9a99703506d41e5cacb1299de92ec65e88e2aa9e825be20fa9d4023717e642c"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "de670cbd7d4b5f6d1bf58b098c643b4d1945c20aca8f2352a243142e2db4d96e"
+    },
+    {
+      "path": "docs/PROJECT_CHARTER.md",
+      "sha256": "fc2c6be0b37af5726716c3177fc9204306e71247a33f6e1e94cf892df88c1b88"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "df6a0a8b9a0fe85dd15d910edb8ba7e48c11c4d12bacd71b4dcdbbade7c26d0f"
+    },
+    {
+      "path": "docs/AGENT_IMPLEMENTATION_GUIDE.md",
+      "sha256": "af1dfe5a11981d7d2d09610c09094c6298531868d33e393742fdfc107e2ad125"
+    },
+    {
+      "path": "docs/governance/BRANCHING_POLICY_V1.md",
+      "sha256": "203f20a369fef927cbd9486cad6bab837204e5e53508a261620bbcec876b2a46"
+    },
+    {
+      "path": "config/governance/canonical_subsystems.json",
+      "sha256": "7eee3fc010837bf727baf20a0fdd6e9657a99403d0fee6ab1b359fd52cd68524"
+    },
+    {
+      "path": "config/governance/candidate_ledger.json",
+      "sha256": "7f0ba87bf906a451a7fab41fb0c3ea692b33427df467e76431c2bad0a74924f0"
+    },
+    {
+      "path": "config/governance/oos_access_log.json",
+      "sha256": "316ec2b0839d4ffa077ee16ce463519642a9bfe42b6cb69ef52af69d03e44f01"
+    },
+    {
+      "path": "config/governance/data_authority_gap.json",
+      "sha256": "5169328cd47f60b5938868686af8d6e58cd58729fd313a0380fec8a889da6daa"
+    },
+    {
+      "path": "config/governance/friction_authority_gap.json",
+      "sha256": "d02aa3cf01aed6108ecf90cca87bb72dfd191e44264995ef4000107c4e70dc0a"
+    },
+    {
+      "path": "config/governance/ticket_integration_contract.json",
+      "sha256": "52aba22025d903d445242b87bb89f360fe58bcba93dcaca262cb52bebd2866a0"
+    },
+    {
+      "path": "config/governance/demo_one_shot_chart_owner_authorization_20261214.json",
+      "sha256": "13f0fdaae971f02f3c6be6bc9a8f1958c143495ec44cff5551875f202abd4cfd"
+    },
+    {
+      "path": "config/research/demo_one_shot_20261214/Pivot_A_Demo_OneShot_v100.mq5",
+      "sha256": "68907e1ff00f5c200d37ba4d43d36ba920e082ffc9ba30c57eb261f2ee3cf30f"
+    },
+    {
+      "path": "docs/DEMO_ONE_SHOT_RUNNING_20261214.md",
+      "sha256": "98d59f24897ae5ca6cccc6305440fcad9c39ac61586b30442adf450478173d32"
+    }
+  ],
+  "sealed_holdout_accessed": false,
+  "execution_capability_added": false,
+  "independent_acceptance": "PENDING",
+  "owner_disposition": "PENDING",
+  "scope": "Authority conflict report and proposed disposition only; no runtime or strategy changes"
+}

@@ -1,0 +1,23 @@
+{
+  "record_version": "EDGE_VERIFY_00_STAGE1_VALIDATION_V1",
+  "status": "PASS",
+  "delivery_status": "COMPLETE_FOR_REVIEW",
+  "authority_resolution": "UNRESOLVED",
+  "command": ".venv/Scripts/python.exe -X utf8 -m pytest -o addopts= -q --tb=short",
+  "exit_code": 0,
+  "passed": 1589,
+  "skipped": 23,
+  "failed": 0,
+  "duration_seconds": 217.96,
+  "new_tests": 0,
+  "evidence_hashes_verified": 16,
+  "initial_run": {
+    "status": "FAIL",
+    "reason": "One historical ledger comparison decodes git subprocess output using the Windows locale; targeted rerun and full suite pass in Python UTF-8 mode. No test or ledger changes made."
+  },
+  "canonical_records_changed": false,
+  "sealed_holdout_accessed": false,
+  "execution_capability_added": false,
+  "scope_note": "Regression suite exercised existing local fixtures. No MT5 launch or historical strategy evaluation was requested.",
+  "full_test_output_sha256": "7de89574c8e541ae6892384dfb9a95278b3b83957ac19f55a9210eee47803482"
+}
