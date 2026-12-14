@@ -1,0 +1,337 @@
+{
+  "record_version": "MT5_PROMOTION_GATE_APPLICATION_20261214_V1",
+  "record_type": "PROMOTION_GATE_APPLICATION",
+  "date": "2026-12-14",
+  "gate": "config/governance/mt5_candidate_promotion_gate_v1.json",
+  "authority": "Owner instruction to apply the supplied audit summary and promotion-gate checklist to the current MT5 candidate queue.",
+  "effect_on_launch_budget": "NONE. No launch allowance is granted, increased, or restored by this record.",
+  "effect_on_edge_status": "NONE. Every candidate remains UNVERIFIED. No edge verdict is issued.",
+  "item_status_vocabulary": {
+    "PASS": "requirement satisfied with recorded evidence",
+    "FAIL": "requirement violated or a run failed at this item",
+    "NOT_REACHED": "an earlier item blocks evaluation",
+    "NOT_APPLICABLE": "the candidate does not implement this mechanism by design",
+    "UNVERIFIED": "mechanism exists but has no native runtime evidence"
+  },
+  "candidates": [
+    {
+      "strategy_version_id": "OR4H_FAKEOUT_V1_00",
+      "family": "OPENING_RANGE_FAKEOUT",
+      "governance_status": "EXPLORATORY_UNVERIFIED",
+      "stage_1": {
+        "1_clean_compilation": "UNVERIFIED",
+        "2_clean_initialization": "UNVERIFIED",
+        "note": "No build manifest, binary or preset is registered in the catalog; the source lives outside the repository under the MT5 Common Files tree."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "PASS",
+        "4_occupancy_guard": "NOT_APPLICABLE",
+        "5_stop_target_geometry": "PASS",
+        "6_margin_check": "PASS",
+        "7_spread_gate_preserved": "PASS",
+        "note": "Source inspection confirms step-floored sizing with below-minimum rejection, directional tick-grid stops, OrderCalcMargin against free margin, and a 12% spread-to-stop gate. Multiple concurrent trades are permitted by design (InpAllowMultipleTrades=true), so item 4 is not applicable rather than failed."
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "FAIL",
+        "9_net_expectancy_under_friction": "FAIL",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "FAIL",
+        "12_independent_verification": "NOT_REACHED",
+        "note": "92 trades, +319.66 USD, PF 1.1105, recorded as REPORTED_GOVERNANCE_RECORD. The governance record itself declares historical_economic_authority_complete=false, margin_consistency=INCONCLUSIVE_51_ZERO_LOAD_OVERLAP_ROWS and capture_status=COMPLETED_WITH_DECLARED_SAMPLED_MARGIN_LIMITATIONS. No OOS was run and no friction authority exists for this candidate."
+      },
+      "verdict": "STAGE_3_FAILED_HOLD_IN_RESEARCH",
+      "blocking_reason": "Sample size, friction authority and evidence resolvability. PF 1.11 is not a validated edge and must not be promoted on its own.",
+      "recommendation": "Hold in research. Do not promote. Any further work requires a candidate-specific preregistration with its own friction authority and an authorized OOS window."
+    },
+    {
+      "strategy_version_id": "P1491_M5_RSI_RECOVERY_MARKET_R2",
+      "family": "PIVOT_RSI_RECOVERY",
+      "governance_status": "EXPLORATORY_UNVERIFIED",
+      "stage_1": {
+        "1_clean_compilation": "UNVERIFIED",
+        "2_clean_initialization": "PASS",
+        "note": "The run completed normally, so initialization succeeded; no build manifest is registered for this version."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "UNVERIFIED",
+        "4_occupancy_guard": "UNVERIFIED",
+        "5_stop_target_geometry": "UNVERIFIED",
+        "6_margin_check": "UNVERIFIED",
+        "7_spread_gate_preserved": "UNVERIFIED",
+        "note": "The parameter snapshot records InpCheckMargin=true, InpMaxSpreadToSL=12.0 and InpRiskPct=0.5, but no source-level review of this version is recorded in the repository."
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "FAIL",
+        "9_net_expectancy_under_friction": "FAIL",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "FAIL",
+        "12_independent_verification": "NOT_REACHED",
+        "note": "Net -164.36 USD, PF 0.34, measurement_status=NATIVE_LOG_UI_PRELIMINARY; trades is NULL because the native Total Trades field was not captured. Clock, cost and margin authority are all UNVERIFIED_ASSUMPTION. Allowance is exhausted (1 consumed, 0 remaining)."
+      },
+      "verdict": "STAGE_3_FAILED_NON_PROMOTABLE",
+      "blocking_reason": "Negative preliminary expectancy plus missing economic authority. The result is directionally negative but not an authoritative NO_EDGE verdict.",
+      "recommendation": "Archive or re-scope. Do not spend further test budget on this exact rule set unless the entry/exit structure is redesigned as a new candidate identity."
+    },
+    {
+      "strategy_version_id": "NY4H_REENTRY_EXEC_V1_00",
+      "family": "OPENING_RANGE_FAKEOUT",
+      "governance_status": "RESEARCH_ONLY_NON_PROMOTABLE",
+      "stage_1": {
+        "1_clean_compilation": "PASS",
+        "2_clean_initialization": "FAIL",
+        "note": "Compiled 0 errors / 0 warnings. The single authorized diagnostic launch stopped at OnInit with INIT_PARAMETERS_INCORRECT because the pre-seeded clock CSV was cleared from the agent sandbox and the EA declares no tester_file directive."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "PASS",
+        "4_occupancy_guard": "PASS",
+        "5_stop_target_geometry": "PASS",
+        "6_margin_check": "PASS",
+        "7_spread_gate_preserved": "PASS",
+        "note": "Source review confirms step-floored OrderCalcProfit sizing, same-symbol/magic position-or-pending occupancy reset, directional tick-grid stops, OrderCalcMargin against free margin, and a 15% spread-to-stop gate."
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "NOT_REACHED",
+        "9_net_expectancy_under_friction": "NOT_REACHED",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "NOT_REACHED",
+        "12_independent_verification": "NOT_REACHED",
+        "note": "No strategy audit CSV, signal population or performance result was produced. Performance NOT_MEASURED."
+      },
+      "verdict": "STAGE_1_FAILED_BUDGET_EXHAUSTED",
+      "blocking_reason": "Initialization failure. Allowance consumed 1/1, remaining 0, retries 0. No retry is authorized under the consumed allowance.",
+      "recommendation": "Do not request a retry of this identity. The transport defect is addressed only in the separately versioned source-only repair below."
+    },
+    {
+      "strategy_version_id": "NY4H_REENTRY_EXEC_V1_01_TESTERFILE_FIX",
+      "family": "OPENING_RANGE_FAKEOUT",
+      "governance_status": "DRAFT",
+      "stage_1": {
+        "1_clean_compilation": "FAIL",
+        "2_clean_initialization": "NOT_REACHED",
+        "note": "Binary NOT_BUILT. The combined source-preparation/MetaEditor command was rejected by automatic approval review with the stated reason 'blocked by policy'; no alternative compiler launch was attempted."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "PASS",
+        "4_occupancy_guard": "PASS",
+        "5_stop_target_geometry": "PASS",
+        "6_margin_check": "PASS",
+        "7_spread_gate_preserved": "PASS",
+        "note": "Strategy function bodies (BuildRange, Plan, OnTick) are verified unchanged from the preserved parent; only the tester_file transport directive and clock-open failure logging were added."
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "NOT_REACHED",
+        "9_net_expectancy_under_friction": "NOT_REACHED",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "NOT_REACHED",
+        "12_independent_verification": "NOT_REACHED"
+      },
+      "verdict": "STAGE_1_BLOCKED_NOT_BUILT",
+      "blocking_reason": "Compilation blocked by policy. The repair is source-only and has no native validation.",
+      "recommendation": "Compile through an approved path with the declared clock CSV present before compilation, then freeze new source/binary/compiler/terminal/input hashes and request a new explicit diagnostic allowance."
+    },
+    {
+      "strategy_version_id": "NY4H_REENTRY_RESEARCH_V1_02",
+      "family": "OPENING_RANGE_FAKEOUT",
+      "governance_status": "DRAFT",
+      "stage_1": {
+        "1_clean_compilation": "PASS",
+        "2_clean_initialization": "UNVERIFIED",
+        "note": "Compiled with a registered binary and preset. No tester run has occurred, so initialization is unproven."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "PASS",
+        "4_occupancy_guard": "PASS",
+        "5_stop_target_geometry": "PASS",
+        "6_margin_check": "PASS",
+        "7_spread_gate_preserved": "PASS"
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "NOT_REACHED",
+        "9_net_expectancy_under_friction": "NOT_REACHED",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "NOT_REACHED",
+        "12_independent_verification": "NOT_REACHED"
+      },
+      "verdict": "STAGE_1_INCOMPLETE_DRY_RUN_ONLY",
+      "blocking_reason": "Dry-run only; clock authority and independent review remain blocked. Its distinct allowance of 1 launch is unchanged by this record.",
+      "recommendation": "Resolve the clock-authority and review blockers before consuming the existing allowance."
+    },
+    {
+      "strategy_version_id": "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01",
+      "family": "PIVOT_RSI_RECOVERY",
+      "governance_status": "RESEARCH_ONLY_NON_PROMOTABLE",
+      "stage_1": {
+        "1_clean_compilation": "PASS",
+        "2_clean_initialization": "UNVERIFIED",
+        "note": "Compiled 0 errors / 0 warnings, 1039 ms, X64 Regular; binary sha256 88297ff180999f9086a0f2eeb3d7b7a472b99ddaeadef1342b3905f67bd8b7b0. No tester run has occurred."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "PASS",
+        "4_occupancy_guard": "PASS",
+        "5_stop_target_geometry": "PASS",
+        "6_margin_check": "PASS",
+        "7_spread_gate_preserved": "PASS",
+        "note": "InpSinglePosGuard=true and disabling it is rejected on initialization; a separate OrderCalcMargin check is present; stops are rounded outward to the broker tick grid before sizing and spread evaluation; the 15% spread-to-stop gate is preserved."
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "NOT_REACHED",
+        "9_net_expectancy_under_friction": "NOT_REACHED",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "NOT_REACHED",
+        "12_independent_verification": "NOT_REACHED"
+      },
+      "verdict": "STAGE_1_INCOMPLETE_LAUNCH_ALLOWANCE_ZERO",
+      "blocking_reason": "No broker/symbol, exposed DEVELOPMENT dates, modeling/deposit/leverage bindings or diagnostic budget. Reviewer acceptance of the frozen package is NOT_ESTABLISHED.",
+      "recommendation": "Keep occupancy and margin caps enforced. Owner supplies bindings and a diagnostic-only budget; engineering then freezes a run-bound INI and checks the dry-run preflight."
+    },
+    {
+      "strategy_version_id": "SD_8EMA_DIAG_TESTER_ONLY_V1_01",
+      "family": "SUPPLY_DEMAND_8EMA_SCALP",
+      "governance_status": "RESEARCH_ONLY_NON_PROMOTABLE",
+      "stage_1": {
+        "1_clean_compilation": "PASS",
+        "2_clean_initialization": "UNVERIFIED",
+        "note": "Compiled 0 errors / 0 warnings, 4630 ms, X64 Regular; binary sha256 6022fffc5c8d8cd3b39406a5b6f376838a2325eb7ccbf3f46db84c7d01c291f7. No tester run has occurred."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "PASS",
+        "4_occupancy_guard": "FAIL",
+        "5_stop_target_geometry": "PASS",
+        "6_margin_check": "PASS",
+        "7_spread_gate_preserved": "PASS",
+        "note": "The documented version has no zone freshness/invalidation or first-retest tracking and can reuse a zone, so occupancy/zone-reuse control is not established. Sizing, geometry, margin and the 15% spread gate are implemented."
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "NOT_REACHED",
+        "9_net_expectancy_under_friction": "NOT_REACHED",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "NOT_REACHED",
+        "12_independent_verification": "NOT_REACHED"
+      },
+      "verdict": "STAGE_2_INCOMPLETE_ZONE_REUSE",
+      "blocking_reason": "Zone reuse without freshness or invalidation rules, plus no launch allowance.",
+      "recommendation": "Lower priority. Add zone freshness/invalidation as a new versioned identity before requesting tester budget."
+    },
+    {
+      "strategy_version_id": "P1490_REPOSITORY_INVENTORY",
+      "family": "PIVOT_DIVERGENCE",
+      "governance_status": "QUARANTINED",
+      "stage_1": {
+        "1_clean_compilation": "NOT_REACHED",
+        "2_clean_initialization": "NOT_REACHED",
+        "note": "Source and binary paths recorded in the catalog point to a directory that no longer exists in the repository. The candidate is quarantined under an unresolved historical authority conflict."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "NOT_REACHED",
+        "4_occupancy_guard": "NOT_REACHED",
+        "5_stop_target_geometry": "NOT_REACHED",
+        "6_margin_check": "NOT_REACHED",
+        "7_spread_gate_preserved": "NOT_REACHED"
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "NOT_REACHED",
+        "9_net_expectancy_under_friction": "NOT_REACHED",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "NOT_REACHED",
+        "12_independent_verification": "NOT_REACHED"
+      },
+      "verdict": "STAGE_1_BLOCKED_QUARANTINED_SOURCE_MISSING",
+      "blocking_reason": "Owner quarantine plus missing source. The quarantine is not lifted by this record.",
+      "recommendation": "Leave quarantined. Do not reconstruct the missing source or infer its rules."
+    },
+    {
+      "strategy_version_id": "PIVOT_DUAL_EMA_RSI_SUPPLIED_V1_20261214",
+      "family": "PIVOT_RSI_RECOVERY",
+      "governance_status": "DRAFT",
+      "stage_1": {
+        "1_clean_compilation": "FAIL",
+        "2_clean_initialization": "NOT_REACHED",
+        "note": "Preserved as .mq5.txt only; not installed or compiled. Binary NOT_BUILT."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "FAIL",
+        "4_occupancy_guard": "FAIL",
+        "5_stop_target_geometry": "UNVERIFIED",
+        "6_margin_check": "FAIL",
+        "7_spread_gate_preserved": "UNVERIFIED",
+        "note": "The supplied source repeats the final two-decimal volume-rounding bug, has no occupancy guard and no separate margin check. These gaps are recorded, not repaired."
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "NOT_REACHED",
+        "9_net_expectancy_under_friction": "NOT_REACHED",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "NOT_REACHED",
+        "12_independent_verification": "NOT_REACHED"
+      },
+      "verdict": "STAGE_1_FAILED_SUPERSEDED_BY_CHILD_A",
+      "blocking_reason": "Uncompiled supplied baseline with known engineering gaps. Its rule conflict was resolved by the owner in favour of Policy A.",
+      "recommendation": "Do not build or launch this baseline. Use PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01, which is the separately versioned repaired child."
+    },
+    {
+      "strategy_version_id": "PIVOT_A_DEMO_ONESHOT_DRAFT_V1_00",
+      "family": "PIVOT_RSI_RECOVERY",
+      "governance_status": "RESEARCH_ONLY_NON_PROMOTABLE",
+      "stage_1": {
+        "1_clean_compilation": "PASS",
+        "2_clean_initialization": "PASS",
+        "note": "Compiled 0 errors / 0 warnings, 3059 ms, X64 Regular. Native startup, attached inputs, permission checkbox, live heartbeat and first-bar processing were independently observed."
+      },
+      "stage_2": {
+        "3_equity_risk_sizing": "PASS",
+        "4_occupancy_guard": "PASS",
+        "5_stop_target_geometry": "PASS",
+        "6_margin_check": "PASS",
+        "7_spread_gate_preserved": "PASS",
+        "note": "Fixed cash-risk cap of 10 USD and margin cap of 10 USD replace percentage sizing for this pilot only; an exclusive one-request permit and an existing-position guard are enforced."
+      },
+      "stage_3": {
+        "8_sample_sufficiency": "NOT_REACHED",
+        "9_net_expectancy_under_friction": "NOT_REACHED",
+        "10_oos_and_stability": "NOT_REACHED",
+        "11_friction_and_data_authority": "NOT_REACHED",
+        "12_independent_verification": "NOT_REACHED",
+        "note": "Zero entry deals and zero exit deals at the latest observation. No completed-trade performance claim exists."
+      },
+      "verdict": "SEPARATELY_GOVERNED_NOT_IN_THIS_GATE",
+      "blocking_reason": "This is an owner-authorized demo-forward pilot under its own governance record, not a tester candidate in the reviewed package. It is not a promotion path and grants no edge status.",
+      "recommendation": "Leave running under its existing one-request permit. Do not reset the permit, do not force an entry, and do not treat the pilot as validation."
+    }
+  ],
+  "queue_summary": {
+    "stage_1_blocked": [
+      "NY4H_REENTRY_EXEC_V1_00",
+      "NY4H_REENTRY_EXEC_V1_01_TESTERFILE_FIX",
+      "P1490_REPOSITORY_INVENTORY",
+      "PIVOT_DUAL_EMA_RSI_SUPPLIED_V1_20261214"
+    ],
+    "stage_1_incomplete_pending_bindings_or_clock": [
+      "NY4H_REENTRY_RESEARCH_V1_02",
+      "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01",
+      "SD_8EMA_DIAG_TESTER_ONLY_V1_01"
+    ],
+    "stage_3_failed": [
+      "OR4H_FAKEOUT_V1_00",
+      "P1491_M5_RSI_RECOVERY_MARKET_R2"
+    ],
+    "separately_governed": [
+      "PIVOT_A_DEMO_ONESHOT_DRAFT_V1_00"
+    ],
+    "ready_for_promotion": [],
+    "ready_for_demo_or_live_execution": []
+  },
+  "owner_actions_requested": [
+    "Confirm or amend this gate record before it is relied on as acceptance policy.",
+    "Decide whether the OR4H evidence lineage (config/governance/or4h_sprint2_run_result_20261213.json and docs/OR4H_SPRINT2_BASELINE_RESULT_20261213.md, branch feat/or4h-validation-contract at f298560) should be brought onto the mainline.",
+    "Select at most one candidate for a diagnostic-only launch allowance, with broker/symbol, exposed DEVELOPMENT dates, modeling mode, deposit, leverage and retry budget.",
+    "Confirm that the NY4H Exec v1.00 allowance stays exhausted and that no retry is authorized.",
+    "Confirm that the demo one-shot pilot remains under its existing one-request permit and is not a promotion path."
+  ],
+  "unchanged_by_this_record": [
+    "All launch allowances and consumption records",
+    "All frozen source, binary, preset and manifest hashes",
+    "config/governance/mt5_three_candidate_review_scope_20261214.json",
+    "config/governance/ticket_integration_contract.json",
+    "config/governance/candidate_ledger.json",
+    "The running demo one-shot permit and heartbeat"
+  ]
+}

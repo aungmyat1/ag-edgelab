@@ -1,0 +1,113 @@
+{
+  "record_version": "NY4H_SESSION_CLOCK_DST_INTEGRITY_REVIEW_V1",
+  "record_type": "OWNER_REQUESTED_PRE_LAUNCH_INTEGRITY_REVIEW",
+  "date": "2026-12-14",
+  "candidate_id": "NY4H_REENTRY_EXEC_V1_01_TESTERFILE_FIX",
+  "parent": "NY4H_REENTRY_EXEC_V1_00",
+  "authority": "Owner instruction to run the NY Session Clock & DST Transition Integrity + Real-Tick Baseline Test first, before touching any entry, stop-loss or target rule.",
+  "status": "BLOCKED_PENDING_OWNER_DECISIONS",
+  "launch_allowance": 0,
+  "tester_launches": 0,
+  "edge_status": "UNVERIFIED",
+  "performance": "NOT_MEASURED",
+  "verdict_summary": "The requested test cannot be executed as specified. Four independent blockers are recorded below. No compilation, no tester start, no order action and no rule change was performed.",
+  "blockers": [
+    {
+      "id": "B1",
+      "name": "COMPILATION_BLOCKED_BY_POLICY",
+      "detail": "The v1.01 repair is source-only. The combined source-preparation/MetaEditor command was rejected by automatic approval review with the stated reason 'blocked by policy'. No alternative compiler launch was attempted.",
+      "evidence": "config/research/ny4h_reentry/exec_v101_testerfile/source_repair_manifest.json",
+      "owner_action": "Approve a compilation path for this distinct repair, or state that compilation remains blocked."
+    },
+    {
+      "id": "B2",
+      "name": "NO_LAUNCH_ALLOWANCE",
+      "detail": "The v1.00 allowance is consumed 1/1 with 0 remaining and 0 retries. The v1.01 repair has launches_authorized=0. No budget exists for the requested real-tick baseline run.",
+      "evidence": "docs/NY4H_DIAG_RESULT_AND_CLOCK_TRANSPORT_FIX_20261214.md; catalog backtest_runs row MT5_DEV_PREP_20261214_R1_NY4H_DIAG",
+      "owner_action": "Grant a new explicit diagnostic allowance for the v1.01 identity, or decline."
+    },
+    {
+      "id": "B3",
+      "name": "CLOCK_AUTHORITY_UNQUALIFIED",
+      "detail": "The only available clock mapping is the provisional CSV, whose own filename declares PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK. Historical August-September broker clock evidence remains NOT_AVAILABLE. The +7h/+6h offsets are an explicit non-promotable assumption, not authority.",
+      "evidence": "config/research/ny4h_reentry/exec_v100/PROVISIONAL_DIAGNOSTIC_ONLY_UNVERIFIED_BROKER_CLOCK.csv sha256 d61504845c555b8302ee417c4579ed48fefa6929a5bc3516fa32d05660e61434",
+      "owner_action": "Accept a provisional-clock diagnostic-only run with a non-promotable label, or supply qualified historical clock evidence."
+    },
+    {
+      "id": "B4",
+      "name": "REQUESTED_SYMBOLS_AND_FRICTION_SETTINGS_NOT_BOUND",
+      "detail": "The requested protocol names EURUSD, GBPUSD, USDJPY and XAUUSD with exact round-turn commission, historical floating spreads and Random delay. The staged NY4H package is bound to BTCUSD M5 on VTMarkets-Demo with no commission or slippage authority. The repository friction authority record covers FX majors and XAUUSD for a different campaign and is explicitly NOT a repository-level authority for new candidates.",
+      "evidence": "config/research/mt5_three_candidate_batch_20261214/spec.json; config/governance/friction_authority_gap.json",
+      "owner_action": "Bind the exact symbol set, broker, commission schedule, spread source and execution-delay profile, or confirm BTCUSD-only."
+    }
+  ],
+  "requested_protocol_assessment": {
+    "target_build": "NY4H_REENTRY_EXEC_V1_01_TESTERFILE_FIX",
+    "target_build_status": "SOURCE_ONLY_NOT_COMPILED",
+    "modeling_mode_requested": "Every tick based on real ticks",
+    "modeling_mode_staged": "Model=4 (real ticks) already requested in the prepared INI",
+    "random_delay_requested": "enabled",
+    "random_delay_staged": "NOT_SET; the prepared INI does not configure an execution-delay profile",
+    "commission_requested": "exact round-turn commission",
+    "commission_staged": "NOT_SET; no commission authority exists for this candidate",
+    "floating_spreads_requested": "historical floating spreads",
+    "floating_spreads_staged": "NOT_QUALIFIED; no spread authority exists for this candidate",
+    "symbols_requested": ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"],
+    "symbols_staged": ["BTCUSD"],
+    "conclusion": "The requested protocol is a different run configuration from the staged package. Executing it would require a new candidate-specific preregistration, not a reuse of the existing INI."
+  },
+  "dst_coverage_finding": {
+    "finding": "The requested DST-transition verification cannot be satisfied by the staged window.",
+    "staged_window": "2026-08-01 00:00 to 2026-10-01 00:00 (broker server time)",
+    "us_dst_2026_transition": "2026-11-01",
+    "eu_dst_2026_transition": "2026-10-25",
+    "window_contains_us_transition": false,
+    "window_contains_eu_transition": false,
+    "consequence": "A run on the staged window would exercise only the single +7h segment. It would produce zero DST-transition evidence and could not confirm the requested offset-transition behaviour.",
+    "clock_csv_segments_decoded": [
+      {"from_utc": "2026-08-01 00:00", "to_utc_exclusive": "2026-10-25 04:00", "server_minus_ny_hours": 7.0},
+      {"from_utc": "2026-10-25 04:00", "to_utc_exclusive": "2026-11-01 08:00", "server_minus_ny_hours": 6.0},
+      {"from_utc": "2026-11-01 08:00", "to_utc_exclusive": "2027-01-01 00:00", "server_minus_ny_hours": 7.0}
+    ],
+    "segment_2_duration_hours": 172,
+    "segment_2_interpretation": "The 6h segment spans 2026-10-25 04:00 to 2026-11-01 08:00 UTC, i.e. the EU-to-US DST gap. This is a plausible broker-server DST model, but it is an unverified assumption and is not qualified historical clock authority.",
+    "owner_action": "Either extend the authorized window to include 2026-10-25 and 2026-11-01, or accept that this run cannot verify DST transitions."
+  },
+  "existing_clock_integrity_mechanism": {
+    "note": "The v1.01 source already implements the substantive clock-integrity checks the requested diagnostic logger would add. No new logging code was written.",
+    "mechanisms": [
+      "LoadClock rejects non-contiguous segments, non-minute-aligned shifts, shifts outside +/-86400s, and empty schedules.",
+      "BuildRange rejects any NY day whose required 00:00-04:00 window intersects a clock transition (RANGE_REJECT / CLOCK_TRANSITION).",
+      "BuildRange rejects a day that does not yield exactly 48 contiguous M5 bars (RANGE_REJECT / NOT_48_BARS).",
+      "BuildRange rejects gaps, invalid bars and a range below InpMinRangePoints (RANGE_REJECT / GAP_OR_INVALID, MINIMUM_HEIGHT).",
+      "OnTick rejects a bar whose NY mapping falls in a different segment or NY day (SKIP / BAR_CLOCK_OR_SEQUENCE).",
+      "Plan rejects entries at or after the 22:00 NY cutoff and on a different NY day (ENTRY_CUTOFF_OR_DAY).",
+      "Every event is written to the run-bound audit CSV with server time, signal bar, NY day, range bounds and rejection reason."
+    ],
+    "gap": "The audit CSV records server time and the NY day key but does not emit the mapped NY timestamp or the applied offset per event. The requested [NY4H_DIAG] journal lines would add that visibility. Adding them is a source change to a frozen candidate and therefore requires a new versioned identity plus recompilation and re-review."
+  },
+  "supplied_snippet_assessment": {
+    "snippet_status": "NOT_APPLIED",
+    "reasons": [
+      "It references globals that do not exist in this source: g_nyNow, g_nyUtcOffsetSec, g_clockTransportMode, g_rangeHigh, g_rangeLow. The actual names are ny, clockSegments[seg].shift, InpClockAuthorityId, rangeHigh, rangeLow.",
+      "It declares an input (InpDiagLogSessionClock) and an enum in a candidate whose OnInit pins every input value and rejects INIT_PARAMETERS_INCORRECT on any mismatch. Adding an input requires updating that pin list.",
+      "It uses a default argument (rangeBarsCount = 0) in a function signature; MQL5 does not support default parameter values.",
+      "It would change a frozen candidate's source hash, invalidating the recorded manifest binding and requiring recompilation and re-review.",
+      "Its deduplication keys on the mapped NY day, so a transition day would log only the first event of each type."
+    ],
+    "recommendation": "If the owner wants this journal visibility, implement it as a new versioned identity (for example NY4H_REENTRY_EXEC_V1_02_DIAGLOG) with corrected globals, no default arguments, an updated input pin list, and per-event offset logging. Do not patch the frozen v1.01 source in place."
+  },
+  "unchanged_by_this_review": [
+    "NY4H_REENTRY_EXEC_V1_01_TESTERFILE_FIX source sha256 7db2c7ab79081843cf2dd1af6d87aee3406886989b06380b579e83cd895a7f47 (re-verified this turn)",
+    "NY4H_REENTRY_EXEC_V1_00 parent source sha256 626ef2259665c0cd3a5d8667cbb5880ff118085cf56397face3d7b84e50b59e7 (re-verified this turn)",
+    "Provisional clock CSV sha256 d61504845c555b8302ee417c4579ed48fefa6929a5bc3516fa32d05660e61434",
+    "All launch allowances and consumption records",
+    "config/governance/mt5_candidate_promotion_gate_v1.json and its application record",
+    "The running demo one-shot permit and heartbeat"
+  ],
+  "next_concrete_gate": {
+    "task": "Owner resolves B1-B4 and the DST window question, then either authorizes a new versioned diagnostic-logging identity or accepts the existing audit-CSV evidence as sufficient clock visibility.",
+    "responsible_party": "Owner",
+    "engineering_ready": "The v1.01 source already performs the substantive clock, range-lock, cutoff and transition-rejection checks; only journal-level offset visibility is missing."
+  }
+}

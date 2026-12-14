@@ -1,0 +1,183 @@
+{
+  "record_version": "MT5_CANDIDATE_PROMOTION_GATE_V1",
+  "record_type": "OWNER_APPLIED_RESEARCH_PROMOTION_GATE",
+  "date": "2026-12-14",
+  "authority": "Owner instruction to apply the supplied audit summary and sequential promotion-gate checklist to the current MT5 M5/intraday candidate queue.",
+  "scope": "MT5 M5/intraday research candidates registered in this repository. Applies to launch-budget requests, tester-run authorization, and any promotion or freeze decision.",
+  "status": "ADOPTED_AS_RESEARCH_GATE",
+  "explicit_non_authority": [
+    "This record is NOT an edge verdict. It cannot issue EDGE_VERIFIED, NO_EDGE, or INSUFFICIENT_EVIDENCE.",
+    "This record grants NO launch allowance, NO OOS access, and NO demo/live execution authority.",
+    "Passing this gate is a precondition for requesting budget, not a substitute for candidate-specific preregistration or independent verification.",
+    "The supplied numbered checklist was not reproduced verbatim in the owner message; item numbering below is reconstructed from the owner's stage references (Stage 1 items #1-#2, Stage 2 items #4 and #6, Stage 3 items #8-#9)."
+  ],
+  "gate_stages": {
+    "STAGE_1_BUILD_AND_INITIALIZATION": {
+      "purpose": "Prove the artifact exists, is reproducible, and initializes in the target tester context.",
+      "items": [
+        {
+          "item": 1,
+          "name": "CLEAN_COMPILATION",
+          "requirement": "0 errors and 0 warnings from a pinned compiler, with source, binary, preset and build-manifest hashes recorded.",
+          "fail_closed": "NOT_BUILT or hash mismatch blocks all later stages."
+        },
+        {
+          "item": 2,
+          "name": "CLEAN_INITIALIZATION",
+          "requirement": "OnInit returns INIT_SUCCEEDED in the target tester context; no INIT_PARAMETERS_INCORRECT or INIT_FAILED; every required input is present and transported (tester_file declared where the tester sandbox is cleared).",
+          "fail_closed": "A failed initialization consumes its allowance and does not authorize a retry."
+        }
+      ]
+    },
+    "STAGE_2_RISK_GUARD_INTEGRITY": {
+      "purpose": "Prove the candidate cannot take uncontrolled or mis-sized risk.",
+      "items": [
+        {
+          "item": 3,
+          "name": "EXPLICIT_EQUITY_RISK_SIZING",
+          "requirement": "Equity-based risk with broker min/max/step volume rules; below-minimum sizes are rejected rather than inflated; no two-decimal rounding that can raise risk on fine-step symbols."
+        },
+        {
+          "item": 4,
+          "name": "OCCUPANCY_GUARD",
+          "requirement": "One position per symbol/magic, or an explicitly preregistered alternative. Accidental accumulation is a blocker."
+        },
+        {
+          "item": 5,
+          "name": "STOP_TARGET_GEOMETRY",
+          "requirement": "Directional, tick-grid-normalized stops and targets; broker stop-distance validated against the executable opposite quote."
+        },
+        {
+          "item": 6,
+          "name": "MARGIN_CHECK",
+          "requirement": "Separate OrderCalcMargin check with sufficient free margin; a declared margin cap must be enforced where the candidate specifies one."
+        },
+        {
+          "item": 7,
+          "name": "SPREAD_GATE_PRESERVED",
+          "requirement": "The candidate's exact preregistered spread-to-stop rule and threshold are preserved. The 12-15% range is a proposal, not authority to alter a frozen gate."
+        }
+      ]
+    },
+    "STAGE_3_STATISTICAL_AND_ECONOMIC_VALIDATION": {
+      "purpose": "Prove the result is large enough, net of friction, and out-of-sample before any promotion claim.",
+      "items": [
+        {
+          "item": 8,
+          "name": "SAMPLE_SUFFICIENCY",
+          "requirement": "Trade count sufficient for the claim, on DEVELOPMENT and on a separately authorized OOS window. Thresholds must be candidate-specific and preregistered."
+        },
+        {
+          "item": 9,
+          "name": "NET_EXPECTANCY_UNDER_FRICTION",
+          "requirement": "Positive expectancy and profit factor net of realistic spread, slippage and commission, including widened-spread stress. Gross or native-reported figures are not sufficient."
+        },
+        {
+          "item": 10,
+          "name": "OOS_AND_STABILITY",
+          "requirement": "Authorized unseen OOS plus parameter/rule stability and regime robustness under the frozen identity."
+        },
+        {
+          "item": 11,
+          "name": "FRICTION_AND_DATA_AUTHORITY",
+          "requirement": "Preregistered friction authority and dataset authority for the evaluation window. Missing authority fails closed as INSUFFICIENT_EVIDENCE."
+        },
+        {
+          "item": 12,
+          "name": "INDEPENDENT_VERIFICATION",
+          "requirement": "Only the production verification policy may issue EDGE_VERIFIED. Development performance cannot compensate for missing independent verification."
+        }
+      ]
+    }
+  },
+  "illustrative_thresholds_not_adopted": {
+    "note": "The supplied sample gates (100 in-sample trades, 40 OOS trades, PF >= 1.20, 60% retention) are illustrative proposals only.",
+    "rules": [
+      "They must not retroactively reject the 92-trade OR4H baseline.",
+      "They must not become acceptance policy without candidate-specific preregistration.",
+      "Missing or insufficient evidence fails closed as INSUFFICIENT_EVIDENCE; NO_EDGE requires coherent negative evidence."
+    ]
+  },
+  "current_queue_application": {
+    "record": "config/research/mt5_three_candidate_batch_20261214/promotion_gate_application_20261214.json",
+    "summary": {
+      "stage_1_blocked": [
+        "NY4H_REENTRY_EXEC_V1_00",
+        "NY4H_REENTRY_EXEC_V1_01_TESTERFILE_FIX",
+        "P1490_REPOSITORY_INVENTORY",
+        "PIVOT_DUAL_EMA_RSI_SUPPLIED_V1_20261214"
+      ],
+      "stage_1_pass_stage_3_not_reached": [
+        "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01",
+        "SD_8EMA_DIAG_TESTER_ONLY_V1_01",
+        "NY4H_REENTRY_RESEARCH_V1_02"
+      ],
+      "stage_2_incomplete": [
+        "SD_8EMA_DIAG_TESTER_ONLY_V1_01"
+      ],
+      "stage_3_failed": [
+        "OR4H_FAKEOUT_V1_00",
+        "P1491_M5_RSI_RECOVERY_MARKET_R2"
+      ],
+      "separately_governed_not_in_this_gate": [
+        "PIVOT_A_DEMO_ONESHOT_DRAFT_V1_00"
+      ]
+    },
+    "launch_budget_effect": "NONE. Current authorized launches remain 0 for every candidate in the reviewed package."
+  },
+  "corrections_to_supplied_audit": [
+    {
+      "claim": "Pivot Child A v1.01 is uncompiled",
+      "correction": "It IS compiled: MetaEditor 0 errors / 0 warnings, binary sha256 88297ff180999f9086a0f2eeb3d7b7a472b99ddaeadef1342b3905f67bd8b7b0. It has no tester run and launch allowance 0.",
+      "evidence": "config/research/pivot_ema_rsi/policy_a_v101/build_manifest.json"
+    },
+    {
+      "claim": "SD8EMA v1.01 is uncompiled",
+      "correction": "It IS compiled: MetaEditor 0 errors / 0 warnings, binary sha256 6022fffc5c8d8cd3b39406a5b6f376838a2325eb7ccbf3f46db84c7d01c291f7. It has no tester run and launch allowance 0.",
+      "evidence": "config/research/sd_8ema/diagnostic_v101/build_manifest.json"
+    },
+    {
+      "claim": "Pivot Child A v1.01 is missing an H1 filter",
+      "correction": "Correct as a rule fact, but not a defect: the owner explicitly selected Policy A, which excludes the H1 route. The absence is recorded, not repaired.",
+      "evidence": "docs/PIVOT_CHILD_A_V101_20261214.md"
+    },
+    {
+      "claim": "Pivot parent lacks occupancy and margin guards",
+      "correction": "Correct for the parent PIVOT_DUAL_EMA_RSI_SUPPLIED_V1_20261214. The child PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01 adds both: InpSinglePosGuard=true (disabling is rejected on init) and a separate OrderCalcMargin check.",
+      "evidence": "docs/PIVOT_CHILD_A_V101_20261214.md"
+    },
+    {
+      "claim": "NY4H Exec v1.00 OnInit failure is an unresolved initialization bug",
+      "correction": "Root cause is identified and documented: the pre-seeded clock CSV was cleared from the agent sandbox and the EA declares no tester_file directive, so OnInit returned INIT_PARAMETERS_INCORRECT. A source-only repair exists (NY4H_REENTRY_EXEC_V1_01_TESTERFILE_FIX) but is NOT_BUILT; compilation was rejected by policy. No retry is authorized under the consumed allowance.",
+      "evidence": "docs/NY4H_DIAG_RESULT_AND_CLOCK_TRANSPORT_FIX_20261214.md"
+    },
+    {
+      "claim": "OR4H v1.00 PF 1.11 is merely a thin sample",
+      "correction": "The deeper blocker is evidence authority, not only sample size: the governance record itself states historical_economic_authority_complete=false, margin_consistency=INCONCLUSIVE_51_ZERO_LOAD_OVERLAP_ROWS, and capture_status=COMPLETED_WITH_DECLARED_SAMPLED_MARGIN_LIMITATIONS. The catalog row is a REPORTED_GOVERNANCE_RECORD, not an independently recomputed metric.",
+      "evidence": "config/governance/or4h_sprint2_run_result_20261213.json (branch feat/or4h-validation-contract, commit f298560)"
+    },
+    {
+      "claim": "P1491 v1.491-r2 is actively losing",
+      "correction": "Directionally supported but preliminary: net -164.36 USD and PF 0.34 are NATIVE_LOG_UI_PRELIMINARY, trades is NULL because the native Total Trades field was not captured, and clock/cost/margin authority are UNVERIFIED_ASSUMPTION.",
+      "evidence": "catalog runs/performance/backtest_runs rows for P1491_EXP_DEV_20261213T160433Z"
+    }
+  ],
+  "evidence_provenance_finding": {
+    "finding": "The OR4H baseline evidence file is absent from the mainline tree.",
+    "detail": "config/governance/or4h_sprint2_run_result_20261213.json and docs/OR4H_SPRINT2_BASELINE_RESULT_20261213.md exist only on branch feat/or4h-validation-contract at commit f298560, which is NOT an ancestor of the current branch tip. The catalog's evidence_sha256 e01005509a556f5d7216a48c4e4a516ebc0b21ba44d162ce1d2e4a255dc8a84e matches that branch blob byte-for-byte, so the catalog pointer is coherent but not resolvable from mainline.",
+    "consequence": "Stage 3 item 11 (evidence resolvability) cannot be satisfied for OR4H from the current branch. Resolving it requires an owner decision on whether to bring the OR4H evidence lineage onto the mainline; this record does not move or copy those files.",
+    "verified_source_hash": "OR4H_Fakeout_Research_v100.mq5 sha256 c5cf9f5424cb6208816295d7053295162fe3f98c45e28d702590de3e062b7549 matches the governance record's source_sha256; the source itself lives outside the repository under the MT5 Common Files tree."
+  },
+  "unchanged_by_this_record": [
+    "config/governance/mt5_three_candidate_review_scope_20261214.json (owner-adopted review scope, not amended)",
+    "config/governance/ticket_integration_contract.json (execution remains disabled repository-wide)",
+    "config/governance/candidate_ledger.json (append-only, not amended)",
+    "All frozen candidate source, binary, preset and manifest hashes",
+    "All launch allowances and consumption records"
+  ],
+  "next_concrete_gate": {
+    "task": "Owner selects which candidate, if any, receives a diagnostic-only launch allowance under this gate, and resolves the OR4H evidence-lineage question.",
+    "responsible_party": "Owner",
+    "engineering_ready": "PIVOT_DUAL_EMA_RSI_CHILD_A_V1_01 and SD_8EMA_DIAG_TESTER_ONLY_V1_01 already satisfy Stage 1 and most of Stage 2; both need broker/symbol, exposed DEVELOPMENT dates, modeling/deposit/leverage bindings and a diagnostic budget before a run-bound INI can be frozen."
+  }
+}
