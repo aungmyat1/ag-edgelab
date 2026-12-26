@@ -1,0 +1,64 @@
+{
+  "config_id": "WP_F13_ACCEPTANCE_V1",
+  "version": "1.0.0",
+  "status": "DRAFT",
+  "created_at_mmt": "2026-12-26T19:10:00+06:30",
+  "purpose": "Versioned research acceptance targets for the sequential three-funnel backtest. These are MEASUREMENT thresholds on out-of-sample data after realistic trading costs — not assumed results, not optimization objectives.",
+  "funnel_groups": ["TRIGGER", "CONFIRMATION", "OUTCOME"],
+  "targets": [
+    {
+      "funnel": "TRIGGER",
+      "metric": "target_reach_rate",
+      "target": 0.80,
+      "definition": "Eligible trigger events that reach the predefined price objective before invalidation or observation horizon",
+      "denominator": "eligible_trigger_events",
+      "ci": "wilson_95"
+    },
+    {
+      "funnel": "CONFIRMATION",
+      "metric": "confirmed_target_reach_rate",
+      "target": 0.60,
+      "definition": "Confirmed setups that reach the predefined target before invalidation",
+      "denominator": "confirmed_setups",
+      "ci": "wilson_95"
+    },
+    {
+      "funnel": "OUTCOME",
+      "metric": "management_activation_rate",
+      "target": 0.60,
+      "definition": "Filled trades that reach the management activation level (e.g. +1R) under the exit policy",
+      "denominator": "filled_trades",
+      "ci": "wilson_95"
+    },
+    {
+      "funnel": "OUTCOME",
+      "metric": "final_tp_win_rate",
+      "target": 0.50,
+      "definition": "Filled trades that finish as net-positive TP wins under the exit policy",
+      "denominator": "filled_trades",
+      "ci": "wilson_95"
+    }
+  ],
+  "economic_metrics": [
+    "trade_count",
+    "net_expectancy_r",
+    "profit_factor",
+    "win_rate",
+    "max_drawdown_pct",
+    "avg_holding_time",
+    "consecutive_losses",
+    "cost_impact_pct"
+  ],
+  "minimum_sample": {
+    "target_reach_events": 300,
+    "note": "If fewer, report uncertainty rather than manufacturing a pass"
+  },
+  "anti_overfit": {
+    "search_budget_declared": true,
+    "immutable_parent_child_identity": true,
+    "management_change_creates_new_identity": true,
+    "no_post_hoc_rule_edits_after_oos_open": true,
+    "percentages_are_not_optimization_objectives": true
+  },
+  "verdicts": ["PASS", "REWORK_REQUIRED", "BLOCKED", "FAIL"]
+}
