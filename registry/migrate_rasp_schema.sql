@@ -105,22 +105,26 @@ latest_regime AS (
     FROM regime_snapshots rs
 ),
 -- The candidate's authoritative evidence dataset: the dataset of its
--- edge_verified OOS/FULL_YEAR runs. Regime snapshots from OTHER datasets
--- (e.g. a different venue) must never qualify this candidate.
+-- edge_verified OOS run (verification evidence). Deterministic: OOS takes
+-- precedence; if multiple OOS datasets exist, the most recent run wins.
+-- Regime snapshots from OTHER datasets (e.g. a different venue) must never
+-- qualify this candidate.
 verified_dataset AS (
     SELECT
         br.version_id,
         br.dataset_id
     FROM backtest_runs br
     WHERE br.edge_verified = 1
-      AND br.split_role IN ('OOS', 'FULL_YEAR')
-    GROUP BY br.version_id, br.dataset_id
+      AND br.split_role = 'OOS'
+    ORDER BY br.ingested_at_mmt DESC
+    LIMIT 1
 )
 SELECT
     demo.version_id,
     demo.strategy_id,
     s.primary_symbol                  AS symbol,
     s.primary_tf                    AS timeframe,
+    vd.dataset_id                   AS evidence_dataset_id,
     demo.best_oos_pf,
     demo.min_1y_pf,
     rules.correlation_cluster,

@@ -36,11 +36,22 @@ def _now_tag() -> str:
 
 
 def backup_db(db_path: Path, backup_dir: Path | None = None) -> Path:
-    """Copy the DB to a timestamped backup before migration."""
+    """Create a CONSISTENT SQLite online backup via Connection.backup().
+
+    Unlike shutil.copy2, this is safe when the DB is active or in WAL mode:
+    it copies the database content through the SQLite backup API, which
+    produces a consistent snapshot even under concurrent writers.
+    """
     backup_dir = backup_dir or db_path.parent
     backup_dir.mkdir(parents=True, exist_ok=True)
     backup = backup_dir / f"{db_path.stem}.pre_migrate_{_now_tag()}.db"
-    shutil.copy2(db_path, backup)
+    src = sqlite3.connect(str(db_path))
+    dst = sqlite3.connect(str(backup))
+    try:
+        src.backup(dst)  # SQLite online backup API (WAL-safe, consistent)
+    finally:
+        dst.close()
+        src.close()
     return backup
 
 
@@ -76,6 +87,17 @@ def guard_legacy_empty(conn: sqlite3.Connection) -> None:
             )
 
 
+def _restore_from_backup(backup: Path, db_path: Path) -> None:
+    """Restore the DB from a backup via the SQLite backup API."""
+    src = sqlite3.connect(str(backup))
+    dst = sqlite3.connect(str(db_path))
+    try:
+        src.backup(dst)
+    finally:
+        dst.close()
+        src.close()
+
+
 def apply_migration(db_path: Path, backup_dir: Path | None = None) -> dict:
     """Run the guarded migration atomically. Returns summary dict."""
     backup = backup_db(db_path, backup_dir)
@@ -104,11 +126,19 @@ def apply_migration(db_path: Path, backup_dir: Path | None = None) -> dict:
             raise
         return {"ok": True, "view_present": True, "backup": str(backup)}
     except Exception:
-        # restore from backup so the DB is never left partial
-        shutil.copy2(backup, db_path)
+        # restore from backup via the SQLite backup API (safe with open conn)
+        try:
+            conn.execute("ROLLBACK;")
+        except sqlite3.OperationalError:
+            pass
+        conn.close()
+        _restore_from_backup(backup, db_path)
         raise
     finally:
-        conn.close()
+        try:
+            conn.close()
+        except Exception:
+            pass
 
 
 def main() -> None:
