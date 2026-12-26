@@ -1,5 +1,5 @@
 ; P1144985_SweepRetest — BTCUSD M5 DEVELOPMENT backtest parameters
-; WP-F13-DEV-01 (prepared, NOT executed — requires owner authorization)
+; WP-F13-DEV-01 (EXECUTED 2026-12-26 20:48 UTC+6:30 — tester only, no live orders)
 ; Research only: tester simulation, no live orders (InpAllowLiveAccount=false)
 
 InpStrategyID=P1144985_SWEEP_RETEST
