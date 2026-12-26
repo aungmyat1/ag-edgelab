@@ -46,17 +46,23 @@ def gate_manifest(versions: list[str], db_path: Path | None = None) -> dict:
     }
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> int:
     import argparse
-    import sys
 
     parser = argparse.ArgumentParser(description="Gate manifest versions against edge registry")
     parser.add_argument("--db", type=Path, default=REGISTRY_DB)
     parser.add_argument("--versions", nargs="+", required=True, help="proposed manifest version_ids")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     result = gate_manifest(args.versions, args.db)
     if not result["ok"]:
-        sys.stderr.write("BLOCKED versions (not demo-eligible):\n  " + "\n  ".join(result["blocked"]) + "\n")
+        for v in result["blocked"]:
+            print(f"BLOCKED {v} (not demo-eligible)")
+        print(json.dumps(result, indent=2))
+        return 1
     print(json.dumps(result, indent=2))
-    sys.exit(0 if result["ok"] else 1)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
