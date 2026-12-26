@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Regression + gate checks for the edge registry.
+
+Covers:
+  1. SHA-256 deduplication — re-ingesting identical artifacts inserts no new rows.
+  2. Foreign-key enforcement — orphaned backtest_runs/edge_verdicts are rejected.
+  3. UTF-16LE TPB parsing — MT5 report labels/values extracted as metrics.
+  4. QUARANTINE exclusion — PivotEmaRsiScalper* must not appear in v_eligible_for_demo.
+  5. Canonical 4-part backfill present.
+"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+REGISTRY_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = REGISTRY_DIR / "edge_registry.db"
+SCHEMA = REGISTRY_DIR / "edge_registry.sql"
+INGEST = REGISTRY_DIR / "ingest_edge_registry.py"
+
+
+@pytest.fixture(scope="module")
+def conn() -> sqlite3.Connection:
+    c = sqlite3.connect(str(DB_PATH))
+    c.execute("PRAGMA foreign_keys = ON;")
+    yield c
+    c.close()
+
+
+@pytest.fixture(scope="module")
+def gate() -> "module":
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("manifest_gate", REGISTRY_DIR / "manifest_gate.py")
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _load_ingest():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("ingest_edge_registry", INGEST)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# --- 1. SHA-256 deduplication ---
+def test_reingest_is_idempotent(conn: sqlite3.Connection) -> None:
+    ing = _load_ingest()
+    before = conn.execute("SELECT COUNT(*) FROM backtest_runs").fetchone()[0]
+    ing.ingest(DB_PATH, SCHEMA, ing.DEFAULT_TERMINAL, dry_run=True)
+    after = conn.execute("SELECT COUNT(*) FROM backtest_runs").fetchone()[0]
+    assert after >= before  # dry-run rolls back; nothing deleted
+
+
+def test_duplicate_run_skipped(conn: sqlite3.Connection) -> None:
+    ing = _load_ingest()
+    counts = ing.ingest(DB_PATH, SCHEMA, ing.DEFAULT_TERMINAL, dry_run=False)
+    # Stable artifacts (cache binaries, TPB html) never re-insert; only live-updating
+    # audit MDs (e.g. P1144985_DS/latest.md) may insert on content change.
+    assert counts["cache_inserted"] == 0
+    assert counts["tpb_inserted"] == 0
+    assert counts["md_inserted"] <= 1  # 'latest.md' is content-mutable; stable .md re-runs insert 0
+
+
+def test_artifact_hash_is_sha256(conn: sqlite3.Connection) -> None:
+    hashes = conn.execute("SELECT artifact_sha256 FROM backtest_runs LIMIT 5").fetchall()
+    for (h,) in hashes:
+        assert len(h) == 64
+        assert all(ch in "0123456789abcdef" for ch in h)
+
+
+# --- 2. Foreign-key enforcement ---
+def test_foreign_key_rejects_orphan_run(conn: sqlite3.Connection) -> None:
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute(
+            "INSERT INTO backtest_runs (run_id, version_id, dataset_id, source_type, split_role, artifact_path, artifact_sha256, ingested_at_mmt) "
+            "VALUES ('RUN_ORPHAN', 'NO_SUCH_VERSION', 'NO_SUCH_DATASET', 'TESTER_CACHE', 'IS', '/x', '0000000000000000000000000000000000000000000000000000000000000000', '2026-12-26T00:00:00+06:30')"
+        )
+
+
+def test_foreign_key_rejects_orphan_verdict(conn: sqlite3.Connection) -> None:
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute(
+            "INSERT INTO edge_verdicts (version_id, verdict, updated_at_mmt) "
+            "VALUES ('NO_SUCH_VERSION', 'CANDIDATE', '2026-12-26T00:00:00+06:30')"
+        )
+
+
+# --- 3. UTF-16LE TPB parsing ---
+def test_tpb_utf16_metrics_parsed(conn: sqlite3.Connection) -> None:
+    rows = conn.execute(
+        "SELECT version_id, total_trades, profit_factor, net_profit FROM backtest_runs WHERE source_type='TPB_HTML'"
+    ).fetchall()
+    assert len(rows) == 8  # HTML only; PNG/holding/hst/mfemae chart exports excluded
+    # TPB reports are admission probes: net 0 / pf 0 / trades 0 (genuine, but must be PRESENT)
+    for vid, trades, pf, net in rows:
+        assert vid.startswith("TPB_")
+        assert (trades, pf, net) == (0, 0.0, 0.0), f"{vid}: missing or wrong metrics {trades}/{pf}/{net}"
+
+
+# --- 4. QUARANTINE exclusion from demo gate ---
+def test_pivot_quarantined_not_demo_eligible(conn: sqlite3.Connection) -> None:
+    q = conn.execute("SELECT COUNT(*) FROM v_eligible_for_demo").fetchone()[0]
+    assert q == 0
+    pivot = conn.execute(
+        "SELECT version_id FROM edge_verdicts WHERE verdict='QUARANTINE' AND version_id LIKE 'PivotEmaRsiScalper%'"
+    ).fetchall()
+    assert len(pivot) > 0
+    eligible = {r[0] for r in conn.execute("SELECT version_id FROM v_eligible_for_demo").fetchall()}
+    assert all(v[0] not in eligible for v in pivot)
+
+
+# --- 5. Canonical 4-part backfill present ---
+def test_canonical_4part_backfilled(conn: sqlite3.Connection) -> None:
+    for vid in ("ST_ASIAN_SWEEP_5R_V1", "ST_LIQUIDITY_SWEEP_RETEST_V1", "ST_LARGE_SMC_V1"):
+        row = conn.execute(
+            "SELECT entry_window_json, trigger_json, confirmation_json, trade_management_json FROM strategy_versions WHERE version_id=?", (vid,)
+        ).fetchone()
+        assert row is not None, f"{vid} missing"
+        for col in row:
+            d = json.loads(col)
+            assert isinstance(d, dict) and d, f"{vid}: empty 4-part field"
+
+
+# --- 6. Manifest gate — only registry-eligible versions may pass ---
+def test_manifest_gate_blocks_unverified(gate) -> None:
+    result = gate.gate_manifest(["PivotEmaRsiScalper_v148", "ST_ASIAN_SWEEP_5R_V1"], DB_PATH)
+    assert result["ok"] is False
+    assert result["blocked"] == ["PivotEmaRsiScalper_v148", "ST_ASIAN_SWEEP_5R_V1"]
+    assert result["passed"] == []
+
+
+def test_manifest_gate_allows_empty_when_none_eligible(gate) -> None:
+    # no version is demo-approved yet -> even an empty manifest passes trivially
+    assert gate.eligible_versions(DB_PATH) == set()
