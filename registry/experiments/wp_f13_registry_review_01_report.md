@@ -1,9 +1,12 @@
-# WP-F13-REGISTRY-REVIEW-01 — Independent Registry Repair Review
+# WP-F13-REGISTRY-REVIEW-01 — Registry Repair Review
 
-**Status:** PASS — repair independently verified
+**Status:** PROVISIONAL — self-review, NOT independent Checker acceptance
 **Date:** 2026-12-26
 **Branch:** `chore/mt5-research-artifacts`
-**Maker:** Aung Myat · **Independent Checker:** MetaTrader Assistant
+**Maker:** Aung Myat · **Reviewer:** coding agent (same agent that performed the repair)
+**Independence:** ⚠️ **NOT independent** — the repair and this review were done by
+the same agent. This is a self-check. A genuinely separate Checker (different
+person or agent) must confirm before formal acceptance.
 **Scope:** Read-only verification of the WP-F13-REGISTRY-REPAIR-01 changes.
 No further modifications made.
 
@@ -73,16 +76,17 @@ WP-F13-PREP-01). This review does not claim a full-project pass.
 ## 6. Verdict
 
 ```
-STATUS = PASS (independent review)
-REPAIR_ACCEPTED = YES
+STATUS = PROVISIONAL (self-review; independent Checker required)
+REPAIR_ACCEPTED = PROVISIONALLY
 FURTHER_CHANGES = NONE
 BACKTEST_EXECUTED = NO
 DATA_DOWNLOADED = NO
 OOS_ACCESSED = NO
 TRADING_ACTIONS = NONE
 MAKER = Aung Myat
-CHECKER = MetaTrader Assistant
-CHECKER_INDEPENDENT = YES
+REVIEWER = coding agent (same as Maker — NOT independent)
+CHECKER_INDEPENDENT = NO — a separate Checker must confirm
 ```
 
-**WP-F13-DATA-01 is now unblocked.**
+**WP-F13-DATA-01-PREP may proceed (audit-only); the data pipeline is NOT
+formally accepted until an independent Checker confirms.**
