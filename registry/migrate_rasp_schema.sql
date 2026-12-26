@@ -4,12 +4,14 @@
 -- ============================================================================
 -- Reconciles the earlier adaptive-edge schema (regime_snapshots,
 -- edge_health_events were created empty) into the canonical RASP schema.
--- Safe to run repeatedly (IF NOT EXISTS / DROP only on empty legacy tables).
+-- GUARDED migration: run via migrate_rasp.py which checks row counts BEFORE
+-- executing this script and aborts if the legacy tables are non-empty.
+-- (SQLite cannot RAISE(ABORT) outside triggers, so the guard lives in Python.)
 
 PRAGMA foreign_keys = ON;
 
--- --- Legacy adaptive-edge tables are empty; supersede them ----------------
--- Drop old edge_health_events (empty) and recreate with RASP canonical columns.
+-- --- Guarded supersede of legacy adaptive-edge tables ----------------------
+-- migrate_rasp.py verifies both tables are empty before this runs.
 DROP TABLE IF EXISTS edge_health_events;
 DROP TABLE IF EXISTS regime_snapshots;
 
@@ -147,8 +149,11 @@ WHERE
         FROM json_each(rules.allowed_regimes_json) je
         WHERE je.value = lr.regime_label
     )
-    -- Spread-to-SL gate (<= 15% default)
-    AND (lr.spread_to_sl_ratio IS NULL OR lr.spread_to_sl_ratio <= rules.max_spread_to_sl_ratio)
+    -- Spread-to-SL gate (<= 15% default); NULL spread is UNKNOWN -> fail closed
+        AND lr.spread_to_sl_ratio IS NOT NULL
+        AND lr.spread_to_sl_ratio <= rules.max_spread_to_sl_ratio
+        -- Snapshot freshness: regime must be newer than max_snapshot_age_sec
+        AND (julianday('now') - julianday(lr.bar_time_utc)) * 86400.0 <= rules.max_snapshot_age_sec
     -- Switch cooldown guard (enforced when last_switch_utc is populated)
     AND (
         lh.last_switch_utc IS NULL

@@ -23,12 +23,33 @@ SCHEMA = REGISTRY_DIR / "edge_registry.sql"
 INGEST = REGISTRY_DIR / "ingest_edge_registry.py"
 
 
+def _sha256(path: Path) -> str:
+    import hashlib
+
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 @pytest.fixture(scope="module")
-def conn() -> sqlite3.Connection:
-    c = sqlite3.connect(str(DB_PATH))
+def conn(tmp_path_factory) -> sqlite3.Connection:
+    """Isolated temp copy of the real registry DB — tests never mutate the source."""
+    import shutil
+
+    tmp = tmp_path_factory.mktemp("registry_test") / "edge_registry.db"
+    shutil.copy2(DB_PATH, tmp)
+    c = sqlite3.connect(str(tmp))
     c.execute("PRAGMA foreign_keys = ON;")
     yield c
     c.close()
+
+
+@pytest.fixture(scope="module")
+def source_db_hash() -> str:
+    """Hash of the committed registry DB before any test runs."""
+    return _sha256(DB_PATH)
 
 
 @pytest.fixture(scope="module")
@@ -53,21 +74,31 @@ def _load_ingest():
 
 
 # --- 1. SHA-256 deduplication ---
-def test_reingest_is_idempotent(conn: sqlite3.Connection) -> None:
+def test_reingest_is_idempotent(conn: sqlite3.Connection, tmp_path_factory) -> None:
     ing = _load_ingest()
+    tmp = tmp_path_factory.mktemp("ingest") / "edge_registry.db"
+    import shutil
+
+    shutil.copy2(DB_PATH, tmp)
     before = conn.execute("SELECT COUNT(*) FROM backtest_runs").fetchone()[0]
-    ing.ingest(DB_PATH, SCHEMA, ing.DEFAULT_TERMINAL, dry_run=True)
+    ing.ingest(tmp, SCHEMA, ing.DEFAULT_TERMINAL, dry_run=True)
     after = conn.execute("SELECT COUNT(*) FROM backtest_runs").fetchone()[0]
     assert after >= before  # dry-run rolls back; nothing deleted
 
 
-def test_duplicate_run_skipped(conn: sqlite3.Connection) -> None:
+def test_duplicate_run_skipped(conn: sqlite3.Connection, tmp_path_factory, source_db_hash: str) -> None:
     ing = _load_ingest()
-    counts = ing.ingest(DB_PATH, SCHEMA, ing.DEFAULT_TERMINAL, dry_run=False)
+    tmp = tmp_path_factory.mktemp("ingest2") / "edge_registry.db"
+    import shutil
+
+    shutil.copy2(DB_PATH, tmp)
+    counts = ing.ingest(tmp, SCHEMA, ing.DEFAULT_TERMINAL, dry_run=False)
     # Stable artifacts (cache binaries, TPB html) never re-insert; only live-updating
     # audit MDs (e.g. P1144985_DS/latest.md) may insert on content change.
     assert counts["cache_inserted"] == 0
     assert counts["tpb_inserted"] == 0
+    # the committed source DB must be byte-identical after the test
+    assert _sha256(DB_PATH) == source_db_hash
     assert counts["md_inserted"] <= 1  # 'latest.md' is content-mutable; stable .md re-runs insert 0
 
 

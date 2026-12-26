@@ -104,5 +104,6 @@ JOIN edge_verdicts e ON e.version_id = v.version_id
 WHERE v.any_verified_flag = 1
   AND v.best_oos_pf > 1.0
   AND v.min_1y_pf IS NOT NULL AND v.min_1y_pf >= 1.0
+  AND e.edge_verified = 1
   AND e.fail_closed_passed = 1
   AND e.verdict = 'DEMO_APPROVED';

@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""WP-RASP-FIX-01 regression tests.
+
+Covers the review findings:
+  P0-1  Guarded RASP migration — refuses to drop non-empty legacy tables.
+  P0-2  RASP view fail-closed — stale snapshot and NULL spread must BLOCK.
+  P1-1  Authoritative verification state — v_eligible_for_demo requires
+        edge_verdicts.edge_verified = 1 (run flags are evidence metadata only).
+  P1-2  Tests never mutate the committed registry DB (hash unchanged).
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import shutil
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+REGISTRY_DIR = Path(__file__).resolve().parent.parent
+SCHEMA_PATH = REGISTRY_DIR / "edge_registry.sql"
+MIGRATION_PATH = REGISTRY_DIR / "migrate_rasp_schema.sql"
+MIGRATE_RASPY = REGISTRY_DIR / "migrate_rasp.py"
+DB_PATH = REGISTRY_DIR / "edge_registry.db"
+
+
+def _load_migrate():
+    spec = importlib.util.spec_from_file_location("migrate_rasp", MIGRATE_RASPY)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _sha256(path: Path) -> str:
+    import hashlib
+
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _seed_legacy(db_path: Path, with_rows: bool) -> sqlite3.Connection:
+    """Build a DB with the LEGACY adaptive-edge schema (old columns)."""
+    conn = sqlite3.connect(str(db_path))
+    conn.execute("PRAGMA foreign_keys = ON;")
+    conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+    # legacy adaptive-edge migration (old schema)
+    legacy = REGISTRY_DIR / "registry_migration_001_adaptive_edge.sql"
+    conn.executescript(legacy.read_text(encoding="utf-8"))
+    if with_rows:
+        # need a strategy + dataset to satisfy FKs
+        ts = "2026-12-26T17:00:00+06:30"
+        conn.execute("INSERT INTO strategies VALUES ('S','T','FX','EURUSD','M15',?)", (ts,))
+        conn.execute(
+            "INSERT INTO strategy_versions VALUES ('VER_X','S',NULL,'v1',NULL,?, '{}','{}','{}','{}','AUDITED',?)",
+            ("a" * 64, ts),
+        )
+        conn.execute(
+            "INSERT INTO datasets VALUES ('DS_X','MT5_VTMARKETS','EURUSD','M15','REAL_TICK','2025-01-01','2026-09-30',?,1.2)",
+            ("b" * 64,),
+        )
+        conn.execute(
+            "INSERT INTO edge_health_events (event_id, version_id, evaluated_at_mmt, rolling_r_n50, rolling_pf, win_rate_z, regime_similarity, adwin_drift_flag, ph_drift_flag, health_state, permission, created_at_mmt) "
+            "VALUES ('HE_1','VER_X',?,0.5,1.2,1.0,0.9,0,0,'HEALTHY','ACTIVE',?)",
+            (ts, ts),
+        )
+        conn.commit()
+    return conn
+
+
+# --- P0-1: guarded migration ---
+def test_migration_aborts_on_nonempty_legacy(tmp_path: Path) -> None:
+    db = tmp_path / "t.db"
+    _seed_legacy(db, with_rows=True)
+    migrate = _load_migrate()
+    with pytest.raises(RuntimeError, match="migrate/preserve"):
+        migrate.apply_migration(db)
+    # legacy table still intact (nothing dropped)
+    conn = sqlite3.connect(str(db))
+    n = conn.execute("SELECT COUNT(*) FROM edge_health_events").fetchone()[0]
+    conn.close()
+    assert n == 1
+
+
+def test_migration_succeeds_on_empty_legacy(tmp_path: Path) -> None:
+    db = tmp_path / "t.db"
+    _seed_legacy(db, with_rows=False)
+    migrate = _load_migrate()
+    result = migrate.apply_migration(db)
+    assert result["ok"] is True
+    conn = sqlite3.connect(str(db))
+    ddl = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name='edge_health_events'"
+    ).fetchone()[0]
+    conn.close()
+    assert "health_event_id" in ddl  # RASP schema applied
+
+
+def test_migration_idempotent_second_run(tmp_path: Path) -> None:
+    db = tmp_path / "t.db"
+    _seed_legacy(db, with_rows=False)
+    migrate = _load_migrate()
+    migrate.apply_migration(db)
+    # second run must also succeed (guarded: tables now RASP, empty)
+    result = migrate.apply_migration(db)
+    assert result["ok"] is True
+
+
+# --- P0-2: RASP view fail-closed ---
+def _seed_rasp_full(db_path: Path) -> sqlite3.Connection:
+    """Seed a fully-eligible RASP candidate (fresh regime, known spread, healthy)."""
+    from datetime import datetime, timedelta, timezone
+
+    conn = sqlite3.connect(str(db_path))
+    conn.execute("PRAGMA foreign_keys = ON;")
+    conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+    conn.executescript(MIGRATION_PATH.read_text(encoding="utf-8"))
+    ts = "2026-12-26T17:00:00+06:30"
+    now_utc = (datetime.now(timezone.utc) - timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")  # fresh (< 900s)
+    conn.execute("INSERT INTO strategies VALUES ('S','T','FX','EURUSD','M15',?)", (ts,))
+    conn.execute(
+        "INSERT INTO strategy_versions VALUES ('VER_X','S',NULL,'v1',NULL,?, '{}','{}','{}','{}','AUDITED',?)",
+        ("a" * 64, ts),
+    )
+    conn.execute(
+        "INSERT INTO datasets VALUES ('DS_X','MT5_VTMARKETS','EURUSD','M15','REAL_TICK','2025-01-01','2026-09-30',?,1.2)",
+        ("b" * 64,),
+    )
+    # regime eligibility rules: TRENDING allowed, 15% spread cap, 900s freshness
+    conn.execute(
+        "INSERT INTO regime_eligibility_rules (version_id, allowed_regimes_json, correlation_cluster, max_spread_to_sl_ratio, switch_cooldown_sec, max_snapshot_age_sec, allow_warning_entries, updated_at_mmt) "
+        "VALUES ('VER_X','[\"TRENDING\"]','CRYPTO_BETA',0.15,3600,900,0,?)",
+        (ts,),
+    )
+    # regime snapshot: fresh, known spread
+    conn.execute(
+        "INSERT INTO regime_snapshots (snapshot_id, dataset_id, symbol, timeframe, bar_time_utc, regime_label, regime_source, confidence_score, spread_to_sl_ratio, features_sha256, created_at_mmt) "
+        "VALUES ('RS_1','DS_X','EURUSD','M15',?,'TRENDING','RULE_BASELINE',0.9,0.10,?,?)",
+        (now_utc, "c" * 64, ts),
+    )
+    # health: healthy, no drift
+    conn.execute(
+        "INSERT INTO edge_health_events (health_event_id, version_id, evaluated_at_utc, evaluated_at_mmt, window_trades, rolling_expectancy_r, rolling_pf, win_rate_z, regime_similarity, adwin_drift_flag, ph_drift_flag, exec_cost_ok, health_state, last_switch_utc, evidence_sha256) "
+        "VALUES ('HE_1','VER_X',?,?,50,0.5,1.2,1.0,0.9,0,0,1,'HEALTHY',NULL,?)",
+        (now_utc, ts, "d" * 64),
+    )
+    # verdict: DEMO_APPROVED + edge_verified=1 + fail_closed_passed=1
+    conn.execute(
+        "INSERT INTO edge_verdicts (version_id, edge_verified, verdict, fail_closed_passed, reviewed_by, evidence_run_ids_json, updated_at_mmt) "
+        "VALUES ('VER_X',1,'DEMO_APPROVED',1,'reviewer','[]',?)",
+        (ts,),
+    )
+    # backtest evidence: OOS PF>1.0 + FULL_YEAR PF>=1.0, edge_verified=1
+    conn.executemany(
+        "INSERT INTO backtest_runs (run_id, version_id, dataset_id, source_type, split_role, artifact_path, artifact_sha256, total_trades, profit_factor, net_profit, max_dd_pct, expectancy_r, spread_sl_ratio, edge_verified, notes, ingested_at_mmt) "
+        "VALUES (?,?,'DS_X','VBT',?, '/a',?,120,?,500,4.5,0.35,0.08,1,'seed',?)",
+        [
+            ("RUN_OOS", "VER_X", "OOS", "1" * 64, 1.42, ts),
+            ("RUN_1Y", "VER_X", "FULL_YEAR", "2" * 64, 1.18, ts),
+        ],
+    )
+    conn.commit()
+    return conn
+
+
+def test_rasp_eligible_with_fresh_known_inputs(tmp_path: Path) -> None:
+    db = tmp_path / "t.db"
+    conn = _seed_rasp_full(db)
+    rows = conn.execute("SELECT version_id FROM v_rasp_eligible_candidates").fetchall()
+    conn.close()
+    assert rows == [("VER_X",)]
+
+
+def test_rasp_blocks_stale_snapshot(tmp_path: Path) -> None:
+    db = tmp_path / "t.db"
+    conn = _seed_rasp_full(db)
+    # make the regime snapshot 2 hours old (> 900s freshness)
+    conn.execute(
+        "UPDATE regime_snapshots SET bar_time_utc='2026-12-26T10:00:00Z' WHERE snapshot_id='RS_1'"
+    )
+    conn.commit()
+    rows = conn.execute("SELECT version_id FROM v_rasp_eligible_candidates").fetchall()
+    conn.close()
+    assert rows == []  # stale -> BLOCKED
+
+
+def test_rasp_blocks_null_spread(tmp_path: Path) -> None:
+    db = tmp_path / "t.db"
+    conn = _seed_rasp_full(db)
+    conn.execute("UPDATE regime_snapshots SET spread_to_sl_ratio=NULL WHERE snapshot_id='RS_1'")
+    conn.commit()
+    rows = conn.execute("SELECT version_id FROM v_rasp_eligible_candidates").fetchall()
+    conn.close()
+    assert rows == []  # unknown spread -> BLOCKED
+
+
+def test_rasp_blocks_missing_regime(tmp_path: Path) -> None:
+    db = tmp_path / "t.db"
+    conn = _seed_rasp_full(db)
+    conn.execute("DELETE FROM regime_snapshots WHERE snapshot_id='RS_1'")
+    conn.commit()
+    rows = conn.execute("SELECT version_id FROM v_rasp_eligible_candidates").fetchall()
+    conn.close()
+    assert rows == []  # no regime -> BLOCKED
+
+
+# --- P1-1: authoritative verification state ---
+def test_eligible_requires_verdict_edge_verified(tmp_path: Path) -> None:
+    db = tmp_path / "t.db"
+    conn = _seed_rasp_full(db)
+    # flip the authoritative verdict flag off (run flags stay 1)
+    conn.execute("UPDATE edge_verdicts SET edge_verified=0 WHERE version_id='VER_X'")
+    conn.commit()
+    rows = conn.execute("SELECT version_id FROM v_eligible_for_demo").fetchall()
+    conn.close()
+    assert rows == []  # run-level flags alone must not promote
+
+
+# --- P1-2: tests never mutate the committed DB ---
+def test_source_db_unchanged_by_suite(tmp_path: Path) -> None:
+    before = _sha256(DB_PATH)
+    # run the guarded migration against a COPY, not the source
+    copy = tmp_path / "copy.db"
+    shutil.copy2(DB_PATH, copy)
+    migrate = _load_migrate()
+    migrate.apply_migration(copy)
+    after = _sha256(DB_PATH)
+    assert before == after
