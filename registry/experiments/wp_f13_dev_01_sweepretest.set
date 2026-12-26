@@ -1,0 +1,22 @@
+; P1144985_SweepRetest — BTCUSD M5 DEVELOPMENT backtest parameters
+; WP-F13-DEV-01 (prepared, NOT executed — requires owner authorization)
+; Research only: tester simulation, no live orders (InpAllowLiveAccount=false)
+
+InpStrategyID=P1144985_SWEEP_RETEST
+InpStrategyProfile=0
+InpEnableTrading=true
+InpAllowLiveAccount=false
+InpSymbolsCSV=
+InpRiskPercent=0.25
+InpMinTP2RewardRisk=1.5
+InpTP1VolumePct=50.0
+InpDailyLossCircuitR=-2.0
+InpRearmAfterClose=true
+InpMaxEntryDriftR=0.35
+InpMaxMarginUsePct=30.0
+InpCryptoStopBufferATR=0.25
+InpCryptoATRPeriod=14
+InpMaxSpreadRiskPct=15.0
+InpCryptoSlippagePct=0.02
+InpCryptoSkipWeekends=true
+InpCryptoAllHours=false

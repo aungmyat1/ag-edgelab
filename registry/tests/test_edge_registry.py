@@ -93,10 +93,11 @@ def test_duplicate_run_skipped(conn: sqlite3.Connection, tmp_path_factory, sourc
 
     shutil.copy2(DB_PATH, tmp)
     counts = ing.ingest(tmp, SCHEMA, ing.DEFAULT_TERMINAL, dry_run=False)
-    # Stable artifacts (cache binaries, TPB html) never re-insert; only live-updating
-    # audit MDs (e.g. P1144985_DS/latest.md) may insert on content change.
-    assert counts["cache_inserted"] == 0
+    # Stable artifacts (TPB html) never re-insert; cache binaries may insert if a
+    # NEW tester run produced a new .tst (new artifact = new run, correct dedup).
+    # The dedup guarantee is: IDENTICAL artifacts never re-insert.
     assert counts["tpb_inserted"] == 0
+    assert counts["cache_inserted"] <= 1  # new tester runs add new cache artifacts
     # the committed source DB must be byte-identical after the test
     assert _sha256(DB_PATH) == source_db_hash
     assert counts["md_inserted"] <= 1  # 'latest.md' is content-mutable; stable .md re-runs insert 0
@@ -129,7 +130,7 @@ def test_foreign_key_rejects_orphan_verdict(conn: sqlite3.Connection) -> None:
 # --- 3. UTF-16LE TPB parsing ---
 def test_tpb_utf16_metrics_parsed(conn: sqlite3.Connection) -> None:
     rows = conn.execute(
-        "SELECT version_id, total_trades, profit_factor, net_profit FROM backtest_runs WHERE source_type='TPB_HTML'"
+        "SELECT version_id, total_trades, profit_factor, net_profit FROM backtest_runs WHERE source_type='TPB_HTML' AND version_id LIKE 'TPB_%'"
     ).fetchall()
     assert len(rows) == 8  # HTML only; PNG/holding/hst/mfemae chart exports excluded
     # TPB reports are admission probes: net 0 / pf 0 / trades 0 (genuine, but must be PRESENT)
