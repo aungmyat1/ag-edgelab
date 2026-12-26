@@ -1,6 +1,6 @@
 # WP-F13-CONTRACT-01 — BTCUSD Sweep-Retest Strategy Contract (Frozen)
 
-**Status:** DRAFT — requires owner approval to freeze
+**Status:** FROZEN — owner-approved 2026-12-26 (spec_sha256 `26daffd5...`)
 **Date:** 2026-12-26
 **Branch:** `chore/mt5-research-artifacts`
 **Market authority:** VT Markets Demo (login 1144985) · **Instrument:** BTCUSD CFD
