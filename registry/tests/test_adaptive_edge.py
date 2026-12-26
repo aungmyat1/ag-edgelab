@@ -20,6 +20,7 @@ import pytest
 REGISTRY_DIR = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = REGISTRY_DIR / "edge_registry.sql"
 MIGRATION_PATH = REGISTRY_DIR / "registry_migration_001_adaptive_edge.sql"
+RASP_MIGRATION_PATH = REGISTRY_DIR / "migrate_rasp_schema.sql"
 ADAPTIVE = REGISTRY_DIR / "adaptive_edge.py"
 
 
@@ -36,6 +37,7 @@ def _seed(db_path: Path) -> sqlite3.Connection:
     conn.execute("PRAGMA foreign_keys = ON;")
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
     conn.executescript(MIGRATION_PATH.read_text(encoding="utf-8"))
+    conn.executescript(RASP_MIGRATION_PATH.read_text(encoding="utf-8"))
     ts = "2026-12-26T17:10:00+06:30"
     conn.execute("INSERT INTO strategies VALUES ('S_T','T','FX','BTCUSD','M15',?)", (ts,))
     conn.execute(
@@ -114,27 +116,31 @@ def test_hold_pass_without_holdout_hash_is_flagged(conn: sqlite3.Connection) -> 
 def test_health_downgrade_only(conn: sqlite3.Connection, db_path: Path) -> None:
     ae = _load_ae()
     p = db_path
-    # upgrade attempt on unverified (CANDIDATE, edge_verified=0) version must be blocked
-    with pytest.raises(ValueError, match="cannot grant"):
-        ae.record_health_event(p, "VER_X", "HEALTHY", "ACTIVE")
-    # downgrade to PAUSED is fine even without verified ledger
-    hid = ae.record_health_event(p, "VER_X", "DECAYED", "PAUSED", adwin_drift_flag=True, ph_drift_flag=True)
-    row = conn.execute("SELECT health_state, permission, adwin_drift_flag, ph_drift_flag FROM edge_health_events WHERE event_id=?", (hid,)).fetchone()
-    assert row == ("DECAYED", "PAUSED", 1, 1)
+    # unverified (CANDIDATE) allows HEALTHY telemetry; the SELECTOR never surfaces it.
+    # But a HEALTHY record on an unverified version is a guard-view violation.
+    hid = ae.record_health_event(p, "VER_X", "HEALTHY")
+    row = conn.execute("SELECT health_state, adwin_drift_flag, ph_drift_flag FROM edge_health_events WHERE health_event_id=?", (hid,)).fetchone()
+    assert row == ("HEALTHY", 0, 0)
+    # guard flags HEALTHY on unverified (edge_verified=0)
+    assert conn.execute("SELECT COUNT(*) FROM v_rasp_health_violations").fetchone()[0] == 1
+    # downgrade to DECAYED is monotone-legal (same direction)
+    hid2 = ae.record_health_event(p, "VER_X", "DECAYED", adwin_drift_flag=True, ph_drift_flag=True)
+    row2 = conn.execute("SELECT health_state, adwin_drift_flag, ph_drift_flag FROM edge_health_events WHERE health_event_id=?", (hid2,)).fetchone()
+    assert row2 == ("DECAYED", 1, 1)
 
 
 def test_health_monotone_non_increasing(conn: sqlite3.Connection, db_path: Path) -> None:
     ae = _load_ae()
     p = db_path
-    ae.record_health_event(p, "VER_X", "DECAYED", "PAUSED")
-    # PAUSED -> ACTIVE is an auto-promote -> must be blocked
-    # decoupling runs first on an unverified version; either error means blocked
-    with pytest.raises(ValueError, match="cannot grant|not monotone"):
-        ae.record_health_event(p, "VER_X", "HEALTHY", "ACTIVE")
-    # PAUSED -> REDUCED_CONFIDENCE is still a downgrade-ish on the ladder? No:
-    # REDUCED_CONFIDENCE(2) > PAUSED(1) -> blocked as auto-promote
-    with pytest.raises(ValueError, match="cannot grant|monotone"):
-        ae.record_health_event(p, "VER_X", "WARNING", "REDUCED_CONFIDENCE")
+    ae.record_health_event(p, "VER_X", "DECAYED")
+    # DECAYED -> HEALTHY is an auto-recovery -> must be blocked
+    with pytest.raises(ValueError, match="not monotone non-increasing"):
+        ae.record_health_event(p, "VER_X", "HEALTHY")
+    # DECAYED -> WARNING also blocked (still an upgrade on the ladder)
+    with pytest.raises(ValueError, match="not monotone non-increasing"):
+        ae.record_health_event(p, "VER_X", "WARNING")
+    # second DECAYED is allowed (same level, not an upgrade)
+    ae.record_health_event(p, "VER_X", "DECAYED")
 
 
 def test_quarantine_cannot_get_active(conn: sqlite3.Connection, db_path: Path) -> None:
@@ -143,18 +149,19 @@ def test_quarantine_cannot_get_active(conn: sqlite3.Connection, db_path: Path) -
     conn.execute("UPDATE edge_verdicts SET verdict='QUARANTINE', edge_verified=0, fail_closed_passed=0 WHERE version_id='VER_X'")
     conn.commit()
     with pytest.raises(ValueError, match="QUARANTINE"):
-        ae.record_health_event(p, "VER_X", "HEALTHY", "ACTIVE")
+        ae.record_health_event(p, "VER_X", "HEALTHY")
     with pytest.raises(ValueError, match="QUARANTINE"):
-        ae.record_health_event(p, "VER_X", "WARNING", "REDUCED_CONFIDENCE")
+        ae.record_health_event(p, "VER_X", "WARNING")
+    # DECAYED/UNKNOWN still allowed while quarantined (it is the terminal state)
+    ae.record_health_event(p, "VER_X", "DECAYED")
 
 
 def test_health_demote_runs_txn(conn: sqlite3.Connection, db_path: Path) -> None:
     """DECAYED with demote=True must call execute_txn.demote -> QUARANTINE verdict."""
     ae = _load_ae()
     p = db_path
-    # give VER_X verdict first (so demote has a row to update)
-    ae.record_health_event(p, "VER_X", "WARNING", "REDUCED_CONFIDENCE")  # research lane allows downgrade
-    ae.record_health_event(p, "VER_X", "DECAYED", "PAUSED", demote=True, reason="drift confirmed")
+    ae.record_health_event(p, "VER_X", "WARNING")
+    ae.record_health_event(p, "VER_X", "DECAYED", demote=True, reason="drift confirmed")
     v = conn.execute("SELECT verdict, edge_verified, fail_closed_passed FROM edge_verdicts WHERE version_id='VER_X'").fetchone()
     assert v == ("QUARANTINE", 0, 0)
     assert not conn.execute("SELECT version_id FROM v_eligible_for_demo").fetchall()
@@ -164,6 +171,22 @@ def test_guard_summary_zero_noncompliance(conn: sqlite3.Connection, db_path: Pat
     ae = _load_ae()
     s = ae.guard_summary(db_path)
     assert s["noncompliant_hypotheses"] == 0
-    assert s["noncompliant_health"] == 0
-    assert s["health_permission_mismatch"] == 0
+    assert s["rasp_health_violations"] == 0
+    assert s["rasp_candidates"] == 0
     assert s["eligible_demo"] == 0
+
+
+def test_rasp_health_violations_guard(conn: sqlite3.Connection, db_path: Path) -> None:
+    """Directly insert a HEALTHY/WARNING event for an unverified version; guard view must flag it."""
+    ae = _load_ae()
+    p = db_path
+    # VER_X is CANDIDATE/edge_verified=0 - force a violating health row directly
+    conn.execute(
+        "INSERT INTO edge_health_events (health_event_id, version_id, evaluated_at_utc, evaluated_at_mmt, window_trades, rolling_expectancy_r, rolling_pf, win_rate_z, regime_similarity, adwin_drift_flag, ph_drift_flag, exec_cost_ok, health_state, last_switch_utc, evidence_sha256) "
+        "VALUES ('HE_BAD','VER_X','2026-12-26T10:00:00Z','2026-12-26T16:30:00+06:30',10,0.5,1.2,1.0,0.9,0,0,1,'HEALTHY',NULL,'%s')" % ("0" * 64),
+    )
+    conn.commit()
+    assert conn.execute("SELECT COUNT(*) FROM v_rasp_health_violations").fetchone()[0] == 1
+    # guard summary surfaces it
+    s = ae.guard_summary(p)
+    assert s["rasp_health_violations"] == 1

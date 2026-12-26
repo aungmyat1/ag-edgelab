@@ -27,15 +27,10 @@ from zoneinfo import ZoneInfo
 MMT = ZoneInfo("Asia/Rangoon")
 _REGISTRY_DIR = Path(__file__).resolve().parent
 
-REGIMES = ("TRENDING", "RANGING", "HIGH_VOL", "LOW_VOL", "NEWS_SENSITIVE", "LIQUIDITY_TRANSITION")
+REGIMES = ("TRENDING", "RANGING", "COMPRESSION", "EXPANSION", "TRANSITION", "NEWS_SENSITIVE", "UNKNOWN")
 DISCOVERY_SOURCES = ("LIGHTGBM_SHAP", "XGBOOST")
 GATE_STATUSES = ("DISCOVERY_ONLY", "REJECTED", "HOLD_PASS")
-HEALTH_STATES = ("HEALTHY", "WARNING", "DECAYED")
-PERMISSIONS = ("ACTIVE", "REDUCED_CONFIDENCE", "PAUSED", "RESEARCH_REQUIRED")
-
-# Permission ladder — monotone DOWN only. A new event may never be more
-# permissive than the previous one for the same version.
-_PERMISSION_LEVEL = {"RESEARCH_REQUIRED": 0, "PAUSED": 1, "REDUCED_CONFIDENCE": 2, "ACTIVE": 3}
+HEALTH_STATES = ("HEALTHY", "WARNING", "DECAYED", "UNKNOWN")
 
 QUARANTINED_PREFIXES = ("PivotEmaRsiScalper", "PivotEmaRsiGuard", "PivotDailyScalper")
 
@@ -54,21 +49,26 @@ def _conn(db_path: Path) -> sqlite3.Connection:
 def record_regime_snapshot(
     db_path: Path,
     dataset_id: str,
+    symbol: str,
+    timeframe: str,
     bar_time_utc: str,
     regime_label: str,
-    regime_model: str,
+    regime_source: str = "RULE_BASELINE",
+    confidence_score: float | None = None,
     spread_to_sl_ratio: float | None = None,
-    funding_or_session_tag: str | None = None,
+    features_sha256: str | None = None,
 ) -> str:
     if regime_label not in REGIMES:
         raise ValueError(f"unknown regime_label {regime_label!r}")
-    snapshot_id = f"RS_{dataset_id}_{bar_time_utc}_{regime_model}"
+    if confidence_score is not None and not (0.0 <= confidence_score <= 1.0):
+        raise ValueError(f"confidence_score must be in [0,1]: {confidence_score}")
+    snapshot_id = f"RS_{dataset_id}_{bar_time_utc}_{regime_source}"
     conn = _conn(db_path)
     try:
         conn.execute(
-            "INSERT OR IGNORE INTO regime_snapshots (snapshot_id, dataset_id, bar_time_utc, regime_label, regime_model, spread_to_sl_ratio, funding_or_session_tag, created_at_mmt) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            (snapshot_id, dataset_id, bar_time_utc, regime_label, regime_model, spread_to_sl_ratio, funding_or_session_tag, _now()),
+            "INSERT OR IGNORE INTO regime_snapshots (snapshot_id, dataset_id, symbol, timeframe, bar_time_utc, regime_label, regime_source, confidence_score, spread_to_sl_ratio, features_sha256, created_at_mmt) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (snapshot_id, dataset_id, symbol, timeframe, bar_time_utc, regime_label, regime_source, confidence_score, spread_to_sl_ratio, features_sha256 or "0" * 64, _now()),
         )
         conn.commit()
     finally:
@@ -113,85 +113,85 @@ def record_hypothesis(
 
 
 # ---------------- Stage 5-6: health events (downgrade-only) ----------------
+_HEALTH_LEVEL = {"UNKNOWN": 0, "DECAYED": 1, "WARNING": 2, "HEALTHY": 3}
+RASP_HEALTH_STATES = ("HEALTHY", "WARNING", "DECAYED", "UNKNOWN")
+
+
 def record_health_event(
     db_path: Path,
     version_id: str,
     health_state: str,
-    permission: str,
-    rolling_r_n50: float | None = None,
+    rolling_expectancy_r: float | None = None,
     rolling_pf: float | None = None,
     win_rate_z: float | None = None,
     regime_similarity: float | None = None,
     adwin_drift_flag: bool = False,
     ph_drift_flag: bool = False,
+    exec_cost_ok: bool = True,
+    window_trades: int = 0,
+    last_switch_utc: str | None = None,
+    evidence_sha256: str | None = None,
     demote: bool = False,
     reason: str = "",
     reviewer: str = "edge_health_monitor",
 ) -> str:
-    """Health monitor may DOWNGRADE (incl. demote_to_quarantine), never auto-promote.
-
-    - permission must not exceed the version's verified state
-    - monotone non-increasing across events for the same version
-    - if demote=True, also run execute_txn.demote (DECAYED -> QUARANTINE).
-    """
-    if health_state not in HEALTH_STATES:
+    """Record a RASP health event. Health may only DOWNGRADE across events for a
+    version (HEALTHY -> WARNING -> DECAYED), never auto-upgrade; the guard views
+    v_noncompliant_health / v_health_permission_mismatch enforce this at the
+    data level. If demote=True, also run execute_txn.demote (DECAYED -> QUARANTINE)."""
+    if health_state not in RASP_HEALTH_STATES:
         raise ValueError(f"unknown health_state {health_state!r}")
-    if permission not in PERMISSIONS:
-        raise ValueError(f"unknown permission {permission!r}")
-    if health_state == "HEALTHY" and permission == "ACTIVE" and demote:
+    if health_state == "HEALTHY" and demote:
         raise ValueError("HEALTHY cannot demote")
 
     conn = _conn(db_path)
     try:
-        # Decoupling check: permission must reflect the verdict ledger.
+        # Decoupling: health cannot grant verified posture for unverified/QUARANTINE.
         verdict = conn.execute(
             "SELECT verdict, edge_verified FROM edge_verdicts WHERE version_id=?", (version_id,)
         ).fetchone()
-        if verdict is None:
-            # not yet in ledger -> research lane only
-            if permission in ("ACTIVE", "REDUCED_CONFIDENCE"):
-                raise ValueError(f"{version_id} has no verdict ledger row; cannot grant {permission}")
-        else:
+        if verdict is not None:
             v_verdict, v_verified = verdict
-            # Fail-closed: QUARANTINE OR not edge_verified cannot hold an active posture
-            if (v_verdict == "QUARANTINE" or (v_verified == 0 and v_verdict != "CANDIDATE")) and permission in ("ACTIVE", "REDUCED_CONFIDENCE"):
-                raise ValueError(f"{version_id} is not edge-verified ({v_verdict}); cannot grant {permission}")
-            if v_verified == 0 and permission == "ACTIVE":
-                raise ValueError(f"{version_id} is not edge-verified ({v_verdict}); cannot grant ACTIVE")
+            if v_verdict == "QUARANTINE" and health_state not in ("DECAYED", "UNKNOWN"):
+                raise ValueError(f"{version_id} is QUARANTINE; health cannot be {health_state}")
 
-        # Monotone non-increasing permission across prior events.
+        # Monotone non-increasing health across prior events (no auto-recovery).
         last = conn.execute(
-            "SELECT permission FROM edge_health_events WHERE version_id=? ORDER BY evaluated_at_mmt DESC LIMIT 1",
+            "SELECT health_state FROM edge_health_events WHERE version_id=? ORDER BY evaluated_at_utc DESC LIMIT 1",
             (version_id,),
         ).fetchone()
-        if last and _PERMISSION_LEVEL[permission] > _PERMISSION_LEVEL[last[0]]:
+        if last and _HEALTH_LEVEL[health_state] > _HEALTH_LEVEL[last[0]]:
             raise ValueError(
-                f"health auto-promote blocked: {last[0]} -> {permission} is not monotone non-increasing"
+                f"health auto-upgrade blocked: {last[0]} -> {health_state} is not monotone non-increasing"
             )
 
+        now_utc = datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds")
         event_id = f"HE_{version_id}_{datetime.now(MMT).strftime('%Y%m%d%H%M%S%f')}"
+        evidence = evidence_sha256 or "0" * 64
         conn.execute(
-            "INSERT INTO edge_health_events (event_id, version_id, evaluated_at_mmt, rolling_r_n50, rolling_pf, win_rate_z, regime_similarity, adwin_drift_flag, ph_drift_flag, health_state, permission, created_at_mmt) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO edge_health_events (health_event_id, version_id, evaluated_at_utc, evaluated_at_mmt, window_trades, rolling_expectancy_r, rolling_pf, win_rate_z, regime_similarity, adwin_drift_flag, ph_drift_flag, exec_cost_ok, health_state, last_switch_utc, evidence_sha256) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 event_id,
                 version_id,
+                now_utc,
                 _now(),
-                rolling_r_n50,
+                window_trades,
+                rolling_expectancy_r,
                 rolling_pf,
                 win_rate_z,
                 regime_similarity,
                 int(adwin_drift_flag),
                 int(ph_drift_flag),
+                int(exec_cost_ok),
                 health_state,
-                permission,
-                _now(),
+                last_switch_utc,
+                evidence,
             ),
         )
 
-        # Optional hard demotion: DECAYED -> QUARANTINE via the human-gated txn runner.
         if demote:
-            conn.rollback()  # health event must commit only if demotion succeeds
+            conn.rollback()  # commit only if demotion succeeds
             import importlib.util
 
             spec = importlib.util.spec_from_file_location("execute_txn", _REGISTRY_DIR / "execute_txn.py")
@@ -199,26 +199,28 @@ def record_health_event(
             assert spec.loader is not None
             spec.loader.exec_module(txn)
             txn.demote(conn, version_id, reviewer, reason or f"DECAYED: {health_state}", _now())
-            # re-insert event after demotion
+            # re-insert DECAYED event after demotion
             conn.execute(
-                "INSERT INTO edge_health_events (event_id, version_id, evaluated_at_mmt, rolling_r_n50, rolling_pf, win_rate_z, regime_similarity, adwin_drift_flag, ph_drift_flag, health_state, permission, created_at_mmt) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO edge_health_events (health_event_id, version_id, evaluated_at_utc, evaluated_at_mmt, window_trades, rolling_expectancy_r, rolling_pf, win_rate_z, regime_similarity, adwin_drift_flag, ph_drift_flag, exec_cost_ok, health_state, last_switch_utc, evidence_sha256) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     event_id,
                     version_id,
+                    now_utc,
                     _now(),
-                    rolling_r_n50,
+                    window_trades,
+                    rolling_expectancy_r,
                     rolling_pf,
                     win_rate_z,
                     regime_similarity,
                     int(adwin_drift_flag),
                     int(ph_drift_flag),
-                    health_state,
-                    "PAUSED",
-                    _now(),
+                    int(exec_cost_ok),
+                    "DECAYED",
+                    last_switch_utc,
+                    evidence,
                 ),
             )
-            permission = "PAUSED"
 
         conn.commit()
     except Exception:
@@ -226,8 +228,7 @@ def record_health_event(
         raise
     finally:
         conn.close()
-    return event_id if "event_id" in locals() else ""
-
+    return event_id
 
 # ---------------- Guard summary ----------------
 def guard_summary(db_path: Path) -> dict:
@@ -235,8 +236,8 @@ def guard_summary(db_path: Path) -> dict:
     try:
         return {
             "noncompliant_hypotheses": conn.execute("SELECT COUNT(*) FROM v_noncompliant_hypotheses").fetchone()[0],
-            "noncompliant_health": conn.execute("SELECT COUNT(*) FROM v_noncompliant_health").fetchone()[0],
-            "health_permission_mismatch": conn.execute("SELECT COUNT(*) FROM v_health_permission_mismatch").fetchone()[0],
+            "rasp_health_violations": conn.execute("SELECT COUNT(*) FROM v_rasp_health_violations").fetchone()[0],
+            "rasp_candidates": conn.execute("SELECT COUNT(*) FROM v_rasp_eligible_candidates").fetchone()[0],
             "eligible_demo": conn.execute("SELECT COUNT(*) FROM v_eligible_for_demo").fetchone()[0],
         }
     finally:
@@ -252,7 +253,7 @@ def main() -> None:
     summary = guard_summary(args.db)
     print(json.dumps(summary, indent=2))
     if args.guard:
-        bad = summary["noncompliant_hypotheses"] + summary["noncompliant_health"] + summary["health_permission_mismatch"]
+        bad = summary["noncompliant_hypotheses"] + summary["rasp_health_violations"]
         if bad:
             raise SystemExit(f"BLOCKED: {bad} noncompliant adaptive-edge rows")
         if summary["eligible_demo"] != 0:

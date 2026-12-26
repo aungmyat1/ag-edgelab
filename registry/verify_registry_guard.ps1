@@ -96,23 +96,23 @@ db_path = sys.argv[1]
 conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
 try:
     non_hyp = conn.execute("SELECT COUNT(*) FROM v_noncompliant_hypotheses").fetchone()[0]
-    non_health = conn.execute("SELECT COUNT(*) FROM v_noncompliant_health").fetchone()[0]
-    perm_mismatch = conn.execute("SELECT COUNT(*) FROM v_health_permission_mismatch").fetchone()[0]
+    health_viol = conn.execute("SELECT COUNT(*) FROM v_rasp_health_violations").fetchone()[0]
+    rasp_candidates = conn.execute("SELECT COUNT(*) FROM v_rasp_eligible_candidates").fetchone()[0]
 finally:
     conn.close()
-print(json.dumps({"noncompliant_hypotheses": non_hyp, "noncompliant_health": non_health, "health_permission_mismatch": perm_mismatch}))
-bad = non_hyp + non_health + perm_mismatch
+print(json.dumps({"noncompliant_hypotheses": non_hyp, "rasp_health_violations": health_viol, "rasp_candidates": rasp_candidates}))
+bad = non_hyp + health_viol
 sys.exit(1 if bad else 0)
 '@
 $aeOut = $pyAe | python - $DbPath
 $aeCode = $LASTEXITCODE
 $ae = $aeOut | ConvertFrom-Json
 
-if ($aeCode -ne 0 -or ($ae.noncompliant_hypotheses + $ae.noncompliant_health + $ae.health_permission_mismatch) -gt 0) {
+if ($aeCode -ne 0 -or ($ae.noncompliant_hypotheses + $ae.rasp_health_violations) -gt 0) {
     Write-Error "[guard] BLOCKED: adaptive-edge guard views report non-compliance:"
     Write-Error ($ae | Out-String)
     exit 1
 }
 
-Write-Host "[guard] 4/4 Adaptive-edge guard PASS (hyp=$($ae.noncompliant_hypotheses), health=$($ae.noncompliant_health), perm=$($ae.health_permission_mismatch))." -ForegroundColor Green
+Write-Host "[guard] 4/4 Adaptive-edge guard PASS (hyp=$($ae.noncompliant_hypotheses), health=$($ae.rasp_health_violations), candidates=$($ae.rasp_candidates))." -ForegroundColor Green
 exit 0
