@@ -7,7 +7,7 @@ $RegistryDir = Join-Path $RepoRoot "registry"
 $TestsDir = Join-Path $RegistryDir "tests"
 $DbPath = Join-Path $RegistryDir "edge_registry.db"
 
-Write-Host "[guard] 1/3 Running pytest on $TestsDir ..." -ForegroundColor Cyan
+Write-Host "[guard] 1/4 Running pytest on $TestsDir ..." -ForegroundColor Cyan
 python -m pytest $TestsDir -v
 if ($LASTEXITCODE -ne 0) {
     Write-Error "[guard] BLOCKED: registry pytest suite failed (exit=$LASTEXITCODE)."
@@ -19,7 +19,7 @@ if (-not (Test-Path -LiteralPath $DbPath)) {
     exit 1
 }
 
-Write-Host "[guard] 2/3 Checking v_eligible_for_demo quarantine invariants ..." -ForegroundColor Cyan
+Write-Host "[guard] 2/4 Checking v_eligible_for_demo quarantine invariants ..." -ForegroundColor Cyan
 $pyCheck = @'
 import json
 import sqlite3
@@ -83,5 +83,36 @@ if ($exitCode -ne 0 -or @($parsed.violations).Count -gt 0) {
     exit 1
 }
 
-Write-Host "[guard] 3/3 PASS (eligible=$($parsed.eligible_count), quarantined=$($parsed.quarantine_count))." -ForegroundColor Green
+Write-Host "[guard] 3/4 PASS (eligible=$($parsed.eligible_count), quarantined=$($parsed.quarantine_count))." -ForegroundColor Green
+
+# 4/4 Adaptive-edge guard views (research tables must stay non-compliant-free)
+Write-Host "[guard] 4/4 Checking adaptive-edge guard views ..." -ForegroundColor Cyan
+$pyAe = @'
+import json
+import sqlite3
+import sys
+
+db_path = sys.argv[1]
+conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+try:
+    non_hyp = conn.execute("SELECT COUNT(*) FROM v_noncompliant_hypotheses").fetchone()[0]
+    non_health = conn.execute("SELECT COUNT(*) FROM v_noncompliant_health").fetchone()[0]
+    perm_mismatch = conn.execute("SELECT COUNT(*) FROM v_health_permission_mismatch").fetchone()[0]
+finally:
+    conn.close()
+print(json.dumps({"noncompliant_hypotheses": non_hyp, "noncompliant_health": non_health, "health_permission_mismatch": perm_mismatch}))
+bad = non_hyp + non_health + perm_mismatch
+sys.exit(1 if bad else 0)
+'@
+$aeOut = $pyAe | python - $DbPath
+$aeCode = $LASTEXITCODE
+$ae = $aeOut | ConvertFrom-Json
+
+if ($aeCode -ne 0 -or ($ae.noncompliant_hypotheses + $ae.noncompliant_health + $ae.health_permission_mismatch) -gt 0) {
+    Write-Error "[guard] BLOCKED: adaptive-edge guard views report non-compliance:"
+    Write-Error ($ae | Out-String)
+    exit 1
+}
+
+Write-Host "[guard] 4/4 Adaptive-edge guard PASS (hyp=$($ae.noncompliant_hypotheses), health=$($ae.noncompliant_health), perm=$($ae.health_permission_mismatch))." -ForegroundColor Green
 exit 0
