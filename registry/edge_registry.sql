@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS strategy_versions (
     parent_version_id     TEXT REFERENCES strategy_versions(version_id),
     semver_or_tag         TEXT NOT NULL,
     mq5_path              TEXT,
-    mq5_sha256            TEXT NOT NULL,
+        mq5_sha256            TEXT NOT NULL, -- MQL5 source hash; 'NO_EA_YET' sentinel when no EA exists
+        spec_sha256           TEXT, -- frozen strategy-contract document hash (distinct from mq5_sha256)
     entry_window_json     TEXT NOT NULL, -- session, UTC/MMT hours, blackout rules
     trigger_json          TEXT NOT NULL, -- sweep, pivot, breakout, FVG
     confirmation_json     TEXT NOT NULL, -- EMA alignment, RSI band, HTF bias

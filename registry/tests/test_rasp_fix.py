@@ -56,7 +56,7 @@ def _seed_legacy(db_path: Path, with_rows: bool) -> sqlite3.Connection:
         ts = "2026-12-26T17:00:00+06:30"
         conn.execute("INSERT INTO strategies VALUES ('S','T','FX','EURUSD','M15',?)", (ts,))
         conn.execute(
-            "INSERT INTO strategy_versions VALUES ('VER_X','S',NULL,'v1',NULL,?, '{}','{}','{}','{}','AUDITED',?)",
+            "INSERT INTO strategy_versions VALUES ('VER_X','S',NULL,'v1',NULL,?,NULL, '{}','{}','{}','{}','AUDITED',?)",
             ("a" * 64, ts),
         )
         conn.execute(
@@ -123,7 +123,7 @@ def _seed_rasp_full(db_path: Path) -> sqlite3.Connection:
     now_utc = (datetime.now(timezone.utc) - timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")  # fresh (< 900s)
     conn.execute("INSERT INTO strategies VALUES ('S','T','FX','EURUSD','M15',?)", (ts,))
     conn.execute(
-        "INSERT INTO strategy_versions VALUES ('VER_X','S',NULL,'v1',NULL,?, '{}','{}','{}','{}','AUDITED',?)",
+        "INSERT INTO strategy_versions VALUES ('VER_X','S',NULL,'v1',NULL,?,NULL, '{}','{}','{}','{}','AUDITED',?)",
         ("a" * 64, ts),
     )
     conn.execute(

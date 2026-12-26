@@ -34,7 +34,7 @@ def _seed(db_path: Path) -> sqlite3.Connection:
     ts = "2026-12-26T17:00:00+06:30"
     conn.execute("INSERT INTO strategies VALUES ('S','T','FX','EURUSD','M15',?)", (ts,))
     conn.execute(
-        "INSERT INTO strategy_versions VALUES ('VER_X','S',NULL,'v1',NULL,?, '{}','{}','{}','{}','AUDITED',?)",
+        "INSERT INTO strategy_versions VALUES ('VER_X','S',NULL,'v1',NULL,?,NULL, '{}','{}','{}','{}','AUDITED',?)",
         ("a" * 64, ts),
     )
     conn.execute(
@@ -102,7 +102,7 @@ def test_promote_then_demote_lifecycle(conn: sqlite3.Connection) -> None:
 def test_promote_blocks_without_evidence(conn: sqlite3.Connection) -> None:
     txn = _load_txn()
     conn.execute(
-        "INSERT INTO strategy_versions VALUES ('VER_NOEV','S',NULL,'v1',NULL,?, '{}','{}','{}','{}','AUDITED',?)",
+        "INSERT INTO strategy_versions VALUES ('VER_NOEV','S',NULL,'v1',NULL,?,NULL, '{}','{}','{}','{}','AUDITED',?)",
         ("c" * 64, "2026-12-26T17:00:00+06:30"),
     )
     conn.execute(

@@ -41,7 +41,7 @@ def _seed(db_path: Path) -> sqlite3.Connection:
     ts = "2026-12-26T17:10:00+06:30"
     conn.execute("INSERT INTO strategies VALUES ('S_T','T','FX','BTCUSD','M15',?)", (ts,))
     conn.execute(
-        "INSERT INTO strategy_versions VALUES ('VER_X','S_T',NULL,'v1',NULL,?, '{}','{}','{}','{}','AUDITED',?)",
+        "INSERT INTO strategy_versions VALUES ('VER_X','S_T',NULL,'v1',NULL,?,NULL, '{}','{}','{}','{}','AUDITED',?)",
         ("a" * 64, ts),
     )
     conn.execute(
