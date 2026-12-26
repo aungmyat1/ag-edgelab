@@ -14,6 +14,9 @@ PRAGMA foreign_keys = ON;
 -- migrate_rasp.py verifies both tables are empty before this runs.
 DROP TABLE IF EXISTS edge_health_events;
 DROP TABLE IF EXISTS regime_snapshots;
+-- regime_eligibility_rules is recreated to add max_health_age_sec; guarded
+-- empty-check in migrate_rasp.py covers it too.
+DROP TABLE IF EXISTS regime_eligibility_rules;
 
 CREATE TABLE IF NOT EXISTS regime_snapshots (
     snapshot_id         TEXT PRIMARY KEY,
@@ -50,6 +53,7 @@ CREATE TABLE IF NOT EXISTS regime_eligibility_rules (
     max_spread_to_sl_ratio  REAL NOT NULL DEFAULT 0.15,
     switch_cooldown_sec     INTEGER NOT NULL DEFAULT 3600,
     max_snapshot_age_sec    INTEGER NOT NULL DEFAULT 900,
+        max_health_age_sec      INTEGER NOT NULL DEFAULT 3600,
     allow_warning_entries   INTEGER NOT NULL DEFAULT 0 CHECK (allow_warning_entries IN (0, 1)),
     updated_at_mmt          TEXT NOT NULL
 );
@@ -95,10 +99,22 @@ latest_regime AS (
     SELECT
         rs.*,
         ROW_NUMBER() OVER (
-            PARTITION BY rs.symbol, rs.timeframe
+            PARTITION BY rs.symbol, rs.timeframe, rs.dataset_id
             ORDER BY rs.bar_time_utc DESC, rs.rowid DESC
         ) AS rn
     FROM regime_snapshots rs
+),
+-- The candidate's authoritative evidence dataset: the dataset of its
+-- edge_verified OOS/FULL_YEAR runs. Regime snapshots from OTHER datasets
+-- (e.g. a different venue) must never qualify this candidate.
+verified_dataset AS (
+    SELECT
+        br.version_id,
+        br.dataset_id
+    FROM backtest_runs br
+    WHERE br.edge_verified = 1
+      AND br.split_role IN ('OOS', 'FULL_YEAR')
+    GROUP BY br.version_id, br.dataset_id
 )
 SELECT
     demo.version_id,
@@ -132,10 +148,15 @@ LEFT JOIN latest_health lh
 LEFT JOIN latest_regime lr
     ON lr.symbol = s.primary_symbol
    AND lr.timeframe = s.primary_tf
+   AND lr.dataset_id = vd.dataset_id
    AND lr.rn = 1
+LEFT JOIN verified_dataset vd
+    ON vd.version_id = demo.version_id
 WHERE
     -- Historical verification floor preserved via v_eligible_for_demo
     demo.fail_closed_passed = 1
+    -- Regime must be bound to the candidate's verified evidence dataset
+    AND vd.dataset_id IS NOT NULL
     -- Health must not be decayed or missing
     AND lh.health_state IN ('HEALTHY', 'WARNING')
     AND (lh.health_state = 'HEALTHY' OR rules.allow_warning_entries = 1)
@@ -152,8 +173,12 @@ WHERE
     -- Spread-to-SL gate (<= 15% default); NULL spread is UNKNOWN -> fail closed
         AND lr.spread_to_sl_ratio IS NOT NULL
         AND lr.spread_to_sl_ratio <= rules.max_spread_to_sl_ratio
-        -- Snapshot freshness: regime must be newer than max_snapshot_age_sec
+        -- Snapshot freshness: 0 <= age <= max_snapshot_age_sec (future timestamps BLOCKED)
+        AND (julianday('now') - julianday(lr.bar_time_utc)) * 86400.0 >= 0
         AND (julianday('now') - julianday(lr.bar_time_utc)) * 86400.0 <= rules.max_snapshot_age_sec
+        -- Health freshness: latest health event must be recent (default 3600s)
+        AND (julianday('now') - julianday(lh.evaluated_at_utc)) * 86400.0 >= 0
+        AND (julianday('now') - julianday(lh.evaluated_at_utc)) * 86400.0 <= COALESCE(rules.max_health_age_sec, 3600)
     -- Switch cooldown guard (enforced when last_switch_utc is populated)
     AND (
         lh.last_switch_utc IS NULL

@@ -132,8 +132,8 @@ def _seed_rasp_full(db_path: Path) -> sqlite3.Connection:
     )
     # regime eligibility rules: TRENDING allowed, 15% spread cap, 900s freshness
     conn.execute(
-        "INSERT INTO regime_eligibility_rules (version_id, allowed_regimes_json, correlation_cluster, max_spread_to_sl_ratio, switch_cooldown_sec, max_snapshot_age_sec, allow_warning_entries, updated_at_mmt) "
-        "VALUES ('VER_X','[\"TRENDING\"]','CRYPTO_BETA',0.15,3600,900,0,?)",
+            "INSERT INTO regime_eligibility_rules (version_id, allowed_regimes_json, correlation_cluster, max_spread_to_sl_ratio, switch_cooldown_sec, max_snapshot_age_sec, max_health_age_sec, allow_warning_entries, updated_at_mmt) "
+            "VALUES ('VER_X','[\"TRENDING\"]','CRYPTO_BETA',0.15,3600,900,3600,0,?)",
         (ts,),
     )
     # regime snapshot: fresh, known spread
@@ -230,3 +230,87 @@ def test_source_db_unchanged_by_suite(tmp_path: Path) -> None:
     migrate.apply_migration(copy)
     after = _sha256(DB_PATH)
     assert before == after
+
+
+# --- WP-RASP-FIX-02: temporal integrity, dataset isolation, atomic migration ---
+def test_rasp_blocks_future_timestamp(tmp_path: Path) -> None:
+    """A regime snapshot in the future (negative age) must be BLOCKED."""
+    from datetime import datetime, timedelta, timezone
+
+    db = tmp_path / "t.db"
+    conn = _seed_rasp_full(db)
+    future = (datetime.now(timezone.utc) + timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    conn.execute("UPDATE regime_snapshots SET bar_time_utc=? WHERE snapshot_id='RS_1'", (future,))
+    conn.commit()
+    rows = conn.execute("SELECT version_id FROM v_rasp_eligible_candidates").fetchall()
+    conn.close()
+    assert rows == []  # future -> BLOCKED
+
+
+def test_rasp_blocks_stale_health(tmp_path: Path) -> None:
+    """An old HEALTHY health event (monitoring stopped) must be BLOCKED."""
+    from datetime import datetime, timedelta, timezone
+
+    db = tmp_path / "t.db"
+    conn = _seed_rasp_full(db)
+    old = (datetime.now(timezone.utc) - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    conn.execute("UPDATE edge_health_events SET evaluated_at_utc=? WHERE health_event_id='HE_1'", (old,))
+    conn.commit()
+    rows = conn.execute("SELECT version_id FROM v_rasp_eligible_candidates").fetchall()
+    conn.close()
+    assert rows == []  # stale health -> BLOCKED
+
+
+def test_rasp_blocks_cross_dataset_regime(tmp_path: Path) -> None:
+    """A regime snapshot from a DIFFERENT dataset must not qualify the candidate."""
+    from datetime import datetime, timedelta, timezone
+
+    db = tmp_path / "t.db"
+    conn = _seed_rasp_full(db)
+    # remove the candidate's own-dataset regime; only a foreign-dataset regime remains
+    conn.execute("DELETE FROM regime_snapshots WHERE snapshot_id='RS_1'")
+    ts = "2026-12-26T17:00:00+06:30"
+    now_utc = (datetime.now(timezone.utc) - timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    conn.execute(
+        "INSERT INTO datasets VALUES ('DS_OTHER','BYBIT','EURUSD','M15','REAL_TICK','2025-01-01','2026-09-30',?,1.2)",
+        ("e" * 64,),
+    )
+    conn.execute(
+        "INSERT INTO regime_snapshots (snapshot_id, dataset_id, symbol, timeframe, bar_time_utc, regime_label, regime_source, confidence_score, spread_to_sl_ratio, features_sha256, created_at_mmt) "
+        "VALUES ('RS_OTHER','DS_OTHER','EURUSD','M15',?,'TRENDING','RULE_BASELINE',0.9,0.10,?,?)",
+        (now_utc, "f" * 64, ts),
+    )
+    conn.commit()
+    rows = conn.execute("SELECT version_id FROM v_rasp_eligible_candidates").fetchall()
+    conn.close()
+    # the candidate's verified dataset is DS_X; DS_OTHER regime must not qualify it
+    assert rows == []
+
+
+def test_migration_rollback_on_injected_failure(tmp_path: Path) -> None:
+    """Inject a failure mid-migration; DB must be restored from backup (atomic)."""
+    db = tmp_path / "t.db"
+    _seed_legacy(db, with_rows=False)
+    before = _sha256(db)
+    migrate = _load_migrate()
+    # force a failure by making the migration script invalid (append garbage)
+    original = migrate.MIGRATION.read_text(encoding="utf-8")
+    try:
+        migrate.MIGRATION.write_text(original + "\nTHIS IS NOT VALID SQL;", encoding="utf-8")
+        with pytest.raises(sqlite3.OperationalError):
+            migrate.apply_migration(db)
+    finally:
+        migrate.MIGRATION.write_text(original, encoding="utf-8")
+    # DB restored to pre-migration state (byte-identical)
+    assert _sha256(db) == before
+
+
+def test_migration_creates_backup(tmp_path: Path) -> None:
+    """A successful migration must leave a recoverable backup file."""
+    db = tmp_path / "t.db"
+    _seed_legacy(db, with_rows=False)
+    migrate = _load_migrate()
+    result = migrate.apply_migration(db)
+    backup = Path(result["backup"])
+    assert backup.exists()
+    assert backup.stat().st_size > 0
