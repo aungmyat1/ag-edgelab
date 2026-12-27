@@ -1,0 +1,17 @@
+; ST_SilverBullet_SweepFVG_v1 — BTCUSD M5 DEV backtest parameters
+; WP-F13 Silver Bullet DEV-01 (tester only, no live orders)
+InpStartHourMMT=14
+InpEndHourMMT=23
+InpSwingLookback=5
+InpMinFVGPoints=80.0
+InpSLBufferATRMult=0.35
+InpATRPeriod=14
+InpRiskPercent=0.25
+InpMaxSpreadRiskPct=15.0
+InpTP1_R=1.0
+InpTP1_ClosePct=50.0
+InpTrailATRMult=1.5
+InpOrderTTLMinutes=45
+InpMaxReclaimBars=3
+InpMagic=20261226
+InpRequireHumanConfirm=false
